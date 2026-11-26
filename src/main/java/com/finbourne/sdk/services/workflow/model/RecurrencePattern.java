@@ -16,6 +16,7 @@ import com.finbourne.sdk.services.workflow.model.DateRegularity;
 import com.finbourne.sdk.services.workflow.model.TimeConstraints;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -53,7 +54,7 @@ public class RecurrencePattern {
 
   public static final String JSON_PROPERTY_BUSINESS_DAY_ADJUSTMENT = "businessDayAdjustment";
   @JsonProperty(JSON_PROPERTY_BUSINESS_DAY_ADJUSTMENT)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String businessDayAdjustment;
 
   public RecurrencePattern() {
@@ -103,10 +104,10 @@ public class RecurrencePattern {
   }
 
   /**
-   * The Business Day Adjustment. One of None, Previous, Following, ModifiedPrevious, ModifiedFollowing, HalfMonthModifiedFollowing, Nearest
+   * The Business Day Adjustment. One of None, Previous, Following, ModifiedPrevious, ModifiedFollowing, HalfMonthModifiedFollowing, Nearest. Defaults to None, which leaves the day as it is
    * @return businessDayAdjustment
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getBusinessDayAdjustment() {
     return businessDayAdjustment;
   }
@@ -130,9 +131,20 @@ public class RecurrencePattern {
         Objects.equals(this.businessDayAdjustment, recurrencePattern.businessDayAdjustment);
   }
 
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+  }
+
   @Override
  public int hashCode() {
     return Objects.hash(timeConstraints, dateRegularity, businessDayAdjustment);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override

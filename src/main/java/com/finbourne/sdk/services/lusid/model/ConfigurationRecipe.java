@@ -14,6 +14,7 @@ package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.AggregationContext;
 import com.finbourne.sdk.services.lusid.model.HoldingContext;
+import com.finbourne.sdk.services.lusid.model.LoanOptions;
 import com.finbourne.sdk.services.lusid.model.MarketContext;
 import com.finbourne.sdk.services.lusid.model.PricingContext;
 import com.finbourne.sdk.services.lusid.model.TranslationContext;
@@ -46,7 +47,8 @@ import com.finbourne.sdk.JSON;
   ConfigurationRecipe.JSON_PROPERTY_AGGREGATION,
   ConfigurationRecipe.JSON_PROPERTY_DESCRIPTION,
   ConfigurationRecipe.JSON_PROPERTY_HOLDING,
-  ConfigurationRecipe.JSON_PROPERTY_TRANSLATION
+  ConfigurationRecipe.JSON_PROPERTY_TRANSLATION,
+  ConfigurationRecipe.JSON_PROPERTY_LOAN_OPTIONS
 })
 
 public class ConfigurationRecipe {
@@ -89,6 +91,11 @@ public class ConfigurationRecipe {
   @JsonProperty(JSON_PROPERTY_TRANSLATION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private TranslationContext translation;
+
+  public static final String JSON_PROPERTY_LOAN_OPTIONS = "loanOptions";
+  @JsonProperty(JSON_PROPERTY_LOAN_OPTIONS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private LoanOptions loanOptions;
 
   public ConfigurationRecipe() {
   }
@@ -245,6 +252,25 @@ public class ConfigurationRecipe {
   }
 
 
+  public ConfigurationRecipe loanOptions(LoanOptions loanOptions) {
+    this.loanOptions = loanOptions;
+    return this;
+  }
+
+  /**
+   * Get loanOptions
+   * @return loanOptions
+   */
+  @javax.annotation.Nullable
+  public LoanOptions getLoanOptions() {
+    return loanOptions;
+  }
+
+  public void setLoanOptions(LoanOptions loanOptions) {
+    this.loanOptions = loanOptions;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -261,7 +287,8 @@ public class ConfigurationRecipe {
         Objects.equals(this.aggregation, configurationRecipe.aggregation) &&
         Objects.equals(this.description, configurationRecipe.description) &&
         Objects.equals(this.holding, configurationRecipe.holding) &&
-        Objects.equals(this.translation, configurationRecipe.translation);
+        Objects.equals(this.translation, configurationRecipe.translation) &&
+        Objects.equals(this.loanOptions, configurationRecipe.loanOptions);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -270,7 +297,7 @@ public class ConfigurationRecipe {
 
   @Override
  public int hashCode() {
-    return Objects.hash(scope, code, market, pricing, aggregation, description, holding, translation);
+    return Objects.hash(scope, code, market, pricing, aggregation, description, holding, translation, loanOptions);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -292,6 +319,7 @@ public class ConfigurationRecipe {
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    holding: ").append(toIndentedString(holding)).append("\n");
     sb.append("    translation: ").append(toIndentedString(translation)).append("\n");
+    sb.append("    loanOptions: ").append(toIndentedString(loanOptions)).append("\n");
     sb.append("}");
     return sb.toString();
   }

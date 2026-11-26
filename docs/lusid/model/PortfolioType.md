@@ -18,6 +18,7 @@ PortfolioType method = PortfolioType.TRANSACTION;
 PortfolioType method = PortfolioType.REFERENCE;
 PortfolioType method = PortfolioType.DERIVED_TRANSACTION;
 PortfolioType method = PortfolioType.SIMPLE_POSITION;
+PortfolioType method = PortfolioType.COMPOSITE;
 ```
 
 

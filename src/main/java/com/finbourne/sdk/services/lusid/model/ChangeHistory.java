@@ -14,6 +14,7 @@ package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.ChangeItem;
 import com.finbourne.sdk.services.lusid.model.Link;
+import com.finbourne.sdk.services.lusid.model.ResourceId;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -44,6 +45,7 @@ import com.finbourne.sdk.JSON;
   ChangeHistory.JSON_PROPERTY_REQUEST_ID,
   ChangeHistory.JSON_PROPERTY_ACTION,
   ChangeHistory.JSON_PROPERTY_CHANGES,
+  ChangeHistory.JSON_PROPERTY_SOURCE_PORTFOLIO_ID,
   ChangeHistory.JSON_PROPERTY_LINKS
 })
 
@@ -108,6 +110,11 @@ public class ChangeHistory {
   @JsonProperty(JSON_PROPERTY_CHANGES)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private List<ChangeItem> changes = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_SOURCE_PORTFOLIO_ID = "sourcePortfolioId";
+  @JsonProperty(JSON_PROPERTY_SOURCE_PORTFOLIO_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private ResourceId sourcePortfolioId;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -220,6 +227,25 @@ public class ChangeHistory {
   }
 
 
+  public ChangeHistory sourcePortfolioId(ResourceId sourcePortfolioId) {
+    this.sourcePortfolioId = sourcePortfolioId;
+    return this;
+  }
+
+  /**
+   * Get sourcePortfolioId
+   * @return sourcePortfolioId
+   */
+  @javax.annotation.Nullable
+  public ResourceId getSourcePortfolioId() {
+    return sourcePortfolioId;
+  }
+
+  public void setSourcePortfolioId(ResourceId sourcePortfolioId) {
+    this.sourcePortfolioId = sourcePortfolioId;
+  }
+
+
   public ChangeHistory links(List<Link> links) {
     this.links = links;
     return this;
@@ -261,6 +287,7 @@ public class ChangeHistory {
         Objects.equals(this.requestId, changeHistory.requestId) &&
         Objects.equals(this.action, changeHistory.action) &&
         Objects.equals(this.changes, changeHistory.changes) &&
+        Objects.equals(this.sourcePortfolioId, changeHistory.sourcePortfolioId) &&
         Objects.equals(this.links, changeHistory.links);
   }
 
@@ -270,7 +297,7 @@ public class ChangeHistory {
 
   @Override
  public int hashCode() {
-    return Objects.hash(userId, modifiedAsAt, requestId, action, changes, links);
+    return Objects.hash(userId, modifiedAsAt, requestId, action, changes, sourcePortfolioId, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -289,6 +316,7 @@ public class ChangeHistory {
     sb.append("    requestId: ").append(toIndentedString(requestId)).append("\n");
     sb.append("    action: ").append(toIndentedString(action)).append("\n");
     sb.append("    changes: ").append(toIndentedString(changes)).append("\n");
+    sb.append("    sourcePortfolioId: ").append(toIndentedString(sourcePortfolioId)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

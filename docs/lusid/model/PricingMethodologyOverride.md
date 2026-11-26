@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **reason** | **String** | Why the fund manager overrode the methodology&#39;s decision. | [default to String]
 **user** | **String** | The user who made the override. | [optional] [default to String]
 **timestamp** | [**OffsetDateTime**](OffsetDateTime.md) | When the override was made. | [default to OffsetDateTime]
+**netCashflow** | **java.math.BigDecimal** | The fund&#39;s net dealing cashflow the decision was taken on, in the fund currency, read as at the override&#39;s timestamp. An inflow is positive and an outflow negative. A net that moves within its swing tier leaves the decision standing, so this can differ from the audit&#39;s current netCashflow, and both are kept on the final valuation point. Null when the swing policy approves automatically, or the decision was taken before the net was recorded. | [optional] [default to java.math.BigDecimal]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.PricingMethodologyOverride;
@@ -21,13 +22,15 @@ String decision = "example decision";
 String reason = "example reason";
 @javax.annotation.Nullable String user = "example user";
 OffsetDateTime timestamp = OffsetDateTime.now();
+@javax.annotation.Nullable java.math.BigDecimal netCashflow = new java.math.BigDecimal("100.00");
 
 
 PricingMethodologyOverride pricingMethodologyOverrideInstance = new PricingMethodologyOverride()
     .decision(decision)
     .reason(reason)
     .user(user)
-    .timestamp(timestamp);
+    .timestamp(timestamp)
+    .netCashflow(netCashflow);
 ```
 
 

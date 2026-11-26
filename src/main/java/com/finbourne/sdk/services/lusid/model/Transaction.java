@@ -81,7 +81,8 @@ import com.finbourne.sdk.JSON;
   Transaction.JSON_PROPERTY_VERSION,
   Transaction.JSON_PROPERTY_STAGED_MODIFICATIONS,
   Transaction.JSON_PROPERTY_CUSTODIAN_ENTRIES,
-  Transaction.JSON_PROPERTY_ENTITY_LINKS
+  Transaction.JSON_PROPERTY_ENTITY_LINKS,
+  Transaction.JSON_PROPERTY_SOURCE_PORTFOLIO_ID
 })
 
 public class Transaction {
@@ -280,6 +281,11 @@ public class Transaction {
   @JsonProperty(JSON_PROPERTY_ENTITY_LINKS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<TransactionEntityLink> entityLinks;
+
+  public static final String JSON_PROPERTY_SOURCE_PORTFOLIO_ID = "sourcePortfolioId";
+  @JsonProperty(JSON_PROPERTY_SOURCE_PORTFOLIO_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private ResourceId sourcePortfolioId;
 
   public Transaction() {
   }
@@ -894,6 +900,25 @@ public class Transaction {
   }
 
 
+  public Transaction sourcePortfolioId(ResourceId sourcePortfolioId) {
+    this.sourcePortfolioId = sourcePortfolioId;
+    return this;
+  }
+
+  /**
+   * Get sourcePortfolioId
+   * @return sourcePortfolioId
+   */
+  @javax.annotation.Nullable
+  public ResourceId getSourcePortfolioId() {
+    return sourcePortfolioId;
+  }
+
+  public void setSourcePortfolioId(ResourceId sourcePortfolioId) {
+    this.sourcePortfolioId = sourcePortfolioId;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -932,7 +957,8 @@ public class Transaction {
         Objects.equals(this.version, transaction.version) &&
         Objects.equals(this.stagedModifications, transaction.stagedModifications) &&
         Objects.equals(this.custodianEntries, transaction.custodianEntries) &&
-        Objects.equals(this.entityLinks, transaction.entityLinks);
+        Objects.equals(this.entityLinks, transaction.entityLinks) &&
+        Objects.equals(this.sourcePortfolioId, transaction.sourcePortfolioId);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -941,7 +967,7 @@ public class Transaction {
 
   @Override
  public int hashCode() {
-    return Objects.hash(transactionId, type, instrumentIdentifiers, instrumentScope, instrumentUid, transactionDate, settlementDate, units, transactionPrice, totalConsideration, exchangeRate, transactionCurrency, properties, counterpartyId, source, entryDateTime, otcConfirmation, transactionStatus, cancelDateTime, orderId, allocationId, custodianAccount, transactionGroupId, strategyTag, resolvedTransactionTypeDetails, dataModelMembership, version, stagedModifications, custodianEntries, entityLinks);
+    return Objects.hash(transactionId, type, instrumentIdentifiers, instrumentScope, instrumentUid, transactionDate, settlementDate, units, transactionPrice, totalConsideration, exchangeRate, transactionCurrency, properties, counterpartyId, source, entryDateTime, otcConfirmation, transactionStatus, cancelDateTime, orderId, allocationId, custodianAccount, transactionGroupId, strategyTag, resolvedTransactionTypeDetails, dataModelMembership, version, stagedModifications, custodianEntries, entityLinks, sourcePortfolioId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -985,6 +1011,7 @@ public class Transaction {
     sb.append("    stagedModifications: ").append(toIndentedString(stagedModifications)).append("\n");
     sb.append("    custodianEntries: ").append(toIndentedString(custodianEntries)).append("\n");
     sb.append("    entityLinks: ").append(toIndentedString(entityLinks)).append("\n");
+    sb.append("    sourcePortfolioId: ").append(toIndentedString(sourcePortfolioId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

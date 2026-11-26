@@ -41,7 +41,8 @@ import com.finbourne.sdk.JSON;
   FundPartnerBalances.JSON_PROPERTY_RECALLABLE,
   FundPartnerBalances.JSON_PROPERTY_UNFUNDED,
   FundPartnerBalances.JSON_PROPERTY_FUNDED,
-  FundPartnerBalances.JSON_PROPERTY_OUTSTANDING_CALLS
+  FundPartnerBalances.JSON_PROPERTY_OUTSTANDING_CALLS,
+  FundPartnerBalances.JSON_PROPERTY_CALL_CREDIT
 })
 
 public class FundPartnerBalances {
@@ -84,6 +85,11 @@ public class FundPartnerBalances {
   @JsonProperty(JSON_PROPERTY_OUTSTANDING_CALLS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal outstandingCalls;
+
+  public static final String JSON_PROPERTY_CALL_CREDIT = "callCredit";
+  @JsonProperty(JSON_PROPERTY_CALL_CREDIT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal callCredit;
 
   public FundPartnerBalances() {
   }
@@ -240,6 +246,25 @@ public class FundPartnerBalances {
   }
 
 
+  public FundPartnerBalances callCredit(java.math.BigDecimal callCredit) {
+    this.callCredit = callCredit;
+    return this;
+  }
+
+  /**
+   * The credit an equalisation kept against the line&#39;s future calls, less what later calls have drawn on it: a liability to the partner, not capital, until a call applies it. Zero when the line holds none.
+   * @return callCredit
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getCallCredit() {
+    return callCredit;
+  }
+
+  public void setCallCredit(java.math.BigDecimal callCredit) {
+    this.callCredit = callCredit;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -256,7 +281,8 @@ public class FundPartnerBalances {
         (this.recallable == null ? fundPartnerBalances.recallable == null : (fundPartnerBalances.recallable != null && this.recallable.compareTo(fundPartnerBalances.getRecallable()) == 0)) &&
         (this.unfunded == null ? fundPartnerBalances.unfunded == null : (fundPartnerBalances.unfunded != null && this.unfunded.compareTo(fundPartnerBalances.getUnfunded()) == 0)) &&
         (this.funded == null ? fundPartnerBalances.funded == null : (fundPartnerBalances.funded != null && this.funded.compareTo(fundPartnerBalances.getFunded()) == 0)) &&
-        (this.outstandingCalls == null ? fundPartnerBalances.outstandingCalls == null : (fundPartnerBalances.outstandingCalls != null && this.outstandingCalls.compareTo(fundPartnerBalances.getOutstandingCalls()) == 0));
+        (this.outstandingCalls == null ? fundPartnerBalances.outstandingCalls == null : (fundPartnerBalances.outstandingCalls != null && this.outstandingCalls.compareTo(fundPartnerBalances.getOutstandingCalls()) == 0)) &&
+        (this.callCredit == null ? fundPartnerBalances.callCredit == null : (fundPartnerBalances.callCredit != null && this.callCredit.compareTo(fundPartnerBalances.getCallCredit()) == 0));
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -265,7 +291,7 @@ public class FundPartnerBalances {
 
   @Override
  public int hashCode() {
-    return Objects.hash(committed, uncalledCommitment, paidIn, returned, recallable, unfunded, funded, outstandingCalls);
+    return Objects.hash(committed, uncalledCommitment, paidIn, returned, recallable, unfunded, funded, outstandingCalls, callCredit);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -287,6 +313,7 @@ public class FundPartnerBalances {
     sb.append("    unfunded: ").append(toIndentedString(unfunded)).append("\n");
     sb.append("    funded: ").append(toIndentedString(funded)).append("\n");
     sb.append("    outstandingCalls: ").append(toIndentedString(outstandingCalls)).append("\n");
+    sb.append("    callCredit: ").append(toIndentedString(callCredit)).append("\n");
     sb.append("}");
     return sb.toString();
   }

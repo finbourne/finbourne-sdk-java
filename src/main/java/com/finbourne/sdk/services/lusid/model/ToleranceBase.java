@@ -15,9 +15,12 @@ package com.finbourne.sdk.services.lusid.model;
 import com.finbourne.sdk.services.lusid.model.AggregateNumericTolerance;
 import com.finbourne.sdk.services.lusid.model.CoreAttributeOptionalityTolerance;
 import com.finbourne.sdk.services.lusid.model.CoreDateTolerance;
+import com.finbourne.sdk.services.lusid.model.CoreMatchingSetTolerance;
 import com.finbourne.sdk.services.lusid.model.CoreStringCrossTolerance;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
@@ -70,6 +73,10 @@ public class ToleranceBase extends AbstractOpenApiSchema {
                         deserialized = JSON.getMapper().treeToValue(node, CoreDateTolerance.class);
                         result.setActualInstance(deserialized);
                         return result;
+                    case "CoreMatchingSet":
+                        deserialized = JSON.getMapper().treeToValue(node, CoreMatchingSetTolerance.class);
+                        result.setActualInstance(deserialized);
+                        return result;
                     case "CoreStringCross":
                         deserialized = JSON.getMapper().treeToValue(node, CoreStringCrossTolerance.class);
                         result.setActualInstance(deserialized);
@@ -79,7 +86,7 @@ public class ToleranceBase extends AbstractOpenApiSchema {
                         result.setActualInstance(deserialized);
                         return result;
                     default:
-                        log.log(Level.WARNING, String.format("Failed to lookup discriminator value `%s` for ToleranceBase. Possible values: CoreAttributeOptionality CoreDateTolerance CoreStringCross Numeric", discriminatorValue));
+                        log.log(Level.WARNING, String.format("Failed to lookup discriminator value `%s` for ToleranceBase. Possible values: CoreAttributeOptionality CoreDateTolerance CoreMatchingSet CoreStringCross Numeric", discriminatorValue));
                 }
             }
 
@@ -124,6 +131,16 @@ public class ToleranceBase extends AbstractOpenApiSchema {
                 errorMessages.add(String.format("Deserialization for CoreDateTolerance failed with `%s`.", e.getMessage()));
                 log.log(Level.FINER, "Input data does not match schema 'CoreDateTolerance'", e);
             }
+            // deserialize CoreMatchingSetTolerance
+            try {
+                deserialized = _strictMapper.treeToValue(node, CoreMatchingSetTolerance.class);
+                match++;
+                log.log(Level.FINER, "Input data matches schema 'CoreMatchingSetTolerance'");
+                result.setActualInstance(deserialized);
+            } catch (Exception e) {
+                errorMessages.add(String.format("Deserialization for CoreMatchingSetTolerance failed with `%s`.", e.getMessage()));
+                log.log(Level.FINER, "Input data does not match schema 'CoreMatchingSetTolerance'", e);
+            }
             // deserialize CoreStringCrossTolerance
             try {
                 deserialized = _strictMapper.treeToValue(node, CoreStringCrossTolerance.class);
@@ -159,6 +176,7 @@ public class ToleranceBase extends AbstractOpenApiSchema {
         schemas.put("AggregateNumericTolerance", AggregateNumericTolerance.class);
         schemas.put("CoreAttributeOptionalityTolerance", CoreAttributeOptionalityTolerance.class);
         schemas.put("CoreDateTolerance", CoreDateTolerance.class);
+        schemas.put("CoreMatchingSetTolerance", CoreMatchingSetTolerance.class);
         schemas.put("CoreStringCrossTolerance", CoreStringCrossTolerance.class);
     }
 
@@ -170,7 +188,7 @@ public class ToleranceBase extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * AggregateNumericTolerance, CoreAttributeOptionalityTolerance, CoreDateTolerance, CoreStringCrossTolerance
+     * AggregateNumericTolerance, CoreAttributeOptionalityTolerance, CoreDateTolerance, CoreMatchingSetTolerance, CoreStringCrossTolerance
      *
      * It could be an instance of the 'oneOf' schemas.
      */
@@ -191,19 +209,24 @@ public class ToleranceBase extends AbstractOpenApiSchema {
             return;
         }
 
+        if (instance instanceof CoreMatchingSetTolerance) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         if (instance instanceof CoreStringCrossTolerance) {
             super.setActualInstance(instance);
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be AggregateNumericTolerance, CoreAttributeOptionalityTolerance, CoreDateTolerance, CoreStringCrossTolerance");
+        throw new RuntimeException("Invalid instance type. Must be AggregateNumericTolerance, CoreAttributeOptionalityTolerance, CoreDateTolerance, CoreMatchingSetTolerance, CoreStringCrossTolerance");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * AggregateNumericTolerance, CoreAttributeOptionalityTolerance, CoreDateTolerance, CoreStringCrossTolerance
+     * AggregateNumericTolerance, CoreAttributeOptionalityTolerance, CoreDateTolerance, CoreMatchingSetTolerance, CoreStringCrossTolerance
      *
-     * @return The actual instance (AggregateNumericTolerance, CoreAttributeOptionalityTolerance, CoreDateTolerance, CoreStringCrossTolerance)
+     * @return The actual instance (AggregateNumericTolerance, CoreAttributeOptionalityTolerance, CoreDateTolerance, CoreMatchingSetTolerance, CoreStringCrossTolerance)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -240,6 +263,16 @@ public class ToleranceBase extends AbstractOpenApiSchema {
      */
     public CoreDateTolerance getCoreDateTolerance() throws ClassCastException {
         return (CoreDateTolerance)super.getActualInstance();
+    }
+    /**
+     * Get the actual instance of `CoreMatchingSetTolerance`. If the actual instance is not `CoreMatchingSetTolerance`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CoreMatchingSetTolerance`
+     * @throws ClassCastException if the instance is not `CoreMatchingSetTolerance`
+     */
+    public CoreMatchingSetTolerance getCoreMatchingSetTolerance() throws ClassCastException {
+        return (CoreMatchingSetTolerance)super.getActualInstance();
     }
     /**
      * Get the actual instance of `CoreStringCrossTolerance`. If the actual instance is not `CoreStringCrossTolerance`,

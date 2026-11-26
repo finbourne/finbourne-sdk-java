@@ -13,8 +13,9 @@ Name | Type | Description | Notes
 **displayName** | **String** | Display name for field definition | [optional] [default to String]
 **description** | **String** | Description for field definition | [optional] [default to String]
 **category** | **String** | Display group for the field. Fields sharing a category are presented together in the UI | [optional] [default to String]
-**containsUrl** | **Boolean** | Field contains url | [optional] [default to Boolean]
+**containsUrl** | **Boolean** | Deprecated: use valueFormat \&quot;Url\&quot; instead. A field with containsUrl true is reported with valueFormat \&quot;Url\&quot; | [optional] [default to Boolean]
 **multiline** | **Boolean** | Whether the field should be rendered as a multi-line text area | [optional] [default to Boolean]
+**valueFormat** | **String** | How the field&#39;s value should be rendered. Available values are: \&quot;Text\&quot;, \&quot;Url\&quot;, \&quot;Formula\&quot;. Defaults to \&quot;Text\&quot; | [optional] [default to String]
 
 ```java
 import com.finbourne.sdk.services.workflow.model.TaskFieldDefinition;
@@ -31,6 +32,7 @@ ValueConstraints valueConstraints = new ValueConstraints();
 @javax.annotation.Nullable String category = "example category";
 @javax.annotation.Nullable Boolean containsUrl = true;
 @javax.annotation.Nullable Boolean multiline = true;
+@javax.annotation.Nullable String valueFormat = "example valueFormat";
 
 
 TaskFieldDefinition taskFieldDefinitionInstance = new TaskFieldDefinition()
@@ -42,7 +44,8 @@ TaskFieldDefinition taskFieldDefinitionInstance = new TaskFieldDefinition()
     .description(description)
     .category(category)
     .containsUrl(containsUrl)
-    .multiline(multiline);
+    .multiline(multiline)
+    .valueFormat(valueFormat);
 ```
 
 

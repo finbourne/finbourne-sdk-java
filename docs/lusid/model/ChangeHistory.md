@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **requestId** | **String** | The unique identifier of the request that the changes were part of. | [default to String]
 **action** | **String** | The action performed on the transaction. Available values: Create, Update, Delete. | [default to String]
 **changes** | [**List&lt;ChangeItem&gt;**](ChangeItem.md) | The collection of changes that were made. | [default to List<ChangeItem>]
+**sourcePortfolioId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]
 
 ```java
@@ -24,6 +25,7 @@ OffsetDateTime modifiedAsAt = OffsetDateTime.now();
 String requestId = "example requestId";
 String action = "example action";
 List<ChangeItem> changes = new List<ChangeItem>();
+ResourceId sourcePortfolioId = new ResourceId();
 @javax.annotation.Nullable List<Link> links = new List<Link>();
 
 
@@ -33,6 +35,7 @@ ChangeHistory changeHistoryInstance = new ChangeHistory()
     .requestId(requestId)
     .action(action)
     .changes(changes)
+    .sourcePortfolioId(sourcePortfolioId)
     .links(links);
 ```
 

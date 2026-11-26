@@ -30,7 +30,7 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * Request to resolve a failed delivery without retry.
+ * Request to resolve a failed delivery without resending.
  */
 @JsonPropertyOrder({
   ResolveFailedDeliveryRequest.JSON_PROPERTY_REASON
@@ -51,7 +51,7 @@ public class ResolveFailedDeliveryRequest {
   }
 
   /**
-   * The reason for resolving the failed delivery without retrying.
+   * The reason for resolving the failed delivery without resending.
    * @return reason
    */
   @javax.annotation.Nonnull

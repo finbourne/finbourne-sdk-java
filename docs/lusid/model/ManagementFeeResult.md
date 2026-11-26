@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **lines** | [**List&lt;ManagementFeeLine&gt;**](ManagementFeeLine.md) | The fee per partner. | [default to List<ManagementFeeLine>]
 **totals** | [**ManagementFeeTotals**](ManagementFeeTotals.md) |  | [default to ManagementFeeTotals]
 **bookedTransactionIds** | **List&lt;String&gt;** | The identifiers of the transactions booked, if any. | [default to List<String>]
+**fundTransactionIds** | **List&lt;String&gt;** | The identifiers of the fee transactions the run holds in the fund&#39;s own books, one per partner and fee component, when the run was booked. | [optional] [default to List<String>]
+**warnings** | **List&lt;String&gt;** | What booking the run noticed but did not refuse, each starting with its code, for example a payment to the manager on the fee payable in a currency other than the fee&#39;s, which settles none of the payable an offset is set against (FeePaymentCurrencyIgnored), or a prepaid period in the year to the run&#39;s period end whose split between the fee payable and the receivable from the manager is out of date, because a payment to the manager was booked, amended or cancelled since it was derived (FeePrepaidSplitStale): its balances are provisional until the period is re-split. Absent when there is nothing to warn of. | [optional] [default to List<String>]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.ManagementFeeResult;
@@ -27,6 +29,8 @@ String basis = "example basis";
 List<ManagementFeeLine> lines = new List<ManagementFeeLine>();
 ManagementFeeTotals totals = new ManagementFeeTotals();
 List<String> bookedTransactionIds = new List<String>();
+@javax.annotation.Nullable List<String> fundTransactionIds = new List<String>();
+@javax.annotation.Nullable List<String> warnings = new List<String>();
 
 
 ManagementFeeResult managementFeeResultInstance = new ManagementFeeResult()
@@ -36,7 +40,9 @@ ManagementFeeResult managementFeeResultInstance = new ManagementFeeResult()
     .basis(basis)
     .lines(lines)
     .totals(totals)
-    .bookedTransactionIds(bookedTransactionIds);
+    .bookedTransactionIds(bookedTransactionIds)
+    .fundTransactionIds(fundTransactionIds)
+    .warnings(warnings);
 ```
 
 

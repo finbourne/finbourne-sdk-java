@@ -1,6 +1,6 @@
 # com.finbourne.sdk.services.horizon.model.ResolveFailedDeliveryResponse
 classname ResolveFailedDeliveryResponse
-Response from resolving the failed deliveries for a batch without retry. Resolution is batch-level, so Finbourne.Horizon.Integrations.Web.Dto.Integrations.TradePublicationFramework.Response.ResolveFailedDeliveryResponse.ResolvedCount is the number of failed deliveries marked resolved.
+Response from resolving the failed deliveries for a batch without resending. Resolution is batch-level, so Finbourne.Horizon.Integrations.Web.Dto.Integrations.TradePublicationFramework.Response.ResolveFailedDeliveryResponse.ResolvedCount is the number of failed deliveries marked resolved.
 
 ## Properties
 

@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **displayName** | **String** | Display name of the node. | [optional] [default to String]
 **level** | **Integer** | Depth level of the node within the diagram. | [optional] [default to Integer]
 **parent** | **String** | Identifier of the node&#39;s parent. This is null for the root node. | [optional] [default to String]
-**type** | **String** | Type classification of the node. | [optional] [default to String]
+**type** | **String** | Type classification of the node: &#x60;UserInput&#x60;, &#x60;Agent&#x60;, &#x60;Tool&#x60;, &#x60;AgentTransition&#x60;, or &#x60;IncompleteAgentTransition&#x60; (a handoff to another agent whose completion was not recorded). | [optional] [default to String]
 **agentScope** | **String** | The scope of the agent. | [optional] [default to String]
 **agentVersion** | **Integer** | The version of the agent. | [optional] [default to Integer]
 

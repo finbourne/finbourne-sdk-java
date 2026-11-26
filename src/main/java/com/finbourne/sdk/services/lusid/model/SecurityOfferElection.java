@@ -14,7 +14,9 @@ package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.UnitsRatio;
 import java.io.IOException;
+import java.time.OffsetDateTime;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -37,7 +39,8 @@ import com.finbourne.sdk.JSON;
   SecurityOfferElection.JSON_PROPERTY_ELECTION_KEY,
   SecurityOfferElection.JSON_PROPERTY_IS_CHOSEN,
   SecurityOfferElection.JSON_PROPERTY_IS_DEFAULT,
-  SecurityOfferElection.JSON_PROPERTY_UNITS_RATIO
+  SecurityOfferElection.JSON_PROPERTY_UNITS_RATIO,
+  SecurityOfferElection.JSON_PROPERTY_PAYMENT_DATE
 })
 
 public class SecurityOfferElection {
@@ -60,6 +63,11 @@ public class SecurityOfferElection {
   @JsonProperty(JSON_PROPERTY_UNITS_RATIO)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private UnitsRatio unitsRatio;
+
+  public static final String JSON_PROPERTY_PAYMENT_DATE = "paymentDate";
+  @JsonProperty(JSON_PROPERTY_PAYMENT_DATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OffsetDateTime paymentDate;
 
   public SecurityOfferElection() {
   }
@@ -140,6 +148,25 @@ public class SecurityOfferElection {
   }
 
 
+  public SecurityOfferElection paymentDate(OffsetDateTime paymentDate) {
+    this.paymentDate = paymentDate;
+    return this;
+  }
+
+  /**
+   * Optional. The date this option pays. On MergerEvent, RepurchaseOfferEvent, BonusIssueEvent and  ExchangeOfferEvent it sets the settlement date of this option&#39;s transactions; when omitted, the  event-level date applies. Not supported on other events.
+   * @return paymentDate
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getPaymentDate() {
+    return paymentDate;
+  }
+
+  public void setPaymentDate(OffsetDateTime paymentDate) {
+    this.paymentDate = paymentDate;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -152,12 +179,24 @@ public class SecurityOfferElection {
     return Objects.equals(this.electionKey, securityOfferElection.electionKey) &&
         Objects.equals(this.isChosen, securityOfferElection.isChosen) &&
         Objects.equals(this.isDefault, securityOfferElection.isDefault) &&
-        Objects.equals(this.unitsRatio, securityOfferElection.unitsRatio);
+        Objects.equals(this.unitsRatio, securityOfferElection.unitsRatio) &&
+        Objects.equals(this.paymentDate, securityOfferElection.paymentDate);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(electionKey, isChosen, isDefault, unitsRatio);
+    return Objects.hash(electionKey, isChosen, isDefault, unitsRatio, paymentDate);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -168,6 +207,7 @@ public class SecurityOfferElection {
     sb.append("    isChosen: ").append(toIndentedString(isChosen)).append("\n");
     sb.append("    isDefault: ").append(toIndentedString(isDefault)).append("\n");
     sb.append("    unitsRatio: ").append(toIndentedString(unitsRatio)).append("\n");
+    sb.append("    paymentDate: ").append(toIndentedString(paymentDate)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **description** | **String** | User can assign a description to understand more humanly the recipe. | [optional] [default to String]
 **holding** | [**HoldingContext**](HoldingContext.md) |  | [optional] [default to HoldingContext]
 **translation** | [**TranslationContext**](TranslationContext.md) |  | [optional] [default to TranslationContext]
+**loanOptions** | [**LoanOptions**](LoanOptions.md) |  | [optional] [default to LoanOptions]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.ConfigurationRecipe;
@@ -29,6 +30,7 @@ AggregationContext aggregation = new AggregationContext();
 @javax.annotation.Nullable String description = "example description";
 HoldingContext holding = new HoldingContext();
 TranslationContext translation = new TranslationContext();
+LoanOptions loanOptions = new LoanOptions();
 
 
 ConfigurationRecipe configurationRecipeInstance = new ConfigurationRecipe()
@@ -39,7 +41,8 @@ ConfigurationRecipe configurationRecipeInstance = new ConfigurationRecipe()
     .aggregation(aggregation)
     .description(description)
     .holding(holding)
-    .translation(translation);
+    .translation(translation)
+    .loanOptions(loanOptions);
 ```
 
 

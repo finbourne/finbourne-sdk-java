@@ -49,6 +49,11 @@ import com.finbourne.sdk.JSON;
   FeeAccrual.JSON_PROPERTY_CAP_PERIOD_ACCRUAL,
   FeeAccrual.JSON_PROPERTY_FEE_CAP_APPLIED,
   FeeAccrual.JSON_PROPERTY_FEE_FLOOR_APPLIED,
+  FeeAccrual.JSON_PROPERTY_IS_PAYABLE_DATE,
+  FeeAccrual.JSON_PROPERTY_PAYABLE_DATE,
+  FeeAccrual.JSON_PROPERTY_PAYABLE_AMOUNT,
+  FeeAccrual.JSON_PROPERTY_ACCRUED_BALANCE,
+  FeeAccrual.JSON_PROPERTY_PREVIOUS_ACCRUED_BALANCE,
   FeeAccrual.JSON_PROPERTY_LINKS
 })
 
@@ -107,6 +112,31 @@ public class FeeAccrual {
   @JsonProperty(JSON_PROPERTY_FEE_FLOOR_APPLIED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean feeFloorApplied;
+
+  public static final String JSON_PROPERTY_IS_PAYABLE_DATE = "isPayableDate";
+  @JsonProperty(JSON_PROPERTY_IS_PAYABLE_DATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean isPayableDate;
+
+  public static final String JSON_PROPERTY_PAYABLE_DATE = "payableDate";
+  @JsonProperty(JSON_PROPERTY_PAYABLE_DATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OffsetDateTime payableDate;
+
+  public static final String JSON_PROPERTY_PAYABLE_AMOUNT = "payableAmount";
+  @JsonProperty(JSON_PROPERTY_PAYABLE_AMOUNT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal payableAmount;
+
+  public static final String JSON_PROPERTY_ACCRUED_BALANCE = "accruedBalance";
+  @JsonProperty(JSON_PROPERTY_ACCRUED_BALANCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal accruedBalance;
+
+  public static final String JSON_PROPERTY_PREVIOUS_ACCRUED_BALANCE = "previousAccruedBalance";
+  @JsonProperty(JSON_PROPERTY_PREVIOUS_ACCRUED_BALANCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal previousAccruedBalance;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -325,6 +355,101 @@ public class FeeAccrual {
   }
 
 
+  public FeeAccrual isPayableDate(Boolean isPayableDate) {
+    this.isPayableDate = isPayableDate;
+    return this;
+  }
+
+  /**
+   * Whether the valuation point&#39;s window, from the day after the previous valuation point to this one, holds one of the fee&#39;s payable dates, set by its PayableFrequency and AnchorDate and rolled by its BusinessDayConvention.
+   * @return isPayableDate
+   */
+  @javax.annotation.Nullable
+  public Boolean getIsPayableDate() {
+    return isPayableDate;
+  }
+
+  public void setIsPayableDate(Boolean isPayableDate) {
+    this.isPayableDate = isPayableDate;
+  }
+
+
+  public FeeAccrual payableDate(OffsetDateTime payableDate) {
+    this.payableDate = payableDate;
+    return this;
+  }
+
+  /**
+   * The latest payable date of the fee in the valuation point&#39;s window, after business day adjustment. Null when the window holds no payable date.
+   * @return payableDate
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getPayableDate() {
+    return payableDate;
+  }
+
+  public void setPayableDate(OffsetDateTime payableDate) {
+    this.payableDate = payableDate;
+  }
+
+
+  public FeeAccrual payableAmount(java.math.BigDecimal payableAmount) {
+    this.payableAmount = payableAmount;
+    return this;
+  }
+
+  /**
+   * The accrued balance that became payable at this valuation point: the previous valuation point&#39;s AccruedBalance plus the accrual through the end of the PayableDate, less what the fund&#39;s own transactions tagged with the fee&#39;s code in a Transaction/&lt;fund scope&gt;/FeeCode property deemed payable on or before it. Several payable dates in one window give one combined payable. Never negative: zero when the window holds no payable date, or when the balance due is not positive, as when tagged transactions already deemed more than was due. A share class&#39;s PayableAmount is its share of the fund&#39;s, apportioned by each class&#39;s balance due before deems, so the classes&#39; add up to the fund&#39;s.
+   * @return payableAmount
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getPayableAmount() {
+    return payableAmount;
+  }
+
+  public void setPayableAmount(java.math.BigDecimal payableAmount) {
+    this.payableAmount = payableAmount;
+  }
+
+
+  public FeeAccrual accruedBalance(java.math.BigDecimal accruedBalance) {
+    this.accruedBalance = accruedBalance;
+    return this;
+  }
+
+  /**
+   * The amount accrued and not yet payable. It resets on a payable date, unlike TotalAccrual, and the total consideration of each of the fund&#39;s transactions in the valuation point&#39;s window tagged with the fee&#39;s code in a Transaction/&lt;fund scope&gt;/FeeCode property comes off it. A negative balance, from deeming more than was due, nets off later accruals before anything is payable again, as a prepaid fee does.
+   * @return accruedBalance
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getAccruedBalance() {
+    return accruedBalance;
+  }
+
+  public void setAccruedBalance(java.math.BigDecimal accruedBalance) {
+    this.accruedBalance = accruedBalance;
+  }
+
+
+  public FeeAccrual previousAccruedBalance(java.math.BigDecimal previousAccruedBalance) {
+    this.previousAccruedBalance = previousAccruedBalance;
+    return this;
+  }
+
+  /**
+   * The previous valuation point&#39;s AccruedBalance.
+   * @return previousAccruedBalance
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getPreviousAccruedBalance() {
+    return previousAccruedBalance;
+  }
+
+  public void setPreviousAccruedBalance(java.math.BigDecimal previousAccruedBalance) {
+    this.previousAccruedBalance = previousAccruedBalance;
+  }
+
+
   public FeeAccrual links(List<Link> links) {
     this.links = links;
     return this;
@@ -372,6 +497,11 @@ public class FeeAccrual {
         (this.capPeriodAccrual == null ? feeAccrual.capPeriodAccrual == null : (feeAccrual.capPeriodAccrual != null && this.capPeriodAccrual.compareTo(feeAccrual.getCapPeriodAccrual()) == 0)) &&
         Objects.equals(this.feeCapApplied, feeAccrual.feeCapApplied) &&
         Objects.equals(this.feeFloorApplied, feeAccrual.feeFloorApplied) &&
+        Objects.equals(this.isPayableDate, feeAccrual.isPayableDate) &&
+        Objects.equals(this.payableDate, feeAccrual.payableDate) &&
+        (this.payableAmount == null ? feeAccrual.payableAmount == null : (feeAccrual.payableAmount != null && this.payableAmount.compareTo(feeAccrual.getPayableAmount()) == 0)) &&
+        (this.accruedBalance == null ? feeAccrual.accruedBalance == null : (feeAccrual.accruedBalance != null && this.accruedBalance.compareTo(feeAccrual.getAccruedBalance()) == 0)) &&
+        (this.previousAccruedBalance == null ? feeAccrual.previousAccruedBalance == null : (feeAccrual.previousAccruedBalance != null && this.previousAccruedBalance.compareTo(feeAccrual.getPreviousAccruedBalance()) == 0)) &&
         Objects.equals(this.links, feeAccrual.links);
   }
 
@@ -381,7 +511,7 @@ public class FeeAccrual {
 
   @Override
  public int hashCode() {
-    return Objects.hash(effectiveAt, code, name, calculationBase, amount, previousAccrual, previousTotalAccrual, totalAccrual, capPeriodAccrual, feeCapApplied, feeFloorApplied, links);
+    return Objects.hash(effectiveAt, code, name, calculationBase, amount, previousAccrual, previousTotalAccrual, totalAccrual, capPeriodAccrual, feeCapApplied, feeFloorApplied, isPayableDate, payableDate, payableAmount, accruedBalance, previousAccruedBalance, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -406,6 +536,11 @@ public class FeeAccrual {
     sb.append("    capPeriodAccrual: ").append(toIndentedString(capPeriodAccrual)).append("\n");
     sb.append("    feeCapApplied: ").append(toIndentedString(feeCapApplied)).append("\n");
     sb.append("    feeFloorApplied: ").append(toIndentedString(feeFloorApplied)).append("\n");
+    sb.append("    isPayableDate: ").append(toIndentedString(isPayableDate)).append("\n");
+    sb.append("    payableDate: ").append(toIndentedString(payableDate)).append("\n");
+    sb.append("    payableAmount: ").append(toIndentedString(payableAmount)).append("\n");
+    sb.append("    accruedBalance: ").append(toIndentedString(accruedBalance)).append("\n");
+    sb.append("    previousAccruedBalance: ").append(toIndentedString(previousAccruedBalance)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

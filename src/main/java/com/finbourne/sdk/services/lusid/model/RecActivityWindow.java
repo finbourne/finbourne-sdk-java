@@ -13,8 +13,10 @@
 package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.ContiguousActivityWindow;
+import com.finbourne.sdk.services.lusid.model.FixedBusinessDayLookbackActivityWindow;
 import com.finbourne.sdk.services.lusid.model.FixedPeriodLookbackActivityWindow;
 import com.finbourne.sdk.services.lusid.model.RecActivitySinceEffectiveAt;
+import com.finbourne.sdk.services.lusid.model.RecBusinessDayLookbackSide;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Objects;
@@ -64,12 +66,16 @@ public class RecActivityWindow extends AbstractOpenApiSchema {
                         deserialized = JSON.getMapper().treeToValue(node, ContiguousActivityWindow.class);
                         result.setActualInstance(deserialized);
                         return result;
+                    case "FixedBusinessDayLookback":
+                        deserialized = JSON.getMapper().treeToValue(node, FixedBusinessDayLookbackActivityWindow.class);
+                        result.setActualInstance(deserialized);
+                        return result;
                     case "FixedPeriodLookback":
                         deserialized = JSON.getMapper().treeToValue(node, FixedPeriodLookbackActivityWindow.class);
                         result.setActualInstance(deserialized);
                         return result;
                     default:
-                        log.log(Level.WARNING, String.format("Failed to lookup discriminator value `%s` for RecActivityWindow. Possible values: Contiguous FixedPeriodLookback", discriminatorValue));
+                        log.log(Level.WARNING, String.format("Failed to lookup discriminator value `%s` for RecActivityWindow. Possible values: Contiguous FixedBusinessDayLookback FixedPeriodLookback", discriminatorValue));
                 }
             }
 
@@ -93,6 +99,16 @@ public class RecActivityWindow extends AbstractOpenApiSchema {
             } catch (Exception e) {
                 errorMessages.add(String.format("Deserialization for ContiguousActivityWindow failed with `%s`.", e.getMessage()));
                 log.log(Level.FINER, "Input data does not match schema 'ContiguousActivityWindow'", e);
+            }
+            // deserialize FixedBusinessDayLookbackActivityWindow
+            try {
+                deserialized = _strictMapper.treeToValue(node, FixedBusinessDayLookbackActivityWindow.class);
+                match++;
+                log.log(Level.FINER, "Input data matches schema 'FixedBusinessDayLookbackActivityWindow'");
+                result.setActualInstance(deserialized);
+            } catch (Exception e) {
+                errorMessages.add(String.format("Deserialization for FixedBusinessDayLookbackActivityWindow failed with `%s`.", e.getMessage()));
+                log.log(Level.FINER, "Input data does not match schema 'FixedBusinessDayLookbackActivityWindow'", e);
             }
             // deserialize FixedPeriodLookbackActivityWindow
             try {
@@ -127,6 +143,7 @@ public class RecActivityWindow extends AbstractOpenApiSchema {
 
     static {
         schemas.put("ContiguousActivityWindow", ContiguousActivityWindow.class);
+        schemas.put("FixedBusinessDayLookbackActivityWindow", FixedBusinessDayLookbackActivityWindow.class);
         schemas.put("FixedPeriodLookbackActivityWindow", FixedPeriodLookbackActivityWindow.class);
     }
 
@@ -138,7 +155,7 @@ public class RecActivityWindow extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * ContiguousActivityWindow, FixedPeriodLookbackActivityWindow
+     * ContiguousActivityWindow, FixedBusinessDayLookbackActivityWindow, FixedPeriodLookbackActivityWindow
      *
      * It could be an instance of the 'oneOf' schemas.
      */
@@ -149,19 +166,24 @@ public class RecActivityWindow extends AbstractOpenApiSchema {
             return;
         }
 
+        if (instance instanceof FixedBusinessDayLookbackActivityWindow) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         if (instance instanceof FixedPeriodLookbackActivityWindow) {
             super.setActualInstance(instance);
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be ContiguousActivityWindow, FixedPeriodLookbackActivityWindow");
+        throw new RuntimeException("Invalid instance type. Must be ContiguousActivityWindow, FixedBusinessDayLookbackActivityWindow, FixedPeriodLookbackActivityWindow");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * ContiguousActivityWindow, FixedPeriodLookbackActivityWindow
+     * ContiguousActivityWindow, FixedBusinessDayLookbackActivityWindow, FixedPeriodLookbackActivityWindow
      *
-     * @return The actual instance (ContiguousActivityWindow, FixedPeriodLookbackActivityWindow)
+     * @return The actual instance (ContiguousActivityWindow, FixedBusinessDayLookbackActivityWindow, FixedPeriodLookbackActivityWindow)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -178,6 +200,16 @@ public class RecActivityWindow extends AbstractOpenApiSchema {
      */
     public ContiguousActivityWindow getContiguousActivityWindow() throws ClassCastException {
         return (ContiguousActivityWindow)super.getActualInstance();
+    }
+    /**
+     * Get the actual instance of `FixedBusinessDayLookbackActivityWindow`. If the actual instance is not `FixedBusinessDayLookbackActivityWindow`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `FixedBusinessDayLookbackActivityWindow`
+     * @throws ClassCastException if the instance is not `FixedBusinessDayLookbackActivityWindow`
+     */
+    public FixedBusinessDayLookbackActivityWindow getFixedBusinessDayLookbackActivityWindow() throws ClassCastException {
+        return (FixedBusinessDayLookbackActivityWindow)super.getActualInstance();
     }
     /**
      * Get the actual instance of `FixedPeriodLookbackActivityWindow`. If the actual instance is not `FixedPeriodLookbackActivityWindow`,

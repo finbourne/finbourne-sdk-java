@@ -34,7 +34,7 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * Response from retrying SFTP file delivery
+ * Response from resending a file
  */
 @JsonPropertyOrder({
   TpfRetrySftpResponse.JSON_PROPERTY_SUCCESS,
@@ -91,7 +91,7 @@ public class TpfRetrySftpResponse {
   }
 
   /**
-   * Whether the retry was successful
+   * Whether the resend was accepted
    * @return success
    */
   @javax.annotation.Nonnull
@@ -129,7 +129,7 @@ public class TpfRetrySftpResponse {
   }
 
   /**
-   * UUID of the new file delivery record created for this retry (if successful)
+   * UUID of the new file delivery record created for this resend (if accepted)
    * @return newFileDeliveryUuid
    */
   @javax.annotation.Nullable
@@ -148,7 +148,7 @@ public class TpfRetrySftpResponse {
   }
 
   /**
-   * Timestamp when the retry was executed
+   * Timestamp when the resend was requested
    * @return retriedAt
    */
   @javax.annotation.Nullable

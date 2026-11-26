@@ -506,7 +506,7 @@ public class WorkflowsApi {
     }
 
     /**
-     * [EXPERIMENTAL] DeleteWorkflow: Delete a Workflow
+     * DeleteWorkflow: Delete a Workflow
      * 
      * @param scope The scope that identifies a Workflow (required)
      * @param code The code that identifies a Workflow (required)
@@ -528,7 +528,7 @@ public class WorkflowsApi {
     }
 
     /**
-     * [EXPERIMENTAL] DeleteWorkflow: Delete a Workflow
+     * DeleteWorkflow: Delete a Workflow
      * Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope that identifies a Workflow (required)
      * @param code The code that identifies a Workflow (required)
@@ -550,7 +550,7 @@ public class WorkflowsApi {
     }
 
     /**
-     * [EXPERIMENTAL] DeleteWorkflow: Delete a Workflow (asynchronously)
+     * DeleteWorkflow: Delete a Workflow (asynchronously)
      * 
      * @param scope The scope that identifies a Workflow (required)
      * @param code The code that identifies a Workflow (required)
@@ -573,7 +573,7 @@ public class WorkflowsApi {
     }
 
     /**
-     * [EXPERIMENTAL] DeleteWorkflow: Delete a Workflow (asynchronously)
+     * DeleteWorkflow: Delete a Workflow (asynchronously)
      * Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope that identifies a Workflow (required)
      * @param code The code that identifies a Workflow (required)
@@ -728,7 +728,7 @@ public class WorkflowsApi {
     }
 
     /**
-     * [EXPERIMENTAL] DeleteWorkflow: Delete a Workflow
+     * DeleteWorkflow: Delete a Workflow
      * 
      * @param scope The scope that identifies a Workflow (required)
      * @param code The code that identifies a Workflow (required)
@@ -1669,7 +1669,7 @@ public class WorkflowsApi {
     }
 
     /**
-     * [EXPERIMENTAL] UpdateWorkflow: Update an existing Workflow
+     * UpdateWorkflow: Update an existing Workflow
      * 
      * @param scope The scope that identifies a Workflow (required)
      * @param code The code that identifies a Workflow (required)
@@ -1692,7 +1692,7 @@ public class WorkflowsApi {
     }
 
     /**
-     * [EXPERIMENTAL] UpdateWorkflow: Update an existing Workflow
+     * UpdateWorkflow: Update an existing Workflow
      * Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope that identifies a Workflow (required)
      * @param code The code that identifies a Workflow (required)
@@ -1715,7 +1715,7 @@ public class WorkflowsApi {
     }
 
     /**
-     * [EXPERIMENTAL] UpdateWorkflow: Update an existing Workflow (asynchronously)
+     * UpdateWorkflow: Update an existing Workflow (asynchronously)
      * 
      * @param scope The scope that identifies a Workflow (required)
      * @param code The code that identifies a Workflow (required)
@@ -1739,7 +1739,7 @@ public class WorkflowsApi {
     }
 
     /**
-     * [EXPERIMENTAL] UpdateWorkflow: Update an existing Workflow (asynchronously)
+     * UpdateWorkflow: Update an existing Workflow (asynchronously)
      * Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope that identifies a Workflow (required)
      * @param code The code that identifies a Workflow (required)
@@ -1897,7 +1897,7 @@ public class WorkflowsApi {
     }
 
     /**
-     * [EXPERIMENTAL] UpdateWorkflow: Update an existing Workflow
+     * UpdateWorkflow: Update an existing Workflow
      * 
      * @param scope The scope that identifies a Workflow (required)
      * @param code The code that identifies a Workflow (required)
@@ -2031,7 +2031,7 @@ public class WorkflowsApi {
     }
 
     /**
-     * [EXPERIMENTAL] UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.
+     * UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.
      * 
      * @param scope The scope that identifies a Workflow (required)
      * @param code The code that identifies a Workflow (required)
@@ -2055,7 +2055,7 @@ public class WorkflowsApi {
     }
 
     /**
-     * [EXPERIMENTAL] UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.
+     * UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.
      * Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope that identifies a Workflow (required)
      * @param code The code that identifies a Workflow (required)
@@ -2079,7 +2079,7 @@ public class WorkflowsApi {
     }
 
     /**
-     * [EXPERIMENTAL] UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk. (asynchronously)
+     * UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk. (asynchronously)
      * 
      * @param scope The scope that identifies a Workflow (required)
      * @param code The code that identifies a Workflow (required)
@@ -2104,7 +2104,7 @@ public class WorkflowsApi {
     }
 
     /**
-     * [EXPERIMENTAL] UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk. (asynchronously)
+     * UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk. (asynchronously)
      * Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope that identifies a Workflow (required)
      * @param code The code that identifies a Workflow (required)
@@ -2274,7 +2274,7 @@ public class WorkflowsApi {
     }
 
     /**
-     * [EXPERIMENTAL] UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.
+     * UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.
      * 
      * @param scope The scope that identifies a Workflow (required)
      * @param code The code that identifies a Workflow (required)

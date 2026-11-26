@@ -13,7 +13,9 @@
 package com.finbourne.sdk.services.lusid.model;
 
 import java.io.IOException;
+import java.time.OffsetDateTime;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -37,7 +39,8 @@ import com.finbourne.sdk.JSON;
   TenderOfferElection.JSON_PROPERTY_TENDER_OFFER_PRICE,
   TenderOfferElection.JSON_PROPERTY_ELECTION_KEY,
   TenderOfferElection.JSON_PROPERTY_IS_CHOSEN,
-  TenderOfferElection.JSON_PROPERTY_IS_DEFAULT
+  TenderOfferElection.JSON_PROPERTY_IS_DEFAULT,
+  TenderOfferElection.JSON_PROPERTY_PAYMENT_DATE
 })
 
 public class TenderOfferElection {
@@ -65,6 +68,11 @@ public class TenderOfferElection {
   @JsonProperty(JSON_PROPERTY_IS_DEFAULT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean isDefault;
+
+  public static final String JSON_PROPERTY_PAYMENT_DATE = "paymentDate";
+  @JsonProperty(JSON_PROPERTY_PAYMENT_DATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OffsetDateTime paymentDate;
 
   public TenderOfferElection() {
   }
@@ -164,6 +172,25 @@ public class TenderOfferElection {
   }
 
 
+  public TenderOfferElection paymentDate(OffsetDateTime paymentDate) {
+    this.paymentDate = paymentDate;
+    return this;
+  }
+
+  /**
+   * Optional. The date this option pays. On RepurchaseOfferEvent it sets the settlement date of this  option&#39;s transactions; when omitted, the event-level date applies. Not supported on other events.
+   * @return paymentDate
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getPaymentDate() {
+    return paymentDate;
+  }
+
+  public void setPaymentDate(OffsetDateTime paymentDate) {
+    this.paymentDate = paymentDate;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -177,12 +204,24 @@ public class TenderOfferElection {
         (this.tenderOfferPrice == null ? tenderOfferElection.tenderOfferPrice == null : (tenderOfferElection.tenderOfferPrice != null && this.tenderOfferPrice.compareTo(tenderOfferElection.getTenderOfferPrice()) == 0)) &&
         Objects.equals(this.electionKey, tenderOfferElection.electionKey) &&
         Objects.equals(this.isChosen, tenderOfferElection.isChosen) &&
-        Objects.equals(this.isDefault, tenderOfferElection.isDefault);
+        Objects.equals(this.isDefault, tenderOfferElection.isDefault) &&
+        Objects.equals(this.paymentDate, tenderOfferElection.paymentDate);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(tenderOfferCurrency, tenderOfferPrice, electionKey, isChosen, isDefault);
+    return Objects.hash(tenderOfferCurrency, tenderOfferPrice, electionKey, isChosen, isDefault, paymentDate);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -194,6 +233,7 @@ public class TenderOfferElection {
     sb.append("    electionKey: ").append(toIndentedString(electionKey)).append("\n");
     sb.append("    isChosen: ").append(toIndentedString(isChosen)).append("\n");
     sb.append("    isDefault: ").append(toIndentedString(isDefault)).append("\n");
+    sb.append("    paymentDate: ").append(toIndentedString(paymentDate)).append("\n");
     sb.append("}");
     return sb.toString();
   }

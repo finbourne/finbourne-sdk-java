@@ -33,7 +33,7 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * How to download the results of a background query: in what format, which of them, and (so far for csv, pipe and json only) formatted as the grid shows them.
+ * How to download the results of a background query: in what format, which of them, and formatted as the grid shows them (as far as the format supports it).
  */
 @JsonPropertyOrder({
   DownloadQueryResultRequest.JSON_PROPERTY_FORMAT,
@@ -44,7 +44,9 @@ import com.finbourne.sdk.JSON;
   DownloadQueryResultRequest.JSON_PROPERTY_GROUP_BY,
   DownloadQueryResultRequest.JSON_PROPERTY_DATE_TIME_FORMAT,
   DownloadQueryResultRequest.JSON_PROPERTY_LOAD_WAIT_MILLISECONDS,
-  DownloadQueryResultRequest.JSON_PROPERTY_FORMATTING
+  DownloadQueryResultRequest.JSON_PROPERTY_FORMATTING,
+  DownloadQueryResultRequest.JSON_PROPERTY_LIMIT,
+  DownloadQueryResultRequest.JSON_PROPERTY_PAGE
 })
 
 public class DownloadQueryResultRequest {
@@ -92,6 +94,16 @@ public class DownloadQueryResultRequest {
   @JsonProperty(JSON_PROPERTY_FORMATTING)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ExportFormatting formatting;
+
+  public static final String JSON_PROPERTY_LIMIT = "limit";
+  @JsonProperty(JSON_PROPERTY_LIMIT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Integer limit;
+
+  public static final String JSON_PROPERTY_PAGE = "page";
+  @JsonProperty(JSON_PROPERTY_PAGE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Integer page;
 
   public DownloadQueryResultRequest() {
   }
@@ -267,6 +279,44 @@ public class DownloadQueryResultRequest {
   }
 
 
+  public DownloadQueryResultRequest limit(Integer limit) {
+    this.limit = limit;
+    return this;
+  }
+
+  /**
+   * When paginating, only this number of rows are exported (every row when less than 1), &#x60;page&#x60; choosing which: grouped, the groups and their totals are of these rows alone
+   * @return limit
+   */
+  @javax.annotation.Nullable
+  public Integer getLimit() {
+    return limit;
+  }
+
+  public void setLimit(Integer limit) {
+    this.limit = limit;
+  }
+
+
+  public DownloadQueryResultRequest page(Integer page) {
+    this.page = page;
+    return this;
+  }
+
+  /**
+   * Which page (0 based) of &#x60;limit&#x60; rows is exported, ignored when &#x60;limit&#x60; is less than 1
+   * @return page
+   */
+  @javax.annotation.Nullable
+  public Integer getPage() {
+    return page;
+  }
+
+  public void setPage(Integer page) {
+    this.page = page;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -284,7 +334,9 @@ public class DownloadQueryResultRequest {
         Objects.equals(this.groupBy, downloadQueryResultRequest.groupBy) &&
         Objects.equals(this.dateTimeFormat, downloadQueryResultRequest.dateTimeFormat) &&
         Objects.equals(this.loadWaitMilliseconds, downloadQueryResultRequest.loadWaitMilliseconds) &&
-        Objects.equals(this.formatting, downloadQueryResultRequest.formatting);
+        Objects.equals(this.formatting, downloadQueryResultRequest.formatting) &&
+        Objects.equals(this.limit, downloadQueryResultRequest.limit) &&
+        Objects.equals(this.page, downloadQueryResultRequest.page);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -293,7 +345,7 @@ public class DownloadQueryResultRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(format, sortBy, filter, sqlFilter, select, groupBy, dateTimeFormat, loadWaitMilliseconds, formatting);
+    return Objects.hash(format, sortBy, filter, sqlFilter, select, groupBy, dateTimeFormat, loadWaitMilliseconds, formatting, limit, page);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -316,6 +368,8 @@ public class DownloadQueryResultRequest {
     sb.append("    dateTimeFormat: ").append(toIndentedString(dateTimeFormat)).append("\n");
     sb.append("    loadWaitMilliseconds: ").append(toIndentedString(loadWaitMilliseconds)).append("\n");
     sb.append("    formatting: ").append(toIndentedString(formatting)).append("\n");
+    sb.append("    limit: ").append(toIndentedString(limit)).append("\n");
+    sb.append("    page: ").append(toIndentedString(page)).append("\n");
     sb.append("}");
     return sb.toString();
   }

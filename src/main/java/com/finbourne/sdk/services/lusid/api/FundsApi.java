@@ -28,6 +28,8 @@ import java.io.IOException;
 
 
 import com.finbourne.sdk.services.lusid.model.AcceptEstimateValuationPointResponse;
+import com.finbourne.sdk.services.lusid.model.AdjustHolding;
+import com.finbourne.sdk.services.lusid.model.AdjustHoldingRequest;
 import com.finbourne.sdk.services.lusid.model.AllocationGroupDefinition;
 import com.finbourne.sdk.services.lusid.model.CarryAccrualRequest;
 import com.finbourne.sdk.services.lusid.model.CarryAccrualResult;
@@ -36,6 +38,7 @@ import com.finbourne.sdk.services.lusid.model.DeletedEntityResponse;
 import com.finbourne.sdk.services.lusid.model.DiaryEntry;
 import com.finbourne.sdk.services.lusid.model.Facility;
 import com.finbourne.sdk.services.lusid.model.FacilityRequest;
+import com.finbourne.sdk.services.lusid.model.FacilityReseedResult;
 import com.finbourne.sdk.services.lusid.model.Fee;
 import com.finbourne.sdk.services.lusid.model.FeeProperties;
 import com.finbourne.sdk.services.lusid.model.FeeRequest;
@@ -51,18 +54,19 @@ import com.finbourne.sdk.services.lusid.model.ListAggregationResponse;
 import com.finbourne.sdk.services.lusid.model.LusidProblemDetails;
 import com.finbourne.sdk.services.lusid.model.LusidValidationProblemDetails;
 import com.finbourne.sdk.services.lusid.model.ManagementFeeRequest;
+import com.finbourne.sdk.services.lusid.model.ManagementFeeResplitRequest;
+import com.finbourne.sdk.services.lusid.model.ManagementFeeResplitResult;
 import com.finbourne.sdk.services.lusid.model.ManagementFeeResult;
 import com.finbourne.sdk.services.lusid.model.NavActivityAdjustment;
 import com.finbourne.sdk.services.lusid.model.NavActivityAdjustmentResponse;
 import java.time.OffsetDateTime;
+import com.finbourne.sdk.services.lusid.model.OpenCloseMovementQueryParameters;
 import com.finbourne.sdk.services.lusid.model.Operation;
 import com.finbourne.sdk.services.lusid.model.PagedResourceListOfFacility;
 import com.finbourne.sdk.services.lusid.model.PagedResourceListOfFee;
 import com.finbourne.sdk.services.lusid.model.PagedResourceListOfFund;
 import com.finbourne.sdk.services.lusid.model.PagedResourceListOfFundCalendarEntries;
 import com.finbourne.sdk.services.lusid.model.PagedResourceListOfFundCalendarEntry;
-import com.finbourne.sdk.services.lusid.model.PagedResourceListOfFundPartner;
-import com.finbourne.sdk.services.lusid.model.PagedResourceListOfPartnerCapitalAccount;
 import com.finbourne.sdk.services.lusid.model.PagedResourceListOfTaxCostRecord;
 import com.finbourne.sdk.services.lusid.model.PagedResourceListOfValuationPointInstrument;
 import com.finbourne.sdk.services.lusid.model.PagedResourceListOfValuationPointOverview;
@@ -74,18 +78,23 @@ import com.finbourne.sdk.services.lusid.model.PartnerStatement;
 import com.finbourne.sdk.services.lusid.model.PartnerStatementDiff;
 import com.finbourne.sdk.services.lusid.model.PartnerStatementRequest;
 import com.finbourne.sdk.services.lusid.model.PartnershipConfigPack;
+import com.finbourne.sdk.services.lusid.model.PartnershipTypeCheckResult;
 import com.finbourne.sdk.services.lusid.model.Property;
 import com.finbourne.sdk.services.lusid.model.QueryFundCashStatementParameters;
+import com.finbourne.sdk.services.lusid.model.ReactivatedNavTypesResponse;
 import com.finbourne.sdk.services.lusid.model.ResourceListOfFundTaxExceptionItem;
 import com.finbourne.sdk.services.lusid.model.ResourceListOfNavActivityAdjustmentResponse;
 import com.finbourne.sdk.services.lusid.model.ResourceListOfPartnerStatement;
 import com.finbourne.sdk.services.lusid.model.ResourceListOfSeries;
 import com.finbourne.sdk.services.lusid.model.ResourceListOfTaxExceptionItem;
 import com.finbourne.sdk.services.lusid.model.ResourceListOfTaxProvision;
+import com.finbourne.sdk.services.lusid.model.ResourceListWithWarningsOfFundPartner;
+import com.finbourne.sdk.services.lusid.model.ResourceListWithWarningsOfPartnerCapitalAccount;
 import com.finbourne.sdk.services.lusid.model.RevertValuationPointDataRequest;
 import com.finbourne.sdk.services.lusid.model.RevertValuationPointResponse;
 import com.finbourne.sdk.services.lusid.model.SeriesDefinitionRequest;
 import com.finbourne.sdk.services.lusid.model.SetShareClassInstrumentsRequest;
+import com.finbourne.sdk.services.lusid.model.ShareClassDefinition;
 import com.finbourne.sdk.services.lusid.model.ShareClassProperties;
 import com.finbourne.sdk.services.lusid.model.SingleValuationPointQueryParameters;
 import com.finbourne.sdk.services.lusid.model.TaxCostRecordRequest;
@@ -121,7 +130,9 @@ import com.finbourne.sdk.services.lusid.model.ValuationPointResourceListOfUnsett
 import com.finbourne.sdk.services.lusid.model.VersionedResourceListOfFundA2BDataRecord;
 import com.finbourne.sdk.services.lusid.model.VersionedResourceListOfFundA2BMovementRecord;
 import com.finbourne.sdk.services.lusid.model.VersionedResourceListOfHoldingContributor;
+import com.finbourne.sdk.services.lusid.model.VersionedResourceListOfOpenCloseMovementRecord;
 import com.finbourne.sdk.services.lusid.model.VersionedResourceListOfPortfolioHolding;
+import com.finbourne.sdk.services.lusid.model.VersionedResourceListWithWarningsOfRegistryLine;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -1585,6 +1596,350 @@ public class FundsApi {
         return new APIaddSeriesRequest(scope, code, seriesDefinitionRequest);
     }
     /**
+     * Build call for addShareClasses
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param shareClassDefinition The definitions of the ShareClasses to add to the Fund. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated Fund with the added ShareClasses. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest addShareClassesCall(String scope, String code, List<ShareClassDefinition> shareClassDefinition, final ApiCallback _callback) throws ApiException {
+        return addShareClassesCall(scope, code, shareClassDefinition,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for addShareClasses. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The scope of the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param shareClassDefinition The definitions of the ShareClasses to add to the Fund. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated Fund with the added ShareClasses. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest addShareClassesCall(String scope, String code, List<ShareClassDefinition> shareClassDefinition, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = shareClassDefinition;
+
+        // create path and map variables
+        String localVarPath = "/api/api/funds/{scope}/{code}/shareclasses"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest addShareClassesValidateBeforeCall(String scope, String code, List<ShareClassDefinition> shareClassDefinition, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling addShareClasses(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling addShareClasses(Async)");
+        }
+
+        // verify the required parameter 'shareClassDefinition' is set
+        if (shareClassDefinition == null) {
+            throw new ApiException("Missing the required parameter 'shareClassDefinition' when calling addShareClasses(Async)");
+        }
+
+        return addShareClassesCall(scope, code, shareClassDefinition, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] AddShareClasses: Add ShareClasses to a Fund.
+     * Add new ShareClass definitions to the Fund. All requested ShareClassShortCodes must be new;  to update existing share classes use PatchFund.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param shareClassDefinition The definitions of the ShareClasses to add to the Fund. (required)
+     * @return ApiResponse&lt;Fund&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated Fund with the added ShareClasses. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<Fund> addShareClassesWithHttpInfo(String scope, String code, List<ShareClassDefinition> shareClassDefinition) throws ApiException {
+        HttpRequest localVarCall = addShareClassesValidateBeforeCall(scope, code, shareClassDefinition, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<Fund>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] AddShareClasses: Add ShareClasses to a Fund.
+     * Add new ShareClass definitions to the Fund. All requested ShareClassShortCodes must be new;  to update existing share classes use PatchFund.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param shareClassDefinition The definitions of the ShareClasses to add to the Fund. (required)
+     * @return ApiResponse&lt;Fund&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated Fund with the added ShareClasses. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<Fund> addShareClassesWithHttpInfo(String scope, String code, List<ShareClassDefinition> shareClassDefinition, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = addShareClassesValidateBeforeCall(scope, code, shareClassDefinition, null, opts);
+        Type localVarReturnType = new TypeReference<Fund>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] AddShareClasses: Add ShareClasses to a Fund. (asynchronously)
+     * Add new ShareClass definitions to the Fund. All requested ShareClassShortCodes must be new;  to update existing share classes use PatchFund.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param shareClassDefinition The definitions of the ShareClasses to add to the Fund. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated Fund with the added ShareClasses. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void addShareClassesAsync(String scope, String code, List<ShareClassDefinition> shareClassDefinition, final ApiCallback<Fund> _callback) throws ApiException {
+
+        HttpRequest localVarCall = addShareClassesValidateBeforeCall(scope, code, shareClassDefinition, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<Fund>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] AddShareClasses: Add ShareClasses to a Fund. (asynchronously)
+     * Add new ShareClass definitions to the Fund. All requested ShareClassShortCodes must be new;  to update existing share classes use PatchFund.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param shareClassDefinition The definitions of the ShareClasses to add to the Fund. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated Fund with the added ShareClasses. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void addShareClassesAsync(String scope, String code, List<ShareClassDefinition> shareClassDefinition, final ApiCallback<Fund> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = addShareClassesValidateBeforeCall(scope, code, shareClassDefinition, _callback, opts);
+        Type localVarReturnType = new TypeReference<Fund>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIaddShareClassesRequest {
+        private final String scope;
+        private final String code;
+        private final List<ShareClassDefinition> shareClassDefinition;
+
+        private APIaddShareClassesRequest(String scope, String code, List<ShareClassDefinition> shareClassDefinition) {
+            this.scope = scope;
+            this.code = code;
+            this.shareClassDefinition = shareClassDefinition;
+        }
+
+        /**
+         * Build call for addShareClasses
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The updated Fund with the added ShareClasses. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return addShareClassesCall(scope, code, shareClassDefinition, _callback);
+        }
+
+        /**
+         * Execute addShareClasses request
+         * @return Fund
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The updated Fund with the added ShareClasses. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public Fund execute() throws ApiException {
+            ApiResponse<Fund> localVarResp = addShareClassesWithHttpInfo(scope, code, shareClassDefinition);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute addShareClasses request. Use any specified configuration options to override any other configuration for this request only.
+         * @return Fund
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The updated Fund with the added ShareClasses. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public Fund execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<Fund> localVarResp = addShareClassesWithHttpInfo(scope, code, shareClassDefinition, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute addShareClasses request with HTTP info returned
+         * @return ApiResponse&lt;Fund&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The updated Fund with the added ShareClasses. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<Fund> executeWithHttpInfo() throws ApiException {
+            return addShareClassesWithHttpInfo(scope, code, shareClassDefinition);
+        }
+
+        /**
+         * Execute addShareClasses request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;Fund&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The updated Fund with the added ShareClasses. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<Fund> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return addShareClassesWithHttpInfo(scope, code, shareClassDefinition, opts);
+        }
+
+        /**
+         * Execute addShareClasses request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The updated Fund with the added ShareClasses. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<Fund> _callback) throws ApiException {
+            addShareClassesAsync(scope, code, shareClassDefinition, _callback);
+        }
+
+        /**
+         * Execute addShareClasses request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The updated Fund with the added ShareClasses. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<Fund> _callback, ConfigurationOptions opts) throws ApiException {
+            addShareClassesAsync(scope, code, shareClassDefinition, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] AddShareClasses: Add ShareClasses to a Fund.
+     * Add new ShareClass definitions to the Fund. All requested ShareClassShortCodes must be new;  to update existing share classes use PatchFund.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param shareClassDefinition The definitions of the ShareClasses to add to the Fund. (required)
+     * @return APIaddShareClassesRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated Fund with the added ShareClasses. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIaddShareClassesRequest addShareClasses(String scope, String code, List<ShareClassDefinition> shareClassDefinition) {
+        return new APIaddShareClassesRequest(scope, code, shareClassDefinition);
+    }
+    /**
      * Build call for advanceTaxReturn
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -2698,6 +3053,353 @@ public class FundsApi {
         return new APIcalculateManagementFeesRequest(scope, code, managementFeeRequest);
     }
     /**
+     * Build call for checkPartnershipTransactionTypes
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param asAt The asAt datetime at which to read the Fund and its transaction types. Defaults to return the latest version if not specified. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The outcome of checking the Fund&#39;s transaction types against its pack. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest checkPartnershipTransactionTypesCall(String scope, String code, OffsetDateTime asAt, final ApiCallback _callback) throws ApiException {
+        return checkPartnershipTransactionTypesCall(scope, code, asAt,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for checkPartnershipTransactionTypes. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The scope of the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param asAt The asAt datetime at which to read the Fund and its transaction types. Defaults to return the latest version if not specified. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The outcome of checking the Fund&#39;s transaction types against its pack. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest checkPartnershipTransactionTypesCall(String scope, String code, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/api/funds/{scope}/{code}/partnershipaccounting/typecheck"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest checkPartnershipTransactionTypesValidateBeforeCall(String scope, String code, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling checkPartnershipTransactionTypes(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling checkPartnershipTransactionTypes(Async)");
+        }
+
+        return checkPartnershipTransactionTypesCall(scope, code, asAt, _callback, opts);
+
+    }
+
+    /**
+     * [EARLY ACCESS] CheckPartnershipTransactionTypes: [EXPERIMENTAL] CheckPartnershipTransactionTypes: Check the Fund&#39;s transaction types against its partnership configuration pack.
+     * Resolve every transaction type the Fund&#39;s portfolios book with, through their transaction type scope and each  source in it, and compare the register balance deltas each type&#39;s movements carry against the type contract of  the Fund&#39;s partnership configuration pack. A type whose deltas are not its contract, counted with repeats, is  returned as a difference with the deltas expected and the deltas carried; a Fund whose types all match has the  status Ok and no differences. A type the contract names, or that moves a register balance, whose movements book  through a side the Fund&#39;s transaction type scope does not define is a difference too, naming the missing sides.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param asAt The asAt datetime at which to read the Fund and its transaction types. Defaults to return the latest version if not specified. (optional)
+     * @return ApiResponse&lt;PartnershipTypeCheckResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The outcome of checking the Fund&#39;s transaction types against its pack. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<PartnershipTypeCheckResult> checkPartnershipTransactionTypesWithHttpInfo(String scope, String code, OffsetDateTime asAt) throws ApiException {
+        HttpRequest localVarCall = checkPartnershipTransactionTypesValidateBeforeCall(scope, code, asAt, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<PartnershipTypeCheckResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] CheckPartnershipTransactionTypes: [EXPERIMENTAL] CheckPartnershipTransactionTypes: Check the Fund&#39;s transaction types against its partnership configuration pack.
+     * Resolve every transaction type the Fund&#39;s portfolios book with, through their transaction type scope and each  source in it, and compare the register balance deltas each type&#39;s movements carry against the type contract of  the Fund&#39;s partnership configuration pack. A type whose deltas are not its contract, counted with repeats, is  returned as a difference with the deltas expected and the deltas carried; a Fund whose types all match has the  status Ok and no differences. A type the contract names, or that moves a register balance, whose movements book  through a side the Fund&#39;s transaction type scope does not define is a difference too, naming the missing sides.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param asAt The asAt datetime at which to read the Fund and its transaction types. Defaults to return the latest version if not specified. (optional)
+     * @return ApiResponse&lt;PartnershipTypeCheckResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The outcome of checking the Fund&#39;s transaction types against its pack. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<PartnershipTypeCheckResult> checkPartnershipTransactionTypesWithHttpInfo(String scope, String code, OffsetDateTime asAt, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = checkPartnershipTransactionTypesValidateBeforeCall(scope, code, asAt, null, opts);
+        Type localVarReturnType = new TypeReference<PartnershipTypeCheckResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] CheckPartnershipTransactionTypes: [EXPERIMENTAL] CheckPartnershipTransactionTypes: Check the Fund&#39;s transaction types against its partnership configuration pack. (asynchronously)
+     * Resolve every transaction type the Fund&#39;s portfolios book with, through their transaction type scope and each  source in it, and compare the register balance deltas each type&#39;s movements carry against the type contract of  the Fund&#39;s partnership configuration pack. A type whose deltas are not its contract, counted with repeats, is  returned as a difference with the deltas expected and the deltas carried; a Fund whose types all match has the  status Ok and no differences. A type the contract names, or that moves a register balance, whose movements book  through a side the Fund&#39;s transaction type scope does not define is a difference too, naming the missing sides.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param asAt The asAt datetime at which to read the Fund and its transaction types. Defaults to return the latest version if not specified. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The outcome of checking the Fund&#39;s transaction types against its pack. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void checkPartnershipTransactionTypesAsync(String scope, String code, OffsetDateTime asAt, final ApiCallback<PartnershipTypeCheckResult> _callback) throws ApiException {
+
+        HttpRequest localVarCall = checkPartnershipTransactionTypesValidateBeforeCall(scope, code, asAt, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<PartnershipTypeCheckResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EARLY ACCESS] CheckPartnershipTransactionTypes: [EXPERIMENTAL] CheckPartnershipTransactionTypes: Check the Fund&#39;s transaction types against its partnership configuration pack. (asynchronously)
+     * Resolve every transaction type the Fund&#39;s portfolios book with, through their transaction type scope and each  source in it, and compare the register balance deltas each type&#39;s movements carry against the type contract of  the Fund&#39;s partnership configuration pack. A type whose deltas are not its contract, counted with repeats, is  returned as a difference with the deltas expected and the deltas carried; a Fund whose types all match has the  status Ok and no differences. A type the contract names, or that moves a register balance, whose movements book  through a side the Fund&#39;s transaction type scope does not define is a difference too, naming the missing sides.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param asAt The asAt datetime at which to read the Fund and its transaction types. Defaults to return the latest version if not specified. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The outcome of checking the Fund&#39;s transaction types against its pack. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void checkPartnershipTransactionTypesAsync(String scope, String code, OffsetDateTime asAt, final ApiCallback<PartnershipTypeCheckResult> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = checkPartnershipTransactionTypesValidateBeforeCall(scope, code, asAt, _callback, opts);
+        Type localVarReturnType = new TypeReference<PartnershipTypeCheckResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIcheckPartnershipTransactionTypesRequest {
+        private final String scope;
+        private final String code;
+        private OffsetDateTime asAt;
+
+        private APIcheckPartnershipTransactionTypesRequest(String scope, String code) {
+            this.scope = scope;
+            this.code = code;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt The asAt datetime at which to read the Fund and its transaction types. Defaults to return the latest version if not specified. (optional)
+         * @return APIcheckPartnershipTransactionTypesRequest
+         */
+        public APIcheckPartnershipTransactionTypesRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Build call for checkPartnershipTransactionTypes
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The outcome of checking the Fund&#39;s transaction types against its pack. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return checkPartnershipTransactionTypesCall(scope, code, asAt, _callback);
+        }
+
+        /**
+         * Execute checkPartnershipTransactionTypes request
+         * @return PartnershipTypeCheckResult
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The outcome of checking the Fund&#39;s transaction types against its pack. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PartnershipTypeCheckResult execute() throws ApiException {
+            ApiResponse<PartnershipTypeCheckResult> localVarResp = checkPartnershipTransactionTypesWithHttpInfo(scope, code, asAt);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute checkPartnershipTransactionTypes request. Use any specified configuration options to override any other configuration for this request only.
+         * @return PartnershipTypeCheckResult
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The outcome of checking the Fund&#39;s transaction types against its pack. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PartnershipTypeCheckResult execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<PartnershipTypeCheckResult> localVarResp = checkPartnershipTransactionTypesWithHttpInfo(scope, code, asAt, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute checkPartnershipTransactionTypes request with HTTP info returned
+         * @return ApiResponse&lt;PartnershipTypeCheckResult&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The outcome of checking the Fund&#39;s transaction types against its pack. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PartnershipTypeCheckResult> executeWithHttpInfo() throws ApiException {
+            return checkPartnershipTransactionTypesWithHttpInfo(scope, code, asAt);
+        }
+
+        /**
+         * Execute checkPartnershipTransactionTypes request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;PartnershipTypeCheckResult&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The outcome of checking the Fund&#39;s transaction types against its pack. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PartnershipTypeCheckResult> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return checkPartnershipTransactionTypesWithHttpInfo(scope, code, asAt, opts);
+        }
+
+        /**
+         * Execute checkPartnershipTransactionTypes request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The outcome of checking the Fund&#39;s transaction types against its pack. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<PartnershipTypeCheckResult> _callback) throws ApiException {
+            checkPartnershipTransactionTypesAsync(scope, code, asAt, _callback);
+        }
+
+        /**
+         * Execute checkPartnershipTransactionTypes request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The outcome of checking the Fund&#39;s transaction types against its pack. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<PartnershipTypeCheckResult> _callback, ConfigurationOptions opts) throws ApiException {
+            checkPartnershipTransactionTypesAsync(scope, code, asAt, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] CheckPartnershipTransactionTypes: [EXPERIMENTAL] CheckPartnershipTransactionTypes: Check the Fund&#39;s transaction types against its partnership configuration pack.
+     * Resolve every transaction type the Fund&#39;s portfolios book with, through their transaction type scope and each  source in it, and compare the register balance deltas each type&#39;s movements carry against the type contract of  the Fund&#39;s partnership configuration pack. A type whose deltas are not its contract, counted with repeats, is  returned as a difference with the deltas expected and the deltas carried; a Fund whose types all match has the  status Ok and no differences. A type the contract names, or that moves a register balance, whose movements book  through a side the Fund&#39;s transaction type scope does not define is a difference too, naming the missing sides.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @return APIcheckPartnershipTransactionTypesRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The outcome of checking the Fund&#39;s transaction types against its pack. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcheckPartnershipTransactionTypesRequest checkPartnershipTransactionTypes(String scope, String code) {
+        return new APIcheckPartnershipTransactionTypesRequest(scope, code);
+    }
+    /**
      * Build call for createFacility
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -2807,7 +3509,7 @@ public class FundsApi {
     }
 
     /**
-     * [EXPERIMENTAL] CreateFacility: [EXPERIMENTAL] CreateFacility: Create a Facility.
+     * [EARLY ACCESS] CreateFacility: [EARLY ACCESS] CreateFacility: Create a Facility.
      * Create the given Facility against a Fund.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -2829,7 +3531,7 @@ public class FundsApi {
     }
 
     /**
-     * [EXPERIMENTAL] CreateFacility: [EXPERIMENTAL] CreateFacility: Create a Facility.
+     * [EARLY ACCESS] CreateFacility: [EARLY ACCESS] CreateFacility: Create a Facility.
      * Create the given Facility against a Fund.Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -2851,7 +3553,7 @@ public class FundsApi {
     }
 
     /**
-     * [EXPERIMENTAL] CreateFacility: [EXPERIMENTAL] CreateFacility: Create a Facility. (asynchronously)
+     * [EARLY ACCESS] CreateFacility: [EARLY ACCESS] CreateFacility: Create a Facility. (asynchronously)
      * Create the given Facility against a Fund.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -2874,7 +3576,7 @@ public class FundsApi {
     }
 
     /**
-     * [EXPERIMENTAL] CreateFacility: [EXPERIMENTAL] CreateFacility: Create a Facility. (asynchronously)
+     * [EARLY ACCESS] CreateFacility: [EARLY ACCESS] CreateFacility: Create a Facility. (asynchronously)
      * Create the given Facility against a Fund.Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -3024,7 +3726,7 @@ public class FundsApi {
     }
 
     /**
-     * [EXPERIMENTAL] CreateFacility: [EXPERIMENTAL] CreateFacility: Create a Facility.
+     * [EARLY ACCESS] CreateFacility: [EARLY ACCESS] CreateFacility: Create a Facility.
      * Create the given Facility against a Fund.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -5263,7 +5965,7 @@ public class FundsApi {
     }
 
     /**
-     * [EXPERIMENTAL] DeleteFacility: [EXPERIMENTAL] DeleteFacility: Delete a Facility.
+     * [EARLY ACCESS] DeleteFacility: [EARLY ACCESS] DeleteFacility: Delete a Facility.
      * Delete the given Facility.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -5285,7 +5987,7 @@ public class FundsApi {
     }
 
     /**
-     * [EXPERIMENTAL] DeleteFacility: [EXPERIMENTAL] DeleteFacility: Delete a Facility.
+     * [EARLY ACCESS] DeleteFacility: [EARLY ACCESS] DeleteFacility: Delete a Facility.
      * Delete the given Facility.Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -5307,7 +6009,7 @@ public class FundsApi {
     }
 
     /**
-     * [EXPERIMENTAL] DeleteFacility: [EXPERIMENTAL] DeleteFacility: Delete a Facility. (asynchronously)
+     * [EARLY ACCESS] DeleteFacility: [EARLY ACCESS] DeleteFacility: Delete a Facility. (asynchronously)
      * Delete the given Facility.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -5330,7 +6032,7 @@ public class FundsApi {
     }
 
     /**
-     * [EXPERIMENTAL] DeleteFacility: [EXPERIMENTAL] DeleteFacility: Delete a Facility. (asynchronously)
+     * [EARLY ACCESS] DeleteFacility: [EARLY ACCESS] DeleteFacility: Delete a Facility. (asynchronously)
      * Delete the given Facility.Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -5480,7 +6182,7 @@ public class FundsApi {
     }
 
     /**
-     * [EXPERIMENTAL] DeleteFacility: [EXPERIMENTAL] DeleteFacility: Delete a Facility.
+     * [EARLY ACCESS] DeleteFacility: [EARLY ACCESS] DeleteFacility: Delete a Facility.
      * Delete the given Facility.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -9362,7 +10064,7 @@ public class FundsApi {
     }
 
     /**
-     * [EXPERIMENTAL] GetFacility: [EXPERIMENTAL] GetFacility: Get a Facility for a specified Fund.
+     * [EARLY ACCESS] GetFacility: [EARLY ACCESS] GetFacility: Get a Facility for a specified Fund.
      * Retrieve a Facility for a specified Fund.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -9386,7 +10088,7 @@ public class FundsApi {
     }
 
     /**
-     * [EXPERIMENTAL] GetFacility: [EXPERIMENTAL] GetFacility: Get a Facility for a specified Fund.
+     * [EARLY ACCESS] GetFacility: [EARLY ACCESS] GetFacility: Get a Facility for a specified Fund.
      * Retrieve a Facility for a specified Fund.Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -9410,7 +10112,7 @@ public class FundsApi {
     }
 
     /**
-     * [EXPERIMENTAL] GetFacility: [EXPERIMENTAL] GetFacility: Get a Facility for a specified Fund. (asynchronously)
+     * [EARLY ACCESS] GetFacility: [EARLY ACCESS] GetFacility: Get a Facility for a specified Fund. (asynchronously)
      * Retrieve a Facility for a specified Fund.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -9435,7 +10137,7 @@ public class FundsApi {
     }
 
     /**
-     * [EXPERIMENTAL] GetFacility: [EXPERIMENTAL] GetFacility: Get a Facility for a specified Fund. (asynchronously)
+     * [EARLY ACCESS] GetFacility: [EARLY ACCESS] GetFacility: Get a Facility for a specified Fund. (asynchronously)
      * Retrieve a Facility for a specified Fund.Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -9609,7 +10311,7 @@ public class FundsApi {
     }
 
     /**
-     * [EXPERIMENTAL] GetFacility: [EXPERIMENTAL] GetFacility: Get a Facility for a specified Fund.
+     * [EARLY ACCESS] GetFacility: [EARLY ACCESS] GetFacility: Get a Facility for a specified Fund.
      * Retrieve a Facility for a specified Fund.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -12883,6 +13585,413 @@ public class FundsApi {
         return new APIgetHoldingsForFundRequest(scope, code, singleValuationPointQueryParameters);
     }
     /**
+     * Build call for getOpenCloseMovementReportForFund
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param openCloseMovementQueryParameters The window, the sub-holding keys to keep separate, the instrument property keys and the valuation metrics to report. (required)
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param asAt The asAt datetime at which to resolve the fund and the timeline. Defaults              to return the latest version if not specified. (optional)
+     * @param filter Expression to filter the result set. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The open, close and movement report for transaction portfolios in a Fund </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getOpenCloseMovementReportForFundCall(String scope, String code, OpenCloseMovementQueryParameters openCloseMovementQueryParameters, String navTypeCode, OffsetDateTime asAt, String filter, final ApiCallback _callback) throws ApiException {
+        return getOpenCloseMovementReportForFundCall(scope, code, openCloseMovementQueryParameters, navTypeCode, asAt, filter,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for getOpenCloseMovementReportForFund. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The scope of the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param openCloseMovementQueryParameters The window, the sub-holding keys to keep separate, the instrument property keys and the valuation metrics to report. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param asAt The asAt datetime at which to resolve the fund and the timeline. Defaults              to return the latest version if not specified. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param filter Expression to filter the result set. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The open, close and movement report for transaction portfolios in a Fund </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getOpenCloseMovementReportForFundCall(String scope, String code, OpenCloseMovementQueryParameters openCloseMovementQueryParameters, String navTypeCode, OffsetDateTime asAt, String filter, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = openCloseMovementQueryParameters;
+
+        // create path and map variables
+        String localVarPath = "/api/api/funds/{scope}/{code}/valuationpoints/openclose/$query"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (navTypeCode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("navTypeCode", navTypeCode));
+        }
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        if (filter != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("filter", filter));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest getOpenCloseMovementReportForFundValidateBeforeCall(String scope, String code, OpenCloseMovementQueryParameters openCloseMovementQueryParameters, String navTypeCode, OffsetDateTime asAt, String filter, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling getOpenCloseMovementReportForFund(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling getOpenCloseMovementReportForFund(Async)");
+        }
+
+        // verify the required parameter 'openCloseMovementQueryParameters' is set
+        if (openCloseMovementQueryParameters == null) {
+            throw new ApiException("Missing the required parameter 'openCloseMovementQueryParameters' when calling getOpenCloseMovementReportForFund(Async)");
+        }
+
+        return getOpenCloseMovementReportForFundCall(scope, code, openCloseMovementQueryParameters, navTypeCode, asAt, filter, _callback, opts);
+
+    }
+
+    /**
+     * [EARLY ACCESS] GetOpenCloseMovementReportForFund: Get the open, close and movement report for a Fund.
+     * Get, for each instrument held by the transaction portfolios of a Fund (or each kept sub-holding key), the  net asset economic buckets at the opening and closing of a valuation point window, the period&#39;s movements  by economic bucket classified as the journal entry lines classify them, and the requested valuation  metrics and instrument properties. Signs follow the journal entry line convention.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param openCloseMovementQueryParameters The window, the sub-holding keys to keep separate, the instrument property keys and the valuation metrics to report. (required)
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param asAt The asAt datetime at which to resolve the fund and the timeline. Defaults              to return the latest version if not specified. (optional)
+     * @param filter Expression to filter the result set. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)
+     * @return ApiResponse&lt;VersionedResourceListOfOpenCloseMovementRecord&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The open, close and movement report for transaction portfolios in a Fund </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<VersionedResourceListOfOpenCloseMovementRecord> getOpenCloseMovementReportForFundWithHttpInfo(String scope, String code, OpenCloseMovementQueryParameters openCloseMovementQueryParameters, String navTypeCode, OffsetDateTime asAt, String filter) throws ApiException {
+        HttpRequest localVarCall = getOpenCloseMovementReportForFundValidateBeforeCall(scope, code, openCloseMovementQueryParameters, navTypeCode, asAt, filter, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<VersionedResourceListOfOpenCloseMovementRecord>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] GetOpenCloseMovementReportForFund: Get the open, close and movement report for a Fund.
+     * Get, for each instrument held by the transaction portfolios of a Fund (or each kept sub-holding key), the  net asset economic buckets at the opening and closing of a valuation point window, the period&#39;s movements  by economic bucket classified as the journal entry lines classify them, and the requested valuation  metrics and instrument properties. Signs follow the journal entry line convention.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param openCloseMovementQueryParameters The window, the sub-holding keys to keep separate, the instrument property keys and the valuation metrics to report. (required)
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param asAt The asAt datetime at which to resolve the fund and the timeline. Defaults              to return the latest version if not specified. (optional)
+     * @param filter Expression to filter the result set. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)
+     * @return ApiResponse&lt;VersionedResourceListOfOpenCloseMovementRecord&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The open, close and movement report for transaction portfolios in a Fund </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<VersionedResourceListOfOpenCloseMovementRecord> getOpenCloseMovementReportForFundWithHttpInfo(String scope, String code, OpenCloseMovementQueryParameters openCloseMovementQueryParameters, String navTypeCode, OffsetDateTime asAt, String filter, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = getOpenCloseMovementReportForFundValidateBeforeCall(scope, code, openCloseMovementQueryParameters, navTypeCode, asAt, filter, null, opts);
+        Type localVarReturnType = new TypeReference<VersionedResourceListOfOpenCloseMovementRecord>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] GetOpenCloseMovementReportForFund: Get the open, close and movement report for a Fund. (asynchronously)
+     * Get, for each instrument held by the transaction portfolios of a Fund (or each kept sub-holding key), the  net asset economic buckets at the opening and closing of a valuation point window, the period&#39;s movements  by economic bucket classified as the journal entry lines classify them, and the requested valuation  metrics and instrument properties. Signs follow the journal entry line convention.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param openCloseMovementQueryParameters The window, the sub-holding keys to keep separate, the instrument property keys and the valuation metrics to report. (required)
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param asAt The asAt datetime at which to resolve the fund and the timeline. Defaults              to return the latest version if not specified. (optional)
+     * @param filter Expression to filter the result set. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The open, close and movement report for transaction portfolios in a Fund </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getOpenCloseMovementReportForFundAsync(String scope, String code, OpenCloseMovementQueryParameters openCloseMovementQueryParameters, String navTypeCode, OffsetDateTime asAt, String filter, final ApiCallback<VersionedResourceListOfOpenCloseMovementRecord> _callback) throws ApiException {
+
+        HttpRequest localVarCall = getOpenCloseMovementReportForFundValidateBeforeCall(scope, code, openCloseMovementQueryParameters, navTypeCode, asAt, filter, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<VersionedResourceListOfOpenCloseMovementRecord>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EARLY ACCESS] GetOpenCloseMovementReportForFund: Get the open, close and movement report for a Fund. (asynchronously)
+     * Get, for each instrument held by the transaction portfolios of a Fund (or each kept sub-holding key), the  net asset economic buckets at the opening and closing of a valuation point window, the period&#39;s movements  by economic bucket classified as the journal entry lines classify them, and the requested valuation  metrics and instrument properties. Signs follow the journal entry line convention.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param openCloseMovementQueryParameters The window, the sub-holding keys to keep separate, the instrument property keys and the valuation metrics to report. (required)
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param asAt The asAt datetime at which to resolve the fund and the timeline. Defaults              to return the latest version if not specified. (optional)
+     * @param filter Expression to filter the result set. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The open, close and movement report for transaction portfolios in a Fund </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getOpenCloseMovementReportForFundAsync(String scope, String code, OpenCloseMovementQueryParameters openCloseMovementQueryParameters, String navTypeCode, OffsetDateTime asAt, String filter, final ApiCallback<VersionedResourceListOfOpenCloseMovementRecord> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = getOpenCloseMovementReportForFundValidateBeforeCall(scope, code, openCloseMovementQueryParameters, navTypeCode, asAt, filter, _callback, opts);
+        Type localVarReturnType = new TypeReference<VersionedResourceListOfOpenCloseMovementRecord>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIgetOpenCloseMovementReportForFundRequest {
+        private final String scope;
+        private final String code;
+        private final OpenCloseMovementQueryParameters openCloseMovementQueryParameters;
+        private String navTypeCode;
+        private OffsetDateTime asAt;
+        private String filter;
+
+        private APIgetOpenCloseMovementReportForFundRequest(String scope, String code, OpenCloseMovementQueryParameters openCloseMovementQueryParameters) {
+            this.scope = scope;
+            this.code = code;
+            this.openCloseMovementQueryParameters = openCloseMovementQueryParameters;
+        }
+
+        /**
+         * Set navTypeCode
+         * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+         * @return APIgetOpenCloseMovementReportForFundRequest
+         */
+        public APIgetOpenCloseMovementReportForFundRequest navTypeCode(String navTypeCode) {
+            this.navTypeCode = navTypeCode;
+            return this;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt The asAt datetime at which to resolve the fund and the timeline. Defaults              to return the latest version if not specified. (optional)
+         * @return APIgetOpenCloseMovementReportForFundRequest
+         */
+        public APIgetOpenCloseMovementReportForFundRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Set filter
+         * @param filter Expression to filter the result set. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)
+         * @return APIgetOpenCloseMovementReportForFundRequest
+         */
+        public APIgetOpenCloseMovementReportForFundRequest filter(String filter) {
+            this.filter = filter;
+            return this;
+        }
+
+        /**
+         * Build call for getOpenCloseMovementReportForFund
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The open, close and movement report for transaction portfolios in a Fund </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return getOpenCloseMovementReportForFundCall(scope, code, openCloseMovementQueryParameters, navTypeCode, asAt, filter, _callback);
+        }
+
+        /**
+         * Execute getOpenCloseMovementReportForFund request
+         * @return VersionedResourceListOfOpenCloseMovementRecord
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The open, close and movement report for transaction portfolios in a Fund </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public VersionedResourceListOfOpenCloseMovementRecord execute() throws ApiException {
+            ApiResponse<VersionedResourceListOfOpenCloseMovementRecord> localVarResp = getOpenCloseMovementReportForFundWithHttpInfo(scope, code, openCloseMovementQueryParameters, navTypeCode, asAt, filter);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getOpenCloseMovementReportForFund request. Use any specified configuration options to override any other configuration for this request only.
+         * @return VersionedResourceListOfOpenCloseMovementRecord
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The open, close and movement report for transaction portfolios in a Fund </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public VersionedResourceListOfOpenCloseMovementRecord execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<VersionedResourceListOfOpenCloseMovementRecord> localVarResp = getOpenCloseMovementReportForFundWithHttpInfo(scope, code, openCloseMovementQueryParameters, navTypeCode, asAt, filter, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getOpenCloseMovementReportForFund request with HTTP info returned
+         * @return ApiResponse&lt;VersionedResourceListOfOpenCloseMovementRecord&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The open, close and movement report for transaction portfolios in a Fund </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<VersionedResourceListOfOpenCloseMovementRecord> executeWithHttpInfo() throws ApiException {
+            return getOpenCloseMovementReportForFundWithHttpInfo(scope, code, openCloseMovementQueryParameters, navTypeCode, asAt, filter);
+        }
+
+        /**
+         * Execute getOpenCloseMovementReportForFund request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;VersionedResourceListOfOpenCloseMovementRecord&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The open, close and movement report for transaction portfolios in a Fund </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<VersionedResourceListOfOpenCloseMovementRecord> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return getOpenCloseMovementReportForFundWithHttpInfo(scope, code, openCloseMovementQueryParameters, navTypeCode, asAt, filter, opts);
+        }
+
+        /**
+         * Execute getOpenCloseMovementReportForFund request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The open, close and movement report for transaction portfolios in a Fund </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<VersionedResourceListOfOpenCloseMovementRecord> _callback) throws ApiException {
+            getOpenCloseMovementReportForFundAsync(scope, code, openCloseMovementQueryParameters, navTypeCode, asAt, filter, _callback);
+        }
+
+        /**
+         * Execute getOpenCloseMovementReportForFund request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The open, close and movement report for transaction portfolios in a Fund </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<VersionedResourceListOfOpenCloseMovementRecord> _callback, ConfigurationOptions opts) throws ApiException {
+            getOpenCloseMovementReportForFundAsync(scope, code, openCloseMovementQueryParameters, navTypeCode, asAt, filter, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] GetOpenCloseMovementReportForFund: Get the open, close and movement report for a Fund.
+     * Get, for each instrument held by the transaction portfolios of a Fund (or each kept sub-holding key), the  net asset economic buckets at the opening and closing of a valuation point window, the period&#39;s movements  by economic bucket classified as the journal entry lines classify them, and the requested valuation  metrics and instrument properties. Signs follow the journal entry line convention.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param openCloseMovementQueryParameters The window, the sub-holding keys to keep separate, the instrument property keys and the valuation metrics to report. (required)
+     * @return APIgetOpenCloseMovementReportForFundRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The open, close and movement report for transaction portfolios in a Fund </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetOpenCloseMovementReportForFundRequest getOpenCloseMovementReportForFund(String scope, String code, OpenCloseMovementQueryParameters openCloseMovementQueryParameters) {
+        return new APIgetOpenCloseMovementReportForFundRequest(scope, code, openCloseMovementQueryParameters);
+    }
+    /**
      * Build call for getPartnerCapitalAccount
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -14273,7 +15382,7 @@ public class FundsApi {
      * @param includeClosed Whether to include register lines with no remaining commitment or funded capital. Defaults to false. (optional)
      * @param page The pagination token to use to continue listing partners; this value is returned from the previous call.              If a pagination token is provided, the effectiveAt and asAt fields must not have changed since the original request. (optional)
      * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified. (optional)
-     * @return ApiResponse&lt;PagedResourceListOfFundPartner&gt;
+     * @return ApiResponse&lt;ResourceListWithWarningsOfFundPartner&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -14283,9 +15392,9 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<PagedResourceListOfFundPartner> getPartnersWithHttpInfo(String scope, String code, String effectiveAt, OffsetDateTime asAt, Boolean includeClosed, String page, Integer limit) throws ApiException {
+    private ApiResponse<ResourceListWithWarningsOfFundPartner> getPartnersWithHttpInfo(String scope, String code, String effectiveAt, OffsetDateTime asAt, Boolean includeClosed, String page, Integer limit) throws ApiException {
         HttpRequest localVarCall = getPartnersValidateBeforeCall(scope, code, effectiveAt, asAt, includeClosed, page, limit, null, new ConfigurationOptions());
-        Type localVarReturnType = new TypeReference<PagedResourceListOfFundPartner>(){}.getType();
+        Type localVarReturnType = new TypeReference<ResourceListWithWarningsOfFundPartner>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -14299,7 +15408,7 @@ public class FundsApi {
      * @param includeClosed Whether to include register lines with no remaining commitment or funded capital. Defaults to false. (optional)
      * @param page The pagination token to use to continue listing partners; this value is returned from the previous call.              If a pagination token is provided, the effectiveAt and asAt fields must not have changed since the original request. (optional)
      * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified. (optional)
-     * @return ApiResponse&lt;PagedResourceListOfFundPartner&gt;
+     * @return ApiResponse&lt;ResourceListWithWarningsOfFundPartner&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -14309,9 +15418,9 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<PagedResourceListOfFundPartner> getPartnersWithHttpInfo(String scope, String code, String effectiveAt, OffsetDateTime asAt, Boolean includeClosed, String page, Integer limit, ConfigurationOptions opts) throws ApiException {
+    private ApiResponse<ResourceListWithWarningsOfFundPartner> getPartnersWithHttpInfo(String scope, String code, String effectiveAt, OffsetDateTime asAt, Boolean includeClosed, String page, Integer limit, ConfigurationOptions opts) throws ApiException {
         HttpRequest localVarCall = getPartnersValidateBeforeCall(scope, code, effectiveAt, asAt, includeClosed, page, limit, null, opts);
-        Type localVarReturnType = new TypeReference<PagedResourceListOfFundPartner>(){}.getType();
+        Type localVarReturnType = new TypeReference<ResourceListWithWarningsOfFundPartner>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -14335,10 +15444,10 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private void getPartnersAsync(String scope, String code, String effectiveAt, OffsetDateTime asAt, Boolean includeClosed, String page, Integer limit, final ApiCallback<PagedResourceListOfFundPartner> _callback) throws ApiException {
+    private void getPartnersAsync(String scope, String code, String effectiveAt, OffsetDateTime asAt, Boolean includeClosed, String page, Integer limit, final ApiCallback<ResourceListWithWarningsOfFundPartner> _callback) throws ApiException {
 
         HttpRequest localVarCall = getPartnersValidateBeforeCall(scope, code, effectiveAt, asAt, includeClosed, page, limit, _callback, new ConfigurationOptions());
-        Type localVarReturnType = new TypeReference<PagedResourceListOfFundPartner>(){}.getType();
+        Type localVarReturnType = new TypeReference<ResourceListWithWarningsOfFundPartner>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
 
@@ -14362,10 +15471,10 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private void getPartnersAsync(String scope, String code, String effectiveAt, OffsetDateTime asAt, Boolean includeClosed, String page, Integer limit, final ApiCallback<PagedResourceListOfFundPartner> _callback, ConfigurationOptions opts) throws ApiException {
+    private void getPartnersAsync(String scope, String code, String effectiveAt, OffsetDateTime asAt, Boolean includeClosed, String page, Integer limit, final ApiCallback<ResourceListWithWarningsOfFundPartner> _callback, ConfigurationOptions opts) throws ApiException {
 
         HttpRequest localVarCall = getPartnersValidateBeforeCall(scope, code, effectiveAt, asAt, includeClosed, page, limit, _callback, opts);
-        Type localVarReturnType = new TypeReference<PagedResourceListOfFundPartner>(){}.getType();
+        Type localVarReturnType = new TypeReference<ResourceListWithWarningsOfFundPartner>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
 
@@ -14452,7 +15561,7 @@ public class FundsApi {
 
         /**
          * Execute getPartners request
-         * @return PagedResourceListOfFundPartner
+         * @return ResourceListWithWarningsOfFundPartner
          * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
          * @http.response.details
          <table summary="Response Details" border="1">
@@ -14462,14 +15571,14 @@ public class FundsApi {
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
-        public PagedResourceListOfFundPartner execute() throws ApiException {
-            ApiResponse<PagedResourceListOfFundPartner> localVarResp = getPartnersWithHttpInfo(scope, code, effectiveAt, asAt, includeClosed, page, limit);
+        public ResourceListWithWarningsOfFundPartner execute() throws ApiException {
+            ApiResponse<ResourceListWithWarningsOfFundPartner> localVarResp = getPartnersWithHttpInfo(scope, code, effectiveAt, asAt, includeClosed, page, limit);
             return localVarResp.getData();
         }
 
         /**
          * Execute getPartners request. Use any specified configuration options to override any other configuration for this request only.
-         * @return PagedResourceListOfFundPartner
+         * @return ResourceListWithWarningsOfFundPartner
          * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
          * @http.response.details
          <table summary="Response Details" border="1">
@@ -14479,14 +15588,14 @@ public class FundsApi {
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
-        public PagedResourceListOfFundPartner execute(ConfigurationOptions opts) throws ApiException {
-            ApiResponse<PagedResourceListOfFundPartner> localVarResp = getPartnersWithHttpInfo(scope, code, effectiveAt, asAt, includeClosed, page, limit, opts);
+        public ResourceListWithWarningsOfFundPartner execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ResourceListWithWarningsOfFundPartner> localVarResp = getPartnersWithHttpInfo(scope, code, effectiveAt, asAt, includeClosed, page, limit, opts);
             return localVarResp.getData();
         }
 
         /**
          * Execute getPartners request with HTTP info returned
-         * @return ApiResponse&lt;PagedResourceListOfFundPartner&gt;
+         * @return ApiResponse&lt;ResourceListWithWarningsOfFundPartner&gt;
          * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
          * @http.response.details
          <table summary="Response Details" border="1">
@@ -14496,13 +15605,13 @@ public class FundsApi {
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
-        public ApiResponse<PagedResourceListOfFundPartner> executeWithHttpInfo() throws ApiException {
+        public ApiResponse<ResourceListWithWarningsOfFundPartner> executeWithHttpInfo() throws ApiException {
             return getPartnersWithHttpInfo(scope, code, effectiveAt, asAt, includeClosed, page, limit);
         }
 
         /**
          * Execute getPartners request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
-         * @return ApiResponse&lt;PagedResourceListOfFundPartner&gt;
+         * @return ApiResponse&lt;ResourceListWithWarningsOfFundPartner&gt;
          * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
          * @http.response.details
          <table summary="Response Details" border="1">
@@ -14512,7 +15621,7 @@ public class FundsApi {
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
-        public ApiResponse<PagedResourceListOfFundPartner> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+        public ApiResponse<ResourceListWithWarningsOfFundPartner> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
             return getPartnersWithHttpInfo(scope, code, effectiveAt, asAt, includeClosed, page, limit, opts);
         }
 
@@ -14528,7 +15637,7 @@ public class FundsApi {
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
-        public void executeAsync(final ApiCallback<PagedResourceListOfFundPartner> _callback) throws ApiException {
+        public void executeAsync(final ApiCallback<ResourceListWithWarningsOfFundPartner> _callback) throws ApiException {
             getPartnersAsync(scope, code, effectiveAt, asAt, includeClosed, page, limit, _callback);
         }
 
@@ -14544,7 +15653,7 @@ public class FundsApi {
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
-        public void executeAsync(final ApiCallback<PagedResourceListOfFundPartner> _callback, ConfigurationOptions opts) throws ApiException {
+        public void executeAsync(final ApiCallback<ResourceListWithWarningsOfFundPartner> _callback, ConfigurationOptions opts) throws ApiException {
             getPartnersAsync(scope, code, effectiveAt, asAt, includeClosed, page, limit, _callback, opts);
         }
     }
@@ -14912,6 +16021,521 @@ public class FundsApi {
      */
     public APIgetPartnershipConfigPackRequest getPartnershipConfigPack(String scope, String code) {
         return new APIgetPartnershipConfigPackRequest(scope, code);
+    }
+    /**
+     * Build call for getRegistryForFund
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param effectiveAt The effective datetime or cut label at which to retrieve the registry. Defaults to the current LUSID system datetime if not specified. (optional)
+     * @param asAt The asAt datetime at which to retrieve the registry. Defaults to return the latest version if not specified. (optional)
+     * @param filter Expression to filter the result set. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)
+     * @param propertyKeys A list of property keys from the \&quot;Instrument\&quot; or \&quot;Holding\&quot; domain to decorate onto              the lines. These take the format {domain}/{scope}/{code} e.g. \&quot;Instrument/system/Name\&quot; or \&quot;Holding/system/CommittedCapital\&quot;. (optional)
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param investorRecordId When provided, only the lines of this investor record are returned. (optional)
+     * @param commitmentLineId When provided, only the lines of this commitment line are returned. (optional)
+     * @param limit When paginating, limit the number of returned results to this many. Defaults to 5000 if not specified. (optional)
+     * @param page The pagination token to use to continue listing registry lines from a previous call to get the registry.              This value is returned from the previous call. If a pagination token is provided, the effectiveAt, asAt, filter,              propertyKeys, investorRecordId and commitmentLineId must not change between calls. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The registry lines of the transaction portfolios of a Fund </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getRegistryForFundCall(String scope, String code, String effectiveAt, OffsetDateTime asAt, String filter, List<String> propertyKeys, String navTypeCode, String investorRecordId, String commitmentLineId, Integer limit, String page, final ApiCallback _callback) throws ApiException {
+        return getRegistryForFundCall(scope, code, effectiveAt, asAt, filter, propertyKeys, navTypeCode, investorRecordId, commitmentLineId, limit, page,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for getRegistryForFund. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The scope of the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param effectiveAt The effective datetime or cut label at which to retrieve the registry. Defaults to the current LUSID system datetime if not specified. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param asAt The asAt datetime at which to retrieve the registry. Defaults to return the latest version if not specified. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param filter Expression to filter the result set. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param propertyKeys A list of property keys from the \&quot;Instrument\&quot; or \&quot;Holding\&quot; domain to decorate onto              the lines. These take the format {domain}/{scope}/{code} e.g. \&quot;Instrument/system/Name\&quot; or \&quot;Holding/system/CommittedCapital\&quot;. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param investorRecordId When provided, only the lines of this investor record are returned. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param commitmentLineId When provided, only the lines of this commitment line are returned. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param limit When paginating, limit the number of returned results to this many. Defaults to 5000 if not specified. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param page The pagination token to use to continue listing registry lines from a previous call to get the registry.              This value is returned from the previous call. If a pagination token is provided, the effectiveAt, asAt, filter,              propertyKeys, investorRecordId and commitmentLineId must not change between calls. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The registry lines of the transaction portfolios of a Fund </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getRegistryForFundCall(String scope, String code, String effectiveAt, OffsetDateTime asAt, String filter, List<String> propertyKeys, String navTypeCode, String investorRecordId, String commitmentLineId, Integer limit, String page, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/api/funds/{scope}/{code}/registry"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (effectiveAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("effectiveAt", effectiveAt));
+        }
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        if (filter != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("filter", filter));
+        }
+
+        if (propertyKeys != null) {
+            localVarCollectionQueryParams.addAll(localVarApiClient.parameterToPairs("multi", "propertyKeys", propertyKeys));
+        }
+
+        if (navTypeCode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("navTypeCode", navTypeCode));
+        }
+
+        if (investorRecordId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("investorRecordId", investorRecordId));
+        }
+
+        if (commitmentLineId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("commitmentLineId", commitmentLineId));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest getRegistryForFundValidateBeforeCall(String scope, String code, String effectiveAt, OffsetDateTime asAt, String filter, List<String> propertyKeys, String navTypeCode, String investorRecordId, String commitmentLineId, Integer limit, String page, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling getRegistryForFund(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling getRegistryForFund(Async)");
+        }
+
+        return getRegistryForFundCall(scope, code, effectiveAt, asAt, filter, propertyKeys, navTypeCode, investorRecordId, commitmentLineId, limit, page, _callback, opts);
+
+    }
+
+    /**
+     * [EARLY ACCESS] GetRegistryForFund: [EARLY ACCESS] GetRegistryForFund: Get the registry of a Fund.
+     * Get the register lines of a Fund at the given effective and asAt datetimes: the registry lines of its  transaction portfolios, each tagged with the portfolio it sits in, with their units, cost and capital  balances. Registry lines are never holdings, so they do not appear in the holdings of the Fund.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param effectiveAt The effective datetime or cut label at which to retrieve the registry. Defaults to the current LUSID system datetime if not specified. (optional)
+     * @param asAt The asAt datetime at which to retrieve the registry. Defaults to return the latest version if not specified. (optional)
+     * @param filter Expression to filter the result set. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)
+     * @param propertyKeys A list of property keys from the \&quot;Instrument\&quot; or \&quot;Holding\&quot; domain to decorate onto              the lines. These take the format {domain}/{scope}/{code} e.g. \&quot;Instrument/system/Name\&quot; or \&quot;Holding/system/CommittedCapital\&quot;. (optional)
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param investorRecordId When provided, only the lines of this investor record are returned. (optional)
+     * @param commitmentLineId When provided, only the lines of this commitment line are returned. (optional)
+     * @param limit When paginating, limit the number of returned results to this many. Defaults to 5000 if not specified. (optional)
+     * @param page The pagination token to use to continue listing registry lines from a previous call to get the registry.              This value is returned from the previous call. If a pagination token is provided, the effectiveAt, asAt, filter,              propertyKeys, investorRecordId and commitmentLineId must not change between calls. (optional)
+     * @return ApiResponse&lt;VersionedResourceListWithWarningsOfRegistryLine&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The registry lines of the transaction portfolios of a Fund </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<VersionedResourceListWithWarningsOfRegistryLine> getRegistryForFundWithHttpInfo(String scope, String code, String effectiveAt, OffsetDateTime asAt, String filter, List<String> propertyKeys, String navTypeCode, String investorRecordId, String commitmentLineId, Integer limit, String page) throws ApiException {
+        HttpRequest localVarCall = getRegistryForFundValidateBeforeCall(scope, code, effectiveAt, asAt, filter, propertyKeys, navTypeCode, investorRecordId, commitmentLineId, limit, page, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<VersionedResourceListWithWarningsOfRegistryLine>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] GetRegistryForFund: [EARLY ACCESS] GetRegistryForFund: Get the registry of a Fund.
+     * Get the register lines of a Fund at the given effective and asAt datetimes: the registry lines of its  transaction portfolios, each tagged with the portfolio it sits in, with their units, cost and capital  balances. Registry lines are never holdings, so they do not appear in the holdings of the Fund.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param effectiveAt The effective datetime or cut label at which to retrieve the registry. Defaults to the current LUSID system datetime if not specified. (optional)
+     * @param asAt The asAt datetime at which to retrieve the registry. Defaults to return the latest version if not specified. (optional)
+     * @param filter Expression to filter the result set. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)
+     * @param propertyKeys A list of property keys from the \&quot;Instrument\&quot; or \&quot;Holding\&quot; domain to decorate onto              the lines. These take the format {domain}/{scope}/{code} e.g. \&quot;Instrument/system/Name\&quot; or \&quot;Holding/system/CommittedCapital\&quot;. (optional)
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param investorRecordId When provided, only the lines of this investor record are returned. (optional)
+     * @param commitmentLineId When provided, only the lines of this commitment line are returned. (optional)
+     * @param limit When paginating, limit the number of returned results to this many. Defaults to 5000 if not specified. (optional)
+     * @param page The pagination token to use to continue listing registry lines from a previous call to get the registry.              This value is returned from the previous call. If a pagination token is provided, the effectiveAt, asAt, filter,              propertyKeys, investorRecordId and commitmentLineId must not change between calls. (optional)
+     * @return ApiResponse&lt;VersionedResourceListWithWarningsOfRegistryLine&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The registry lines of the transaction portfolios of a Fund </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<VersionedResourceListWithWarningsOfRegistryLine> getRegistryForFundWithHttpInfo(String scope, String code, String effectiveAt, OffsetDateTime asAt, String filter, List<String> propertyKeys, String navTypeCode, String investorRecordId, String commitmentLineId, Integer limit, String page, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = getRegistryForFundValidateBeforeCall(scope, code, effectiveAt, asAt, filter, propertyKeys, navTypeCode, investorRecordId, commitmentLineId, limit, page, null, opts);
+        Type localVarReturnType = new TypeReference<VersionedResourceListWithWarningsOfRegistryLine>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] GetRegistryForFund: [EARLY ACCESS] GetRegistryForFund: Get the registry of a Fund. (asynchronously)
+     * Get the register lines of a Fund at the given effective and asAt datetimes: the registry lines of its  transaction portfolios, each tagged with the portfolio it sits in, with their units, cost and capital  balances. Registry lines are never holdings, so they do not appear in the holdings of the Fund.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param effectiveAt The effective datetime or cut label at which to retrieve the registry. Defaults to the current LUSID system datetime if not specified. (optional)
+     * @param asAt The asAt datetime at which to retrieve the registry. Defaults to return the latest version if not specified. (optional)
+     * @param filter Expression to filter the result set. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)
+     * @param propertyKeys A list of property keys from the \&quot;Instrument\&quot; or \&quot;Holding\&quot; domain to decorate onto              the lines. These take the format {domain}/{scope}/{code} e.g. \&quot;Instrument/system/Name\&quot; or \&quot;Holding/system/CommittedCapital\&quot;. (optional)
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param investorRecordId When provided, only the lines of this investor record are returned. (optional)
+     * @param commitmentLineId When provided, only the lines of this commitment line are returned. (optional)
+     * @param limit When paginating, limit the number of returned results to this many. Defaults to 5000 if not specified. (optional)
+     * @param page The pagination token to use to continue listing registry lines from a previous call to get the registry.              This value is returned from the previous call. If a pagination token is provided, the effectiveAt, asAt, filter,              propertyKeys, investorRecordId and commitmentLineId must not change between calls. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The registry lines of the transaction portfolios of a Fund </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getRegistryForFundAsync(String scope, String code, String effectiveAt, OffsetDateTime asAt, String filter, List<String> propertyKeys, String navTypeCode, String investorRecordId, String commitmentLineId, Integer limit, String page, final ApiCallback<VersionedResourceListWithWarningsOfRegistryLine> _callback) throws ApiException {
+
+        HttpRequest localVarCall = getRegistryForFundValidateBeforeCall(scope, code, effectiveAt, asAt, filter, propertyKeys, navTypeCode, investorRecordId, commitmentLineId, limit, page, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<VersionedResourceListWithWarningsOfRegistryLine>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EARLY ACCESS] GetRegistryForFund: [EARLY ACCESS] GetRegistryForFund: Get the registry of a Fund. (asynchronously)
+     * Get the register lines of a Fund at the given effective and asAt datetimes: the registry lines of its  transaction portfolios, each tagged with the portfolio it sits in, with their units, cost and capital  balances. Registry lines are never holdings, so they do not appear in the holdings of the Fund.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param effectiveAt The effective datetime or cut label at which to retrieve the registry. Defaults to the current LUSID system datetime if not specified. (optional)
+     * @param asAt The asAt datetime at which to retrieve the registry. Defaults to return the latest version if not specified. (optional)
+     * @param filter Expression to filter the result set. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)
+     * @param propertyKeys A list of property keys from the \&quot;Instrument\&quot; or \&quot;Holding\&quot; domain to decorate onto              the lines. These take the format {domain}/{scope}/{code} e.g. \&quot;Instrument/system/Name\&quot; or \&quot;Holding/system/CommittedCapital\&quot;. (optional)
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param investorRecordId When provided, only the lines of this investor record are returned. (optional)
+     * @param commitmentLineId When provided, only the lines of this commitment line are returned. (optional)
+     * @param limit When paginating, limit the number of returned results to this many. Defaults to 5000 if not specified. (optional)
+     * @param page The pagination token to use to continue listing registry lines from a previous call to get the registry.              This value is returned from the previous call. If a pagination token is provided, the effectiveAt, asAt, filter,              propertyKeys, investorRecordId and commitmentLineId must not change between calls. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The registry lines of the transaction portfolios of a Fund </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getRegistryForFundAsync(String scope, String code, String effectiveAt, OffsetDateTime asAt, String filter, List<String> propertyKeys, String navTypeCode, String investorRecordId, String commitmentLineId, Integer limit, String page, final ApiCallback<VersionedResourceListWithWarningsOfRegistryLine> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = getRegistryForFundValidateBeforeCall(scope, code, effectiveAt, asAt, filter, propertyKeys, navTypeCode, investorRecordId, commitmentLineId, limit, page, _callback, opts);
+        Type localVarReturnType = new TypeReference<VersionedResourceListWithWarningsOfRegistryLine>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIgetRegistryForFundRequest {
+        private final String scope;
+        private final String code;
+        private String effectiveAt;
+        private OffsetDateTime asAt;
+        private String filter;
+        private List<String> propertyKeys;
+        private String navTypeCode;
+        private String investorRecordId;
+        private String commitmentLineId;
+        private Integer limit;
+        private String page;
+
+        private APIgetRegistryForFundRequest(String scope, String code) {
+            this.scope = scope;
+            this.code = code;
+        }
+
+        /**
+         * Set effectiveAt
+         * @param effectiveAt The effective datetime or cut label at which to retrieve the registry. Defaults to the current LUSID system datetime if not specified. (optional)
+         * @return APIgetRegistryForFundRequest
+         */
+        public APIgetRegistryForFundRequest effectiveAt(String effectiveAt) {
+            this.effectiveAt = effectiveAt;
+            return this;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt The asAt datetime at which to retrieve the registry. Defaults to return the latest version if not specified. (optional)
+         * @return APIgetRegistryForFundRequest
+         */
+        public APIgetRegistryForFundRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Set filter
+         * @param filter Expression to filter the result set. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)
+         * @return APIgetRegistryForFundRequest
+         */
+        public APIgetRegistryForFundRequest filter(String filter) {
+            this.filter = filter;
+            return this;
+        }
+
+        /**
+         * Set propertyKeys
+         * @param propertyKeys A list of property keys from the \&quot;Instrument\&quot; or \&quot;Holding\&quot; domain to decorate onto              the lines. These take the format {domain}/{scope}/{code} e.g. \&quot;Instrument/system/Name\&quot; or \&quot;Holding/system/CommittedCapital\&quot;. (optional)
+         * @return APIgetRegistryForFundRequest
+         */
+        public APIgetRegistryForFundRequest propertyKeys(List<String> propertyKeys) {
+            this.propertyKeys = propertyKeys;
+            return this;
+        }
+
+        /**
+         * Set navTypeCode
+         * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+         * @return APIgetRegistryForFundRequest
+         */
+        public APIgetRegistryForFundRequest navTypeCode(String navTypeCode) {
+            this.navTypeCode = navTypeCode;
+            return this;
+        }
+
+        /**
+         * Set investorRecordId
+         * @param investorRecordId When provided, only the lines of this investor record are returned. (optional)
+         * @return APIgetRegistryForFundRequest
+         */
+        public APIgetRegistryForFundRequest investorRecordId(String investorRecordId) {
+            this.investorRecordId = investorRecordId;
+            return this;
+        }
+
+        /**
+         * Set commitmentLineId
+         * @param commitmentLineId When provided, only the lines of this commitment line are returned. (optional)
+         * @return APIgetRegistryForFundRequest
+         */
+        public APIgetRegistryForFundRequest commitmentLineId(String commitmentLineId) {
+            this.commitmentLineId = commitmentLineId;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit When paginating, limit the number of returned results to this many. Defaults to 5000 if not specified. (optional)
+         * @return APIgetRegistryForFundRequest
+         */
+        public APIgetRegistryForFundRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page The pagination token to use to continue listing registry lines from a previous call to get the registry.              This value is returned from the previous call. If a pagination token is provided, the effectiveAt, asAt, filter,              propertyKeys, investorRecordId and commitmentLineId must not change between calls. (optional)
+         * @return APIgetRegistryForFundRequest
+         */
+        public APIgetRegistryForFundRequest page(String page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Build call for getRegistryForFund
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The registry lines of the transaction portfolios of a Fund </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return getRegistryForFundCall(scope, code, effectiveAt, asAt, filter, propertyKeys, navTypeCode, investorRecordId, commitmentLineId, limit, page, _callback);
+        }
+
+        /**
+         * Execute getRegistryForFund request
+         * @return VersionedResourceListWithWarningsOfRegistryLine
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The registry lines of the transaction portfolios of a Fund </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public VersionedResourceListWithWarningsOfRegistryLine execute() throws ApiException {
+            ApiResponse<VersionedResourceListWithWarningsOfRegistryLine> localVarResp = getRegistryForFundWithHttpInfo(scope, code, effectiveAt, asAt, filter, propertyKeys, navTypeCode, investorRecordId, commitmentLineId, limit, page);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getRegistryForFund request. Use any specified configuration options to override any other configuration for this request only.
+         * @return VersionedResourceListWithWarningsOfRegistryLine
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The registry lines of the transaction portfolios of a Fund </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public VersionedResourceListWithWarningsOfRegistryLine execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<VersionedResourceListWithWarningsOfRegistryLine> localVarResp = getRegistryForFundWithHttpInfo(scope, code, effectiveAt, asAt, filter, propertyKeys, navTypeCode, investorRecordId, commitmentLineId, limit, page, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getRegistryForFund request with HTTP info returned
+         * @return ApiResponse&lt;VersionedResourceListWithWarningsOfRegistryLine&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The registry lines of the transaction portfolios of a Fund </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<VersionedResourceListWithWarningsOfRegistryLine> executeWithHttpInfo() throws ApiException {
+            return getRegistryForFundWithHttpInfo(scope, code, effectiveAt, asAt, filter, propertyKeys, navTypeCode, investorRecordId, commitmentLineId, limit, page);
+        }
+
+        /**
+         * Execute getRegistryForFund request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;VersionedResourceListWithWarningsOfRegistryLine&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The registry lines of the transaction portfolios of a Fund </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<VersionedResourceListWithWarningsOfRegistryLine> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return getRegistryForFundWithHttpInfo(scope, code, effectiveAt, asAt, filter, propertyKeys, navTypeCode, investorRecordId, commitmentLineId, limit, page, opts);
+        }
+
+        /**
+         * Execute getRegistryForFund request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The registry lines of the transaction portfolios of a Fund </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<VersionedResourceListWithWarningsOfRegistryLine> _callback) throws ApiException {
+            getRegistryForFundAsync(scope, code, effectiveAt, asAt, filter, propertyKeys, navTypeCode, investorRecordId, commitmentLineId, limit, page, _callback);
+        }
+
+        /**
+         * Execute getRegistryForFund request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The registry lines of the transaction portfolios of a Fund </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<VersionedResourceListWithWarningsOfRegistryLine> _callback, ConfigurationOptions opts) throws ApiException {
+            getRegistryForFundAsync(scope, code, effectiveAt, asAt, filter, propertyKeys, navTypeCode, investorRecordId, commitmentLineId, limit, page, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] GetRegistryForFund: [EARLY ACCESS] GetRegistryForFund: Get the registry of a Fund.
+     * Get the register lines of a Fund at the given effective and asAt datetimes: the registry lines of its  transaction portfolios, each tagged with the portfolio it sits in, with their units, cost and capital  balances. Registry lines are never holdings, so they do not appear in the holdings of the Fund.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @return APIgetRegistryForFundRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The registry lines of the transaction portfolios of a Fund </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetRegistryForFundRequest getRegistryForFund(String scope, String code) {
+        return new APIgetRegistryForFundRequest(scope, code);
     }
     /**
      * Build call for getSeries
@@ -18802,6 +20426,7 @@ public class FundsApi {
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param auditMode When true, returns the stored valuation address keys instead of running the full aggregation engine, and returns no data if none are stored for the valuation point. Defaults to false. (optional, default to false)
      * @param fundValuationRequest The request specifying the dates (or DiaryEntry) on which to calculate a set of valuation metrics. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -18814,8 +20439,8 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private HttpRequest getValuationForFundCall(String scope, String code, String navTypeCode, FundValuationRequest fundValuationRequest, final ApiCallback _callback) throws ApiException {
-        return getValuationForFundCall(scope, code, navTypeCode, fundValuationRequest,  _callback, new ConfigurationOptions());
+    private HttpRequest getValuationForFundCall(String scope, String code, String navTypeCode, Boolean auditMode, FundValuationRequest fundValuationRequest, final ApiCallback _callback) throws ApiException {
+        return getValuationForFundCall(scope, code, navTypeCode, auditMode, fundValuationRequest,  _callback, new ConfigurationOptions());
     }
 
     /**
@@ -18823,6 +20448,7 @@ public class FundsApi {
      * @param scope The scope of the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param auditMode When true, returns the stored valuation address keys instead of running the full aggregation engine, and returns no data if none are stored for the valuation point. Defaults to false. (optional, default to false). Use any specified configuration options to override any other configuration for this request only.
      * @param fundValuationRequest The request specifying the dates (or DiaryEntry) on which to calculate a set of valuation metrics. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -18835,7 +20461,7 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private HttpRequest getValuationForFundCall(String scope, String code, String navTypeCode, FundValuationRequest fundValuationRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private HttpRequest getValuationForFundCall(String scope, String code, String navTypeCode, Boolean auditMode, FundValuationRequest fundValuationRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -18866,6 +20492,10 @@ public class FundsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("navTypeCode", navTypeCode));
         }
 
+        if (auditMode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("auditMode", auditMode));
+        }
+
         final String[] localVarAccepts = {
             "text/plain",
             "application/json",
@@ -18892,7 +20522,7 @@ public class FundsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private HttpRequest getValuationForFundValidateBeforeCall(String scope, String code, String navTypeCode, FundValuationRequest fundValuationRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private HttpRequest getValuationForFundValidateBeforeCall(String scope, String code, String navTypeCode, Boolean auditMode, FundValuationRequest fundValuationRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         // verify the required parameter 'scope' is set
         if (scope == null) {
             throw new ApiException("Missing the required parameter 'scope' when calling getValuationForFund(Async)");
@@ -18903,7 +20533,7 @@ public class FundsApi {
             throw new ApiException("Missing the required parameter 'code' when calling getValuationForFund(Async)");
         }
 
-        return getValuationForFundCall(scope, code, navTypeCode, fundValuationRequest, _callback, opts);
+        return getValuationForFundCall(scope, code, navTypeCode, auditMode, fundValuationRequest, _callback, opts);
 
     }
 
@@ -18913,6 +20543,7 @@ public class FundsApi {
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param auditMode When true, returns the stored valuation address keys instead of running the full aggregation engine, and returns no data if none are stored for the valuation point. Defaults to false. (optional, default to false)
      * @param fundValuationRequest The request specifying the dates (or DiaryEntry) on which to calculate a set of valuation metrics. (optional)
      * @return ApiResponse&lt;ListAggregationResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -18924,8 +20555,8 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<ListAggregationResponse> getValuationForFundWithHttpInfo(String scope, String code, String navTypeCode, FundValuationRequest fundValuationRequest) throws ApiException {
-        HttpRequest localVarCall = getValuationForFundValidateBeforeCall(scope, code, navTypeCode, fundValuationRequest, null, new ConfigurationOptions());
+    private ApiResponse<ListAggregationResponse> getValuationForFundWithHttpInfo(String scope, String code, String navTypeCode, Boolean auditMode, FundValuationRequest fundValuationRequest) throws ApiException {
+        HttpRequest localVarCall = getValuationForFundValidateBeforeCall(scope, code, navTypeCode, auditMode, fundValuationRequest, null, new ConfigurationOptions());
         Type localVarReturnType = new TypeReference<ListAggregationResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -18936,6 +20567,7 @@ public class FundsApi {
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param auditMode When true, returns the stored valuation address keys instead of running the full aggregation engine, and returns no data if none are stored for the valuation point. Defaults to false. (optional, default to false)
      * @param fundValuationRequest The request specifying the dates (or DiaryEntry) on which to calculate a set of valuation metrics. (optional)
      * @return ApiResponse&lt;ListAggregationResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -18947,8 +20579,8 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<ListAggregationResponse> getValuationForFundWithHttpInfo(String scope, String code, String navTypeCode, FundValuationRequest fundValuationRequest, ConfigurationOptions opts) throws ApiException {
-        HttpRequest localVarCall = getValuationForFundValidateBeforeCall(scope, code, navTypeCode, fundValuationRequest, null, opts);
+    private ApiResponse<ListAggregationResponse> getValuationForFundWithHttpInfo(String scope, String code, String navTypeCode, Boolean auditMode, FundValuationRequest fundValuationRequest, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = getValuationForFundValidateBeforeCall(scope, code, navTypeCode, auditMode, fundValuationRequest, null, opts);
         Type localVarReturnType = new TypeReference<ListAggregationResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -18959,6 +20591,7 @@ public class FundsApi {
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param auditMode When true, returns the stored valuation address keys instead of running the full aggregation engine, and returns no data if none are stored for the valuation point. Defaults to false. (optional, default to false)
      * @param fundValuationRequest The request specifying the dates (or DiaryEntry) on which to calculate a set of valuation metrics. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -18970,9 +20603,9 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private void getValuationForFundAsync(String scope, String code, String navTypeCode, FundValuationRequest fundValuationRequest, final ApiCallback<ListAggregationResponse> _callback) throws ApiException {
+    private void getValuationForFundAsync(String scope, String code, String navTypeCode, Boolean auditMode, FundValuationRequest fundValuationRequest, final ApiCallback<ListAggregationResponse> _callback) throws ApiException {
 
-        HttpRequest localVarCall = getValuationForFundValidateBeforeCall(scope, code, navTypeCode, fundValuationRequest, _callback, new ConfigurationOptions());
+        HttpRequest localVarCall = getValuationForFundValidateBeforeCall(scope, code, navTypeCode, auditMode, fundValuationRequest, _callback, new ConfigurationOptions());
         Type localVarReturnType = new TypeReference<ListAggregationResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
@@ -18983,6 +20616,7 @@ public class FundsApi {
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param auditMode When true, returns the stored valuation address keys instead of running the full aggregation engine, and returns no data if none are stored for the valuation point. Defaults to false. (optional, default to false)
      * @param fundValuationRequest The request specifying the dates (or DiaryEntry) on which to calculate a set of valuation metrics. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -18994,9 +20628,9 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private void getValuationForFundAsync(String scope, String code, String navTypeCode, FundValuationRequest fundValuationRequest, final ApiCallback<ListAggregationResponse> _callback, ConfigurationOptions opts) throws ApiException {
+    private void getValuationForFundAsync(String scope, String code, String navTypeCode, Boolean auditMode, FundValuationRequest fundValuationRequest, final ApiCallback<ListAggregationResponse> _callback, ConfigurationOptions opts) throws ApiException {
 
-        HttpRequest localVarCall = getValuationForFundValidateBeforeCall(scope, code, navTypeCode, fundValuationRequest, _callback, opts);
+        HttpRequest localVarCall = getValuationForFundValidateBeforeCall(scope, code, navTypeCode, auditMode, fundValuationRequest, _callback, opts);
         Type localVarReturnType = new TypeReference<ListAggregationResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
@@ -19005,6 +20639,7 @@ public class FundsApi {
         private final String scope;
         private final String code;
         private String navTypeCode;
+        private Boolean auditMode;
         private FundValuationRequest fundValuationRequest;
 
         private APIgetValuationForFundRequest(String scope, String code) {
@@ -19019,6 +20654,16 @@ public class FundsApi {
          */
         public APIgetValuationForFundRequest navTypeCode(String navTypeCode) {
             this.navTypeCode = navTypeCode;
+            return this;
+        }
+
+        /**
+         * Set auditMode
+         * @param auditMode When true, returns the stored valuation address keys instead of running the full aggregation engine, and returns no data if none are stored for the valuation point. Defaults to false. (optional, default to false)
+         * @return APIgetValuationForFundRequest
+         */
+        public APIgetValuationForFundRequest auditMode(Boolean auditMode) {
+            this.auditMode = auditMode;
             return this;
         }
 
@@ -19046,7 +20691,7 @@ public class FundsApi {
          </table>
          */
         public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
-            return getValuationForFundCall(scope, code, navTypeCode, fundValuationRequest, _callback);
+            return getValuationForFundCall(scope, code, navTypeCode, auditMode, fundValuationRequest, _callback);
         }
 
         /**
@@ -19062,7 +20707,7 @@ public class FundsApi {
          </table>
          */
         public ListAggregationResponse execute() throws ApiException {
-            ApiResponse<ListAggregationResponse> localVarResp = getValuationForFundWithHttpInfo(scope, code, navTypeCode, fundValuationRequest);
+            ApiResponse<ListAggregationResponse> localVarResp = getValuationForFundWithHttpInfo(scope, code, navTypeCode, auditMode, fundValuationRequest);
             return localVarResp.getData();
         }
 
@@ -19079,7 +20724,7 @@ public class FundsApi {
          </table>
          */
         public ListAggregationResponse execute(ConfigurationOptions opts) throws ApiException {
-            ApiResponse<ListAggregationResponse> localVarResp = getValuationForFundWithHttpInfo(scope, code, navTypeCode, fundValuationRequest, opts);
+            ApiResponse<ListAggregationResponse> localVarResp = getValuationForFundWithHttpInfo(scope, code, navTypeCode, auditMode, fundValuationRequest, opts);
             return localVarResp.getData();
         }
 
@@ -19096,7 +20741,7 @@ public class FundsApi {
          </table>
          */
         public ApiResponse<ListAggregationResponse> executeWithHttpInfo() throws ApiException {
-            return getValuationForFundWithHttpInfo(scope, code, navTypeCode, fundValuationRequest);
+            return getValuationForFundWithHttpInfo(scope, code, navTypeCode, auditMode, fundValuationRequest);
         }
 
         /**
@@ -19112,7 +20757,7 @@ public class FundsApi {
          </table>
          */
         public ApiResponse<ListAggregationResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
-            return getValuationForFundWithHttpInfo(scope, code, navTypeCode, fundValuationRequest, opts);
+            return getValuationForFundWithHttpInfo(scope, code, navTypeCode, auditMode, fundValuationRequest, opts);
         }
 
         /**
@@ -19128,7 +20773,7 @@ public class FundsApi {
          </table>
          */
         public void executeAsync(final ApiCallback<ListAggregationResponse> _callback) throws ApiException {
-            getValuationForFundAsync(scope, code, navTypeCode, fundValuationRequest, _callback);
+            getValuationForFundAsync(scope, code, navTypeCode, auditMode, fundValuationRequest, _callback);
         }
 
         /**
@@ -19144,7 +20789,7 @@ public class FundsApi {
          </table>
          */
         public void executeAsync(final ApiCallback<ListAggregationResponse> _callback, ConfigurationOptions opts) throws ApiException {
-            getValuationForFundAsync(scope, code, navTypeCode, fundValuationRequest, _callback, opts);
+            getValuationForFundAsync(scope, code, navTypeCode, auditMode, fundValuationRequest, _callback, opts);
         }
     }
 
@@ -20210,7 +21855,7 @@ public class FundsApi {
 
     /**
      * [EARLY ACCESS] GetValuationPointPnlSummary: Get a PnL summary for the given Valuation Point in the Fund.
-     * Gets the PnL Summary lines from the Journal Entry Lines produced when calculating the Valuation Point.                Rows are returned ordered by PnL bucket (ordinal), then portfolio scope and code (ordinal), then accounting date, activity date and source id, with the remaining Journal Entry Line fields as tie-breakers, so the order is total and stable across pages.
+     * Gets the PnL Summary lines from the Journal Entry Lines produced when calculating the Valuation Point.                Only the Journal Entry Lines selected by the pnlFilters and externalFeeFilters of the Fund Configuration are returned. If the Fund Configuration has neither pnlFilters nor externalFeeFilters, no rows are returned.                Rows are returned ordered by PnL bucket (ordinal), then portfolio scope and code (ordinal), then accounting date, activity date and source id, with the remaining Journal Entry Line fields as tie-breakers, so the order is total and stable across pages.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param valuationPointDataQueryParameters The arguments to use for generating the PnL summary. (required)
@@ -20238,7 +21883,7 @@ public class FundsApi {
 
     /**
      * [EARLY ACCESS] GetValuationPointPnlSummary: Get a PnL summary for the given Valuation Point in the Fund.
-     * Gets the PnL Summary lines from the Journal Entry Lines produced when calculating the Valuation Point.                Rows are returned ordered by PnL bucket (ordinal), then portfolio scope and code (ordinal), then accounting date, activity date and source id, with the remaining Journal Entry Line fields as tie-breakers, so the order is total and stable across pages.Use any specified configuration options to override any other configuration for this request only
+     * Gets the PnL Summary lines from the Journal Entry Lines produced when calculating the Valuation Point.                Only the Journal Entry Lines selected by the pnlFilters and externalFeeFilters of the Fund Configuration are returned. If the Fund Configuration has neither pnlFilters nor externalFeeFilters, no rows are returned.                Rows are returned ordered by PnL bucket (ordinal), then portfolio scope and code (ordinal), then accounting date, activity date and source id, with the remaining Journal Entry Line fields as tie-breakers, so the order is total and stable across pages.Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param valuationPointDataQueryParameters The arguments to use for generating the PnL summary. (required)
@@ -20266,7 +21911,7 @@ public class FundsApi {
 
     /**
      * [EARLY ACCESS] GetValuationPointPnlSummary: Get a PnL summary for the given Valuation Point in the Fund. (asynchronously)
-     * Gets the PnL Summary lines from the Journal Entry Lines produced when calculating the Valuation Point.                Rows are returned ordered by PnL bucket (ordinal), then portfolio scope and code (ordinal), then accounting date, activity date and source id, with the remaining Journal Entry Line fields as tie-breakers, so the order is total and stable across pages.
+     * Gets the PnL Summary lines from the Journal Entry Lines produced when calculating the Valuation Point.                Only the Journal Entry Lines selected by the pnlFilters and externalFeeFilters of the Fund Configuration are returned. If the Fund Configuration has neither pnlFilters nor externalFeeFilters, no rows are returned.                Rows are returned ordered by PnL bucket (ordinal), then portfolio scope and code (ordinal), then accounting date, activity date and source id, with the remaining Journal Entry Line fields as tie-breakers, so the order is total and stable across pages.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param valuationPointDataQueryParameters The arguments to use for generating the PnL summary. (required)
@@ -20295,7 +21940,7 @@ public class FundsApi {
 
     /**
      * [EARLY ACCESS] GetValuationPointPnlSummary: Get a PnL summary for the given Valuation Point in the Fund. (asynchronously)
-     * Gets the PnL Summary lines from the Journal Entry Lines produced when calculating the Valuation Point.                Rows are returned ordered by PnL bucket (ordinal), then portfolio scope and code (ordinal), then accounting date, activity date and source id, with the remaining Journal Entry Line fields as tie-breakers, so the order is total and stable across pages.Use any specified configuration options to override any other configuration for this request only
+     * Gets the PnL Summary lines from the Journal Entry Lines produced when calculating the Valuation Point.                Only the Journal Entry Lines selected by the pnlFilters and externalFeeFilters of the Fund Configuration are returned. If the Fund Configuration has neither pnlFilters nor externalFeeFilters, no rows are returned.                Rows are returned ordered by PnL bucket (ordinal), then portfolio scope and code (ordinal), then accounting date, activity date and source id, with the remaining Journal Entry Line fields as tie-breakers, so the order is total and stable across pages.Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param valuationPointDataQueryParameters The arguments to use for generating the PnL summary. (required)
@@ -20517,7 +22162,7 @@ public class FundsApi {
 
     /**
      * [EARLY ACCESS] GetValuationPointPnlSummary: Get a PnL summary for the given Valuation Point in the Fund.
-     * Gets the PnL Summary lines from the Journal Entry Lines produced when calculating the Valuation Point.                Rows are returned ordered by PnL bucket (ordinal), then portfolio scope and code (ordinal), then accounting date, activity date and source id, with the remaining Journal Entry Line fields as tie-breakers, so the order is total and stable across pages.
+     * Gets the PnL Summary lines from the Journal Entry Lines produced when calculating the Valuation Point.                Only the Journal Entry Lines selected by the pnlFilters and externalFeeFilters of the Fund Configuration are returned. If the Fund Configuration has neither pnlFilters nor externalFeeFilters, no rows are returned.                Rows are returned ordered by PnL bucket (ordinal), then portfolio scope and code (ordinal), then accounting date, activity date and source id, with the remaining Journal Entry Line fields as tie-breakers, so the order is total and stable across pages.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param valuationPointDataQueryParameters The arguments to use for generating the PnL summary. (required)
@@ -22653,7 +24298,7 @@ public class FundsApi {
     }
 
     /**
-     * [EXPERIMENTAL] ListFacilities: [EXPERIMENTAL] ListFacilities: List Facilities for a specified Fund.
+     * [EARLY ACCESS] ListFacilities: [EARLY ACCESS] ListFacilities: List Facilities for a specified Fund.
      * List all the Facilities matching a particular criteria.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -22680,7 +24325,7 @@ public class FundsApi {
     }
 
     /**
-     * [EXPERIMENTAL] ListFacilities: [EXPERIMENTAL] ListFacilities: List Facilities for a specified Fund.
+     * [EARLY ACCESS] ListFacilities: [EARLY ACCESS] ListFacilities: List Facilities for a specified Fund.
      * List all the Facilities matching a particular criteria.Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -22707,7 +24352,7 @@ public class FundsApi {
     }
 
     /**
-     * [EXPERIMENTAL] ListFacilities: [EXPERIMENTAL] ListFacilities: List Facilities for a specified Fund. (asynchronously)
+     * [EARLY ACCESS] ListFacilities: [EARLY ACCESS] ListFacilities: List Facilities for a specified Fund. (asynchronously)
      * List all the Facilities matching a particular criteria.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -22735,7 +24380,7 @@ public class FundsApi {
     }
 
     /**
-     * [EXPERIMENTAL] ListFacilities: [EXPERIMENTAL] ListFacilities: List Facilities for a specified Fund. (asynchronously)
+     * [EARLY ACCESS] ListFacilities: [EARLY ACCESS] ListFacilities: List Facilities for a specified Fund. (asynchronously)
      * List all the Facilities matching a particular criteria.Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -22954,7 +24599,7 @@ public class FundsApi {
     }
 
     /**
-     * [EXPERIMENTAL] ListFacilities: [EXPERIMENTAL] ListFacilities: List Facilities for a specified Fund.
+     * [EARLY ACCESS] ListFacilities: [EARLY ACCESS] ListFacilities: List Facilities for a specified Fund.
      * List all the Facilities matching a particular criteria.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -22979,7 +24624,7 @@ public class FundsApi {
      * @param page The pagination token to use to continue listing fees; this              value is returned from the previous call. If a pagination token is provided, the filter, effectiveAt              and asAt fields must not have changed since the original request. (optional)
      * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified. (optional)
      * @param filter Expression to filter the results.              For example, to filter on the treatment, specify \&quot;treatment eq &#39;Monthly&#39;\&quot;. For more information about filtering              results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)
-     * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (optional)
+     * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;.              The fields that can be sorted on are FeeCode, DisplayName, Description, Origin, CalculationBase, AccrualCurrency,              Treatment, TotalAnnualAccrualAmount, FeeRatePercentage, PayableFrequency, BusinessDayConvention, StartDate, EndDate,              NavTypeCode, FeeTypeId.Scope, FeeTypeId.Code, PortfolioId.Scope, PortfolioId.Code, AnchorDate.Day and AnchorDate.Month.              To sort on a property from the &#39;Fee&#39; domain, specify \&quot;Properties[{domain}/{scope}/{code}]\&quot;, for example              \&quot;Properties[Fee/Account/Id] ASC\&quot;. Sorting on any other field of a Fee returns a 400 that names the field. (optional)
      * @param propertyKeys A list of property keys from the &#39;Fee&#39; domain to decorate onto each Fee.              These must take the format {domain}/{scope}/{code}, for example &#39;Fee/Account/Id&#39;. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -23005,7 +24650,7 @@ public class FundsApi {
      * @param page The pagination token to use to continue listing fees; this              value is returned from the previous call. If a pagination token is provided, the filter, effectiveAt              and asAt fields must not have changed since the original request. (optional). Use any specified configuration options to override any other configuration for this request only.
      * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified. (optional). Use any specified configuration options to override any other configuration for this request only.
      * @param filter Expression to filter the results.              For example, to filter on the treatment, specify \&quot;treatment eq &#39;Monthly&#39;\&quot;. For more information about filtering              results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional). Use any specified configuration options to override any other configuration for this request only.
-     * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;.              The fields that can be sorted on are FeeCode, DisplayName, Description, Origin, CalculationBase, AccrualCurrency,              Treatment, TotalAnnualAccrualAmount, FeeRatePercentage, PayableFrequency, BusinessDayConvention, StartDate, EndDate,              NavTypeCode, FeeTypeId.Scope, FeeTypeId.Code, PortfolioId.Scope, PortfolioId.Code, AnchorDate.Day and AnchorDate.Month.              To sort on a property from the &#39;Fee&#39; domain, specify \&quot;Properties[{domain}/{scope}/{code}]\&quot;, for example              \&quot;Properties[Fee/Account/Id] ASC\&quot;. Sorting on any other field of a Fee returns a 400 that names the field. (optional). Use any specified configuration options to override any other configuration for this request only.
      * @param propertyKeys A list of property keys from the &#39;Fee&#39; domain to decorate onto each Fee.              These must take the format {domain}/{scope}/{code}, for example &#39;Fee/Account/Id&#39;. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -23120,7 +24765,7 @@ public class FundsApi {
      * @param page The pagination token to use to continue listing fees; this              value is returned from the previous call. If a pagination token is provided, the filter, effectiveAt              and asAt fields must not have changed since the original request. (optional)
      * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified. (optional)
      * @param filter Expression to filter the results.              For example, to filter on the treatment, specify \&quot;treatment eq &#39;Monthly&#39;\&quot;. For more information about filtering              results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)
-     * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (optional)
+     * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;.              The fields that can be sorted on are FeeCode, DisplayName, Description, Origin, CalculationBase, AccrualCurrency,              Treatment, TotalAnnualAccrualAmount, FeeRatePercentage, PayableFrequency, BusinessDayConvention, StartDate, EndDate,              NavTypeCode, FeeTypeId.Scope, FeeTypeId.Code, PortfolioId.Scope, PortfolioId.Code, AnchorDate.Day and AnchorDate.Month.              To sort on a property from the &#39;Fee&#39; domain, specify \&quot;Properties[{domain}/{scope}/{code}]\&quot;, for example              \&quot;Properties[Fee/Account/Id] ASC\&quot;. Sorting on any other field of a Fee returns a 400 that names the field. (optional)
      * @param propertyKeys A list of property keys from the &#39;Fee&#39; domain to decorate onto each Fee.              These must take the format {domain}/{scope}/{code}, for example &#39;Fee/Account/Id&#39;. (optional)
      * @return ApiResponse&lt;PagedResourceListOfFee&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -23148,7 +24793,7 @@ public class FundsApi {
      * @param page The pagination token to use to continue listing fees; this              value is returned from the previous call. If a pagination token is provided, the filter, effectiveAt              and asAt fields must not have changed since the original request. (optional)
      * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified. (optional)
      * @param filter Expression to filter the results.              For example, to filter on the treatment, specify \&quot;treatment eq &#39;Monthly&#39;\&quot;. For more information about filtering              results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)
-     * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (optional)
+     * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;.              The fields that can be sorted on are FeeCode, DisplayName, Description, Origin, CalculationBase, AccrualCurrency,              Treatment, TotalAnnualAccrualAmount, FeeRatePercentage, PayableFrequency, BusinessDayConvention, StartDate, EndDate,              NavTypeCode, FeeTypeId.Scope, FeeTypeId.Code, PortfolioId.Scope, PortfolioId.Code, AnchorDate.Day and AnchorDate.Month.              To sort on a property from the &#39;Fee&#39; domain, specify \&quot;Properties[{domain}/{scope}/{code}]\&quot;, for example              \&quot;Properties[Fee/Account/Id] ASC\&quot;. Sorting on any other field of a Fee returns a 400 that names the field. (optional)
      * @param propertyKeys A list of property keys from the &#39;Fee&#39; domain to decorate onto each Fee.              These must take the format {domain}/{scope}/{code}, for example &#39;Fee/Account/Id&#39;. (optional)
      * @return ApiResponse&lt;PagedResourceListOfFee&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -23176,7 +24821,7 @@ public class FundsApi {
      * @param page The pagination token to use to continue listing fees; this              value is returned from the previous call. If a pagination token is provided, the filter, effectiveAt              and asAt fields must not have changed since the original request. (optional)
      * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified. (optional)
      * @param filter Expression to filter the results.              For example, to filter on the treatment, specify \&quot;treatment eq &#39;Monthly&#39;\&quot;. For more information about filtering              results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)
-     * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (optional)
+     * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;.              The fields that can be sorted on are FeeCode, DisplayName, Description, Origin, CalculationBase, AccrualCurrency,              Treatment, TotalAnnualAccrualAmount, FeeRatePercentage, PayableFrequency, BusinessDayConvention, StartDate, EndDate,              NavTypeCode, FeeTypeId.Scope, FeeTypeId.Code, PortfolioId.Scope, PortfolioId.Code, AnchorDate.Day and AnchorDate.Month.              To sort on a property from the &#39;Fee&#39; domain, specify \&quot;Properties[{domain}/{scope}/{code}]\&quot;, for example              \&quot;Properties[Fee/Account/Id] ASC\&quot;. Sorting on any other field of a Fee returns a 400 that names the field. (optional)
      * @param propertyKeys A list of property keys from the &#39;Fee&#39; domain to decorate onto each Fee.              These must take the format {domain}/{scope}/{code}, for example &#39;Fee/Account/Id&#39;. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -23205,7 +24850,7 @@ public class FundsApi {
      * @param page The pagination token to use to continue listing fees; this              value is returned from the previous call. If a pagination token is provided, the filter, effectiveAt              and asAt fields must not have changed since the original request. (optional)
      * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified. (optional)
      * @param filter Expression to filter the results.              For example, to filter on the treatment, specify \&quot;treatment eq &#39;Monthly&#39;\&quot;. For more information about filtering              results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)
-     * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (optional)
+     * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;.              The fields that can be sorted on are FeeCode, DisplayName, Description, Origin, CalculationBase, AccrualCurrency,              Treatment, TotalAnnualAccrualAmount, FeeRatePercentage, PayableFrequency, BusinessDayConvention, StartDate, EndDate,              NavTypeCode, FeeTypeId.Scope, FeeTypeId.Code, PortfolioId.Scope, PortfolioId.Code, AnchorDate.Day and AnchorDate.Month.              To sort on a property from the &#39;Fee&#39; domain, specify \&quot;Properties[{domain}/{scope}/{code}]\&quot;, for example              \&quot;Properties[Fee/Account/Id] ASC\&quot;. Sorting on any other field of a Fee returns a 400 that names the field. (optional)
      * @param propertyKeys A list of property keys from the &#39;Fee&#39; domain to decorate onto each Fee.              These must take the format {domain}/{scope}/{code}, for example &#39;Fee/Account/Id&#39;. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -23292,7 +24937,7 @@ public class FundsApi {
 
         /**
          * Set sortBy
-         * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (optional)
+         * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;.              The fields that can be sorted on are FeeCode, DisplayName, Description, Origin, CalculationBase, AccrualCurrency,              Treatment, TotalAnnualAccrualAmount, FeeRatePercentage, PayableFrequency, BusinessDayConvention, StartDate, EndDate,              NavTypeCode, FeeTypeId.Scope, FeeTypeId.Code, PortfolioId.Scope, PortfolioId.Code, AnchorDate.Day and AnchorDate.Month.              To sort on a property from the &#39;Fee&#39; domain, specify \&quot;Properties[{domain}/{scope}/{code}]\&quot;, for example              \&quot;Properties[Fee/Account/Id] ASC\&quot;. Sorting on any other field of a Fee returns a 400 that names the field. (optional)
          * @return APIlistFeesRequest
          */
         public APIlistFeesRequest sortBy(List<String> sortBy) {
@@ -25405,7 +27050,7 @@ public class FundsApi {
      * @param asAt The asAt datetime at which to read the fund. Defaults to returning the latest version if not specified. (optional)
      * @param page The pagination token to use to continue listing statements from a previous call. This value is returned from the previous call. (optional)
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)
-     * @return ApiResponse&lt;PagedResourceListOfPartnerCapitalAccount&gt;
+     * @return ApiResponse&lt;ResourceListWithWarningsOfPartnerCapitalAccount&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -25415,9 +27060,9 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<PagedResourceListOfPartnerCapitalAccount> listPartnerCapitalAccountsWithHttpInfo(String scope, String code, OffsetDateTime periodStart, OffsetDateTime periodEnd, String navTypeCode, OffsetDateTime asAt, String page, Integer limit) throws ApiException {
+    private ApiResponse<ResourceListWithWarningsOfPartnerCapitalAccount> listPartnerCapitalAccountsWithHttpInfo(String scope, String code, OffsetDateTime periodStart, OffsetDateTime periodEnd, String navTypeCode, OffsetDateTime asAt, String page, Integer limit) throws ApiException {
         HttpRequest localVarCall = listPartnerCapitalAccountsValidateBeforeCall(scope, code, periodStart, periodEnd, navTypeCode, asAt, page, limit, null, new ConfigurationOptions());
-        Type localVarReturnType = new TypeReference<PagedResourceListOfPartnerCapitalAccount>(){}.getType();
+        Type localVarReturnType = new TypeReference<ResourceListWithWarningsOfPartnerCapitalAccount>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -25432,7 +27077,7 @@ public class FundsApi {
      * @param asAt The asAt datetime at which to read the fund. Defaults to returning the latest version if not specified. (optional)
      * @param page The pagination token to use to continue listing statements from a previous call. This value is returned from the previous call. (optional)
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)
-     * @return ApiResponse&lt;PagedResourceListOfPartnerCapitalAccount&gt;
+     * @return ApiResponse&lt;ResourceListWithWarningsOfPartnerCapitalAccount&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -25442,9 +27087,9 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<PagedResourceListOfPartnerCapitalAccount> listPartnerCapitalAccountsWithHttpInfo(String scope, String code, OffsetDateTime periodStart, OffsetDateTime periodEnd, String navTypeCode, OffsetDateTime asAt, String page, Integer limit, ConfigurationOptions opts) throws ApiException {
+    private ApiResponse<ResourceListWithWarningsOfPartnerCapitalAccount> listPartnerCapitalAccountsWithHttpInfo(String scope, String code, OffsetDateTime periodStart, OffsetDateTime periodEnd, String navTypeCode, OffsetDateTime asAt, String page, Integer limit, ConfigurationOptions opts) throws ApiException {
         HttpRequest localVarCall = listPartnerCapitalAccountsValidateBeforeCall(scope, code, periodStart, periodEnd, navTypeCode, asAt, page, limit, null, opts);
-        Type localVarReturnType = new TypeReference<PagedResourceListOfPartnerCapitalAccount>(){}.getType();
+        Type localVarReturnType = new TypeReference<ResourceListWithWarningsOfPartnerCapitalAccount>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -25469,10 +27114,10 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private void listPartnerCapitalAccountsAsync(String scope, String code, OffsetDateTime periodStart, OffsetDateTime periodEnd, String navTypeCode, OffsetDateTime asAt, String page, Integer limit, final ApiCallback<PagedResourceListOfPartnerCapitalAccount> _callback) throws ApiException {
+    private void listPartnerCapitalAccountsAsync(String scope, String code, OffsetDateTime periodStart, OffsetDateTime periodEnd, String navTypeCode, OffsetDateTime asAt, String page, Integer limit, final ApiCallback<ResourceListWithWarningsOfPartnerCapitalAccount> _callback) throws ApiException {
 
         HttpRequest localVarCall = listPartnerCapitalAccountsValidateBeforeCall(scope, code, periodStart, periodEnd, navTypeCode, asAt, page, limit, _callback, new ConfigurationOptions());
-        Type localVarReturnType = new TypeReference<PagedResourceListOfPartnerCapitalAccount>(){}.getType();
+        Type localVarReturnType = new TypeReference<ResourceListWithWarningsOfPartnerCapitalAccount>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
 
@@ -25497,10 +27142,10 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private void listPartnerCapitalAccountsAsync(String scope, String code, OffsetDateTime periodStart, OffsetDateTime periodEnd, String navTypeCode, OffsetDateTime asAt, String page, Integer limit, final ApiCallback<PagedResourceListOfPartnerCapitalAccount> _callback, ConfigurationOptions opts) throws ApiException {
+    private void listPartnerCapitalAccountsAsync(String scope, String code, OffsetDateTime periodStart, OffsetDateTime periodEnd, String navTypeCode, OffsetDateTime asAt, String page, Integer limit, final ApiCallback<ResourceListWithWarningsOfPartnerCapitalAccount> _callback, ConfigurationOptions opts) throws ApiException {
 
         HttpRequest localVarCall = listPartnerCapitalAccountsValidateBeforeCall(scope, code, periodStart, periodEnd, navTypeCode, asAt, page, limit, _callback, opts);
-        Type localVarReturnType = new TypeReference<PagedResourceListOfPartnerCapitalAccount>(){}.getType();
+        Type localVarReturnType = new TypeReference<ResourceListWithWarningsOfPartnerCapitalAccount>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
 
@@ -25598,7 +27243,7 @@ public class FundsApi {
 
         /**
          * Execute listPartnerCapitalAccounts request
-         * @return PagedResourceListOfPartnerCapitalAccount
+         * @return ResourceListWithWarningsOfPartnerCapitalAccount
          * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
          * @http.response.details
          <table summary="Response Details" border="1">
@@ -25608,14 +27253,14 @@ public class FundsApi {
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
-        public PagedResourceListOfPartnerCapitalAccount execute() throws ApiException {
-            ApiResponse<PagedResourceListOfPartnerCapitalAccount> localVarResp = listPartnerCapitalAccountsWithHttpInfo(scope, code, periodStart, periodEnd, navTypeCode, asAt, page, limit);
+        public ResourceListWithWarningsOfPartnerCapitalAccount execute() throws ApiException {
+            ApiResponse<ResourceListWithWarningsOfPartnerCapitalAccount> localVarResp = listPartnerCapitalAccountsWithHttpInfo(scope, code, periodStart, periodEnd, navTypeCode, asAt, page, limit);
             return localVarResp.getData();
         }
 
         /**
          * Execute listPartnerCapitalAccounts request. Use any specified configuration options to override any other configuration for this request only.
-         * @return PagedResourceListOfPartnerCapitalAccount
+         * @return ResourceListWithWarningsOfPartnerCapitalAccount
          * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
          * @http.response.details
          <table summary="Response Details" border="1">
@@ -25625,14 +27270,14 @@ public class FundsApi {
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
-        public PagedResourceListOfPartnerCapitalAccount execute(ConfigurationOptions opts) throws ApiException {
-            ApiResponse<PagedResourceListOfPartnerCapitalAccount> localVarResp = listPartnerCapitalAccountsWithHttpInfo(scope, code, periodStart, periodEnd, navTypeCode, asAt, page, limit, opts);
+        public ResourceListWithWarningsOfPartnerCapitalAccount execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ResourceListWithWarningsOfPartnerCapitalAccount> localVarResp = listPartnerCapitalAccountsWithHttpInfo(scope, code, periodStart, periodEnd, navTypeCode, asAt, page, limit, opts);
             return localVarResp.getData();
         }
 
         /**
          * Execute listPartnerCapitalAccounts request with HTTP info returned
-         * @return ApiResponse&lt;PagedResourceListOfPartnerCapitalAccount&gt;
+         * @return ApiResponse&lt;ResourceListWithWarningsOfPartnerCapitalAccount&gt;
          * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
          * @http.response.details
          <table summary="Response Details" border="1">
@@ -25642,13 +27287,13 @@ public class FundsApi {
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
-        public ApiResponse<PagedResourceListOfPartnerCapitalAccount> executeWithHttpInfo() throws ApiException {
+        public ApiResponse<ResourceListWithWarningsOfPartnerCapitalAccount> executeWithHttpInfo() throws ApiException {
             return listPartnerCapitalAccountsWithHttpInfo(scope, code, periodStart, periodEnd, navTypeCode, asAt, page, limit);
         }
 
         /**
          * Execute listPartnerCapitalAccounts request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
-         * @return ApiResponse&lt;PagedResourceListOfPartnerCapitalAccount&gt;
+         * @return ApiResponse&lt;ResourceListWithWarningsOfPartnerCapitalAccount&gt;
          * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
          * @http.response.details
          <table summary="Response Details" border="1">
@@ -25658,7 +27303,7 @@ public class FundsApi {
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
-        public ApiResponse<PagedResourceListOfPartnerCapitalAccount> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+        public ApiResponse<ResourceListWithWarningsOfPartnerCapitalAccount> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
             return listPartnerCapitalAccountsWithHttpInfo(scope, code, periodStart, periodEnd, navTypeCode, asAt, page, limit, opts);
         }
 
@@ -25674,7 +27319,7 @@ public class FundsApi {
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
-        public void executeAsync(final ApiCallback<PagedResourceListOfPartnerCapitalAccount> _callback) throws ApiException {
+        public void executeAsync(final ApiCallback<ResourceListWithWarningsOfPartnerCapitalAccount> _callback) throws ApiException {
             listPartnerCapitalAccountsAsync(scope, code, periodStart, periodEnd, navTypeCode, asAt, page, limit, _callback);
         }
 
@@ -25690,7 +27335,7 @@ public class FundsApi {
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
-        public void executeAsync(final ApiCallback<PagedResourceListOfPartnerCapitalAccount> _callback, ConfigurationOptions opts) throws ApiException {
+        public void executeAsync(final ApiCallback<ResourceListWithWarningsOfPartnerCapitalAccount> _callback, ConfigurationOptions opts) throws ApiException {
             listPartnerCapitalAccountsAsync(scope, code, periodStart, periodEnd, navTypeCode, asAt, page, limit, _callback, opts);
         }
     }
@@ -27647,7 +29292,7 @@ public class FundsApi {
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param valuationPointDataQueryParameters The arguments to use for querying the complex market data. (required)
-     * @param asAt The asAt datetime at which to retrieve complex market data. Defaults to returning the latest version              of each item if not specified. (optional)
+     * @param asAt The asAt datetime at which to retrieve complex market data. Defaults to returning the latest version               of each item if not specified. (optional)
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)
      * @param page The pagination token to use to continue listing complex market data from a previous call to ListValuationPointComplexMarketData. (optional)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
@@ -27671,7 +29316,7 @@ public class FundsApi {
      * @param scope The scope of the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
      * @param valuationPointDataQueryParameters The arguments to use for querying the complex market data. (required). Use any specified configuration options to override any other configuration for this request only.
-     * @param asAt The asAt datetime at which to retrieve complex market data. Defaults to returning the latest version              of each item if not specified. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param asAt The asAt datetime at which to retrieve complex market data. Defaults to returning the latest version               of each item if not specified. (optional). Use any specified configuration options to override any other configuration for this request only.
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional). Use any specified configuration options to override any other configuration for this request only.
      * @param page The pagination token to use to continue listing complex market data from a previous call to ListValuationPointComplexMarketData. (optional). Use any specified configuration options to override any other configuration for this request only.
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
@@ -27777,11 +29422,11 @@ public class FundsApi {
 
     /**
      * [EARLY ACCESS] ListValuationPointComplexMarketData: List the Complex Market Data for the given Fund and Valuation Point.
-     * Lists all complex market data within the effective date range of the specified Valuation Point for a Fund,  including any items added via a Complex Close (Post-Close Activity).
+     * Lists the complex market data that the valuation of the specified Valuation Point consumed for a Fund,  including any items added via a Complex Close (Post-Close Activity).                Complex market data that is available but that the valuation did not consume is not listed, so a Fund whose holdings are all priced from quotes returns no rows.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param valuationPointDataQueryParameters The arguments to use for querying the complex market data. (required)
-     * @param asAt The asAt datetime at which to retrieve complex market data. Defaults to returning the latest version              of each item if not specified. (optional)
+     * @param asAt The asAt datetime at which to retrieve complex market data. Defaults to returning the latest version               of each item if not specified. (optional)
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)
      * @param page The pagination token to use to continue listing complex market data from a previous call to ListValuationPointComplexMarketData. (optional)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
@@ -27803,11 +29448,11 @@ public class FundsApi {
 
     /**
      * [EARLY ACCESS] ListValuationPointComplexMarketData: List the Complex Market Data for the given Fund and Valuation Point.
-     * Lists all complex market data within the effective date range of the specified Valuation Point for a Fund,  including any items added via a Complex Close (Post-Close Activity).Use any specified configuration options to override any other configuration for this request only
+     * Lists the complex market data that the valuation of the specified Valuation Point consumed for a Fund,  including any items added via a Complex Close (Post-Close Activity).                Complex market data that is available but that the valuation did not consume is not listed, so a Fund whose holdings are all priced from quotes returns no rows.Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param valuationPointDataQueryParameters The arguments to use for querying the complex market data. (required)
-     * @param asAt The asAt datetime at which to retrieve complex market data. Defaults to returning the latest version              of each item if not specified. (optional)
+     * @param asAt The asAt datetime at which to retrieve complex market data. Defaults to returning the latest version               of each item if not specified. (optional)
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)
      * @param page The pagination token to use to continue listing complex market data from a previous call to ListValuationPointComplexMarketData. (optional)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
@@ -27829,11 +29474,11 @@ public class FundsApi {
 
     /**
      * [EARLY ACCESS] ListValuationPointComplexMarketData: List the Complex Market Data for the given Fund and Valuation Point. (asynchronously)
-     * Lists all complex market data within the effective date range of the specified Valuation Point for a Fund,  including any items added via a Complex Close (Post-Close Activity).
+     * Lists the complex market data that the valuation of the specified Valuation Point consumed for a Fund,  including any items added via a Complex Close (Post-Close Activity).                Complex market data that is available but that the valuation did not consume is not listed, so a Fund whose holdings are all priced from quotes returns no rows.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param valuationPointDataQueryParameters The arguments to use for querying the complex market data. (required)
-     * @param asAt The asAt datetime at which to retrieve complex market data. Defaults to returning the latest version              of each item if not specified. (optional)
+     * @param asAt The asAt datetime at which to retrieve complex market data. Defaults to returning the latest version               of each item if not specified. (optional)
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)
      * @param page The pagination token to use to continue listing complex market data from a previous call to ListValuationPointComplexMarketData. (optional)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
@@ -27856,11 +29501,11 @@ public class FundsApi {
 
     /**
      * [EARLY ACCESS] ListValuationPointComplexMarketData: List the Complex Market Data for the given Fund and Valuation Point. (asynchronously)
-     * Lists all complex market data within the effective date range of the specified Valuation Point for a Fund,  including any items added via a Complex Close (Post-Close Activity).Use any specified configuration options to override any other configuration for this request only
+     * Lists the complex market data that the valuation of the specified Valuation Point consumed for a Fund,  including any items added via a Complex Close (Post-Close Activity).                Complex market data that is available but that the valuation did not consume is not listed, so a Fund whose holdings are all priced from quotes returns no rows.Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param valuationPointDataQueryParameters The arguments to use for querying the complex market data. (required)
-     * @param asAt The asAt datetime at which to retrieve complex market data. Defaults to returning the latest version              of each item if not specified. (optional)
+     * @param asAt The asAt datetime at which to retrieve complex market data. Defaults to returning the latest version               of each item if not specified. (optional)
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)
      * @param page The pagination token to use to continue listing complex market data from a previous call to ListValuationPointComplexMarketData. (optional)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
@@ -27898,7 +29543,7 @@ public class FundsApi {
 
         /**
          * Set asAt
-         * @param asAt The asAt datetime at which to retrieve complex market data. Defaults to returning the latest version              of each item if not specified. (optional)
+         * @param asAt The asAt datetime at which to retrieve complex market data. Defaults to returning the latest version               of each item if not specified. (optional)
          * @return APIlistValuationPointComplexMarketDataRequest
          */
         public APIlistValuationPointComplexMarketDataRequest asAt(OffsetDateTime asAt) {
@@ -28054,7 +29699,7 @@ public class FundsApi {
 
     /**
      * [EARLY ACCESS] ListValuationPointComplexMarketData: List the Complex Market Data for the given Fund and Valuation Point.
-     * Lists all complex market data within the effective date range of the specified Valuation Point for a Fund,  including any items added via a Complex Close (Post-Close Activity).
+     * Lists the complex market data that the valuation of the specified Valuation Point consumed for a Fund,  including any items added via a Complex Close (Post-Close Activity).                Complex market data that is available but that the valuation did not consume is not listed, so a Fund whose holdings are all priced from quotes returns no rows.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param valuationPointDataQueryParameters The arguments to use for querying the complex market data. (required)
@@ -29531,7 +31176,7 @@ public class FundsApi {
 
     /**
      * [EARLY ACCESS] PatchFund: Patch a Fund.
-     * Update fields on a Fund.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: ShortCode, DisplayName, Description, BaseCurrency, PortfolioIds, FundConfigurationId, ShareClassInstruments, Type, TaxTransparency, InceptionDate, DecimalPlaces, PrimaryNavType, AdditionalNavTypes, ShareClasses, PricingMethodology, ReportingPrices, DealingEstimates, WhtParameters, ValuationTemplateId.
+     * Update fields on a Fund.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: ShortCode, DisplayName, Description, BaseCurrency, PortfolioIds, FundConfigurationId, ShareClassInstruments, Type, TaxTransparency, InceptionDate, DecimalPlaces, PrimaryNavType, AdditionalNavTypes, ShareClasses, PricingMethodology, ReportingPrices, DealingEstimates, WhtParameters, ValuationTemplateId, PartnershipAccountingPortfolioId.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param operation The json patch document. For more information see: https://datatracker.ietf.org/doc/html/rfc6902. (required)
@@ -29554,7 +31199,7 @@ public class FundsApi {
 
     /**
      * [EARLY ACCESS] PatchFund: Patch a Fund.
-     * Update fields on a Fund.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: ShortCode, DisplayName, Description, BaseCurrency, PortfolioIds, FundConfigurationId, ShareClassInstruments, Type, TaxTransparency, InceptionDate, DecimalPlaces, PrimaryNavType, AdditionalNavTypes, ShareClasses, PricingMethodology, ReportingPrices, DealingEstimates, WhtParameters, ValuationTemplateId.Use any specified configuration options to override any other configuration for this request only
+     * Update fields on a Fund.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: ShortCode, DisplayName, Description, BaseCurrency, PortfolioIds, FundConfigurationId, ShareClassInstruments, Type, TaxTransparency, InceptionDate, DecimalPlaces, PrimaryNavType, AdditionalNavTypes, ShareClasses, PricingMethodology, ReportingPrices, DealingEstimates, WhtParameters, ValuationTemplateId, PartnershipAccountingPortfolioId.Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param operation The json patch document. For more information see: https://datatracker.ietf.org/doc/html/rfc6902. (required)
@@ -29577,7 +31222,7 @@ public class FundsApi {
 
     /**
      * [EARLY ACCESS] PatchFund: Patch a Fund. (asynchronously)
-     * Update fields on a Fund.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: ShortCode, DisplayName, Description, BaseCurrency, PortfolioIds, FundConfigurationId, ShareClassInstruments, Type, TaxTransparency, InceptionDate, DecimalPlaces, PrimaryNavType, AdditionalNavTypes, ShareClasses, PricingMethodology, ReportingPrices, DealingEstimates, WhtParameters, ValuationTemplateId.
+     * Update fields on a Fund.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: ShortCode, DisplayName, Description, BaseCurrency, PortfolioIds, FundConfigurationId, ShareClassInstruments, Type, TaxTransparency, InceptionDate, DecimalPlaces, PrimaryNavType, AdditionalNavTypes, ShareClasses, PricingMethodology, ReportingPrices, DealingEstimates, WhtParameters, ValuationTemplateId, PartnershipAccountingPortfolioId.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param operation The json patch document. For more information see: https://datatracker.ietf.org/doc/html/rfc6902. (required)
@@ -29601,7 +31246,7 @@ public class FundsApi {
 
     /**
      * [EARLY ACCESS] PatchFund: Patch a Fund. (asynchronously)
-     * Update fields on a Fund.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: ShortCode, DisplayName, Description, BaseCurrency, PortfolioIds, FundConfigurationId, ShareClassInstruments, Type, TaxTransparency, InceptionDate, DecimalPlaces, PrimaryNavType, AdditionalNavTypes, ShareClasses, PricingMethodology, ReportingPrices, DealingEstimates, WhtParameters, ValuationTemplateId.Use any specified configuration options to override any other configuration for this request only
+     * Update fields on a Fund.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: ShortCode, DisplayName, Description, BaseCurrency, PortfolioIds, FundConfigurationId, ShareClassInstruments, Type, TaxTransparency, InceptionDate, DecimalPlaces, PrimaryNavType, AdditionalNavTypes, ShareClasses, PricingMethodology, ReportingPrices, DealingEstimates, WhtParameters, ValuationTemplateId, PartnershipAccountingPortfolioId.Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param operation The json patch document. For more information see: https://datatracker.ietf.org/doc/html/rfc6902. (required)
@@ -29763,7 +31408,7 @@ public class FundsApi {
 
     /**
      * [EARLY ACCESS] PatchFund: Patch a Fund.
-     * Update fields on a Fund.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: ShortCode, DisplayName, Description, BaseCurrency, PortfolioIds, FundConfigurationId, ShareClassInstruments, Type, TaxTransparency, InceptionDate, DecimalPlaces, PrimaryNavType, AdditionalNavTypes, ShareClasses, PricingMethodology, ReportingPrices, DealingEstimates, WhtParameters, ValuationTemplateId.
+     * Update fields on a Fund.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: ShortCode, DisplayName, Description, BaseCurrency, PortfolioIds, FundConfigurationId, ShareClassInstruments, Type, TaxTransparency, InceptionDate, DecimalPlaces, PrimaryNavType, AdditionalNavTypes, ShareClasses, PricingMethodology, ReportingPrices, DealingEstimates, WhtParameters, ValuationTemplateId, PartnershipAccountingPortfolioId.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param operation The json patch document. For more information see: https://datatracker.ietf.org/doc/html/rfc6902. (required)
@@ -31100,6 +32745,1077 @@ public class FundsApi {
         return new APIqueryCashStatementLocalCurrencyRequest(scope, code, queryFundCashStatementParameters);
     }
     /**
+     * Build call for reactivateNavTypes
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param requestBody The codes of the nav types to be reactivated. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated Fund with the specified NAV types reactivated, and catch-up counts for followers. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest reactivateNavTypesCall(String scope, String code, List<String> requestBody, final ApiCallback _callback) throws ApiException {
+        return reactivateNavTypesCall(scope, code, requestBody,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for reactivateNavTypes. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The scope of the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param requestBody The codes of the nav types to be reactivated. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated Fund with the specified NAV types reactivated, and catch-up counts for followers. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest reactivateNavTypesCall(String scope, String code, List<String> requestBody, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = requestBody;
+
+        // create path and map variables
+        String localVarPath = "/api/api/funds/{scope}/{code}/reactivateNavTypes"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest reactivateNavTypesValidateBeforeCall(String scope, String code, List<String> requestBody, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling reactivateNavTypes(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling reactivateNavTypes(Async)");
+        }
+
+        // verify the required parameter 'requestBody' is set
+        if (requestBody == null) {
+            throw new ApiException("Missing the required parameter 'requestBody' when calling reactivateNavTypes(Async)");
+        }
+
+        return reactivateNavTypesCall(scope, code, requestBody, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] ReactivateNavTypes: [EXPERIMENTAL] ReactivateNavTypes: Reactivate previously deactivated NAV types on a Fund.
+     * Returns the deactivated NAV types to Active. For followers, the response includes the number of valuation  points the leader finalised while the follower was dormant. Leaders reactivate with no catch-up counts.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param requestBody The codes of the nav types to be reactivated. (required)
+     * @return ApiResponse&lt;ReactivatedNavTypesResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated Fund with the specified NAV types reactivated, and catch-up counts for followers. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ReactivatedNavTypesResponse> reactivateNavTypesWithHttpInfo(String scope, String code, List<String> requestBody) throws ApiException {
+        HttpRequest localVarCall = reactivateNavTypesValidateBeforeCall(scope, code, requestBody, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ReactivatedNavTypesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] ReactivateNavTypes: [EXPERIMENTAL] ReactivateNavTypes: Reactivate previously deactivated NAV types on a Fund.
+     * Returns the deactivated NAV types to Active. For followers, the response includes the number of valuation  points the leader finalised while the follower was dormant. Leaders reactivate with no catch-up counts.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param requestBody The codes of the nav types to be reactivated. (required)
+     * @return ApiResponse&lt;ReactivatedNavTypesResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated Fund with the specified NAV types reactivated, and catch-up counts for followers. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ReactivatedNavTypesResponse> reactivateNavTypesWithHttpInfo(String scope, String code, List<String> requestBody, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = reactivateNavTypesValidateBeforeCall(scope, code, requestBody, null, opts);
+        Type localVarReturnType = new TypeReference<ReactivatedNavTypesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] ReactivateNavTypes: [EXPERIMENTAL] ReactivateNavTypes: Reactivate previously deactivated NAV types on a Fund. (asynchronously)
+     * Returns the deactivated NAV types to Active. For followers, the response includes the number of valuation  points the leader finalised while the follower was dormant. Leaders reactivate with no catch-up counts.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param requestBody The codes of the nav types to be reactivated. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated Fund with the specified NAV types reactivated, and catch-up counts for followers. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void reactivateNavTypesAsync(String scope, String code, List<String> requestBody, final ApiCallback<ReactivatedNavTypesResponse> _callback) throws ApiException {
+
+        HttpRequest localVarCall = reactivateNavTypesValidateBeforeCall(scope, code, requestBody, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ReactivatedNavTypesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] ReactivateNavTypes: [EXPERIMENTAL] ReactivateNavTypes: Reactivate previously deactivated NAV types on a Fund. (asynchronously)
+     * Returns the deactivated NAV types to Active. For followers, the response includes the number of valuation  points the leader finalised while the follower was dormant. Leaders reactivate with no catch-up counts.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param requestBody The codes of the nav types to be reactivated. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated Fund with the specified NAV types reactivated, and catch-up counts for followers. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void reactivateNavTypesAsync(String scope, String code, List<String> requestBody, final ApiCallback<ReactivatedNavTypesResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = reactivateNavTypesValidateBeforeCall(scope, code, requestBody, _callback, opts);
+        Type localVarReturnType = new TypeReference<ReactivatedNavTypesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIreactivateNavTypesRequest {
+        private final String scope;
+        private final String code;
+        private final List<String> requestBody;
+
+        private APIreactivateNavTypesRequest(String scope, String code, List<String> requestBody) {
+            this.scope = scope;
+            this.code = code;
+            this.requestBody = requestBody;
+        }
+
+        /**
+         * Build call for reactivateNavTypes
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The updated Fund with the specified NAV types reactivated, and catch-up counts for followers. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return reactivateNavTypesCall(scope, code, requestBody, _callback);
+        }
+
+        /**
+         * Execute reactivateNavTypes request
+         * @return ReactivatedNavTypesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The updated Fund with the specified NAV types reactivated, and catch-up counts for followers. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ReactivatedNavTypesResponse execute() throws ApiException {
+            ApiResponse<ReactivatedNavTypesResponse> localVarResp = reactivateNavTypesWithHttpInfo(scope, code, requestBody);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute reactivateNavTypes request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ReactivatedNavTypesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The updated Fund with the specified NAV types reactivated, and catch-up counts for followers. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ReactivatedNavTypesResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ReactivatedNavTypesResponse> localVarResp = reactivateNavTypesWithHttpInfo(scope, code, requestBody, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute reactivateNavTypes request with HTTP info returned
+         * @return ApiResponse&lt;ReactivatedNavTypesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The updated Fund with the specified NAV types reactivated, and catch-up counts for followers. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ReactivatedNavTypesResponse> executeWithHttpInfo() throws ApiException {
+            return reactivateNavTypesWithHttpInfo(scope, code, requestBody);
+        }
+
+        /**
+         * Execute reactivateNavTypes request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ReactivatedNavTypesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The updated Fund with the specified NAV types reactivated, and catch-up counts for followers. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ReactivatedNavTypesResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return reactivateNavTypesWithHttpInfo(scope, code, requestBody, opts);
+        }
+
+        /**
+         * Execute reactivateNavTypes request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The updated Fund with the specified NAV types reactivated, and catch-up counts for followers. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ReactivatedNavTypesResponse> _callback) throws ApiException {
+            reactivateNavTypesAsync(scope, code, requestBody, _callback);
+        }
+
+        /**
+         * Execute reactivateNavTypes request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The updated Fund with the specified NAV types reactivated, and catch-up counts for followers. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ReactivatedNavTypesResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            reactivateNavTypesAsync(scope, code, requestBody, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] ReactivateNavTypes: [EXPERIMENTAL] ReactivateNavTypes: Reactivate previously deactivated NAV types on a Fund.
+     * Returns the deactivated NAV types to Active. For followers, the response includes the number of valuation  points the leader finalised while the follower was dormant. Leaders reactivate with no catch-up counts.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param requestBody The codes of the nav types to be reactivated. (required)
+     * @return APIreactivateNavTypesRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated Fund with the specified NAV types reactivated, and catch-up counts for followers. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIreactivateNavTypesRequest reactivateNavTypes(String scope, String code, List<String> requestBody) {
+        return new APIreactivateNavTypesRequest(scope, code, requestBody);
+    }
+    /**
+     * Build call for reseedFacilityBalance
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param facilityCode The code of the Facility to re-seed. (required)
+     * @param dryRun Report what a re-seed would write, and any draws or repayments that cannot be attributed, without writing anything. Defaults to false. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The outcome of the re-seed, or of the dry run. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest reseedFacilityBalanceCall(String scope, String code, String facilityCode, Boolean dryRun, final ApiCallback _callback) throws ApiException {
+        return reseedFacilityBalanceCall(scope, code, facilityCode, dryRun,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for reseedFacilityBalance. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The scope of the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param facilityCode The code of the Facility to re-seed. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param dryRun Report what a re-seed would write, and any draws or repayments that cannot be attributed, without writing anything. Defaults to false. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The outcome of the re-seed, or of the dry run. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest reseedFacilityBalanceCall(String scope, String code, String facilityCode, Boolean dryRun, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/api/funds/{scope}/{code}/facilities/{facilityCode}/$reseed"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()))
+            .replace("{" + "facilityCode" + "}", localVarApiClient.escapeString(facilityCode.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (dryRun != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("dryRun", dryRun));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest reseedFacilityBalanceValidateBeforeCall(String scope, String code, String facilityCode, Boolean dryRun, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling reseedFacilityBalance(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling reseedFacilityBalance(Async)");
+        }
+
+        // verify the required parameter 'facilityCode' is set
+        if (facilityCode == null) {
+            throw new ApiException("Missing the required parameter 'facilityCode' when calling reseedFacilityBalance(Async)");
+        }
+
+        return reseedFacilityBalanceCall(scope, code, facilityCode, dryRun, _callback, opts);
+
+    }
+
+    /**
+     * [EARLY ACCESS] ReseedFacilityBalance: [EARLY ACCESS] ReseedFacilityBalance: Re-seed a Facility&#39;s balance from its booked draws and repayments.
+     * Rebuild the balance a Facility&#39;s limit is judged on from the draws and repayments booked on it: DealFundings  drawn from it and capital calls repaying it, in Booked or Booking status, on allocation maps whose  structureMemberId is the Fund, and FacilityDrawEvents and FacilityRepaymentEvents in the sources of the Fund&#39;s  portfolios. Afterwards the balance is the booked draws and repayments. Running it again writes nothing. A  Facility with nothing booked on it is seeded with 0. Draws and repayments still in Booking status count, and  are named in a FacilityBookingInProgress warning.  A draw or repayment written at the same time makes the re-seed fail as a concurrent modification; retry it.  A draw or repayment naming the Facility on an allocation map whose structureMemberId is not a fund cannot be  attributed, and the re-seed is refused with 409 FacilityFlowsUnattributable naming them; nothing is written,  and draws, repayments, FacilityInterestEvents and FacilityCommitmentFeeEvents on the Facility are refused the  same way until the maps are fixed and the Facility is re-seeded.  With dryRun, nothing is written: the response says what a re-seed would write, or lists the draws and  repayments that cannot be attributed. Requires the Fund&#39;s update entitlement, except for a dry run.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param facilityCode The code of the Facility to re-seed. (required)
+     * @param dryRun Report what a re-seed would write, and any draws or repayments that cannot be attributed, without writing anything. Defaults to false. (optional)
+     * @return ApiResponse&lt;FacilityReseedResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The outcome of the re-seed, or of the dry run. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<FacilityReseedResult> reseedFacilityBalanceWithHttpInfo(String scope, String code, String facilityCode, Boolean dryRun) throws ApiException {
+        HttpRequest localVarCall = reseedFacilityBalanceValidateBeforeCall(scope, code, facilityCode, dryRun, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<FacilityReseedResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] ReseedFacilityBalance: [EARLY ACCESS] ReseedFacilityBalance: Re-seed a Facility&#39;s balance from its booked draws and repayments.
+     * Rebuild the balance a Facility&#39;s limit is judged on from the draws and repayments booked on it: DealFundings  drawn from it and capital calls repaying it, in Booked or Booking status, on allocation maps whose  structureMemberId is the Fund, and FacilityDrawEvents and FacilityRepaymentEvents in the sources of the Fund&#39;s  portfolios. Afterwards the balance is the booked draws and repayments. Running it again writes nothing. A  Facility with nothing booked on it is seeded with 0. Draws and repayments still in Booking status count, and  are named in a FacilityBookingInProgress warning.  A draw or repayment written at the same time makes the re-seed fail as a concurrent modification; retry it.  A draw or repayment naming the Facility on an allocation map whose structureMemberId is not a fund cannot be  attributed, and the re-seed is refused with 409 FacilityFlowsUnattributable naming them; nothing is written,  and draws, repayments, FacilityInterestEvents and FacilityCommitmentFeeEvents on the Facility are refused the  same way until the maps are fixed and the Facility is re-seeded.  With dryRun, nothing is written: the response says what a re-seed would write, or lists the draws and  repayments that cannot be attributed. Requires the Fund&#39;s update entitlement, except for a dry run.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param facilityCode The code of the Facility to re-seed. (required)
+     * @param dryRun Report what a re-seed would write, and any draws or repayments that cannot be attributed, without writing anything. Defaults to false. (optional)
+     * @return ApiResponse&lt;FacilityReseedResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The outcome of the re-seed, or of the dry run. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<FacilityReseedResult> reseedFacilityBalanceWithHttpInfo(String scope, String code, String facilityCode, Boolean dryRun, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = reseedFacilityBalanceValidateBeforeCall(scope, code, facilityCode, dryRun, null, opts);
+        Type localVarReturnType = new TypeReference<FacilityReseedResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] ReseedFacilityBalance: [EARLY ACCESS] ReseedFacilityBalance: Re-seed a Facility&#39;s balance from its booked draws and repayments. (asynchronously)
+     * Rebuild the balance a Facility&#39;s limit is judged on from the draws and repayments booked on it: DealFundings  drawn from it and capital calls repaying it, in Booked or Booking status, on allocation maps whose  structureMemberId is the Fund, and FacilityDrawEvents and FacilityRepaymentEvents in the sources of the Fund&#39;s  portfolios. Afterwards the balance is the booked draws and repayments. Running it again writes nothing. A  Facility with nothing booked on it is seeded with 0. Draws and repayments still in Booking status count, and  are named in a FacilityBookingInProgress warning.  A draw or repayment written at the same time makes the re-seed fail as a concurrent modification; retry it.  A draw or repayment naming the Facility on an allocation map whose structureMemberId is not a fund cannot be  attributed, and the re-seed is refused with 409 FacilityFlowsUnattributable naming them; nothing is written,  and draws, repayments, FacilityInterestEvents and FacilityCommitmentFeeEvents on the Facility are refused the  same way until the maps are fixed and the Facility is re-seeded.  With dryRun, nothing is written: the response says what a re-seed would write, or lists the draws and  repayments that cannot be attributed. Requires the Fund&#39;s update entitlement, except for a dry run.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param facilityCode The code of the Facility to re-seed. (required)
+     * @param dryRun Report what a re-seed would write, and any draws or repayments that cannot be attributed, without writing anything. Defaults to false. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The outcome of the re-seed, or of the dry run. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void reseedFacilityBalanceAsync(String scope, String code, String facilityCode, Boolean dryRun, final ApiCallback<FacilityReseedResult> _callback) throws ApiException {
+
+        HttpRequest localVarCall = reseedFacilityBalanceValidateBeforeCall(scope, code, facilityCode, dryRun, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<FacilityReseedResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EARLY ACCESS] ReseedFacilityBalance: [EARLY ACCESS] ReseedFacilityBalance: Re-seed a Facility&#39;s balance from its booked draws and repayments. (asynchronously)
+     * Rebuild the balance a Facility&#39;s limit is judged on from the draws and repayments booked on it: DealFundings  drawn from it and capital calls repaying it, in Booked or Booking status, on allocation maps whose  structureMemberId is the Fund, and FacilityDrawEvents and FacilityRepaymentEvents in the sources of the Fund&#39;s  portfolios. Afterwards the balance is the booked draws and repayments. Running it again writes nothing. A  Facility with nothing booked on it is seeded with 0. Draws and repayments still in Booking status count, and  are named in a FacilityBookingInProgress warning.  A draw or repayment written at the same time makes the re-seed fail as a concurrent modification; retry it.  A draw or repayment naming the Facility on an allocation map whose structureMemberId is not a fund cannot be  attributed, and the re-seed is refused with 409 FacilityFlowsUnattributable naming them; nothing is written,  and draws, repayments, FacilityInterestEvents and FacilityCommitmentFeeEvents on the Facility are refused the  same way until the maps are fixed and the Facility is re-seeded.  With dryRun, nothing is written: the response says what a re-seed would write, or lists the draws and  repayments that cannot be attributed. Requires the Fund&#39;s update entitlement, except for a dry run.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param facilityCode The code of the Facility to re-seed. (required)
+     * @param dryRun Report what a re-seed would write, and any draws or repayments that cannot be attributed, without writing anything. Defaults to false. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The outcome of the re-seed, or of the dry run. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void reseedFacilityBalanceAsync(String scope, String code, String facilityCode, Boolean dryRun, final ApiCallback<FacilityReseedResult> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = reseedFacilityBalanceValidateBeforeCall(scope, code, facilityCode, dryRun, _callback, opts);
+        Type localVarReturnType = new TypeReference<FacilityReseedResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIreseedFacilityBalanceRequest {
+        private final String scope;
+        private final String code;
+        private final String facilityCode;
+        private Boolean dryRun;
+
+        private APIreseedFacilityBalanceRequest(String scope, String code, String facilityCode) {
+            this.scope = scope;
+            this.code = code;
+            this.facilityCode = facilityCode;
+        }
+
+        /**
+         * Set dryRun
+         * @param dryRun Report what a re-seed would write, and any draws or repayments that cannot be attributed, without writing anything. Defaults to false. (optional)
+         * @return APIreseedFacilityBalanceRequest
+         */
+        public APIreseedFacilityBalanceRequest dryRun(Boolean dryRun) {
+            this.dryRun = dryRun;
+            return this;
+        }
+
+        /**
+         * Build call for reseedFacilityBalance
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The outcome of the re-seed, or of the dry run. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return reseedFacilityBalanceCall(scope, code, facilityCode, dryRun, _callback);
+        }
+
+        /**
+         * Execute reseedFacilityBalance request
+         * @return FacilityReseedResult
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The outcome of the re-seed, or of the dry run. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public FacilityReseedResult execute() throws ApiException {
+            ApiResponse<FacilityReseedResult> localVarResp = reseedFacilityBalanceWithHttpInfo(scope, code, facilityCode, dryRun);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute reseedFacilityBalance request. Use any specified configuration options to override any other configuration for this request only.
+         * @return FacilityReseedResult
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The outcome of the re-seed, or of the dry run. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public FacilityReseedResult execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<FacilityReseedResult> localVarResp = reseedFacilityBalanceWithHttpInfo(scope, code, facilityCode, dryRun, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute reseedFacilityBalance request with HTTP info returned
+         * @return ApiResponse&lt;FacilityReseedResult&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The outcome of the re-seed, or of the dry run. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<FacilityReseedResult> executeWithHttpInfo() throws ApiException {
+            return reseedFacilityBalanceWithHttpInfo(scope, code, facilityCode, dryRun);
+        }
+
+        /**
+         * Execute reseedFacilityBalance request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;FacilityReseedResult&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The outcome of the re-seed, or of the dry run. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<FacilityReseedResult> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return reseedFacilityBalanceWithHttpInfo(scope, code, facilityCode, dryRun, opts);
+        }
+
+        /**
+         * Execute reseedFacilityBalance request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The outcome of the re-seed, or of the dry run. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<FacilityReseedResult> _callback) throws ApiException {
+            reseedFacilityBalanceAsync(scope, code, facilityCode, dryRun, _callback);
+        }
+
+        /**
+         * Execute reseedFacilityBalance request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The outcome of the re-seed, or of the dry run. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<FacilityReseedResult> _callback, ConfigurationOptions opts) throws ApiException {
+            reseedFacilityBalanceAsync(scope, code, facilityCode, dryRun, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] ReseedFacilityBalance: [EARLY ACCESS] ReseedFacilityBalance: Re-seed a Facility&#39;s balance from its booked draws and repayments.
+     * Rebuild the balance a Facility&#39;s limit is judged on from the draws and repayments booked on it: DealFundings  drawn from it and capital calls repaying it, in Booked or Booking status, on allocation maps whose  structureMemberId is the Fund, and FacilityDrawEvents and FacilityRepaymentEvents in the sources of the Fund&#39;s  portfolios. Afterwards the balance is the booked draws and repayments. Running it again writes nothing. A  Facility with nothing booked on it is seeded with 0. Draws and repayments still in Booking status count, and  are named in a FacilityBookingInProgress warning.  A draw or repayment written at the same time makes the re-seed fail as a concurrent modification; retry it.  A draw or repayment naming the Facility on an allocation map whose structureMemberId is not a fund cannot be  attributed, and the re-seed is refused with 409 FacilityFlowsUnattributable naming them; nothing is written,  and draws, repayments, FacilityInterestEvents and FacilityCommitmentFeeEvents on the Facility are refused the  same way until the maps are fixed and the Facility is re-seeded.  With dryRun, nothing is written: the response says what a re-seed would write, or lists the draws and  repayments that cannot be attributed. Requires the Fund&#39;s update entitlement, except for a dry run.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param facilityCode The code of the Facility to re-seed. (required)
+     * @return APIreseedFacilityBalanceRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The outcome of the re-seed, or of the dry run. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIreseedFacilityBalanceRequest reseedFacilityBalance(String scope, String code, String facilityCode) {
+        return new APIreseedFacilityBalanceRequest(scope, code, facilityCode);
+    }
+    /**
+     * Build call for resplitPrepaidManagementFees
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param managementFeeResplitRequest The window to re-split, and whether to write. (required)
+     * @param asAt The asAt datetime at which to read the Fund, on a dry run only. Defaults to return the latest version if not specified. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The prepaid periods re-split and the fee transactions written. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest resplitPrepaidManagementFeesCall(String scope, String code, ManagementFeeResplitRequest managementFeeResplitRequest, OffsetDateTime asAt, final ApiCallback _callback) throws ApiException {
+        return resplitPrepaidManagementFeesCall(scope, code, managementFeeResplitRequest, asAt,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for resplitPrepaidManagementFees. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The scope of the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param managementFeeResplitRequest The window to re-split, and whether to write. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param asAt The asAt datetime at which to read the Fund, on a dry run only. Defaults to return the latest version if not specified. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The prepaid periods re-split and the fee transactions written. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest resplitPrepaidManagementFeesCall(String scope, String code, ManagementFeeResplitRequest managementFeeResplitRequest, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = managementFeeResplitRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/api/funds/{scope}/{code}/fees/$resplit"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest resplitPrepaidManagementFeesValidateBeforeCall(String scope, String code, ManagementFeeResplitRequest managementFeeResplitRequest, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling resplitPrepaidManagementFees(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling resplitPrepaidManagementFees(Async)");
+        }
+
+        // verify the required parameter 'managementFeeResplitRequest' is set
+        if (managementFeeResplitRequest == null) {
+            throw new ApiException("Missing the required parameter 'managementFeeResplitRequest' when calling resplitPrepaidManagementFees(Async)");
+        }
+
+        return resplitPrepaidManagementFeesCall(scope, code, managementFeeResplitRequest, asAt, _callback, opts);
+
+    }
+
+    /**
+     * [EARLY ACCESS] ResplitPrepaidManagementFees: [EXPERIMENTAL] ResplitPrepaidManagementFees: Re-split the Fund&#39;s prepaid management fee periods.
+     * Derive again, for every prepaid management fee period meeting the window, the split of its offsets between the  fee payable and a receivable from the manager, from the period&#39;s prepayment, its accruals and the payments to  the manager the Fund&#39;s books now hold, without calculating any fee again. A payment booked after a split leaves  it out of date until the period is re-split, which a valuation point over the period does before it is struck.  An unchanged split writes nothing, a re-split into a final period is its post-close activity, and a dry run  writes nothing and says which periods&#39; splits are out of date.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param managementFeeResplitRequest The window to re-split, and whether to write. (required)
+     * @param asAt The asAt datetime at which to read the Fund, on a dry run only. Defaults to return the latest version if not specified. (optional)
+     * @return ApiResponse&lt;ManagementFeeResplitResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The prepaid periods re-split and the fee transactions written. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ManagementFeeResplitResult> resplitPrepaidManagementFeesWithHttpInfo(String scope, String code, ManagementFeeResplitRequest managementFeeResplitRequest, OffsetDateTime asAt) throws ApiException {
+        HttpRequest localVarCall = resplitPrepaidManagementFeesValidateBeforeCall(scope, code, managementFeeResplitRequest, asAt, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ManagementFeeResplitResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] ResplitPrepaidManagementFees: [EXPERIMENTAL] ResplitPrepaidManagementFees: Re-split the Fund&#39;s prepaid management fee periods.
+     * Derive again, for every prepaid management fee period meeting the window, the split of its offsets between the  fee payable and a receivable from the manager, from the period&#39;s prepayment, its accruals and the payments to  the manager the Fund&#39;s books now hold, without calculating any fee again. A payment booked after a split leaves  it out of date until the period is re-split, which a valuation point over the period does before it is struck.  An unchanged split writes nothing, a re-split into a final period is its post-close activity, and a dry run  writes nothing and says which periods&#39; splits are out of date.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param managementFeeResplitRequest The window to re-split, and whether to write. (required)
+     * @param asAt The asAt datetime at which to read the Fund, on a dry run only. Defaults to return the latest version if not specified. (optional)
+     * @return ApiResponse&lt;ManagementFeeResplitResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The prepaid periods re-split and the fee transactions written. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ManagementFeeResplitResult> resplitPrepaidManagementFeesWithHttpInfo(String scope, String code, ManagementFeeResplitRequest managementFeeResplitRequest, OffsetDateTime asAt, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = resplitPrepaidManagementFeesValidateBeforeCall(scope, code, managementFeeResplitRequest, asAt, null, opts);
+        Type localVarReturnType = new TypeReference<ManagementFeeResplitResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] ResplitPrepaidManagementFees: [EXPERIMENTAL] ResplitPrepaidManagementFees: Re-split the Fund&#39;s prepaid management fee periods. (asynchronously)
+     * Derive again, for every prepaid management fee period meeting the window, the split of its offsets between the  fee payable and a receivable from the manager, from the period&#39;s prepayment, its accruals and the payments to  the manager the Fund&#39;s books now hold, without calculating any fee again. A payment booked after a split leaves  it out of date until the period is re-split, which a valuation point over the period does before it is struck.  An unchanged split writes nothing, a re-split into a final period is its post-close activity, and a dry run  writes nothing and says which periods&#39; splits are out of date.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param managementFeeResplitRequest The window to re-split, and whether to write. (required)
+     * @param asAt The asAt datetime at which to read the Fund, on a dry run only. Defaults to return the latest version if not specified. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The prepaid periods re-split and the fee transactions written. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void resplitPrepaidManagementFeesAsync(String scope, String code, ManagementFeeResplitRequest managementFeeResplitRequest, OffsetDateTime asAt, final ApiCallback<ManagementFeeResplitResult> _callback) throws ApiException {
+
+        HttpRequest localVarCall = resplitPrepaidManagementFeesValidateBeforeCall(scope, code, managementFeeResplitRequest, asAt, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ManagementFeeResplitResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EARLY ACCESS] ResplitPrepaidManagementFees: [EXPERIMENTAL] ResplitPrepaidManagementFees: Re-split the Fund&#39;s prepaid management fee periods. (asynchronously)
+     * Derive again, for every prepaid management fee period meeting the window, the split of its offsets between the  fee payable and a receivable from the manager, from the period&#39;s prepayment, its accruals and the payments to  the manager the Fund&#39;s books now hold, without calculating any fee again. A payment booked after a split leaves  it out of date until the period is re-split, which a valuation point over the period does before it is struck.  An unchanged split writes nothing, a re-split into a final period is its post-close activity, and a dry run  writes nothing and says which periods&#39; splits are out of date.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param managementFeeResplitRequest The window to re-split, and whether to write. (required)
+     * @param asAt The asAt datetime at which to read the Fund, on a dry run only. Defaults to return the latest version if not specified. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The prepaid periods re-split and the fee transactions written. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void resplitPrepaidManagementFeesAsync(String scope, String code, ManagementFeeResplitRequest managementFeeResplitRequest, OffsetDateTime asAt, final ApiCallback<ManagementFeeResplitResult> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = resplitPrepaidManagementFeesValidateBeforeCall(scope, code, managementFeeResplitRequest, asAt, _callback, opts);
+        Type localVarReturnType = new TypeReference<ManagementFeeResplitResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIresplitPrepaidManagementFeesRequest {
+        private final String scope;
+        private final String code;
+        private final ManagementFeeResplitRequest managementFeeResplitRequest;
+        private OffsetDateTime asAt;
+
+        private APIresplitPrepaidManagementFeesRequest(String scope, String code, ManagementFeeResplitRequest managementFeeResplitRequest) {
+            this.scope = scope;
+            this.code = code;
+            this.managementFeeResplitRequest = managementFeeResplitRequest;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt The asAt datetime at which to read the Fund, on a dry run only. Defaults to return the latest version if not specified. (optional)
+         * @return APIresplitPrepaidManagementFeesRequest
+         */
+        public APIresplitPrepaidManagementFeesRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Build call for resplitPrepaidManagementFees
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The prepaid periods re-split and the fee transactions written. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return resplitPrepaidManagementFeesCall(scope, code, managementFeeResplitRequest, asAt, _callback);
+        }
+
+        /**
+         * Execute resplitPrepaidManagementFees request
+         * @return ManagementFeeResplitResult
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The prepaid periods re-split and the fee transactions written. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ManagementFeeResplitResult execute() throws ApiException {
+            ApiResponse<ManagementFeeResplitResult> localVarResp = resplitPrepaidManagementFeesWithHttpInfo(scope, code, managementFeeResplitRequest, asAt);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute resplitPrepaidManagementFees request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ManagementFeeResplitResult
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The prepaid periods re-split and the fee transactions written. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ManagementFeeResplitResult execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ManagementFeeResplitResult> localVarResp = resplitPrepaidManagementFeesWithHttpInfo(scope, code, managementFeeResplitRequest, asAt, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute resplitPrepaidManagementFees request with HTTP info returned
+         * @return ApiResponse&lt;ManagementFeeResplitResult&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The prepaid periods re-split and the fee transactions written. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ManagementFeeResplitResult> executeWithHttpInfo() throws ApiException {
+            return resplitPrepaidManagementFeesWithHttpInfo(scope, code, managementFeeResplitRequest, asAt);
+        }
+
+        /**
+         * Execute resplitPrepaidManagementFees request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ManagementFeeResplitResult&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The prepaid periods re-split and the fee transactions written. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ManagementFeeResplitResult> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return resplitPrepaidManagementFeesWithHttpInfo(scope, code, managementFeeResplitRequest, asAt, opts);
+        }
+
+        /**
+         * Execute resplitPrepaidManagementFees request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The prepaid periods re-split and the fee transactions written. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ManagementFeeResplitResult> _callback) throws ApiException {
+            resplitPrepaidManagementFeesAsync(scope, code, managementFeeResplitRequest, asAt, _callback);
+        }
+
+        /**
+         * Execute resplitPrepaidManagementFees request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The prepaid periods re-split and the fee transactions written. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ManagementFeeResplitResult> _callback, ConfigurationOptions opts) throws ApiException {
+            resplitPrepaidManagementFeesAsync(scope, code, managementFeeResplitRequest, asAt, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] ResplitPrepaidManagementFees: [EXPERIMENTAL] ResplitPrepaidManagementFees: Re-split the Fund&#39;s prepaid management fee periods.
+     * Derive again, for every prepaid management fee period meeting the window, the split of its offsets between the  fee payable and a receivable from the manager, from the period&#39;s prepayment, its accruals and the payments to  the manager the Fund&#39;s books now hold, without calculating any fee again. A payment booked after a split leaves  it out of date until the period is re-split, which a valuation point over the period does before it is struck.  An unchanged split writes nothing, a re-split into a final period is its post-close activity, and a dry run  writes nothing and says which periods&#39; splits are out of date.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param managementFeeResplitRequest The window to re-split, and whether to write. (required)
+     * @return APIresplitPrepaidManagementFeesRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The prepaid periods re-split and the fee transactions written. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIresplitPrepaidManagementFeesRequest resplitPrepaidManagementFees(String scope, String code, ManagementFeeResplitRequest managementFeeResplitRequest) {
+        return new APIresplitPrepaidManagementFeesRequest(scope, code, managementFeeResplitRequest);
+    }
+    /**
      * Build call for revertValuationPointToEstimate
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -32216,6 +34932,452 @@ public class FundsApi {
         return new APIsendBackTaxReturnRequest(scope, code, taxReturnTransitionRequest);
     }
     /**
+     * Build call for setHoldingsForFund
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param effectiveAt The effective datetime or cut label at which the holdings should be set to the provided targets. (required)
+     * @param adjustHoldingRequest The complete set of target holdings for the Fund&#39;s derived portfolio. (required)
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param reconciliationMethods Optional parameter for specifying a reconciliation method: e.g. FxForward. Available values: FxForward. (optional)
+     * @param overrideMovementName Optional parameter to override movement name for the set holdings. (optional)
+     * @param overrideOffsetMovementName Optional parameter will create an additional offset movement for the set holdings with this new name and transaction type: CarryAsPnl (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The version of the derived portfolio that contains the newly set holdings </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest setHoldingsForFundCall(String scope, String code, String effectiveAt, List<AdjustHoldingRequest> adjustHoldingRequest, String navTypeCode, List<String> reconciliationMethods, String overrideMovementName, String overrideOffsetMovementName, final ApiCallback _callback) throws ApiException {
+        return setHoldingsForFundCall(scope, code, effectiveAt, adjustHoldingRequest, navTypeCode, reconciliationMethods, overrideMovementName, overrideOffsetMovementName,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for setHoldingsForFund. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The scope of the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param effectiveAt The effective datetime or cut label at which the holdings should be set to the provided targets. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param adjustHoldingRequest The complete set of target holdings for the Fund&#39;s derived portfolio. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param reconciliationMethods Optional parameter for specifying a reconciliation method: e.g. FxForward. Available values: FxForward. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param overrideMovementName Optional parameter to override movement name for the set holdings. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param overrideOffsetMovementName Optional parameter will create an additional offset movement for the set holdings with this new name and transaction type: CarryAsPnl (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The version of the derived portfolio that contains the newly set holdings </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest setHoldingsForFundCall(String scope, String code, String effectiveAt, List<AdjustHoldingRequest> adjustHoldingRequest, String navTypeCode, List<String> reconciliationMethods, String overrideMovementName, String overrideOffsetMovementName, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = adjustHoldingRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/api/funds/{scope}/{code}/holdings"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (effectiveAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("effectiveAt", effectiveAt));
+        }
+
+        if (navTypeCode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("navTypeCode", navTypeCode));
+        }
+
+        if (reconciliationMethods != null) {
+            localVarCollectionQueryParams.addAll(localVarApiClient.parameterToPairs("multi", "reconciliationMethods", reconciliationMethods));
+        }
+
+        if (overrideMovementName != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("overrideMovementName", overrideMovementName));
+        }
+
+        if (overrideOffsetMovementName != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("overrideOffsetMovementName", overrideOffsetMovementName));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest setHoldingsForFundValidateBeforeCall(String scope, String code, String effectiveAt, List<AdjustHoldingRequest> adjustHoldingRequest, String navTypeCode, List<String> reconciliationMethods, String overrideMovementName, String overrideOffsetMovementName, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling setHoldingsForFund(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling setHoldingsForFund(Async)");
+        }
+
+        // verify the required parameter 'effectiveAt' is set
+        if (effectiveAt == null) {
+            throw new ApiException("Missing the required parameter 'effectiveAt' when calling setHoldingsForFund(Async)");
+        }
+
+        // verify the required parameter 'adjustHoldingRequest' is set
+        if (adjustHoldingRequest == null) {
+            throw new ApiException("Missing the required parameter 'adjustHoldingRequest' when calling setHoldingsForFund(Async)");
+        }
+
+        return setHoldingsForFundCall(scope, code, effectiveAt, adjustHoldingRequest, navTypeCode, reconciliationMethods, overrideMovementName, overrideOffsetMovementName, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] SetHoldingsForFund: Set holdings for a Fund.
+     * Set the holdings of the derived portfolio a Fund maintains for a NAV type to the provided targets. LUSID will  automatically construct adjustment transactions to ensure that the entire set of holdings for the derived  portfolio are always set to the provided targets for the specified effective datetime.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param effectiveAt The effective datetime or cut label at which the holdings should be set to the provided targets. (required)
+     * @param adjustHoldingRequest The complete set of target holdings for the Fund&#39;s derived portfolio. (required)
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param reconciliationMethods Optional parameter for specifying a reconciliation method: e.g. FxForward. Available values: FxForward. (optional)
+     * @param overrideMovementName Optional parameter to override movement name for the set holdings. (optional)
+     * @param overrideOffsetMovementName Optional parameter will create an additional offset movement for the set holdings with this new name and transaction type: CarryAsPnl (optional)
+     * @return ApiResponse&lt;AdjustHolding&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The version of the derived portfolio that contains the newly set holdings </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<AdjustHolding> setHoldingsForFundWithHttpInfo(String scope, String code, String effectiveAt, List<AdjustHoldingRequest> adjustHoldingRequest, String navTypeCode, List<String> reconciliationMethods, String overrideMovementName, String overrideOffsetMovementName) throws ApiException {
+        HttpRequest localVarCall = setHoldingsForFundValidateBeforeCall(scope, code, effectiveAt, adjustHoldingRequest, navTypeCode, reconciliationMethods, overrideMovementName, overrideOffsetMovementName, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<AdjustHolding>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] SetHoldingsForFund: Set holdings for a Fund.
+     * Set the holdings of the derived portfolio a Fund maintains for a NAV type to the provided targets. LUSID will  automatically construct adjustment transactions to ensure that the entire set of holdings for the derived  portfolio are always set to the provided targets for the specified effective datetime.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param effectiveAt The effective datetime or cut label at which the holdings should be set to the provided targets. (required)
+     * @param adjustHoldingRequest The complete set of target holdings for the Fund&#39;s derived portfolio. (required)
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param reconciliationMethods Optional parameter for specifying a reconciliation method: e.g. FxForward. Available values: FxForward. (optional)
+     * @param overrideMovementName Optional parameter to override movement name for the set holdings. (optional)
+     * @param overrideOffsetMovementName Optional parameter will create an additional offset movement for the set holdings with this new name and transaction type: CarryAsPnl (optional)
+     * @return ApiResponse&lt;AdjustHolding&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The version of the derived portfolio that contains the newly set holdings </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<AdjustHolding> setHoldingsForFundWithHttpInfo(String scope, String code, String effectiveAt, List<AdjustHoldingRequest> adjustHoldingRequest, String navTypeCode, List<String> reconciliationMethods, String overrideMovementName, String overrideOffsetMovementName, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = setHoldingsForFundValidateBeforeCall(scope, code, effectiveAt, adjustHoldingRequest, navTypeCode, reconciliationMethods, overrideMovementName, overrideOffsetMovementName, null, opts);
+        Type localVarReturnType = new TypeReference<AdjustHolding>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] SetHoldingsForFund: Set holdings for a Fund. (asynchronously)
+     * Set the holdings of the derived portfolio a Fund maintains for a NAV type to the provided targets. LUSID will  automatically construct adjustment transactions to ensure that the entire set of holdings for the derived  portfolio are always set to the provided targets for the specified effective datetime.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param effectiveAt The effective datetime or cut label at which the holdings should be set to the provided targets. (required)
+     * @param adjustHoldingRequest The complete set of target holdings for the Fund&#39;s derived portfolio. (required)
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param reconciliationMethods Optional parameter for specifying a reconciliation method: e.g. FxForward. Available values: FxForward. (optional)
+     * @param overrideMovementName Optional parameter to override movement name for the set holdings. (optional)
+     * @param overrideOffsetMovementName Optional parameter will create an additional offset movement for the set holdings with this new name and transaction type: CarryAsPnl (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The version of the derived portfolio that contains the newly set holdings </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void setHoldingsForFundAsync(String scope, String code, String effectiveAt, List<AdjustHoldingRequest> adjustHoldingRequest, String navTypeCode, List<String> reconciliationMethods, String overrideMovementName, String overrideOffsetMovementName, final ApiCallback<AdjustHolding> _callback) throws ApiException {
+
+        HttpRequest localVarCall = setHoldingsForFundValidateBeforeCall(scope, code, effectiveAt, adjustHoldingRequest, navTypeCode, reconciliationMethods, overrideMovementName, overrideOffsetMovementName, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<AdjustHolding>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] SetHoldingsForFund: Set holdings for a Fund. (asynchronously)
+     * Set the holdings of the derived portfolio a Fund maintains for a NAV type to the provided targets. LUSID will  automatically construct adjustment transactions to ensure that the entire set of holdings for the derived  portfolio are always set to the provided targets for the specified effective datetime.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param effectiveAt The effective datetime or cut label at which the holdings should be set to the provided targets. (required)
+     * @param adjustHoldingRequest The complete set of target holdings for the Fund&#39;s derived portfolio. (required)
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param reconciliationMethods Optional parameter for specifying a reconciliation method: e.g. FxForward. Available values: FxForward. (optional)
+     * @param overrideMovementName Optional parameter to override movement name for the set holdings. (optional)
+     * @param overrideOffsetMovementName Optional parameter will create an additional offset movement for the set holdings with this new name and transaction type: CarryAsPnl (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The version of the derived portfolio that contains the newly set holdings </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void setHoldingsForFundAsync(String scope, String code, String effectiveAt, List<AdjustHoldingRequest> adjustHoldingRequest, String navTypeCode, List<String> reconciliationMethods, String overrideMovementName, String overrideOffsetMovementName, final ApiCallback<AdjustHolding> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = setHoldingsForFundValidateBeforeCall(scope, code, effectiveAt, adjustHoldingRequest, navTypeCode, reconciliationMethods, overrideMovementName, overrideOffsetMovementName, _callback, opts);
+        Type localVarReturnType = new TypeReference<AdjustHolding>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIsetHoldingsForFundRequest {
+        private final String scope;
+        private final String code;
+        private final String effectiveAt;
+        private final List<AdjustHoldingRequest> adjustHoldingRequest;
+        private String navTypeCode;
+        private List<String> reconciliationMethods;
+        private String overrideMovementName;
+        private String overrideOffsetMovementName;
+
+        private APIsetHoldingsForFundRequest(String scope, String code, String effectiveAt, List<AdjustHoldingRequest> adjustHoldingRequest) {
+            this.scope = scope;
+            this.code = code;
+            this.effectiveAt = effectiveAt;
+            this.adjustHoldingRequest = adjustHoldingRequest;
+        }
+
+        /**
+         * Set navTypeCode
+         * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+         * @return APIsetHoldingsForFundRequest
+         */
+        public APIsetHoldingsForFundRequest navTypeCode(String navTypeCode) {
+            this.navTypeCode = navTypeCode;
+            return this;
+        }
+
+        /**
+         * Set reconciliationMethods
+         * @param reconciliationMethods Optional parameter for specifying a reconciliation method: e.g. FxForward. Available values: FxForward. (optional)
+         * @return APIsetHoldingsForFundRequest
+         */
+        public APIsetHoldingsForFundRequest reconciliationMethods(List<String> reconciliationMethods) {
+            this.reconciliationMethods = reconciliationMethods;
+            return this;
+        }
+
+        /**
+         * Set overrideMovementName
+         * @param overrideMovementName Optional parameter to override movement name for the set holdings. (optional)
+         * @return APIsetHoldingsForFundRequest
+         */
+        public APIsetHoldingsForFundRequest overrideMovementName(String overrideMovementName) {
+            this.overrideMovementName = overrideMovementName;
+            return this;
+        }
+
+        /**
+         * Set overrideOffsetMovementName
+         * @param overrideOffsetMovementName Optional parameter will create an additional offset movement for the set holdings with this new name and transaction type: CarryAsPnl (optional)
+         * @return APIsetHoldingsForFundRequest
+         */
+        public APIsetHoldingsForFundRequest overrideOffsetMovementName(String overrideOffsetMovementName) {
+            this.overrideOffsetMovementName = overrideOffsetMovementName;
+            return this;
+        }
+
+        /**
+         * Build call for setHoldingsForFund
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The version of the derived portfolio that contains the newly set holdings </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return setHoldingsForFundCall(scope, code, effectiveAt, adjustHoldingRequest, navTypeCode, reconciliationMethods, overrideMovementName, overrideOffsetMovementName, _callback);
+        }
+
+        /**
+         * Execute setHoldingsForFund request
+         * @return AdjustHolding
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The version of the derived portfolio that contains the newly set holdings </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public AdjustHolding execute() throws ApiException {
+            ApiResponse<AdjustHolding> localVarResp = setHoldingsForFundWithHttpInfo(scope, code, effectiveAt, adjustHoldingRequest, navTypeCode, reconciliationMethods, overrideMovementName, overrideOffsetMovementName);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute setHoldingsForFund request. Use any specified configuration options to override any other configuration for this request only.
+         * @return AdjustHolding
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The version of the derived portfolio that contains the newly set holdings </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public AdjustHolding execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<AdjustHolding> localVarResp = setHoldingsForFundWithHttpInfo(scope, code, effectiveAt, adjustHoldingRequest, navTypeCode, reconciliationMethods, overrideMovementName, overrideOffsetMovementName, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute setHoldingsForFund request with HTTP info returned
+         * @return ApiResponse&lt;AdjustHolding&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The version of the derived portfolio that contains the newly set holdings </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<AdjustHolding> executeWithHttpInfo() throws ApiException {
+            return setHoldingsForFundWithHttpInfo(scope, code, effectiveAt, adjustHoldingRequest, navTypeCode, reconciliationMethods, overrideMovementName, overrideOffsetMovementName);
+        }
+
+        /**
+         * Execute setHoldingsForFund request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;AdjustHolding&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The version of the derived portfolio that contains the newly set holdings </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<AdjustHolding> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return setHoldingsForFundWithHttpInfo(scope, code, effectiveAt, adjustHoldingRequest, navTypeCode, reconciliationMethods, overrideMovementName, overrideOffsetMovementName, opts);
+        }
+
+        /**
+         * Execute setHoldingsForFund request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The version of the derived portfolio that contains the newly set holdings </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<AdjustHolding> _callback) throws ApiException {
+            setHoldingsForFundAsync(scope, code, effectiveAt, adjustHoldingRequest, navTypeCode, reconciliationMethods, overrideMovementName, overrideOffsetMovementName, _callback);
+        }
+
+        /**
+         * Execute setHoldingsForFund request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The version of the derived portfolio that contains the newly set holdings </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<AdjustHolding> _callback, ConfigurationOptions opts) throws ApiException {
+            setHoldingsForFundAsync(scope, code, effectiveAt, adjustHoldingRequest, navTypeCode, reconciliationMethods, overrideMovementName, overrideOffsetMovementName, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] SetHoldingsForFund: Set holdings for a Fund.
+     * Set the holdings of the derived portfolio a Fund maintains for a NAV type to the provided targets. LUSID will  automatically construct adjustment transactions to ensure that the entire set of holdings for the derived  portfolio are always set to the provided targets for the specified effective datetime.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param effectiveAt The effective datetime or cut label at which the holdings should be set to the provided targets. (required)
+     * @param adjustHoldingRequest The complete set of target holdings for the Fund&#39;s derived portfolio. (required)
+     * @return APIsetHoldingsForFundRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The version of the derived portfolio that contains the newly set holdings </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIsetHoldingsForFundRequest setHoldingsForFund(String scope, String code, String effectiveAt, List<AdjustHoldingRequest> adjustHoldingRequest) {
+        return new APIsetHoldingsForFundRequest(scope, code, effectiveAt, adjustHoldingRequest);
+    }
+    /**
      * Build call for setShareClassInstruments
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -32558,6 +35720,365 @@ public class FundsApi {
      */
     public APIsetShareClassInstrumentsRequest setShareClassInstruments(String scope, String code, SetShareClassInstrumentsRequest setShareClassInstrumentsRequest) {
         return new APIsetShareClassInstrumentsRequest(scope, code, setShareClassInstrumentsRequest);
+    }
+    /**
+     * Build call for updateFacility
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param facilityCode The code of the Facility to update. (required)
+     * @param facilityRequest The Facility definition to store. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated Facility. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest updateFacilityCall(String scope, String code, String facilityCode, FacilityRequest facilityRequest, final ApiCallback _callback) throws ApiException {
+        return updateFacilityCall(scope, code, facilityCode, facilityRequest,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for updateFacility. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The scope of the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param facilityCode The code of the Facility to update. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param facilityRequest The Facility definition to store. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated Facility. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest updateFacilityCall(String scope, String code, String facilityCode, FacilityRequest facilityRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = facilityRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/api/funds/{scope}/{code}/facilities/{facilityCode}"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()))
+            .replace("{" + "facilityCode" + "}", localVarApiClient.escapeString(facilityCode.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest updateFacilityValidateBeforeCall(String scope, String code, String facilityCode, FacilityRequest facilityRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling updateFacility(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling updateFacility(Async)");
+        }
+
+        // verify the required parameter 'facilityCode' is set
+        if (facilityCode == null) {
+            throw new ApiException("Missing the required parameter 'facilityCode' when calling updateFacility(Async)");
+        }
+
+        // verify the required parameter 'facilityRequest' is set
+        if (facilityRequest == null) {
+            throw new ApiException("Missing the required parameter 'facilityRequest' when calling updateFacility(Async)");
+        }
+
+        return updateFacilityCall(scope, code, facilityCode, facilityRequest, _callback, opts);
+
+    }
+
+    /**
+     * [EARLY ACCESS] UpdateFacility: [EARLY ACCESS] UpdateFacility: Update a Facility.
+     * Replace the definition of a Facility of a Fund. The code, the Fund and the currency cannot change. Lowering  the limit below what is already drawn is accepted and the response carries a warning: the draws already  booked stand, and further draws are refused until the Facility is repaid within its limit.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param facilityCode The code of the Facility to update. (required)
+     * @param facilityRequest The Facility definition to store. (required)
+     * @return ApiResponse&lt;Facility&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated Facility. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<Facility> updateFacilityWithHttpInfo(String scope, String code, String facilityCode, FacilityRequest facilityRequest) throws ApiException {
+        HttpRequest localVarCall = updateFacilityValidateBeforeCall(scope, code, facilityCode, facilityRequest, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<Facility>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] UpdateFacility: [EARLY ACCESS] UpdateFacility: Update a Facility.
+     * Replace the definition of a Facility of a Fund. The code, the Fund and the currency cannot change. Lowering  the limit below what is already drawn is accepted and the response carries a warning: the draws already  booked stand, and further draws are refused until the Facility is repaid within its limit.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param facilityCode The code of the Facility to update. (required)
+     * @param facilityRequest The Facility definition to store. (required)
+     * @return ApiResponse&lt;Facility&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated Facility. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<Facility> updateFacilityWithHttpInfo(String scope, String code, String facilityCode, FacilityRequest facilityRequest, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = updateFacilityValidateBeforeCall(scope, code, facilityCode, facilityRequest, null, opts);
+        Type localVarReturnType = new TypeReference<Facility>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] UpdateFacility: [EARLY ACCESS] UpdateFacility: Update a Facility. (asynchronously)
+     * Replace the definition of a Facility of a Fund. The code, the Fund and the currency cannot change. Lowering  the limit below what is already drawn is accepted and the response carries a warning: the draws already  booked stand, and further draws are refused until the Facility is repaid within its limit.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param facilityCode The code of the Facility to update. (required)
+     * @param facilityRequest The Facility definition to store. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated Facility. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void updateFacilityAsync(String scope, String code, String facilityCode, FacilityRequest facilityRequest, final ApiCallback<Facility> _callback) throws ApiException {
+
+        HttpRequest localVarCall = updateFacilityValidateBeforeCall(scope, code, facilityCode, facilityRequest, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<Facility>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EARLY ACCESS] UpdateFacility: [EARLY ACCESS] UpdateFacility: Update a Facility. (asynchronously)
+     * Replace the definition of a Facility of a Fund. The code, the Fund and the currency cannot change. Lowering  the limit below what is already drawn is accepted and the response carries a warning: the draws already  booked stand, and further draws are refused until the Facility is repaid within its limit.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param facilityCode The code of the Facility to update. (required)
+     * @param facilityRequest The Facility definition to store. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated Facility. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void updateFacilityAsync(String scope, String code, String facilityCode, FacilityRequest facilityRequest, final ApiCallback<Facility> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = updateFacilityValidateBeforeCall(scope, code, facilityCode, facilityRequest, _callback, opts);
+        Type localVarReturnType = new TypeReference<Facility>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIupdateFacilityRequest {
+        private final String scope;
+        private final String code;
+        private final String facilityCode;
+        private final FacilityRequest facilityRequest;
+
+        private APIupdateFacilityRequest(String scope, String code, String facilityCode, FacilityRequest facilityRequest) {
+            this.scope = scope;
+            this.code = code;
+            this.facilityCode = facilityCode;
+            this.facilityRequest = facilityRequest;
+        }
+
+        /**
+         * Build call for updateFacility
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The updated Facility. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return updateFacilityCall(scope, code, facilityCode, facilityRequest, _callback);
+        }
+
+        /**
+         * Execute updateFacility request
+         * @return Facility
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The updated Facility. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public Facility execute() throws ApiException {
+            ApiResponse<Facility> localVarResp = updateFacilityWithHttpInfo(scope, code, facilityCode, facilityRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateFacility request. Use any specified configuration options to override any other configuration for this request only.
+         * @return Facility
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The updated Facility. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public Facility execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<Facility> localVarResp = updateFacilityWithHttpInfo(scope, code, facilityCode, facilityRequest, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateFacility request with HTTP info returned
+         * @return ApiResponse&lt;Facility&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The updated Facility. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<Facility> executeWithHttpInfo() throws ApiException {
+            return updateFacilityWithHttpInfo(scope, code, facilityCode, facilityRequest);
+        }
+
+        /**
+         * Execute updateFacility request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;Facility&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The updated Facility. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<Facility> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return updateFacilityWithHttpInfo(scope, code, facilityCode, facilityRequest, opts);
+        }
+
+        /**
+         * Execute updateFacility request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The updated Facility. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<Facility> _callback) throws ApiException {
+            updateFacilityAsync(scope, code, facilityCode, facilityRequest, _callback);
+        }
+
+        /**
+         * Execute updateFacility request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The updated Facility. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<Facility> _callback, ConfigurationOptions opts) throws ApiException {
+            updateFacilityAsync(scope, code, facilityCode, facilityRequest, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] UpdateFacility: [EARLY ACCESS] UpdateFacility: Update a Facility.
+     * Replace the definition of a Facility of a Fund. The code, the Fund and the currency cannot change. Lowering  the limit below what is already drawn is accepted and the response carries a warning: the draws already  booked stand, and further draws are refused until the Facility is repaid within its limit.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param facilityCode The code of the Facility to update. (required)
+     * @param facilityRequest The Facility definition to store. (required)
+     * @return APIupdateFacilityRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated Facility. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateFacilityRequest updateFacility(String scope, String code, String facilityCode, FacilityRequest facilityRequest) {
+        return new APIupdateFacilityRequest(scope, code, facilityCode, facilityRequest);
     }
     /**
      * Build call for updateValuationPoint

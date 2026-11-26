@@ -23,6 +23,7 @@ import com.finbourne.sdk.services.lusid.model.AllocationEventRefundPayment;
 import com.finbourne.sdk.services.lusid.model.AllocationEventReversal;
 import com.finbourne.sdk.services.lusid.model.AllocationEventRoundingResidual;
 import com.finbourne.sdk.services.lusid.model.AllocationEventTransfer;
+import com.finbourne.sdk.services.lusid.model.AllocationEventTransferee;
 import com.finbourne.sdk.services.lusid.model.AllocationEventUseOfProceeds;
 import com.finbourne.sdk.services.lusid.model.AllocationMapAllocation;
 import com.finbourne.sdk.services.lusid.model.Link;
@@ -87,6 +88,7 @@ import com.finbourne.sdk.JSON;
   AllocationEvent.JSON_PROPERTY_SETTLEMENT_DATE,
   AllocationEvent.JSON_PROPERTY_RECEIPTS,
   AllocationEvent.JSON_PROPERTY_REFUND_PAYMENTS,
+  AllocationEvent.JSON_PROPERTY_TRANSFEREES,
   AllocationEvent.JSON_PROPERTY_LINKS
 })
 
@@ -255,6 +257,11 @@ public class AllocationEvent {
   @JsonProperty(JSON_PROPERTY_REFUND_PAYMENTS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<AllocationEventRefundPayment> refundPayments;
+
+  public static final String JSON_PROPERTY_TRANSFEREES = "transferees";
+  @JsonProperty(JSON_PROPERTY_TRANSFEREES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<AllocationEventTransferee> transferees;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -971,6 +978,33 @@ public class AllocationEvent {
   }
 
 
+  public AllocationEvent transferees(List<AllocationEventTransferee> transferees) {
+    this.transferees = transferees;
+    return this;
+  }
+
+  public AllocationEvent addTransfereesItem(AllocationEventTransferee transfereesItem) {
+    if (this.transferees == null) {
+      this.transferees = new ArrayList<>();
+    }
+    this.transferees.add(transfereesItem);
+    return this;
+  }
+
+  /**
+   * For a Transfer event, each transferee the booking gives a line: the line, and the investment account it is opened under. On a dry run, the account and line the booking would create; on a booking, what it created. Empty on every other event.
+   * @return transferees
+   */
+  @javax.annotation.Nullable
+  public List<AllocationEventTransferee> getTransferees() {
+    return transferees;
+  }
+
+  public void setTransferees(List<AllocationEventTransferee> transferees) {
+    this.transferees = transferees;
+  }
+
+
   public AllocationEvent links(List<Link> links) {
     this.links = links;
     return this;
@@ -1040,6 +1074,7 @@ public class AllocationEvent {
         Objects.equals(this.settlementDate, allocationEvent.settlementDate) &&
         Objects.equals(this.receipts, allocationEvent.receipts) &&
         Objects.equals(this.refundPayments, allocationEvent.refundPayments) &&
+        Objects.equals(this.transferees, allocationEvent.transferees) &&
         Objects.equals(this.links, allocationEvent.links);
   }
 
@@ -1049,7 +1084,7 @@ public class AllocationEvent {
 
   @Override
  public int hashCode() {
-    return Objects.hash(href, id, description, allocationMapId, eventType, amount, currency, eventDate, status, basisSource, allocations, bookingReference, bookedAt, reallocationReason, components, residuals, basisDiagnostics, writtenIds, bookingErrors, warnings, transfers, equalisation, useOfProceeds, dealFunding, version, parentAllocationEventId, replaces, reversal, noticeDate, dueDate, settlementDate, receipts, refundPayments, links);
+    return Objects.hash(href, id, description, allocationMapId, eventType, amount, currency, eventDate, status, basisSource, allocations, bookingReference, bookedAt, reallocationReason, components, residuals, basisDiagnostics, writtenIds, bookingErrors, warnings, transfers, equalisation, useOfProceeds, dealFunding, version, parentAllocationEventId, replaces, reversal, noticeDate, dueDate, settlementDate, receipts, refundPayments, transferees, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1096,6 +1131,7 @@ public class AllocationEvent {
     sb.append("    settlementDate: ").append(toIndentedString(settlementDate)).append("\n");
     sb.append("    receipts: ").append(toIndentedString(receipts)).append("\n");
     sb.append("    refundPayments: ").append(toIndentedString(refundPayments)).append("\n");
+    sb.append("    transferees: ").append(toIndentedString(transferees)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

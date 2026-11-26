@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **fundSide** | [**List&lt;AllocationPostingFundLine&gt;**](AllocationPostingFundLine.md) | The transactions written on the fund&#39;s own books. | [optional] [default to List<AllocationPostingFundLine>]
 **counts** | [**AllocationPostingCounts**](AllocationPostingCounts.md) |  | [optional] [default to AllocationPostingCounts]
 **warnings** | [**List&lt;AllocationEventBookingWarning&gt;**](AllocationEventBookingWarning.md) | The validation rules the booking would be allowed to proceed through under the map&#39;s policy. | [optional] [default to List<AllocationEventBookingWarning>]
+**transferees** | [**List&lt;AllocationEventTransferee&gt;**](AllocationEventTransferee.md) | For a Transfer, each transferee the booking would give a line, with the investment account the line would be opened under and whether the booking would open that account too. | [optional] [default to List<AllocationEventTransferee>]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.AllocationPostingPlan;
@@ -23,6 +24,7 @@ import java.net.URI;
 @javax.annotation.Nullable List<AllocationPostingFundLine> fundSide = new List<AllocationPostingFundLine>();
 AllocationPostingCounts counts = new AllocationPostingCounts();
 @javax.annotation.Nullable List<AllocationEventBookingWarning> warnings = new List<AllocationEventBookingWarning>();
+@javax.annotation.Nullable List<AllocationEventTransferee> transferees = new List<AllocationEventTransferee>();
 
 
 AllocationPostingPlan allocationPostingPlanInstance = new AllocationPostingPlan()
@@ -30,7 +32,8 @@ AllocationPostingPlan allocationPostingPlanInstance = new AllocationPostingPlan(
     .rollUps(rollUps)
     .fundSide(fundSide)
     .counts(counts)
-    .warnings(warnings);
+    .warnings(warnings)
+    .transferees(transferees);
 ```
 
 

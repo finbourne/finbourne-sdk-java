@@ -41,7 +41,7 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * A single row in the local-currency Fund Cash Statement report. Each row is a settled cash  movement with a running balance in local currency only; base-currency columns are out of  scope for this variant and are not returned.
+ * A single row in the local-currency Fund Cash Statement report. Each row is a settled cash  movement with a running balance in local currency, and the base-currency cash flow, realised FX  (split into its trade-date-to-settlement-date and cash pool parts), cost basis, balance at the  recipe&#39;s rate on the row&#39;s date and the unrealised FX between the two.
  */
 @JsonPropertyOrder({
   FundCashStatementLocalCurrency.JSON_PROPERTY_GROUP_BY_ID,
@@ -60,6 +60,16 @@ import com.finbourne.sdk.JSON;
   FundCashStatementLocalCurrency.JSON_PROPERTY_CASHFLOW_LOCAL,
   FundCashStatementLocalCurrency.JSON_PROPERTY_BALANCE_LOCAL,
   FundCashStatementLocalCurrency.JSON_PROPERTY_PROPERTIES,
+  FundCashStatementLocalCurrency.JSON_PROPERTY_CASHFLOW_BASE,
+  FundCashStatementLocalCurrency.JSON_PROPERTY_TRADE_DATE_TO_SETTLEMENT_DATE_FX_PNL_BASE,
+  FundCashStatementLocalCurrency.JSON_PROPERTY_CASH_POOL_FX_PNL_BASE,
+  FundCashStatementLocalCurrency.JSON_PROPERTY_COST_BASIS_BASE,
+  FundCashStatementLocalCurrency.JSON_PROPERTY_BALANCE_BASE,
+  FundCashStatementLocalCurrency.JSON_PROPERTY_UNREALISED_FX_PNL_BASE,
+  FundCashStatementLocalCurrency.JSON_PROPERTY_BALANCE_FX_RATE,
+  FundCashStatementLocalCurrency.JSON_PROPERTY_BALANCE_BASE_FAILURE_REASON,
+  FundCashStatementLocalCurrency.JSON_PROPERTY_AVG_RATE,
+  FundCashStatementLocalCurrency.JSON_PROPERTY_FX_RATE_MOVEMENT,
   FundCashStatementLocalCurrency.JSON_PROPERTY_LINKS
 })
 
@@ -143,6 +153,56 @@ public class FundCashStatementLocalCurrency {
   @JsonProperty(JSON_PROPERTY_PROPERTIES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Map<String, Property> properties;
+
+  public static final String JSON_PROPERTY_CASHFLOW_BASE = "cashflowBase";
+  @JsonProperty(JSON_PROPERTY_CASHFLOW_BASE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private CurrencyAndAmount cashflowBase;
+
+  public static final String JSON_PROPERTY_TRADE_DATE_TO_SETTLEMENT_DATE_FX_PNL_BASE = "tradeDateToSettlementDateFxPnlBase";
+  @JsonProperty(JSON_PROPERTY_TRADE_DATE_TO_SETTLEMENT_DATE_FX_PNL_BASE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private CurrencyAndAmount tradeDateToSettlementDateFxPnlBase;
+
+  public static final String JSON_PROPERTY_CASH_POOL_FX_PNL_BASE = "cashPoolFxPnlBase";
+  @JsonProperty(JSON_PROPERTY_CASH_POOL_FX_PNL_BASE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private CurrencyAndAmount cashPoolFxPnlBase;
+
+  public static final String JSON_PROPERTY_COST_BASIS_BASE = "costBasisBase";
+  @JsonProperty(JSON_PROPERTY_COST_BASIS_BASE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private CurrencyAndAmount costBasisBase;
+
+  public static final String JSON_PROPERTY_BALANCE_BASE = "balanceBase";
+  @JsonProperty(JSON_PROPERTY_BALANCE_BASE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private CurrencyAndAmount balanceBase;
+
+  public static final String JSON_PROPERTY_UNREALISED_FX_PNL_BASE = "unrealisedFxPnlBase";
+  @JsonProperty(JSON_PROPERTY_UNREALISED_FX_PNL_BASE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private CurrencyAndAmount unrealisedFxPnlBase;
+
+  public static final String JSON_PROPERTY_BALANCE_FX_RATE = "balanceFxRate";
+  @JsonProperty(JSON_PROPERTY_BALANCE_FX_RATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal balanceFxRate;
+
+  public static final String JSON_PROPERTY_BALANCE_BASE_FAILURE_REASON = "balanceBaseFailureReason";
+  @JsonProperty(JSON_PROPERTY_BALANCE_BASE_FAILURE_REASON)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String balanceBaseFailureReason;
+
+  public static final String JSON_PROPERTY_AVG_RATE = "avgRate";
+  @JsonProperty(JSON_PROPERTY_AVG_RATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal avgRate;
+
+  public static final String JSON_PROPERTY_FX_RATE_MOVEMENT = "fxRateMovement";
+  @JsonProperty(JSON_PROPERTY_FX_RATE_MOVEMENT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal fxRateMovement;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -472,6 +532,196 @@ public class FundCashStatementLocalCurrency {
   }
 
 
+  public FundCashStatementLocalCurrency cashflowBase(CurrencyAndAmount cashflowBase) {
+    this.cashflowBase = cashflowBase;
+    return this;
+  }
+
+  /**
+   * Get cashflowBase
+   * @return cashflowBase
+   */
+  @javax.annotation.Nullable
+  public CurrencyAndAmount getCashflowBase() {
+    return cashflowBase;
+  }
+
+  public void setCashflowBase(CurrencyAndAmount cashflowBase) {
+    this.cashflowBase = cashflowBase;
+  }
+
+
+  public FundCashStatementLocalCurrency tradeDateToSettlementDateFxPnlBase(CurrencyAndAmount tradeDateToSettlementDateFxPnlBase) {
+    this.tradeDateToSettlementDateFxPnlBase = tradeDateToSettlementDateFxPnlBase;
+    return this;
+  }
+
+  /**
+   * Get tradeDateToSettlementDateFxPnlBase
+   * @return tradeDateToSettlementDateFxPnlBase
+   */
+  @javax.annotation.Nullable
+  public CurrencyAndAmount getTradeDateToSettlementDateFxPnlBase() {
+    return tradeDateToSettlementDateFxPnlBase;
+  }
+
+  public void setTradeDateToSettlementDateFxPnlBase(CurrencyAndAmount tradeDateToSettlementDateFxPnlBase) {
+    this.tradeDateToSettlementDateFxPnlBase = tradeDateToSettlementDateFxPnlBase;
+  }
+
+
+  public FundCashStatementLocalCurrency cashPoolFxPnlBase(CurrencyAndAmount cashPoolFxPnlBase) {
+    this.cashPoolFxPnlBase = cashPoolFxPnlBase;
+    return this;
+  }
+
+  /**
+   * Get cashPoolFxPnlBase
+   * @return cashPoolFxPnlBase
+   */
+  @javax.annotation.Nullable
+  public CurrencyAndAmount getCashPoolFxPnlBase() {
+    return cashPoolFxPnlBase;
+  }
+
+  public void setCashPoolFxPnlBase(CurrencyAndAmount cashPoolFxPnlBase) {
+    this.cashPoolFxPnlBase = cashPoolFxPnlBase;
+  }
+
+
+  public FundCashStatementLocalCurrency costBasisBase(CurrencyAndAmount costBasisBase) {
+    this.costBasisBase = costBasisBase;
+    return this;
+  }
+
+  /**
+   * Get costBasisBase
+   * @return costBasisBase
+   */
+  @javax.annotation.Nullable
+  public CurrencyAndAmount getCostBasisBase() {
+    return costBasisBase;
+  }
+
+  public void setCostBasisBase(CurrencyAndAmount costBasisBase) {
+    this.costBasisBase = costBasisBase;
+  }
+
+
+  public FundCashStatementLocalCurrency balanceBase(CurrencyAndAmount balanceBase) {
+    this.balanceBase = balanceBase;
+    return this;
+  }
+
+  /**
+   * Get balanceBase
+   * @return balanceBase
+   */
+  @javax.annotation.Nullable
+  public CurrencyAndAmount getBalanceBase() {
+    return balanceBase;
+  }
+
+  public void setBalanceBase(CurrencyAndAmount balanceBase) {
+    this.balanceBase = balanceBase;
+  }
+
+
+  public FundCashStatementLocalCurrency unrealisedFxPnlBase(CurrencyAndAmount unrealisedFxPnlBase) {
+    this.unrealisedFxPnlBase = unrealisedFxPnlBase;
+    return this;
+  }
+
+  /**
+   * Get unrealisedFxPnlBase
+   * @return unrealisedFxPnlBase
+   */
+  @javax.annotation.Nullable
+  public CurrencyAndAmount getUnrealisedFxPnlBase() {
+    return unrealisedFxPnlBase;
+  }
+
+  public void setUnrealisedFxPnlBase(CurrencyAndAmount unrealisedFxPnlBase) {
+    this.unrealisedFxPnlBase = unrealisedFxPnlBase;
+  }
+
+
+  public FundCashStatementLocalCurrency balanceFxRate(java.math.BigDecimal balanceFxRate) {
+    this.balanceFxRate = balanceFxRate;
+    return this;
+  }
+
+  /**
+   * The FX rate BalanceBase was struck at, from the row&#39;s currency to the base currency, or 1 for a balance already in the base currency. Not returned when BalanceBase is not, nor when BalanceLocal is zero and no rate was found.
+   * @return balanceFxRate
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getBalanceFxRate() {
+    return balanceFxRate;
+  }
+
+  public void setBalanceFxRate(java.math.BigDecimal balanceFxRate) {
+    this.balanceFxRate = balanceFxRate;
+  }
+
+
+  public FundCashStatementLocalCurrency balanceBaseFailureReason(String balanceBaseFailureReason) {
+    this.balanceBaseFailureReason = balanceBaseFailureReason;
+    return this;
+  }
+
+  /**
+   * Why BalanceBase, BalanceFxRate and UnrealisedFxPnlBase are not returned on this row: no FX rate was found for the row&#39;s currency at its accounting date within the recipe&#39;s quote interval, the rate found was not positive, or the rates could not be read. Null when the balance was struck, and on a row whose BalanceLocal is zero, which is zero in the base currency without a rate.
+   * @return balanceBaseFailureReason
+   */
+  @javax.annotation.Nullable
+  public String getBalanceBaseFailureReason() {
+    return balanceBaseFailureReason;
+  }
+
+  public void setBalanceBaseFailureReason(String balanceBaseFailureReason) {
+    this.balanceBaseFailureReason = balanceBaseFailureReason;
+  }
+
+
+  public FundCashStatementLocalCurrency avgRate(java.math.BigDecimal avgRate) {
+    this.avgRate = avgRate;
+    return this;
+  }
+
+  /**
+   * Weighted average FX rate (costBasisBase / balanceLocal). Null when balance is zero.
+   * @return avgRate
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getAvgRate() {
+    return avgRate;
+  }
+
+  public void setAvgRate(java.math.BigDecimal avgRate) {
+    this.avgRate = avgRate;
+  }
+
+
+  public FundCashStatementLocalCurrency fxRateMovement(java.math.BigDecimal fxRateMovement) {
+    this.fxRateMovement = fxRateMovement;
+    return this;
+  }
+
+  /**
+   * FX rate for this specific movement (CashflowBase / CashFlowLocal). Null when localAmount is zero.
+   * @return fxRateMovement
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getFxRateMovement() {
+    return fxRateMovement;
+  }
+
+  public void setFxRateMovement(java.math.BigDecimal fxRateMovement) {
+    this.fxRateMovement = fxRateMovement;
+  }
+
+
   public FundCashStatementLocalCurrency links(List<Link> links) {
     this.links = links;
     return this;
@@ -524,6 +774,16 @@ public class FundCashStatementLocalCurrency {
         Objects.equals(this.cashflowLocal, fundCashStatementLocalCurrency.cashflowLocal) &&
         Objects.equals(this.balanceLocal, fundCashStatementLocalCurrency.balanceLocal) &&
         Objects.equals(this.properties, fundCashStatementLocalCurrency.properties) &&
+        Objects.equals(this.cashflowBase, fundCashStatementLocalCurrency.cashflowBase) &&
+        Objects.equals(this.tradeDateToSettlementDateFxPnlBase, fundCashStatementLocalCurrency.tradeDateToSettlementDateFxPnlBase) &&
+        Objects.equals(this.cashPoolFxPnlBase, fundCashStatementLocalCurrency.cashPoolFxPnlBase) &&
+        Objects.equals(this.costBasisBase, fundCashStatementLocalCurrency.costBasisBase) &&
+        Objects.equals(this.balanceBase, fundCashStatementLocalCurrency.balanceBase) &&
+        Objects.equals(this.unrealisedFxPnlBase, fundCashStatementLocalCurrency.unrealisedFxPnlBase) &&
+        (this.balanceFxRate == null ? fundCashStatementLocalCurrency.balanceFxRate == null : (fundCashStatementLocalCurrency.balanceFxRate != null && this.balanceFxRate.compareTo(fundCashStatementLocalCurrency.getBalanceFxRate()) == 0)) &&
+        Objects.equals(this.balanceBaseFailureReason, fundCashStatementLocalCurrency.balanceBaseFailureReason) &&
+        (this.avgRate == null ? fundCashStatementLocalCurrency.avgRate == null : (fundCashStatementLocalCurrency.avgRate != null && this.avgRate.compareTo(fundCashStatementLocalCurrency.getAvgRate()) == 0)) &&
+        (this.fxRateMovement == null ? fundCashStatementLocalCurrency.fxRateMovement == null : (fundCashStatementLocalCurrency.fxRateMovement != null && this.fxRateMovement.compareTo(fundCashStatementLocalCurrency.getFxRateMovement()) == 0)) &&
         Objects.equals(this.links, fundCashStatementLocalCurrency.links);
   }
 
@@ -533,7 +793,7 @@ public class FundCashStatementLocalCurrency {
 
   @Override
  public int hashCode() {
-    return Objects.hash(groupById, sequenceNumber, subHoldingKeys, sourceId, cashStatementActionType, entryType, accountingDate, activityDate, movementName, portfolioId, instructionType, diaryEntryCode, originDiaryEntryCode, cashflowLocal, balanceLocal, properties, links);
+    return Objects.hash(groupById, sequenceNumber, subHoldingKeys, sourceId, cashStatementActionType, entryType, accountingDate, activityDate, movementName, portfolioId, instructionType, diaryEntryCode, originDiaryEntryCode, cashflowLocal, balanceLocal, properties, cashflowBase, tradeDateToSettlementDateFxPnlBase, cashPoolFxPnlBase, costBasisBase, balanceBase, unrealisedFxPnlBase, balanceFxRate, balanceBaseFailureReason, avgRate, fxRateMovement, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -563,6 +823,16 @@ public class FundCashStatementLocalCurrency {
     sb.append("    cashflowLocal: ").append(toIndentedString(cashflowLocal)).append("\n");
     sb.append("    balanceLocal: ").append(toIndentedString(balanceLocal)).append("\n");
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
+    sb.append("    cashflowBase: ").append(toIndentedString(cashflowBase)).append("\n");
+    sb.append("    tradeDateToSettlementDateFxPnlBase: ").append(toIndentedString(tradeDateToSettlementDateFxPnlBase)).append("\n");
+    sb.append("    cashPoolFxPnlBase: ").append(toIndentedString(cashPoolFxPnlBase)).append("\n");
+    sb.append("    costBasisBase: ").append(toIndentedString(costBasisBase)).append("\n");
+    sb.append("    balanceBase: ").append(toIndentedString(balanceBase)).append("\n");
+    sb.append("    unrealisedFxPnlBase: ").append(toIndentedString(unrealisedFxPnlBase)).append("\n");
+    sb.append("    balanceFxRate: ").append(toIndentedString(balanceFxRate)).append("\n");
+    sb.append("    balanceBaseFailureReason: ").append(toIndentedString(balanceBaseFailureReason)).append("\n");
+    sb.append("    avgRate: ").append(toIndentedString(avgRate)).append("\n");
+    sb.append("    fxRateMovement: ").append(toIndentedString(fxRateMovement)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

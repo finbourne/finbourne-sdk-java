@@ -6,9 +6,8 @@ Request to replay one or more transactions through a TPF instance. The instance 
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**transactionIds** | **List&lt;String&gt;** | List of transaction IDs to replay. | [default to List<String>]
+**transactions** | [**List&lt;ReplayTransactionItem&gt;**](ReplayTransactionItem.md) | The transactions to replay, each named by its portfolio. | [default to List<ReplayTransactionItem>]
 **mode** | **String** | Replay mode - DryRun (preview only) or Committed (real send). | [default to String]
-**options** | [**ReplayOptions**](ReplayOptions.md) |  | [optional] [default to ReplayOptions]
 
 ```java
 import com.finbourne.sdk.services.horizon.model.ReplayTransactionsRequest;
@@ -16,15 +15,13 @@ import java.util.*;
 import java.lang.System;
 import java.net.URI;
 
-List<String> transactionIds = new List<String>();
+List<ReplayTransactionItem> transactions = new List<ReplayTransactionItem>();
 String mode = "example mode";
-ReplayOptions options = new ReplayOptions();
 
 
 ReplayTransactionsRequest replayTransactionsRequestInstance = new ReplayTransactionsRequest()
-    .transactionIds(transactionIds)
-    .mode(mode)
-    .options(options);
+    .transactions(transactions)
+    .mode(mode);
 ```
 
 

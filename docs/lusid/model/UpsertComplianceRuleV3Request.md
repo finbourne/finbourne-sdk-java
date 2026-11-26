@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **measure** | [**ComplianceRuleV3Measure**](ComplianceRuleV3Measure.md) |  | [default to ComplianceRuleV3Measure]
 **check** | [**ComplianceRuleV3Check**](ComplianceRuleV3Check.md) |  | [default to ComplianceRuleV3Check]
 **computedFilter** | [**ComplianceRuleV3ComputedFilter**](ComplianceRuleV3ComputedFilter.md) |  | [optional] [default to ComplianceRuleV3ComputedFilter]
+**schedule** | **String** | Available values: PreTrade, PostTrade, PreAndPostTrade. | [optional] [default to String]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.UpsertComplianceRuleV3Request;
@@ -33,6 +34,7 @@ ComplianceRuleV3FilterNode filter = new ComplianceRuleV3FilterNode();
 ComplianceRuleV3Measure measure = new ComplianceRuleV3Measure();
 ComplianceRuleV3Check check = new ComplianceRuleV3Check();
 ComplianceRuleV3ComputedFilter computedFilter = new ComplianceRuleV3ComputedFilter();
+@javax.annotation.Nullable String schedule = "example schedule";
 
 
 UpsertComplianceRuleV3Request upsertComplianceRuleV3RequestInstance = new UpsertComplianceRuleV3Request()
@@ -45,7 +47,8 @@ UpsertComplianceRuleV3Request upsertComplianceRuleV3RequestInstance = new Upsert
     .groupBy(groupBy)
     .measure(measure)
     .check(check)
-    .computedFilter(computedFilter);
+    .computedFilter(computedFilter)
+    .schedule(schedule);
 ```
 
 

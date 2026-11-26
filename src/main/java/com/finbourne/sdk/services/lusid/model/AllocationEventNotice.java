@@ -16,6 +16,7 @@ import com.finbourne.sdk.services.lusid.model.AllocationEventNoticeCumulative;
 import com.finbourne.sdk.services.lusid.model.AllocationEventNoticeEvent;
 import com.finbourne.sdk.services.lusid.model.AllocationEventNoticeLine;
 import com.finbourne.sdk.services.lusid.model.AllocationEventNoticePartner;
+import com.finbourne.sdk.services.lusid.model.AllocationEventNoticeTransfer;
 import com.finbourne.sdk.services.lusid.model.AllocationEventNoticeUnfundedReconciliation;
 import com.finbourne.sdk.services.lusid.model.AllocationEventNoticeWire;
 import com.finbourne.sdk.services.lusid.model.AllocationPaymentHold;
@@ -56,7 +57,9 @@ import com.finbourne.sdk.JSON;
   AllocationEventNotice.JSON_PROPERTY_GP_COLUMN,
   AllocationEventNotice.JSON_PROPERTY_WIRE,
   AllocationEventNotice.JSON_PROPERTY_PAYMENT_HOLD,
-  AllocationEventNotice.JSON_PROPERTY_WATERMARK
+  AllocationEventNotice.JSON_PROPERTY_TRANSFER,
+  AllocationEventNotice.JSON_PROPERTY_WATERMARK,
+  AllocationEventNotice.JSON_PROPERTY_CALL_CREDIT_APPLIED
 })
 
 public class AllocationEventNotice {
@@ -120,10 +123,20 @@ public class AllocationEventNotice {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private AllocationPaymentHold paymentHold;
 
+  public static final String JSON_PROPERTY_TRANSFER = "transfer";
+  @JsonProperty(JSON_PROPERTY_TRANSFER)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private AllocationEventNoticeTransfer transfer;
+
   public static final String JSON_PROPERTY_WATERMARK = "watermark";
   @JsonProperty(JSON_PROPERTY_WATERMARK)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String watermark;
+
+  public static final String JSON_PROPERTY_CALL_CREDIT_APPLIED = "callCreditApplied";
+  @JsonProperty(JSON_PROPERTY_CALL_CREDIT_APPLIED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal callCreditApplied;
 
   public AllocationEventNotice() {
   }
@@ -364,6 +377,25 @@ public class AllocationEventNotice {
   }
 
 
+  public AllocationEventNotice transfer(AllocationEventNoticeTransfer transfer) {
+    this.transfer = transfer;
+    return this;
+  }
+
+  /**
+   * Get transfer
+   * @return transfer
+   */
+  @javax.annotation.Nullable
+  public AllocationEventNoticeTransfer getTransfer() {
+    return transfer;
+  }
+
+  public void setTransfer(AllocationEventNoticeTransfer transfer) {
+    this.transfer = transfer;
+  }
+
+
   public AllocationEventNotice watermark(String watermark) {
     this.watermark = watermark;
     return this;
@@ -380,6 +412,25 @@ public class AllocationEventNotice {
 
   public void setWatermark(String watermark) {
     this.watermark = watermark;
+  }
+
+
+  public AllocationEventNotice callCreditApplied(java.math.BigDecimal callCreditApplied) {
+    this.callCreditApplied = callCreditApplied;
+    return this;
+  }
+
+  /**
+   * The call credit an earlier equalisation kept for the partner that this call draws on, as a positive amount. The lines show the partner&#39;s gross share; the net amount due is that share less the credit applied. Zero when no credit was applied.
+   * @return callCreditApplied
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getCallCreditApplied() {
+    return callCreditApplied;
+  }
+
+  public void setCallCreditApplied(java.math.BigDecimal callCreditApplied) {
+    this.callCreditApplied = callCreditApplied;
   }
 
 
@@ -404,7 +455,9 @@ public class AllocationEventNotice {
         Objects.equals(this.gpColumn, allocationEventNotice.gpColumn) &&
         Objects.equals(this.wire, allocationEventNotice.wire) &&
         Objects.equals(this.paymentHold, allocationEventNotice.paymentHold) &&
-        Objects.equals(this.watermark, allocationEventNotice.watermark);
+        Objects.equals(this.transfer, allocationEventNotice.transfer) &&
+        Objects.equals(this.watermark, allocationEventNotice.watermark) &&
+        (this.callCreditApplied == null ? allocationEventNotice.callCreditApplied == null : (allocationEventNotice.callCreditApplied != null && this.callCreditApplied.compareTo(allocationEventNotice.getCallCreditApplied()) == 0));
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -413,7 +466,7 @@ public class AllocationEventNotice {
 
   @Override
  public int hashCode() {
-    return Objects.hash(fund, event, partner, currency, lines, netAmountDue, taxWithheld, unfundedReconciliation, cumulative, gpColumn, wire, paymentHold, watermark);
+    return Objects.hash(fund, event, partner, currency, lines, netAmountDue, taxWithheld, unfundedReconciliation, cumulative, gpColumn, wire, paymentHold, transfer, watermark, callCreditApplied);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -439,7 +492,9 @@ public class AllocationEventNotice {
     sb.append("    gpColumn: ").append(toIndentedString(gpColumn)).append("\n");
     sb.append("    wire: ").append(toIndentedString(wire)).append("\n");
     sb.append("    paymentHold: ").append(toIndentedString(paymentHold)).append("\n");
+    sb.append("    transfer: ").append(toIndentedString(transfer)).append("\n");
     sb.append("    watermark: ").append(toIndentedString(watermark)).append("\n");
+    sb.append("    callCreditApplied: ").append(toIndentedString(callCreditApplied)).append("\n");
     sb.append("}");
     return sb.toString();
   }

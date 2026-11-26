@@ -38,7 +38,8 @@ import com.finbourne.sdk.JSON;
   PricingMethodologyOverride.JSON_PROPERTY_DECISION,
   PricingMethodologyOverride.JSON_PROPERTY_REASON,
   PricingMethodologyOverride.JSON_PROPERTY_USER,
-  PricingMethodologyOverride.JSON_PROPERTY_TIMESTAMP
+  PricingMethodologyOverride.JSON_PROPERTY_TIMESTAMP,
+  PricingMethodologyOverride.JSON_PROPERTY_NET_CASHFLOW
 })
 
 public class PricingMethodologyOverride {
@@ -61,6 +62,11 @@ public class PricingMethodologyOverride {
   @JsonProperty(JSON_PROPERTY_TIMESTAMP)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private OffsetDateTime timestamp;
+
+  public static final String JSON_PROPERTY_NET_CASHFLOW = "netCashflow";
+  @JsonProperty(JSON_PROPERTY_NET_CASHFLOW)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal netCashflow;
 
   public PricingMethodologyOverride() {
   }
@@ -141,6 +147,25 @@ public class PricingMethodologyOverride {
   }
 
 
+  public PricingMethodologyOverride netCashflow(java.math.BigDecimal netCashflow) {
+    this.netCashflow = netCashflow;
+    return this;
+  }
+
+  /**
+   * The fund&#39;s net dealing cashflow the decision was taken on, in the fund currency, read as at the override&#39;s timestamp. An inflow is positive and an outflow negative. A net that moves within its swing tier leaves the decision standing, so this can differ from the audit&#39;s current netCashflow, and both are kept on the final valuation point. Null when the swing policy approves automatically, or the decision was taken before the net was recorded.
+   * @return netCashflow
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getNetCashflow() {
+    return netCashflow;
+  }
+
+  public void setNetCashflow(java.math.BigDecimal netCashflow) {
+    this.netCashflow = netCashflow;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -153,7 +178,8 @@ public class PricingMethodologyOverride {
     return Objects.equals(this.decision, pricingMethodologyOverride.decision) &&
         Objects.equals(this.reason, pricingMethodologyOverride.reason) &&
         Objects.equals(this.user, pricingMethodologyOverride.user) &&
-        Objects.equals(this.timestamp, pricingMethodologyOverride.timestamp);
+        Objects.equals(this.timestamp, pricingMethodologyOverride.timestamp) &&
+        (this.netCashflow == null ? pricingMethodologyOverride.netCashflow == null : (pricingMethodologyOverride.netCashflow != null && this.netCashflow.compareTo(pricingMethodologyOverride.getNetCashflow()) == 0));
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -162,7 +188,7 @@ public class PricingMethodologyOverride {
 
   @Override
  public int hashCode() {
-    return Objects.hash(decision, reason, user, timestamp);
+    return Objects.hash(decision, reason, user, timestamp, netCashflow);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -180,6 +206,7 @@ public class PricingMethodologyOverride {
     sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     sb.append("    user: ").append(toIndentedString(user)).append("\n");
     sb.append("    timestamp: ").append(toIndentedString(timestamp)).append("\n");
+    sb.append("    netCashflow: ").append(toIndentedString(netCashflow)).append("\n");
     sb.append("}");
     return sb.toString();
   }

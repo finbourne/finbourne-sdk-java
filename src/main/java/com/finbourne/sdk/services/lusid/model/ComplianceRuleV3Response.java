@@ -53,6 +53,7 @@ import com.finbourne.sdk.JSON;
   ComplianceRuleV3Response.JSON_PROPERTY_MEASURE,
   ComplianceRuleV3Response.JSON_PROPERTY_CHECK,
   ComplianceRuleV3Response.JSON_PROPERTY_COMPUTED_FILTER,
+  ComplianceRuleV3Response.JSON_PROPERTY_SCHEDULE,
   ComplianceRuleV3Response.JSON_PROPERTY_VERSION,
   ComplianceRuleV3Response.JSON_PROPERTY_PLAIN_ENGLISH,
   ComplianceRuleV3Response.JSON_PROPERTY_LINKS
@@ -108,6 +109,11 @@ public class ComplianceRuleV3Response {
   @JsonProperty(JSON_PROPERTY_COMPUTED_FILTER)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ComplianceRuleV3ComputedFilter computedFilter;
+
+  public static final String JSON_PROPERTY_SCHEDULE = "schedule";
+  @JsonProperty(JSON_PROPERTY_SCHEDULE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String schedule;
 
   public static final String JSON_PROPERTY_VERSION = "version";
   @JsonProperty(JSON_PROPERTY_VERSION)
@@ -325,6 +331,25 @@ public class ComplianceRuleV3Response {
   }
 
 
+  public ComplianceRuleV3Response schedule(String schedule) {
+    this.schedule = schedule;
+    return this;
+  }
+
+  /**
+   * Available values: PreTrade, PostTrade, PreAndPostTrade.
+   * @return schedule
+   */
+  @javax.annotation.Nullable
+  public String getSchedule() {
+    return schedule;
+  }
+
+  public void setSchedule(String schedule) {
+    this.schedule = schedule;
+  }
+
+
   public ComplianceRuleV3Response version(Version version) {
     this.version = version;
     return this;
@@ -409,6 +434,7 @@ public class ComplianceRuleV3Response {
         Objects.equals(this.measure, complianceRuleV3Response.measure) &&
         Objects.equals(this.check, complianceRuleV3Response.check) &&
         Objects.equals(this.computedFilter, complianceRuleV3Response.computedFilter) &&
+        Objects.equals(this.schedule, complianceRuleV3Response.schedule) &&
         Objects.equals(this.version, complianceRuleV3Response.version) &&
         Objects.equals(this.plainEnglish, complianceRuleV3Response.plainEnglish) &&
         Objects.equals(this.links, complianceRuleV3Response.links);
@@ -420,7 +446,7 @@ public class ComplianceRuleV3Response {
 
   @Override
  public int hashCode() {
-    return Objects.hash(id, name, description, active, subject, filter, groupBy, measure, check, computedFilter, version, plainEnglish, links);
+    return Objects.hash(id, name, description, active, subject, filter, groupBy, measure, check, computedFilter, schedule, version, plainEnglish, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -444,6 +470,7 @@ public class ComplianceRuleV3Response {
     sb.append("    measure: ").append(toIndentedString(measure)).append("\n");
     sb.append("    check: ").append(toIndentedString(check)).append("\n");
     sb.append("    computedFilter: ").append(toIndentedString(computedFilter)).append("\n");
+    sb.append("    schedule: ").append(toIndentedString(schedule)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    plainEnglish: ").append(toIndentedString(plainEnglish)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");

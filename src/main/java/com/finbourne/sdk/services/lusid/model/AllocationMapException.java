@@ -32,14 +32,15 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * A departure from the default participation of an Allocation Map for one investor record.
+ * A departure from the default participation of an Allocation Map for one investor record or one of its register lines.
  */
 @JsonPropertyOrder({
   AllocationMapException.JSON_PROPERTY_INVESTOR_RECORD_ID,
   AllocationMapException.JSON_PROPERTY_TREATMENT,
   AllocationMapException.JSON_PROPERTY_PARTICIPATION_PERCENT,
   AllocationMapException.JSON_PROPERTY_REASON,
-  AllocationMapException.JSON_PROPERTY_EFFECTIVE_FROM
+  AllocationMapException.JSON_PROPERTY_EFFECTIVE_FROM,
+  AllocationMapException.JSON_PROPERTY_COMMITMENT_LINE_ID
 })
 
 public class AllocationMapException {
@@ -67,6 +68,11 @@ public class AllocationMapException {
   @JsonProperty(JSON_PROPERTY_EFFECTIVE_FROM)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private OffsetDateTime effectiveFrom;
+
+  public static final String JSON_PROPERTY_COMMITMENT_LINE_ID = "commitmentLineId";
+  @JsonProperty(JSON_PROPERTY_COMMITMENT_LINE_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String commitmentLineId;
 
   public AllocationMapException() {
   }
@@ -166,6 +172,25 @@ public class AllocationMapException {
   }
 
 
+  public AllocationMapException commitmentLineId(String commitmentLineId) {
+    this.commitmentLineId = commitmentLineId;
+    return this;
+  }
+
+  /**
+   * The register line of the investor record the exception applies to, when it applies to one line rather than the record as a whole. The record&#39;s other lines take part as usual: an Excluded line&#39;s basis leaves the event&#39;s basis total, and a FixedPercentage line takes its fixed share off the top. Optional.
+   * @return commitmentLineId
+   */
+  @javax.annotation.Nullable
+  public String getCommitmentLineId() {
+    return commitmentLineId;
+  }
+
+  public void setCommitmentLineId(String commitmentLineId) {
+    this.commitmentLineId = commitmentLineId;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -179,7 +204,8 @@ public class AllocationMapException {
         Objects.equals(this.treatment, allocationMapException.treatment) &&
         (this.participationPercent == null ? allocationMapException.participationPercent == null : (allocationMapException.participationPercent != null && this.participationPercent.compareTo(allocationMapException.getParticipationPercent()) == 0)) &&
         Objects.equals(this.reason, allocationMapException.reason) &&
-        Objects.equals(this.effectiveFrom, allocationMapException.effectiveFrom);
+        Objects.equals(this.effectiveFrom, allocationMapException.effectiveFrom) &&
+        Objects.equals(this.commitmentLineId, allocationMapException.commitmentLineId);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -188,7 +214,7 @@ public class AllocationMapException {
 
   @Override
  public int hashCode() {
-    return Objects.hash(investorRecordId, treatment, participationPercent, reason, effectiveFrom);
+    return Objects.hash(investorRecordId, treatment, participationPercent, reason, effectiveFrom, commitmentLineId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -207,6 +233,7 @@ public class AllocationMapException {
     sb.append("    participationPercent: ").append(toIndentedString(participationPercent)).append("\n");
     sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     sb.append("    effectiveFrom: ").append(toIndentedString(effectiveFrom)).append("\n");
+    sb.append("    commitmentLineId: ").append(toIndentedString(commitmentLineId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

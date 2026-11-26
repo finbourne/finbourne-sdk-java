@@ -6,7 +6,7 @@ Information about a file delivery
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**fileUuid** | [**UUID**](UUID.md) | File delivery UUID — the identifier the retry endpoint accepts | [default to UUID]
+**fileUuid** | [**UUID**](UUID.md) | File delivery UUID — the identifier the resend endpoint accepts | [default to UUID]
 **fileName** | **String** | File name | [default to String]
 **fileHash** | **String** | SHA-256 hash of the file content | [default to String]
 **destinationPath** | **String** | SFTP destination path | [default to String]

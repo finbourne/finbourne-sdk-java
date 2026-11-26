@@ -167,6 +167,8 @@ public class CandelaTracesApiExample {
 
 [EARLY ACCESS] ListTraceEventLogs: Get the trace event logs for a specific trace.
 
+When a page cannot be returned, the response&#39;s &#x60;name&#x60; and HTTP status say what the caller should do:              - 400 &#x60;InvalidParameterValue&#x60;: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 &#x60;InvalidRequestFailure&#x60;, with an entry for &#x60;page&#x60; in &#x60;errors&#x60;: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 &#x60;SearchFailed&#x60;: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 &#x60;LogNotFound&#x60;: the trace does not exist, or the caller may not view trace logs.
+
 ### Example
 
 ```java
@@ -193,7 +195,7 @@ public class CandelaTracesApiExample {
         
         CandelaTracesApi apiInstance = apiFactory.build(CandelaTracesApi.class);
         String traceId = "traceId_example"; // String | The identifier of the request to obtain the log for.
-        String page = "page_example"; // String | 
+        String page = "page_example"; // String | The page token returned as `nextPage` or `previousPage` by an earlier call for the same trace.
         try {
             // uncomment the below to set overrides at the request level
             // ResourceListOfTraceEventLog result = apiInstance.listTraceEventLogs(traceId, page).execute(opts);
@@ -215,7 +217,7 @@ public class CandelaTracesApiExample {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **traceId** | **String**| The identifier of the request to obtain the log for. | |
-| **page** | **String**|  | [optional] |
+| **page** | **String**| The page token returned as &#x60;nextPage&#x60; or &#x60;previousPage&#x60; by an earlier call for the same trace. | [optional] |
 
 ### Return type
 

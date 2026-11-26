@@ -27,6 +27,7 @@ Name | Type | Description | Notes
 **properties** | [**Map&lt;String, Property&gt;**](Property.md) | The properties which have been requested to be decorated onto the holding. These will be from the &#39;Instrument&#39; domain. | [optional] [default to Map<String, Property>]
 **groupId** | **String** | Arbitrary string that can be used to cross reference an entry in the A2B report with activity in the A2B-Movements. This should be used purely as a token. The content should not be relied upon. | [optional] [default to String]
 **errors** | [**List&lt;ResponseMetaData&gt;**](ResponseMetaData.md) | Any errors with the record are reported here. | [optional] [default to List<ResponseMetaData>]
+**causes** | [**List&lt;A2BCorrectionCause&gt;**](A2BCorrectionCause.md) | For a BackdatedCorrection movement, the transactions booked, amended or cancelled after the previous period closed that the correction reconciles, each with the journal action that explains it. Empty for any other movement. | [optional] [default to List<A2BCorrectionCause>]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.FundA2BMovementRecord;
@@ -55,6 +56,7 @@ A2BCategory runningBalance = new A2BCategory();
 @javax.annotation.Nullable Map<String, Property> properties = new Map<String, Property>();
 @javax.annotation.Nullable String groupId = "example groupId";
 @javax.annotation.Nullable List<ResponseMetaData> errors = new List<ResponseMetaData>();
+@javax.annotation.Nullable List<A2BCorrectionCause> causes = new List<A2BCorrectionCause>();
 
 
 FundA2BMovementRecord fundA2BMovementRecordInstance = new FundA2BMovementRecord()
@@ -78,7 +80,8 @@ FundA2BMovementRecord fundA2BMovementRecordInstance = new FundA2BMovementRecord(
     .runningCost(runningCost)
     .properties(properties)
     .groupId(groupId)
-    .errors(errors);
+    .errors(errors)
+    .causes(causes);
 ```
 
 

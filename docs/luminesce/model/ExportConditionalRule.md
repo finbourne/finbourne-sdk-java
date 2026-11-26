@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **sourceColumn** | **String** |  | [optional] [default to String]
 **effect** | [**ExportRuleEffect**](ExportRuleEffect.md) |  | [default to ExportRuleEffect]
 **color** | [**ExportRuleColor**](ExportRuleColor.md) |  | [optional] [default to ExportRuleColor]
-**hex** | **String** |  | [optional] [default to String]
+**customColor** | **String** |  | [optional] [default to String]
 **text** | **String** |  | [optional] [default to String]
 **format** | **String** |  | [optional] [default to String]
 **includeAggregates** | **Boolean** |  | [optional] [default to Boolean]
@@ -29,7 +29,7 @@ ExportRuleOperator @javax.annotation.Nullable String value = "example value";
 @javax.annotation.Nullable String valueColumn = "example valueColumn";
 @javax.annotation.Nullable String valueToColumn = "example valueToColumn";
 @javax.annotation.Nullable String sourceColumn = "example sourceColumn";
-ExportRuleEffect ExportRuleColor @javax.annotation.Nullable String hex = "example hex";
+ExportRuleEffect ExportRuleColor @javax.annotation.Nullable String customColor = "example customColor";
 @javax.annotation.Nullable String text = "example text";
 @javax.annotation.Nullable String format = "example format";
 Boolean includeAggregates = true;
@@ -44,7 +44,7 @@ ExportConditionalRule exportConditionalRuleInstance = new ExportConditionalRule(
     .sourceColumn(sourceColumn)
     .effect(effect)
     .color(color)
-    .hex(hex)
+    .customColor(customColor)
     .text(text)
     .format(format)
     .includeAggregates(includeAggregates);

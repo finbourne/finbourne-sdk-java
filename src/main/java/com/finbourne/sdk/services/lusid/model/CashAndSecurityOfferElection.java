@@ -14,6 +14,7 @@ package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.UnitsRatio;
 import java.io.IOException;
+import java.time.OffsetDateTime;
 import java.util.Arrays;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
@@ -41,7 +42,10 @@ import com.finbourne.sdk.JSON;
   CashAndSecurityOfferElection.JSON_PROPERTY_ELECTION_KEY,
   CashAndSecurityOfferElection.JSON_PROPERTY_IS_CHOSEN,
   CashAndSecurityOfferElection.JSON_PROPERTY_IS_DEFAULT,
-  CashAndSecurityOfferElection.JSON_PROPERTY_UNITS_RATIO
+  CashAndSecurityOfferElection.JSON_PROPERTY_UNITS_RATIO,
+  CashAndSecurityOfferElection.JSON_PROPERTY_CONSENT_FEE_PRICE,
+  CashAndSecurityOfferElection.JSON_PROPERTY_CONSENT_FEE_CURRENCY,
+  CashAndSecurityOfferElection.JSON_PROPERTY_PAYMENT_DATE
 })
 
 public class CashAndSecurityOfferElection {
@@ -79,6 +83,21 @@ public class CashAndSecurityOfferElection {
   @JsonProperty(JSON_PROPERTY_UNITS_RATIO)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private UnitsRatio unitsRatio;
+
+  public static final String JSON_PROPERTY_CONSENT_FEE_PRICE = "consentFeePrice";
+  @JsonProperty(JSON_PROPERTY_CONSENT_FEE_PRICE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal consentFeePrice;
+
+  public static final String JSON_PROPERTY_CONSENT_FEE_CURRENCY = "consentFeeCurrency";
+  @JsonProperty(JSON_PROPERTY_CONSENT_FEE_CURRENCY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String consentFeeCurrency;
+
+  public static final String JSON_PROPERTY_PAYMENT_DATE = "paymentDate";
+  @JsonProperty(JSON_PROPERTY_PAYMENT_DATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OffsetDateTime paymentDate;
 
   public CashAndSecurityOfferElection() {
   }
@@ -216,6 +235,63 @@ public class CashAndSecurityOfferElection {
   }
 
 
+  public CashAndSecurityOfferElection consentFeePrice(java.math.BigDecimal consentFeePrice) {
+    this.consentFeePrice = consentFeePrice;
+    return this;
+  }
+
+  /**
+   * Optional. The consent fee paid to holders who consent, on top of the exchange consideration. Quoted per 1,000 of face for bonds, using the current notional at the effective date of the event, and per unit for other instruments. Must be greater than 0. Required together with ConsentFeeCurrency, and only supported on an ExchangeOfferEvent.
+   * @return consentFeePrice
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getConsentFeePrice() {
+    return consentFeePrice;
+  }
+
+  public void setConsentFeePrice(java.math.BigDecimal consentFeePrice) {
+    this.consentFeePrice = consentFeePrice;
+  }
+
+
+  public CashAndSecurityOfferElection consentFeeCurrency(String consentFeeCurrency) {
+    this.consentFeeCurrency = consentFeeCurrency;
+    return this;
+  }
+
+  /**
+   * Optional. Currency of the consent fee. Required if a consent fee price is provided, and only supported on an ExchangeOfferEvent.
+   * @return consentFeeCurrency
+   */
+  @javax.annotation.Nullable
+  public String getConsentFeeCurrency() {
+    return consentFeeCurrency;
+  }
+
+  public void setConsentFeeCurrency(String consentFeeCurrency) {
+    this.consentFeeCurrency = consentFeeCurrency;
+  }
+
+
+  public CashAndSecurityOfferElection paymentDate(OffsetDateTime paymentDate) {
+    this.paymentDate = paymentDate;
+    return this;
+  }
+
+  /**
+   * Optional. The date this option pays, for both its cash and its security. On MergerEvent,  RepurchaseOfferEvent and ExchangeOfferEvent it sets the settlement date of this option&#39;s transactions;  when omitted, the event-level date applies. Not supported on other events.
+   * @return paymentDate
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getPaymentDate() {
+    return paymentDate;
+  }
+
+  public void setPaymentDate(OffsetDateTime paymentDate) {
+    this.paymentDate = paymentDate;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -231,7 +307,10 @@ public class CashAndSecurityOfferElection {
         Objects.equals(this.electionKey, cashAndSecurityOfferElection.electionKey) &&
         Objects.equals(this.isChosen, cashAndSecurityOfferElection.isChosen) &&
         Objects.equals(this.isDefault, cashAndSecurityOfferElection.isDefault) &&
-        Objects.equals(this.unitsRatio, cashAndSecurityOfferElection.unitsRatio);
+        Objects.equals(this.unitsRatio, cashAndSecurityOfferElection.unitsRatio) &&
+        (this.consentFeePrice == null ? cashAndSecurityOfferElection.consentFeePrice == null : (cashAndSecurityOfferElection.consentFeePrice != null && this.consentFeePrice.compareTo(cashAndSecurityOfferElection.getConsentFeePrice()) == 0)) &&
+        Objects.equals(this.consentFeeCurrency, cashAndSecurityOfferElection.consentFeeCurrency) &&
+        Objects.equals(this.paymentDate, cashAndSecurityOfferElection.paymentDate);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -240,7 +319,7 @@ public class CashAndSecurityOfferElection {
 
   @Override
  public int hashCode() {
-    return Objects.hash(cashOfferCurrency, cashOfferPrice, costFactor, electionKey, isChosen, isDefault, unitsRatio);
+    return Objects.hash(cashOfferCurrency, cashOfferPrice, costFactor, electionKey, isChosen, isDefault, unitsRatio, consentFeePrice, consentFeeCurrency, paymentDate);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -261,6 +340,9 @@ public class CashAndSecurityOfferElection {
     sb.append("    isChosen: ").append(toIndentedString(isChosen)).append("\n");
     sb.append("    isDefault: ").append(toIndentedString(isDefault)).append("\n");
     sb.append("    unitsRatio: ").append(toIndentedString(unitsRatio)).append("\n");
+    sb.append("    consentFeePrice: ").append(toIndentedString(consentFeePrice)).append("\n");
+    sb.append("    consentFeeCurrency: ").append(toIndentedString(consentFeeCurrency)).append("\n");
+    sb.append("    paymentDate: ").append(toIndentedString(paymentDate)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -12,152 +12,233 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.IndicativeAmountMetric;
+import com.finbourne.sdk.services.lusid.model.ReturnMetric;
+import com.finbourne.sdk.services.lusid.model.ReturnsMetricWindow;
+import com.finbourne.sdk.services.lusid.model.VolatilityMetric;
 import java.io.IOException;
 import java.util.Arrays;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.fasterxml.jackson.annotation.JsonTypeName;
 
-import java.util.HashMap;
+
+import java.io.IOException;
+import java.lang.reflect.Type;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
+
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.DeserializationContext;
+import com.fasterxml.jackson.databind.JsonDeserializer;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 
 import com.finbourne.sdk.JSON;
 
-/**
- * A metric requested from the aggregated-returns (TWR) endpoint. Supports only the  period &#x60;Return&#x60; (the grid granularity is set on the request via Period, not per metric);  &#x60;Alias&#x60; is the key the metric appears under in the response&#39;s metricsValue dictionary.
- */
-@JsonPropertyOrder({
-  ReturnsMetric.JSON_PROPERTY_TYPE,
-  ReturnsMetric.JSON_PROPERTY_ALIAS
-})
 
-public class ReturnsMetric {
-  public static final String JSON_PROPERTY_TYPE = "type";
-  @JsonProperty(JSON_PROPERTY_TYPE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private String type;
+@JsonDeserialize(using = ReturnsMetric.ReturnsMetricDeserializer.class)
+public class ReturnsMetric extends AbstractOpenApiSchema {
+    private static final Logger log = Logger.getLogger(ReturnsMetric.class.getName());
 
-  public static final String JSON_PROPERTY_ALIAS = "alias";
-  @JsonProperty(JSON_PROPERTY_ALIAS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private String alias;
+    public static class ReturnsMetricDeserializer extends JsonDeserializer<ReturnsMetric> {
+        @Override
+        public ReturnsMetric deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
+            JsonNode node = p.readValueAsTree();
+            ReturnsMetric result = new ReturnsMetric();
+            Object deserialized = null;
 
-  public ReturnsMetric() {
-  }
+            // use discriminator value for faster oneOf lookup
+            JsonNode discriminatorNode = node.get("type");
+            if (discriminatorNode != null && discriminatorNode.isTextual()) {
+                String discriminatorValue = discriminatorNode.asText();
+                switch (discriminatorValue) {
+                    case "IndicativeAmount":
+                        deserialized = JSON.getMapper().treeToValue(node, IndicativeAmountMetric.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "Return":
+                        deserialized = JSON.getMapper().treeToValue(node, ReturnMetric.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "Volatility":
+                        deserialized = JSON.getMapper().treeToValue(node, VolatilityMetric.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    default:
+                        log.log(Level.WARNING, String.format("Failed to lookup discriminator value `%s` for ReturnsMetric. Possible values: IndicativeAmount Return Volatility", discriminatorValue));
+                }
+            }
 
-  public ReturnsMetric type(String type) {
-    this.type = type;
-    return this;
-  }
+            int match = 0;
+            ArrayList<String> errorMessages = new ArrayList<>();
 
-  /**
-   * Available values: Return.
-   * @return type
-   */
-  @javax.annotation.Nullable
-  public String getType() {
-    return type;
-  }
+            // Try each oneOf variant with a strict mapper: variants have
+            // overlapping (or identical) property sets and Jackson silently
+            // ignores unknown fields by default, so a non-strict mapper lets
+            // multiple variants "match" the same payload. Requiring
+            // FAIL_ON_UNKNOWN_PROPERTIES makes the additionalProperties:false
+            // contract on each variant disambiguate the union.
+            com.fasterxml.jackson.databind.ObjectMapper _strictMapper = JSON.getMapper().copy()
+                    .configure(com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, true);
+            // deserialize IndicativeAmountMetric
+            try {
+                deserialized = _strictMapper.treeToValue(node, IndicativeAmountMetric.class);
+                match++;
+                log.log(Level.FINER, "Input data matches schema 'IndicativeAmountMetric'");
+                result.setActualInstance(deserialized);
+            } catch (Exception e) {
+                errorMessages.add(String.format("Deserialization for IndicativeAmountMetric failed with `%s`.", e.getMessage()));
+                log.log(Level.FINER, "Input data does not match schema 'IndicativeAmountMetric'", e);
+            }
+            // deserialize ReturnMetric
+            try {
+                deserialized = _strictMapper.treeToValue(node, ReturnMetric.class);
+                match++;
+                log.log(Level.FINER, "Input data matches schema 'ReturnMetric'");
+                result.setActualInstance(deserialized);
+            } catch (Exception e) {
+                errorMessages.add(String.format("Deserialization for ReturnMetric failed with `%s`.", e.getMessage()));
+                log.log(Level.FINER, "Input data does not match schema 'ReturnMetric'", e);
+            }
+            // deserialize VolatilityMetric
+            try {
+                deserialized = _strictMapper.treeToValue(node, VolatilityMetric.class);
+                match++;
+                log.log(Level.FINER, "Input data matches schema 'VolatilityMetric'");
+                result.setActualInstance(deserialized);
+            } catch (Exception e) {
+                errorMessages.add(String.format("Deserialization for VolatilityMetric failed with `%s`.", e.getMessage()));
+                log.log(Level.FINER, "Input data does not match schema 'VolatilityMetric'", e);
+            }
 
-  public void setType(String type) {
-    this.type = type;
-  }
+            if (match == 1) {
+                return result;
+            }
 
-
-  public ReturnsMetric alias(String alias) {
-    this.alias = alias;
-    return this;
-  }
-
-  /**
-   * Get alias
-   * @return alias
-   */
-  @javax.annotation.Nullable
-  public String getAlias() {
-    return alias;
-  }
-
-  public void setAlias(String alias) {
-    this.alias = alias;
-  }
-
-
-  @Override
-  public boolean equals(Object o) {
-    if (this == o) {
-      return true;
+            throw new IOException(String.format("Failed deserialization for ReturnsMetric: %d classes match result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", match, errorMessages, node.toString()));
+        }
     }
-    if (o == null || getClass() != o.getClass()) {
-      return false;
+
+    // store a list of schema names defined in oneOf
+    public static final Map<String, Class<?>> schemas = new HashMap<String, Class<?>>();
+
+    public ReturnsMetric() {
+        super("oneOf", Boolean.FALSE);
     }
-    ReturnsMetric returnsMetric = (ReturnsMetric) o;
-    return Objects.equals(this.type, returnsMetric.type) &&
-        Objects.equals(this.alias, returnsMetric.alias);
-  }
 
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
-  }
-
-  @Override
- public int hashCode() {
-    return Objects.hash(type, alias);
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
+    public ReturnsMetric(Object o) {
+        super("oneOf", Boolean.FALSE);
+        setActualInstance(o);
     }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
-  }
 
-  @Override
-  public String toString() {
-    StringBuilder sb = new StringBuilder();
-    sb.append("class ReturnsMetric {\n");
-    sb.append("    type: ").append(toIndentedString(type)).append("\n");
-    sb.append("    alias: ").append(toIndentedString(alias)).append("\n");
-    sb.append("}");
-    return sb.toString();
-  }
-
-  /**
-   * Convert the given object to string with each line indented by 4 spaces
-   * (except the first line).
-   */
-  private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
+    static {
+        schemas.put("IndicativeAmountMetric", IndicativeAmountMetric.class);
+        schemas.put("ReturnMetric", ReturnMetric.class);
+        schemas.put("VolatilityMetric", VolatilityMetric.class);
     }
-    return o.toString().replace("\n", "\n    ");
-  }
 
+    @Override
+    public Map<String, Class<?>> getSchemas() {
+        return ReturnsMetric.schemas;
+    }
 
-  /**
-   * Create an instance of ReturnsMetric given an JSON string
-   *
-   * @param jsonString JSON string
-   * @return An instance of ReturnsMetric
-   * @throws java.io.IOException if the JSON string is invalid with respect to ReturnsMetric
-   */
-  public static ReturnsMetric fromJson(String jsonString) throws java.io.IOException {
-    return JSON.getMapper().readValue(jsonString, ReturnsMetric.class);
-  }
+    /**
+     * Set the instance that matches the oneOf child schema, check
+     * the instance parameter is valid against the oneOf child schemas:
+     * IndicativeAmountMetric, ReturnMetric, VolatilityMetric
+     *
+     * It could be an instance of the 'oneOf' schemas.
+     */
+    @Override
+    public void setActualInstance(Object instance) {
+        if (instance instanceof IndicativeAmountMetric) {
+            super.setActualInstance(instance);
+            return;
+        }
 
-  /**
-   * Convert an instance of ReturnsMetric to an JSON string
-   *
-   * @return JSON string
-   */
-  public String toJson() {
-    return JSON.serialize(this);
-  }
+        if (instance instanceof ReturnMetric) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof VolatilityMetric) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        throw new RuntimeException("Invalid instance type. Must be IndicativeAmountMetric, ReturnMetric, VolatilityMetric");
+    }
+
+    /**
+     * Get the actual instance, which can be the following:
+     * IndicativeAmountMetric, ReturnMetric, VolatilityMetric
+     *
+     * @return The actual instance (IndicativeAmountMetric, ReturnMetric, VolatilityMetric)
+     */
+    @SuppressWarnings("unchecked")
+    @Override
+    public Object getActualInstance() {
+        return super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `IndicativeAmountMetric`. If the actual instance is not `IndicativeAmountMetric`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `IndicativeAmountMetric`
+     * @throws ClassCastException if the instance is not `IndicativeAmountMetric`
+     */
+    public IndicativeAmountMetric getIndicativeAmountMetric() throws ClassCastException {
+        return (IndicativeAmountMetric)super.getActualInstance();
+    }
+    /**
+     * Get the actual instance of `ReturnMetric`. If the actual instance is not `ReturnMetric`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ReturnMetric`
+     * @throws ClassCastException if the instance is not `ReturnMetric`
+     */
+    public ReturnMetric getReturnMetric() throws ClassCastException {
+        return (ReturnMetric)super.getActualInstance();
+    }
+    /**
+     * Get the actual instance of `VolatilityMetric`. If the actual instance is not `VolatilityMetric`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `VolatilityMetric`
+     * @throws ClassCastException if the instance is not `VolatilityMetric`
+     */
+    public VolatilityMetric getVolatilityMetric() throws ClassCastException {
+        return (VolatilityMetric)super.getActualInstance();
+    }
+
+    /**
+     * Create an instance of ReturnsMetric given an JSON string
+     *
+     * @param jsonString JSON string
+     * @return An instance of ReturnsMetric
+     * @throws IOException if the JSON string is invalid with respect to ReturnsMetric
+     */
+    public static ReturnsMetric fromJson(String jsonString) throws IOException {
+        return JSON.getMapper().readValue(jsonString, ReturnsMetric.class);
+    }
+
+    /**
+     * Convert an instance of ReturnsMetric to an JSON string
+     *
+     * @return JSON string
+     */
+    public String toJson() {
+        return JSON.serialize(this);
+    }
 }

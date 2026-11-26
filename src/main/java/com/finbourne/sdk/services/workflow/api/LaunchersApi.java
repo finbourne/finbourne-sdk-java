@@ -191,7 +191,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] CreateLauncher: Create a new Launcher on a Workflow
+     * CreateLauncher: Create a new Launcher on a Workflow
      * 
      * @param scope The scope that identifies the Workflow that owns the Launcher (required)
      * @param code The code that identifies the Workflow that owns the Launcher (required)
@@ -215,7 +215,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] CreateLauncher: Create a new Launcher on a Workflow
+     * CreateLauncher: Create a new Launcher on a Workflow
      * Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope that identifies the Workflow that owns the Launcher (required)
      * @param code The code that identifies the Workflow that owns the Launcher (required)
@@ -239,7 +239,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] CreateLauncher: Create a new Launcher on a Workflow (asynchronously)
+     * CreateLauncher: Create a new Launcher on a Workflow (asynchronously)
      * 
      * @param scope The scope that identifies the Workflow that owns the Launcher (required)
      * @param code The code that identifies the Workflow that owns the Launcher (required)
@@ -264,7 +264,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] CreateLauncher: Create a new Launcher on a Workflow (asynchronously)
+     * CreateLauncher: Create a new Launcher on a Workflow (asynchronously)
      * Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope that identifies the Workflow that owns the Launcher (required)
      * @param code The code that identifies the Workflow that owns the Launcher (required)
@@ -430,7 +430,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] CreateLauncher: Create a new Launcher on a Workflow
+     * CreateLauncher: Create a new Launcher on a Workflow
      * 
      * @param scope The scope that identifies the Workflow that owns the Launcher (required)
      * @param code The code that identifies the Workflow that owns the Launcher (required)
@@ -556,7 +556,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] DeleteLauncher: Delete a Launcher of a Workflow
+     * DeleteLauncher: Delete a Launcher of a Workflow
      * If the Launcher does not exist a failure will be returned
      * @param scope The scope that identifies the Workflow that owns the Launcher (required)
      * @param code The code that identifies the Workflow that owns the Launcher (required)
@@ -579,7 +579,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] DeleteLauncher: Delete a Launcher of a Workflow
+     * DeleteLauncher: Delete a Launcher of a Workflow
      * If the Launcher does not exist a failure will be returnedUse any specified configuration options to override any other configuration for this request only
      * @param scope The scope that identifies the Workflow that owns the Launcher (required)
      * @param code The code that identifies the Workflow that owns the Launcher (required)
@@ -602,7 +602,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] DeleteLauncher: Delete a Launcher of a Workflow (asynchronously)
+     * DeleteLauncher: Delete a Launcher of a Workflow (asynchronously)
      * If the Launcher does not exist a failure will be returned
      * @param scope The scope that identifies the Workflow that owns the Launcher (required)
      * @param code The code that identifies the Workflow that owns the Launcher (required)
@@ -626,7 +626,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] DeleteLauncher: Delete a Launcher of a Workflow (asynchronously)
+     * DeleteLauncher: Delete a Launcher of a Workflow (asynchronously)
      * If the Launcher does not exist a failure will be returnedUse any specified configuration options to override any other configuration for this request only
      * @param scope The scope that identifies the Workflow that owns the Launcher (required)
      * @param code The code that identifies the Workflow that owns the Launcher (required)
@@ -784,7 +784,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] DeleteLauncher: Delete a Launcher of a Workflow
+     * DeleteLauncher: Delete a Launcher of a Workflow
      * If the Launcher does not exist a failure will be returned
      * @param scope The scope that identifies the Workflow that owns the Launcher (required)
      * @param code The code that identifies the Workflow that owns the Launcher (required)
@@ -915,7 +915,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] GetLauncher: Get a Launcher of a Workflow
+     * GetLauncher: Get a Launcher of a Workflow
      * 
      * @param scope The scope that identifies the Workflow that owns the Launcher (required)
      * @param code The code that identifies the Workflow that owns the Launcher (required)
@@ -939,7 +939,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] GetLauncher: Get a Launcher of a Workflow
+     * GetLauncher: Get a Launcher of a Workflow
      * Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope that identifies the Workflow that owns the Launcher (required)
      * @param code The code that identifies the Workflow that owns the Launcher (required)
@@ -963,7 +963,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] GetLauncher: Get a Launcher of a Workflow (asynchronously)
+     * GetLauncher: Get a Launcher of a Workflow (asynchronously)
      * 
      * @param scope The scope that identifies the Workflow that owns the Launcher (required)
      * @param code The code that identifies the Workflow that owns the Launcher (required)
@@ -988,7 +988,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] GetLauncher: Get a Launcher of a Workflow (asynchronously)
+     * GetLauncher: Get a Launcher of a Workflow (asynchronously)
      * Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope that identifies the Workflow that owns the Launcher (required)
      * @param code The code that identifies the Workflow that owns the Launcher (required)
@@ -1158,7 +1158,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] GetLauncher: Get a Launcher of a Workflow
+     * GetLauncher: Get a Launcher of a Workflow
      * 
      * @param scope The scope that identifies the Workflow that owns the Launcher (required)
      * @param code The code that identifies the Workflow that owns the Launcher (required)
@@ -1305,7 +1305,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] ListLaunchers: List the Launchers of a Workflow
+     * ListLaunchers: List the Launchers of a Workflow
      * 
      * @param scope The scope that identifies the Workflow that owns the Launchers (required)
      * @param code The code that identifies the Workflow that owns the Launchers (required)
@@ -1332,7 +1332,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] ListLaunchers: List the Launchers of a Workflow
+     * ListLaunchers: List the Launchers of a Workflow
      * Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope that identifies the Workflow that owns the Launchers (required)
      * @param code The code that identifies the Workflow that owns the Launchers (required)
@@ -1359,7 +1359,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] ListLaunchers: List the Launchers of a Workflow (asynchronously)
+     * ListLaunchers: List the Launchers of a Workflow (asynchronously)
      * 
      * @param scope The scope that identifies the Workflow that owns the Launchers (required)
      * @param code The code that identifies the Workflow that owns the Launchers (required)
@@ -1387,7 +1387,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] ListLaunchers: List the Launchers of a Workflow (asynchronously)
+     * ListLaunchers: List the Launchers of a Workflow (asynchronously)
      * Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope that identifies the Workflow that owns the Launchers (required)
      * @param code The code that identifies the Workflow that owns the Launchers (required)
@@ -1602,7 +1602,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] ListLaunchers: List the Launchers of a Workflow
+     * ListLaunchers: List the Launchers of a Workflow
      * 
      * @param scope The scope that identifies the Workflow that owns the Launchers (required)
      * @param code The code that identifies the Workflow that owns the Launchers (required)
@@ -1737,7 +1737,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] UpdateLauncher: Update an existing Launcher of a Workflow
+     * UpdateLauncher: Update an existing Launcher of a Workflow
      * The type of a Launcher cannot be changed
      * @param scope The scope that identifies the Workflow that owns the Launcher (required)
      * @param code The code that identifies the Workflow that owns the Launcher (required)
@@ -1761,7 +1761,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] UpdateLauncher: Update an existing Launcher of a Workflow
+     * UpdateLauncher: Update an existing Launcher of a Workflow
      * The type of a Launcher cannot be changedUse any specified configuration options to override any other configuration for this request only
      * @param scope The scope that identifies the Workflow that owns the Launcher (required)
      * @param code The code that identifies the Workflow that owns the Launcher (required)
@@ -1785,7 +1785,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] UpdateLauncher: Update an existing Launcher of a Workflow (asynchronously)
+     * UpdateLauncher: Update an existing Launcher of a Workflow (asynchronously)
      * The type of a Launcher cannot be changed
      * @param scope The scope that identifies the Workflow that owns the Launcher (required)
      * @param code The code that identifies the Workflow that owns the Launcher (required)
@@ -1810,7 +1810,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] UpdateLauncher: Update an existing Launcher of a Workflow (asynchronously)
+     * UpdateLauncher: Update an existing Launcher of a Workflow (asynchronously)
      * The type of a Launcher cannot be changedUse any specified configuration options to override any other configuration for this request only
      * @param scope The scope that identifies the Workflow that owns the Launcher (required)
      * @param code The code that identifies the Workflow that owns the Launcher (required)
@@ -1971,7 +1971,7 @@ public class LaunchersApi {
     }
 
     /**
-     * [EXPERIMENTAL] UpdateLauncher: Update an existing Launcher of a Workflow
+     * UpdateLauncher: Update an existing Launcher of a Workflow
      * The type of a Launcher cannot be changed
      * @param scope The scope that identifies the Workflow that owns the Launcher (required)
      * @param code The code that identifies the Workflow that owns the Launcher (required)

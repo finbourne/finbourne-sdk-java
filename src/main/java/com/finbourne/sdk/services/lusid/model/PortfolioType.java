@@ -29,7 +29,9 @@ public enum PortfolioType {
   
   DERIVED_TRANSACTION("DerivedTransaction"),
   
-  SIMPLE_POSITION("SimplePosition");
+  SIMPLE_POSITION("SimplePosition"),
+  
+  COMPOSITE("Composite");
 
   private String value;
 

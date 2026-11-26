@@ -41,6 +41,7 @@ PricingModel method = PricingModel.INFLATION_FORWARD;
 PricingModel method = PricingModel.HULL_WHITE1_F;
 PricingModel method = PricingModel.CAPITAL_INTEREST_PRICER;
 PricingModel method = PricingModel.DISCOUNTED_FORWARD;
+PricingModel method = PricingModel.ISDA_STANDARD_MODEL;
 ```
 
 

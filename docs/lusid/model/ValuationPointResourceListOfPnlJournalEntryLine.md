@@ -7,6 +7,7 @@ ResourceList with extra header fields used by the various ValuationPoint endpoin
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **startValuationPoint** | [**DiaryEntry**](DiaryEntry.md) |  | [optional] [default to DiaryEntry]
+**diagnostics** | [**List&lt;ValuationPointDiagnostic&gt;**](ValuationPointDiagnostic.md) |  | [optional] [default to List<ValuationPointDiagnostic>]
 **version** | [**Version**](Version.md) |  | [default to Version]
 **values** | [**List&lt;PnlJournalEntryLine&gt;**](PnlJournalEntryLine.md) |  | [default to List<PnlJournalEntryLine>]
 **href** | [**URI**](URI.md) |  | [optional] [default to URI]
@@ -21,6 +22,7 @@ import java.lang.System;
 import java.net.URI;
 
 DiaryEntry startValuationPoint = new DiaryEntry();
+@javax.annotation.Nullable List<ValuationPointDiagnostic> diagnostics = new List<ValuationPointDiagnostic>();
 Version version = new Version();
 List<PnlJournalEntryLine> values = new List<PnlJournalEntryLine>();
 @javax.annotation.Nullable URI href = URI.create("http://example.com/href");
@@ -31,6 +33,7 @@ List<PnlJournalEntryLine> values = new List<PnlJournalEntryLine>();
 
 ValuationPointResourceListOfPnlJournalEntryLine valuationPointResourceListOfPnlJournalEntryLineInstance = new ValuationPointResourceListOfPnlJournalEntryLine()
     .startValuationPoint(startValuationPoint)
+    .diagnostics(diagnostics)
     .version(version)
     .values(values)
     .href(href)

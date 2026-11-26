@@ -15,6 +15,7 @@ package com.finbourne.sdk.services.lusid.model;
 import com.finbourne.sdk.services.lusid.model.UnitsRatio;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -37,7 +38,9 @@ import com.finbourne.sdk.JSON;
   ConsentAndExchangeElection.JSON_PROPERTY_ELECTION_KEY,
   ConsentAndExchangeElection.JSON_PROPERTY_IS_DEFAULT,
   ConsentAndExchangeElection.JSON_PROPERTY_IS_CHOSEN,
-  ConsentAndExchangeElection.JSON_PROPERTY_UNITS_RATIO
+  ConsentAndExchangeElection.JSON_PROPERTY_UNITS_RATIO,
+  ConsentAndExchangeElection.JSON_PROPERTY_CONSENT_FEE_PRICE,
+  ConsentAndExchangeElection.JSON_PROPERTY_CONSENT_FEE_CURRENCY
 })
 
 public class ConsentAndExchangeElection {
@@ -60,6 +63,16 @@ public class ConsentAndExchangeElection {
   @JsonProperty(JSON_PROPERTY_UNITS_RATIO)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private UnitsRatio unitsRatio;
+
+  public static final String JSON_PROPERTY_CONSENT_FEE_PRICE = "consentFeePrice";
+  @JsonProperty(JSON_PROPERTY_CONSENT_FEE_PRICE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal consentFeePrice;
+
+  public static final String JSON_PROPERTY_CONSENT_FEE_CURRENCY = "consentFeeCurrency";
+  @JsonProperty(JSON_PROPERTY_CONSENT_FEE_CURRENCY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String consentFeeCurrency;
 
   public ConsentAndExchangeElection() {
   }
@@ -140,6 +153,44 @@ public class ConsentAndExchangeElection {
   }
 
 
+  public ConsentAndExchangeElection consentFeePrice(java.math.BigDecimal consentFeePrice) {
+    this.consentFeePrice = consentFeePrice;
+    return this;
+  }
+
+  /**
+   * Optional. The consent fee paid to holders who consent, on top of the exchange consideration. Quoted per 1,000 of face for bonds, using the current notional at the effective date of the event, and per unit for other instruments. Must be greater than 0. Required together with ConsentFeeCurrency, and only supported on an ExchangeOfferEvent.
+   * @return consentFeePrice
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getConsentFeePrice() {
+    return consentFeePrice;
+  }
+
+  public void setConsentFeePrice(java.math.BigDecimal consentFeePrice) {
+    this.consentFeePrice = consentFeePrice;
+  }
+
+
+  public ConsentAndExchangeElection consentFeeCurrency(String consentFeeCurrency) {
+    this.consentFeeCurrency = consentFeeCurrency;
+    return this;
+  }
+
+  /**
+   * Optional. Currency of the consent fee. Required if a consent fee price is provided, and only supported on an ExchangeOfferEvent.
+   * @return consentFeeCurrency
+   */
+  @javax.annotation.Nullable
+  public String getConsentFeeCurrency() {
+    return consentFeeCurrency;
+  }
+
+  public void setConsentFeeCurrency(String consentFeeCurrency) {
+    this.consentFeeCurrency = consentFeeCurrency;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -152,12 +203,25 @@ public class ConsentAndExchangeElection {
     return Objects.equals(this.electionKey, consentAndExchangeElection.electionKey) &&
         Objects.equals(this.isDefault, consentAndExchangeElection.isDefault) &&
         Objects.equals(this.isChosen, consentAndExchangeElection.isChosen) &&
-        Objects.equals(this.unitsRatio, consentAndExchangeElection.unitsRatio);
+        Objects.equals(this.unitsRatio, consentAndExchangeElection.unitsRatio) &&
+        (this.consentFeePrice == null ? consentAndExchangeElection.consentFeePrice == null : (consentAndExchangeElection.consentFeePrice != null && this.consentFeePrice.compareTo(consentAndExchangeElection.getConsentFeePrice()) == 0)) &&
+        Objects.equals(this.consentFeeCurrency, consentAndExchangeElection.consentFeeCurrency);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(electionKey, isDefault, isChosen, unitsRatio);
+    return Objects.hash(electionKey, isDefault, isChosen, unitsRatio, consentFeePrice, consentFeeCurrency);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -168,6 +232,8 @@ public class ConsentAndExchangeElection {
     sb.append("    isDefault: ").append(toIndentedString(isDefault)).append("\n");
     sb.append("    isChosen: ").append(toIndentedString(isChosen)).append("\n");
     sb.append("    unitsRatio: ").append(toIndentedString(unitsRatio)).append("\n");
+    sb.append("    consentFeePrice: ").append(toIndentedString(consentFeePrice)).append("\n");
+    sb.append("    consentFeeCurrency: ").append(toIndentedString(consentFeeCurrency)).append("\n");
     sb.append("}");
     return sb.toString();
   }

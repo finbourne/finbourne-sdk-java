@@ -42,7 +42,8 @@ import com.finbourne.sdk.JSON;
   ManagementFeeRequest.JSON_PROPERTY_PERIOD_END,
   ManagementFeeRequest.JSON_PROPERTY_BASIS,
   ManagementFeeRequest.JSON_PROPERTY_OFFSETS,
-  ManagementFeeRequest.JSON_PROPERTY_BOOK
+  ManagementFeeRequest.JSON_PROPERTY_BOOK,
+  ManagementFeeRequest.JSON_PROPERTY_PREPAID
 })
 
 public class ManagementFeeRequest {
@@ -70,6 +71,11 @@ public class ManagementFeeRequest {
   @JsonProperty(JSON_PROPERTY_BOOK)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean book;
+
+  public static final String JSON_PROPERTY_PREPAID = "prepaid";
+  @JsonProperty(JSON_PROPERTY_PREPAID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean prepaid;
 
   public ManagementFeeRequest() {
   }
@@ -177,6 +183,25 @@ public class ManagementFeeRequest {
   }
 
 
+  public ManagementFeeRequest prepaid(Boolean prepaid) {
+    this.prepaid = prepaid;
+    return this;
+  }
+
+  /**
+   * When true with book, the period&#39;s fee is booked in advance: the fund prepays each partner&#39;s gross fee per component against the fee payable at the period&#39;s start, and the partnership ledger is not charged. Offsets are not prepaid. Fee runs accruing inside the period then charge the fee against the prepayment, up to its balance and at the prepayment&#39;s rate, and any excess against the payable; an offset arising inside the period reduces the payable, and any part of it above the payable is booked as a receivable from the manager. Defaults to false.
+   * @return prepaid
+   */
+  @javax.annotation.Nullable
+  public Boolean getPrepaid() {
+    return prepaid;
+  }
+
+  public void setPrepaid(Boolean prepaid) {
+    this.prepaid = prepaid;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -190,7 +215,8 @@ public class ManagementFeeRequest {
         Objects.equals(this.periodEnd, managementFeeRequest.periodEnd) &&
         Objects.equals(this.basis, managementFeeRequest.basis) &&
         Objects.equals(this.offsets, managementFeeRequest.offsets) &&
-        Objects.equals(this.book, managementFeeRequest.book);
+        Objects.equals(this.book, managementFeeRequest.book) &&
+        Objects.equals(this.prepaid, managementFeeRequest.prepaid);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -199,7 +225,7 @@ public class ManagementFeeRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(periodStart, periodEnd, basis, offsets, book);
+    return Objects.hash(periodStart, periodEnd, basis, offsets, book, prepaid);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -218,6 +244,7 @@ public class ManagementFeeRequest {
     sb.append("    basis: ").append(toIndentedString(basis)).append("\n");
     sb.append("    offsets: ").append(toIndentedString(offsets)).append("\n");
     sb.append("    book: ").append(toIndentedString(book)).append("\n");
+    sb.append("    prepaid: ").append(toIndentedString(prepaid)).append("\n");
     sb.append("}");
     return sb.toString();
   }

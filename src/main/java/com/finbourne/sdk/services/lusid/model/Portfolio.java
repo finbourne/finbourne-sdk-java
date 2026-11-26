@@ -59,6 +59,7 @@ import com.finbourne.sdk.JSON;
   Portfolio.JSON_PROPERTY_CREATED,
   Portfolio.JSON_PROPERTY_ENABLEMENT_DATE,
   Portfolio.JSON_PROPERTY_PARENT_PORTFOLIO_ID,
+  Portfolio.JSON_PROPERTY_PARENT_PORTFOLIO_IDS,
   Portfolio.JSON_PROPERTY_VERSION,
   Portfolio.JSON_PROPERTY_STAGED_MODIFICATIONS,
   Portfolio.JSON_PROPERTY_IS_DERIVED,
@@ -96,7 +97,7 @@ public class Portfolio {
   private ResourceId id;
 
   /**
-   * The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition.
+   * The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition, Composite.
    */
   public enum TypeEnum {
     TRANSACTION("Transaction"),
@@ -105,7 +106,9 @@ public class Portfolio {
     
     DERIVED_TRANSACTION("DerivedTransaction"),
     
-    SIMPLE_POSITION("SimplePosition");
+    SIMPLE_POSITION("SimplePosition"),
+    
+    COMPOSITE("Composite");
 
     private String value;
 
@@ -162,6 +165,11 @@ public class Portfolio {
   @JsonProperty(JSON_PROPERTY_PARENT_PORTFOLIO_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ResourceId parentPortfolioId;
+
+  public static final String JSON_PROPERTY_PARENT_PORTFOLIO_IDS = "parentPortfolioIds";
+  @JsonProperty(JSON_PROPERTY_PARENT_PORTFOLIO_IDS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<ResourceId> parentPortfolioIds;
 
   public static final String JSON_PROPERTY_VERSION = "version";
   @JsonProperty(JSON_PROPERTY_VERSION)
@@ -387,7 +395,7 @@ public class Portfolio {
   }
 
   /**
-   * The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition.
+   * The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition, Composite.
    * @return type
    */
   @javax.annotation.Nonnull
@@ -492,6 +500,33 @@ public class Portfolio {
 
   public void setParentPortfolioId(ResourceId parentPortfolioId) {
     this.parentPortfolioId = parentPortfolioId;
+  }
+
+
+  public Portfolio parentPortfolioIds(List<ResourceId> parentPortfolioIds) {
+    this.parentPortfolioIds = parentPortfolioIds;
+    return this;
+  }
+
+  public Portfolio addParentPortfolioIdsItem(ResourceId parentPortfolioIdsItem) {
+    if (this.parentPortfolioIds == null) {
+      this.parentPortfolioIds = new ArrayList<>();
+    }
+    this.parentPortfolioIds.add(parentPortfolioIdsItem);
+    return this;
+  }
+
+  /**
+   * The scope and code of each portfolio this portfolio takes its contents from: the parent of a derived transaction portfolio, or the constituents of a composite portfolio at the effective date. Empty for a portfolio with no parent.
+   * @return parentPortfolioIds
+   */
+  @javax.annotation.Nullable
+  public List<ResourceId> getParentPortfolioIds() {
+    return parentPortfolioIds;
+  }
+
+  public void setParentPortfolioIds(List<ResourceId> parentPortfolioIds) {
+    this.parentPortfolioIds = parentPortfolioIds;
   }
 
 
@@ -981,6 +1016,7 @@ public class Portfolio {
         Objects.equals(this.created, portfolio.created) &&
         Objects.equals(this.enablementDate, portfolio.enablementDate) &&
         Objects.equals(this.parentPortfolioId, portfolio.parentPortfolioId) &&
+        Objects.equals(this.parentPortfolioIds, portfolio.parentPortfolioIds) &&
         Objects.equals(this.version, portfolio.version) &&
         Objects.equals(this.stagedModifications, portfolio.stagedModifications) &&
         Objects.equals(this.isDerived, portfolio.isDerived) &&
@@ -1012,7 +1048,7 @@ public class Portfolio {
 
   @Override
  public int hashCode() {
-    return Objects.hash(href, id, type, displayName, description, created, enablementDate, parentPortfolioId, version, stagedModifications, isDerived, baseCurrency, properties, relationships, instrumentScopes, accountingMethod, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, instrumentEventConfiguration, amortisationRuleSetId, taxRuleSetScope, settlementConfiguration, transactionExclusionFilter, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, amortisationHorizon, whtParameters, links);
+    return Objects.hash(href, id, type, displayName, description, created, enablementDate, parentPortfolioId, parentPortfolioIds, version, stagedModifications, isDerived, baseCurrency, properties, relationships, instrumentScopes, accountingMethod, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, instrumentEventConfiguration, amortisationRuleSetId, taxRuleSetScope, settlementConfiguration, transactionExclusionFilter, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, amortisationHorizon, whtParameters, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1034,6 +1070,7 @@ public class Portfolio {
     sb.append("    created: ").append(toIndentedString(created)).append("\n");
     sb.append("    enablementDate: ").append(toIndentedString(enablementDate)).append("\n");
     sb.append("    parentPortfolioId: ").append(toIndentedString(parentPortfolioId)).append("\n");
+    sb.append("    parentPortfolioIds: ").append(toIndentedString(parentPortfolioIds)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    stagedModifications: ").append(toIndentedString(stagedModifications)).append("\n");
     sb.append("    isDerived: ").append(toIndentedString(isDerived)).append("\n");

@@ -14,7 +14,7 @@ All URIs are relative to *http://localhost*
 | [**listRunFiles**](TradePublicationFrameworkApi.md#listRunFiles) | **GET** /horizon/api/trade-publication-framework/instances/{instanceId}/runs/{runId}/files | [EXPERIMENTAL] ListRunFiles: List the file deliveries of a run, one row per file and destination. Each row&#39;s destinations list holds exactly one element; key rows on fileUuid. |
 | [**listRunTransactions**](TradePublicationFrameworkApi.md#listRunTransactions) | **GET** /horizon/api/trade-publication-framework/instances/{instanceId}/runs/{runId}/transactions | [EXPERIMENTAL] ListRunTransactions: List Transactions in a run. |
 | [**replayTransactions**](TradePublicationFrameworkApi.md#replayTransactions) | **POST** /horizon/api/trade-publication-framework/instances/{instanceId}/replay | [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance |
-| [**resolveFailedDelivery**](TradePublicationFrameworkApi.md#resolveFailedDelivery) | **PUT** /horizon/api/trade-publication-framework/instances/{instanceId}/failed/{batchReferenceId}/resolve | [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without retry |
+| [**resolveFailedDelivery**](TradePublicationFrameworkApi.md#resolveFailedDelivery) | **PUT** /horizon/api/trade-publication-framework/instances/{instanceId}/failed/{batchReferenceId}/resolve | [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without resending |
 | [**retryTpfSftpDelivery**](TradePublicationFrameworkApi.md#retryTpfSftpDelivery) | **POST** /horizon/api/trade-publication-framework/instances/{instanceId}/files/{fileUuid}/retry-sftp | [EXPERIMENTAL] RetryTpfSftpDelivery: Resend a TPF file to the destination it was delivered to or failed to reach (SFTP or Drive) |
 
 
@@ -53,7 +53,7 @@ public class TradePublicationFrameworkApiExample {
         
         TradePublicationFrameworkApi apiInstance = apiFactory.build(TradePublicationFrameworkApi.class);
         String instanceId = "instanceId_example"; // String | Integration instance ID.
-        String runId = "runId_example"; // String | Run ID within the instance, or any retry attempt of it.
+        String runId = "runId_example"; // String | Run ID within the instance, or any later attempt of it.
         String fileUuid = "fileUuid_example"; // String | File delivery UUID, as returned by the run-files listing.
         try {
             // uncomment the below to set overrides at the request level
@@ -76,7 +76,7 @@ public class TradePublicationFrameworkApiExample {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **instanceId** | **String**| Integration instance ID. | |
-| **runId** | **String**| Run ID within the instance, or any retry attempt of it. | |
+| **runId** | **String**| Run ID within the instance, or any later attempt of it. | |
 | **fileUuid** | **String**| File delivery UUID, as returned by the run-files listing. | |
 
 ### Return type
@@ -266,7 +266,7 @@ public class TradePublicationFrameworkApiExample {
 
 ## getTransactionPayload
 
-> PagedResourceListOfTransactionPayload getTransactionPayload(instanceId, runId, transactionId, page, pageSize, filter, sortBy)
+> PagedResourceListOfTransactionPayload getTransactionPayload(instanceId, runId, transactionId, page, pageSize, filter, sortBy, portfolioScope, portfolioCode)
 
 [EXPERIMENTAL] GetTransactionPayload: Transaction payloads for a run, with pagination support. When transactionId is supplied the single matching payload is returned; otherwise all payloads for the instance/run are returned.
 
@@ -302,11 +302,13 @@ public class TradePublicationFrameworkApiExample {
         Integer pageSize = 100; // Integer | Number of results per page.
         String filter = "filter_example"; // String | A Finbourne filter on: transactionId, publicationStatus (Sent, Failed) and the instance's own output columns, e.g. SIDE eq 'B'. Values are compared as text, range operators included, so QTY gt '50' is a text comparison, and null is not accepted. Only output columns named with letters, digits and underscores can be filtered on; the rest can still be sorted. An unknown field is rejected with the fields the run accepts.
         List<String> sortBy = Arrays.asList(); // List<String> | Up to two filterable fields, each suffixed \" ASC\" or \" DESC\". Output columns order nulls, then numbers by value, then the rest as text. Defaults to transactionId ASC.
+        String portfolioScope = "portfolioScope_example"; // String | 
+        String portfolioCode = "portfolioCode_example"; // String | 
         try {
             // uncomment the below to set overrides at the request level
-            // PagedResourceListOfTransactionPayload result = apiInstance.getTransactionPayload(instanceId, runId, transactionId, page, pageSize, filter, sortBy).execute(opts);
+            // PagedResourceListOfTransactionPayload result = apiInstance.getTransactionPayload(instanceId, runId, transactionId, page, pageSize, filter, sortBy, portfolioScope, portfolioCode).execute(opts);
 
-            PagedResourceListOfTransactionPayload result = apiInstance.getTransactionPayload(instanceId, runId, transactionId, page, pageSize, filter, sortBy).execute();
+            PagedResourceListOfTransactionPayload result = apiInstance.getTransactionPayload(instanceId, runId, transactionId, page, pageSize, filter, sortBy, portfolioScope, portfolioCode).execute();
             System.out.println(result.toJson());
         } catch (ApiException e) {
             System.err.println("Exception when calling TradePublicationFrameworkApi#getTransactionPayload");
@@ -329,6 +331,8 @@ public class TradePublicationFrameworkApiExample {
 | **pageSize** | **Integer**| Number of results per page. | [optional] [default to 100] |
 | **filter** | **String**| A Finbourne filter on: transactionId, publicationStatus (Sent, Failed) and the instance&#39;s own output columns, e.g. SIDE eq &#39;B&#39;. Values are compared as text, range operators included, so QTY gt &#39;50&#39; is a text comparison, and null is not accepted. Only output columns named with letters, digits and underscores can be filtered on; the rest can still be sorted. An unknown field is rejected with the fields the run accepts. | [optional] |
 | **sortBy** | [**List&lt;String&gt;**](../model/String.md)| Up to two filterable fields, each suffixed \&quot; ASC\&quot; or \&quot; DESC\&quot;. Output columns order nulls, then numbers by value, then the rest as text. Defaults to transactionId ASC. | [optional] |
+| **portfolioScope** | **String**|  | [optional] |
+| **portfolioCode** | **String**|  | [optional] |
 
 ### Return type
 
@@ -767,6 +771,8 @@ public class TradePublicationFrameworkApiExample {
 
 [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance
 
+Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.
+
 ### Example
 
 ```java
@@ -843,7 +849,7 @@ public class TradePublicationFrameworkApiExample {
 
 > ResolveFailedDeliveryResponse resolveFailedDelivery(instanceId, batchReferenceId, resolveFailedDeliveryRequest)
 
-[EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without retry
+[EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without resending
 
 ### Example
 
@@ -952,7 +958,7 @@ public class TradePublicationFrameworkApiExample {
         
         TradePublicationFrameworkApi apiInstance = apiFactory.build(TradePublicationFrameworkApi.class);
         String instanceId = "instanceId_example"; // String | Integration instance ID
-        String fileUuid = "fileUuid_example"; // String | File delivery UUID to retry, as returned by the run-files and file-deliveries listings
+        String fileUuid = "fileUuid_example"; // String | File delivery UUID to resend, as returned by the run-files and file-deliveries listings
         Boolean confirmDuplicate = false; // Boolean | Resend even though the file already reached this destination
         try {
             // uncomment the below to set overrides at the request level
@@ -975,7 +981,7 @@ public class TradePublicationFrameworkApiExample {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **instanceId** | **String**| Integration instance ID | |
-| **fileUuid** | **String**| File delivery UUID to retry, as returned by the run-files and file-deliveries listings | |
+| **fileUuid** | **String**| File delivery UUID to resend, as returned by the run-files and file-deliveries listings | |
 | **confirmDuplicate** | **Boolean**| Resend even though the file already reached this destination | [optional] [default to false] |
 
 ### Return type
@@ -992,7 +998,7 @@ public class TradePublicationFrameworkApiExample {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Retry succeeded - file re-sent to SFTP |  -  |
+| **200** | Resend queued |  -  |
 | **400** | The details of the input related failure |  -  |
 | **404** | File delivery record not found |  -  |
 | **409** | Duplicate file detected - same hash already delivered to destination |  -  |

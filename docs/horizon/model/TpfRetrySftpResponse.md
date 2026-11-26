@@ -1,15 +1,15 @@
 # com.finbourne.sdk.services.horizon.model.TpfRetrySftpResponse
 classname TpfRetrySftpResponse
-Response from retrying SFTP file delivery
+Response from resending a file
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**success** | **Boolean** | Whether the retry was successful | [default to Boolean]
+**success** | **Boolean** | Whether the resend was accepted | [default to Boolean]
 **message** | **String** | Status message describing the result | [default to String]
-**newFileDeliveryUuid** | [**UUID**](UUID.md) | UUID of the new file delivery record created for this retry (if successful) | [optional] [default to UUID]
-**retriedAt** | [**OffsetDateTime**](OffsetDateTime.md) | Timestamp when the retry was executed | [optional] [default to OffsetDateTime]
+**newFileDeliveryUuid** | [**UUID**](UUID.md) | UUID of the new file delivery record created for this resend (if accepted) | [optional] [default to UUID]
+**retriedAt** | [**OffsetDateTime**](OffsetDateTime.md) | Timestamp when the resend was requested | [optional] [default to OffsetDateTime]
 **resendRunId** | [**UUID**](UUID.md) | The run queued to resend the file; it appears in run history as a further attempt of the original run | [optional] [default to UUID]
 **originalFile** | [**TpfFileDeliveryInfo**](TpfFileDeliveryInfo.md) |  | [optional] [default to TpfFileDeliveryInfo]
 **duplicateFile** | [**TpfFileDeliveryInfo**](TpfFileDeliveryInfo.md) |  | [optional] [default to TpfFileDeliveryInfo]

@@ -11,8 +11,9 @@ Name | Type | Description | Notes
 **displayName** | **String** | The name of the portfolio. | [optional] [default to String]
 **created** | [**OffsetDateTime**](OffsetDateTime.md) | The effective datetime at which the portfolio was created. No transactions or constituents can be added to the portfolio before this date. | [optional] [default to OffsetDateTime]
 **parentPortfolioId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
+**parentPortfolioIds** | [**List&lt;ResourceId&gt;**](ResourceId.md) | The scope and code of each portfolio this portfolio takes its contents from: the parent of a derived transaction portfolio, or the constituents of a composite portfolio at the effective date. Empty for a portfolio with no parent. | [optional] [default to List<ResourceId>]
 **isDerived** | **Boolean** | Whether or not this is a derived portfolio. | [optional] [readonly] [default to Boolean]
-**type** | **String** | The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition. | [optional] [default to String]
+**type** | **String** | The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition, Composite. | [optional] [default to String]
 **version** | [**Version**](Version.md) |  | [default to Version]
 **properties** | [**List&lt;Property&gt;**](Property.md) | The requested portfolio properties. These will be from the &#39;Portfolio&#39; domain. | [optional] [default to List<Property>]
 **baseCurrency** | **String** | If the portfolio is a transaction portfolio or derived transaction portfolio, this is the base currency of the portfolio. | [optional] [default to String]
@@ -31,6 +32,7 @@ ResourceId id = new ResourceId();
 @javax.annotation.Nullable String displayName = "example displayName";
 OffsetDateTime created = OffsetDateTime.now();
 ResourceId parentPortfolioId = new ResourceId();
+@javax.annotation.Nullable List<ResourceId> parentPortfolioIds = new List<ResourceId>();
 Boolean isDerived = true;
 String type = "example type";
 Version version = new Version();
@@ -47,6 +49,7 @@ CompletePortfolio completePortfolioInstance = new CompletePortfolio()
     .displayName(displayName)
     .created(created)
     .parentPortfolioId(parentPortfolioId)
+    .parentPortfolioIds(parentPortfolioIds)
     .isDerived(isDerived)
     .type(type)
     .version(version)

@@ -7,6 +7,7 @@ ResourceList with extra header fields used by the various ValuationPoint endpoin
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **startValuationPoint** | [**DiaryEntry**](DiaryEntry.md) |  | [optional] [default to DiaryEntry]
+**diagnostics** | [**List&lt;ValuationPointDiagnostic&gt;**](ValuationPointDiagnostic.md) |  | [optional] [default to List<ValuationPointDiagnostic>]
 **version** | [**Version**](Version.md) |  | [default to Version]
 **values** | [**List&lt;AccountedComplexMarketData&gt;**](AccountedComplexMarketData.md) |  | [default to List<AccountedComplexMarketData>]
 **href** | [**URI**](URI.md) |  | [optional] [default to URI]
@@ -21,6 +22,7 @@ import java.lang.System;
 import java.net.URI;
 
 DiaryEntry startValuationPoint = new DiaryEntry();
+@javax.annotation.Nullable List<ValuationPointDiagnostic> diagnostics = new List<ValuationPointDiagnostic>();
 Version version = new Version();
 List<AccountedComplexMarketData> values = new List<AccountedComplexMarketData>();
 @javax.annotation.Nullable URI href = URI.create("http://example.com/href");
@@ -31,6 +33,7 @@ List<AccountedComplexMarketData> values = new List<AccountedComplexMarketData>()
 
 ValuationPointResourceListOfAccountedComplexMarketData valuationPointResourceListOfAccountedComplexMarketDataInstance = new ValuationPointResourceListOfAccountedComplexMarketData()
     .startValuationPoint(startValuationPoint)
+    .diagnostics(diagnostics)
     .version(version)
     .values(values)
     .href(href)

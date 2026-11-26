@@ -48,6 +48,7 @@ import com.finbourne.sdk.JSON;
   CompletePortfolio.JSON_PROPERTY_DISPLAY_NAME,
   CompletePortfolio.JSON_PROPERTY_CREATED,
   CompletePortfolio.JSON_PROPERTY_PARENT_PORTFOLIO_ID,
+  CompletePortfolio.JSON_PROPERTY_PARENT_PORTFOLIO_IDS,
   CompletePortfolio.JSON_PROPERTY_IS_DERIVED,
   CompletePortfolio.JSON_PROPERTY_TYPE,
   CompletePortfolio.JSON_PROPERTY_VERSION,
@@ -88,13 +89,18 @@ public class CompletePortfolio {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ResourceId parentPortfolioId;
 
+  public static final String JSON_PROPERTY_PARENT_PORTFOLIO_IDS = "parentPortfolioIds";
+  @JsonProperty(JSON_PROPERTY_PARENT_PORTFOLIO_IDS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<ResourceId> parentPortfolioIds;
+
   public static final String JSON_PROPERTY_IS_DERIVED = "isDerived";
   @JsonProperty(JSON_PROPERTY_IS_DERIVED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean isDerived;
 
   /**
-   * The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition.
+   * The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition, Composite.
    */
   public enum TypeEnum {
     TRANSACTION("Transaction"),
@@ -103,7 +109,9 @@ public class CompletePortfolio {
     
     DERIVED_TRANSACTION("DerivedTransaction"),
     
-    SIMPLE_POSITION("SimplePosition");
+    SIMPLE_POSITION("SimplePosition"),
+    
+    COMPOSITE("Composite");
 
     private String value;
 
@@ -285,6 +293,33 @@ public class CompletePortfolio {
   }
 
 
+  public CompletePortfolio parentPortfolioIds(List<ResourceId> parentPortfolioIds) {
+    this.parentPortfolioIds = parentPortfolioIds;
+    return this;
+  }
+
+  public CompletePortfolio addParentPortfolioIdsItem(ResourceId parentPortfolioIdsItem) {
+    if (this.parentPortfolioIds == null) {
+      this.parentPortfolioIds = new ArrayList<>();
+    }
+    this.parentPortfolioIds.add(parentPortfolioIdsItem);
+    return this;
+  }
+
+  /**
+   * The scope and code of each portfolio this portfolio takes its contents from: the parent of a derived transaction portfolio, or the constituents of a composite portfolio at the effective date. Empty for a portfolio with no parent.
+   * @return parentPortfolioIds
+   */
+  @javax.annotation.Nullable
+  public List<ResourceId> getParentPortfolioIds() {
+    return parentPortfolioIds;
+  }
+
+  public void setParentPortfolioIds(List<ResourceId> parentPortfolioIds) {
+    this.parentPortfolioIds = parentPortfolioIds;
+  }
+
+
   /**
    * Whether or not this is a derived portfolio.
    * @return isDerived
@@ -302,7 +337,7 @@ public class CompletePortfolio {
   }
 
   /**
-   * The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition.
+   * The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition, Composite.
    * @return type
    */
   @javax.annotation.Nullable
@@ -449,6 +484,7 @@ public class CompletePortfolio {
         Objects.equals(this.displayName, completePortfolio.displayName) &&
         Objects.equals(this.created, completePortfolio.created) &&
         Objects.equals(this.parentPortfolioId, completePortfolio.parentPortfolioId) &&
+        Objects.equals(this.parentPortfolioIds, completePortfolio.parentPortfolioIds) &&
         Objects.equals(this.isDerived, completePortfolio.isDerived) &&
         Objects.equals(this.type, completePortfolio.type) &&
         Objects.equals(this.version, completePortfolio.version) &&
@@ -464,7 +500,7 @@ public class CompletePortfolio {
 
   @Override
  public int hashCode() {
-    return Objects.hash(id, href, description, displayName, created, parentPortfolioId, isDerived, type, version, properties, baseCurrency, subHoldingKeys, links);
+    return Objects.hash(id, href, description, displayName, created, parentPortfolioId, parentPortfolioIds, isDerived, type, version, properties, baseCurrency, subHoldingKeys, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -484,6 +520,7 @@ public class CompletePortfolio {
     sb.append("    displayName: ").append(toIndentedString(displayName)).append("\n");
     sb.append("    created: ").append(toIndentedString(created)).append("\n");
     sb.append("    parentPortfolioId: ").append(toIndentedString(parentPortfolioId)).append("\n");
+    sb.append("    parentPortfolioIds: ").append(toIndentedString(parentPortfolioIds)).append("\n");
     sb.append("    isDerived: ").append(toIndentedString(isDerived)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");

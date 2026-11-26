@@ -94,8 +94,8 @@ public class PartnerAllocationRunResult {
 
   public static final String JSON_PROPERTY_UNATTRIBUTED = "unattributed";
   @JsonProperty(JSON_PROPERTY_UNATTRIBUTED)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  private List<UnattributedAmount> unattributed = new ArrayList<>();
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<UnattributedAmount> unattributed;
 
   public static final String JSON_PROPERTY_BOOKED_TRANSACTION_IDS = "bookedTransactionIds";
   @JsonProperty(JSON_PROPERTY_BOOKED_TRANSACTION_IDS)
@@ -275,10 +275,10 @@ public class PartnerAllocationRunResult {
   }
 
   /**
-   * Always empty: every profit and loss line is now pooled or the run is refused. Kept for one release.
+   * Always empty: every profit and loss line is pooled or the run is refused. No longer required; removed once no published SDK requires it.
    * @return unattributed
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public List<UnattributedAmount> getUnattributed() {
     return unattributed;
   }
@@ -329,7 +329,7 @@ public class PartnerAllocationRunResult {
   }
 
   /**
-   * What the run noticed but did not refuse, for example an excluded investor record that is not on the register at the period end.
+   * What the run noticed but did not refuse, for example an excluded investor record that is not on the register at the period end, or a fee accrual naming no investor that was pooled as unaccrued fee (AccruedFeeWithoutInvestor).
    * @return warnings
    */
   @javax.annotation.Nullable

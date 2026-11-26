@@ -5,7 +5,7 @@ classname SweepBlocksResponse
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**values** | [**Map&lt;String, ResourceId&gt;**](ResourceId.md) | The identifiers of blocks which have been successfully swept, indexed by ephemeral request-lived id. | [optional] [default to Map<String, ResourceId>]
+**values** | [**List&lt;ResourceId&gt;**](ResourceId.md) | The identifiers of blocks which have been successfully swept. | [optional] [default to List<ResourceId>]
 **failed** | [**Map&lt;String, ErrorDetail&gt;**](ErrorDetail.md) | The identifiers of blocks that could not be swept, along with a reason for their failure. | [optional] [default to Map<String, ErrorDetail>]
 
 ```java
@@ -14,7 +14,7 @@ import java.util.*;
 import java.lang.System;
 import java.net.URI;
 
-@javax.annotation.Nullable Map<String, ResourceId> values = new Map<String, ResourceId>();
+@javax.annotation.Nullable List<ResourceId> values = new List<ResourceId>();
 @javax.annotation.Nullable Map<String, ErrorDetail> failed = new Map<String, ErrorDetail>();
 
 

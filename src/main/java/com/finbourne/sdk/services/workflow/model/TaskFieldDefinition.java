@@ -44,7 +44,8 @@ import com.finbourne.sdk.JSON;
   TaskFieldDefinition.JSON_PROPERTY_DESCRIPTION,
   TaskFieldDefinition.JSON_PROPERTY_CATEGORY,
   TaskFieldDefinition.JSON_PROPERTY_CONTAINS_URL,
-  TaskFieldDefinition.JSON_PROPERTY_MULTILINE
+  TaskFieldDefinition.JSON_PROPERTY_MULTILINE,
+  TaskFieldDefinition.JSON_PROPERTY_VALUE_FORMAT
 })
 
 public class TaskFieldDefinition {
@@ -92,6 +93,11 @@ public class TaskFieldDefinition {
   @JsonProperty(JSON_PROPERTY_MULTILINE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean multiline;
+
+  public static final String JSON_PROPERTY_VALUE_FORMAT = "valueFormat";
+  @JsonProperty(JSON_PROPERTY_VALUE_FORMAT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String valueFormat;
 
   public TaskFieldDefinition() {
   }
@@ -235,7 +241,7 @@ public class TaskFieldDefinition {
   }
 
   /**
-   * Field contains url
+   * Deprecated: use valueFormat \&quot;Url\&quot; instead. A field with containsUrl true is reported with valueFormat \&quot;Url\&quot;
    * @return containsUrl
    */
   @javax.annotation.Nullable
@@ -267,6 +273,25 @@ public class TaskFieldDefinition {
   }
 
 
+  public TaskFieldDefinition valueFormat(String valueFormat) {
+    this.valueFormat = valueFormat;
+    return this;
+  }
+
+  /**
+   * How the field&#39;s value should be rendered. Available values are: \&quot;Text\&quot;, \&quot;Url\&quot;, \&quot;Formula\&quot;. Defaults to \&quot;Text\&quot;
+   * @return valueFormat
+   */
+  @javax.annotation.Nullable
+  public String getValueFormat() {
+    return valueFormat;
+  }
+
+  public void setValueFormat(String valueFormat) {
+    this.valueFormat = valueFormat;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -284,7 +309,8 @@ public class TaskFieldDefinition {
         Objects.equals(this.description, taskFieldDefinition.description) &&
         Objects.equals(this.category, taskFieldDefinition.category) &&
         Objects.equals(this.containsUrl, taskFieldDefinition.containsUrl) &&
-        Objects.equals(this.multiline, taskFieldDefinition.multiline);
+        Objects.equals(this.multiline, taskFieldDefinition.multiline) &&
+        Objects.equals(this.valueFormat, taskFieldDefinition.valueFormat);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -293,7 +319,7 @@ public class TaskFieldDefinition {
 
   @Override
  public int hashCode() {
-    return Objects.hash(name, type, readOnlyStates, valueConstraints, displayName, description, category, containsUrl, multiline);
+    return Objects.hash(name, type, readOnlyStates, valueConstraints, displayName, description, category, containsUrl, multiline, valueFormat);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -316,6 +342,7 @@ public class TaskFieldDefinition {
     sb.append("    category: ").append(toIndentedString(category)).append("\n");
     sb.append("    containsUrl: ").append(toIndentedString(containsUrl)).append("\n");
     sb.append("    multiline: ").append(toIndentedString(multiline)).append("\n");
+    sb.append("    valueFormat: ").append(toIndentedString(valueFormat)).append("\n");
     sb.append("}");
     return sb.toString();
   }

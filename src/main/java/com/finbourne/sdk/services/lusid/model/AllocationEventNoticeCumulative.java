@@ -35,7 +35,8 @@ import com.finbourne.sdk.JSON;
 @JsonPropertyOrder({
   AllocationEventNoticeCumulative.JSON_PROPERTY_CONTRIBUTIONS,
   AllocationEventNoticeCumulative.JSON_PROPERTY_DISTRIBUTIONS,
-  AllocationEventNoticeCumulative.JSON_PROPERTY_RECALLABLE
+  AllocationEventNoticeCumulative.JSON_PROPERTY_RECALLABLE,
+  AllocationEventNoticeCumulative.JSON_PROPERTY_TAX_WITHHELD
 })
 
 public class AllocationEventNoticeCumulative {
@@ -53,6 +54,11 @@ public class AllocationEventNoticeCumulative {
   @JsonProperty(JSON_PROPERTY_RECALLABLE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private java.math.BigDecimal recallable;
+
+  public static final String JSON_PROPERTY_TAX_WITHHELD = "taxWithheld";
+  @JsonProperty(JSON_PROPERTY_TAX_WITHHELD)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private java.math.BigDecimal taxWithheld;
 
   public AllocationEventNoticeCumulative() {
   }
@@ -82,7 +88,7 @@ public class AllocationEventNoticeCumulative {
   }
 
   /**
-   * Cumulative distributions after the event.
+   * Cumulative distributions after the event, tax withheld on the partner&#39;s behalf included, as the capital account&#39;s distributions row counts them.
    * @return distributions
    */
   @javax.annotation.Nonnull
@@ -114,6 +120,25 @@ public class AllocationEventNoticeCumulative {
   }
 
 
+  public AllocationEventNoticeCumulative taxWithheld(java.math.BigDecimal taxWithheld) {
+    this.taxWithheld = taxWithheld;
+    return this;
+  }
+
+  /**
+   * Tax withheld from the partner&#39;s distributions to date and paid to the tax authority on its behalf: counted in the cumulative distributions, so the cash the partner actually received is distributions less this.
+   * @return taxWithheld
+   */
+  @javax.annotation.Nonnull
+  public java.math.BigDecimal getTaxWithheld() {
+    return taxWithheld;
+  }
+
+  public void setTaxWithheld(java.math.BigDecimal taxWithheld) {
+    this.taxWithheld = taxWithheld;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -125,12 +150,13 @@ public class AllocationEventNoticeCumulative {
     AllocationEventNoticeCumulative allocationEventNoticeCumulative = (AllocationEventNoticeCumulative) o;
     return (this.contributions == null ? allocationEventNoticeCumulative.contributions == null : (allocationEventNoticeCumulative.contributions != null && this.contributions.compareTo(allocationEventNoticeCumulative.getContributions()) == 0)) &&
         (this.distributions == null ? allocationEventNoticeCumulative.distributions == null : (allocationEventNoticeCumulative.distributions != null && this.distributions.compareTo(allocationEventNoticeCumulative.getDistributions()) == 0)) &&
-        (this.recallable == null ? allocationEventNoticeCumulative.recallable == null : (allocationEventNoticeCumulative.recallable != null && this.recallable.compareTo(allocationEventNoticeCumulative.getRecallable()) == 0));
+        (this.recallable == null ? allocationEventNoticeCumulative.recallable == null : (allocationEventNoticeCumulative.recallable != null && this.recallable.compareTo(allocationEventNoticeCumulative.getRecallable()) == 0)) &&
+        (this.taxWithheld == null ? allocationEventNoticeCumulative.taxWithheld == null : (allocationEventNoticeCumulative.taxWithheld != null && this.taxWithheld.compareTo(allocationEventNoticeCumulative.getTaxWithheld()) == 0));
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(contributions, distributions, recallable);
+    return Objects.hash(contributions, distributions, recallable, taxWithheld);
   }
 
   @Override
@@ -140,6 +166,7 @@ public class AllocationEventNoticeCumulative {
     sb.append("    contributions: ").append(toIndentedString(contributions)).append("\n");
     sb.append("    distributions: ").append(toIndentedString(distributions)).append("\n");
     sb.append("    recallable: ").append(toIndentedString(recallable)).append("\n");
+    sb.append("    taxWithheld: ").append(toIndentedString(taxWithheld)).append("\n");
     sb.append("}");
     return sb.toString();
   }

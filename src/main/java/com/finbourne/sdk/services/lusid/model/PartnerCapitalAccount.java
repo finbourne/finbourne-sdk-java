@@ -15,11 +15,13 @@ package com.finbourne.sdk.services.lusid.model;
 import com.finbourne.sdk.services.lusid.model.PartnerCapitalAccountMemo;
 import com.finbourne.sdk.services.lusid.model.PartnerCapitalAccountRow;
 import com.finbourne.sdk.services.lusid.model.ResourceId;
+import com.finbourne.sdk.services.lusid.model.Warning;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -48,7 +50,8 @@ import com.finbourne.sdk.JSON;
   PartnerCapitalAccount.JSON_PROPERTY_ROWS,
   PartnerCapitalAccount.JSON_PROPERTY_MEMO,
   PartnerCapitalAccount.JSON_PROPERTY_FOOTS,
-  PartnerCapitalAccount.JSON_PROPERTY_FOOTING_DIFFERENCE
+  PartnerCapitalAccount.JSON_PROPERTY_FOOTING_DIFFERENCE,
+  PartnerCapitalAccount.JSON_PROPERTY_WARNINGS
 })
 
 public class PartnerCapitalAccount {
@@ -101,6 +104,11 @@ public class PartnerCapitalAccount {
   @JsonProperty(JSON_PROPERTY_FOOTING_DIFFERENCE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private java.math.BigDecimal footingDifference;
+
+  public static final String JSON_PROPERTY_WARNINGS = "warnings";
+  @JsonProperty(JSON_PROPERTY_WARNINGS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<Warning> warnings;
 
   public PartnerCapitalAccount() {
   }
@@ -303,6 +311,33 @@ public class PartnerCapitalAccount {
   }
 
 
+  public PartnerCapitalAccount warnings(List<Warning> warnings) {
+    this.warnings = warnings;
+    return this;
+  }
+
+  public PartnerCapitalAccount addWarningsItem(Warning warningsItem) {
+    if (this.warnings == null) {
+      this.warnings = new ArrayList<>();
+    }
+    this.warnings.add(warningsItem);
+    return this;
+  }
+
+  /**
+   * Warnings about the register the account was read from, for example a transaction type of the fund that books a register line outside the registry, so that line is not in the account. Empty when there is nothing to warn of.
+   * @return warnings
+   */
+  @javax.annotation.Nullable
+  public List<Warning> getWarnings() {
+    return warnings;
+  }
+
+  public void setWarnings(List<Warning> warnings) {
+    this.warnings = warnings;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -321,12 +356,24 @@ public class PartnerCapitalAccount {
         Objects.equals(this.rows, partnerCapitalAccount.rows) &&
         Objects.equals(this.memo, partnerCapitalAccount.memo) &&
         Objects.equals(this.foots, partnerCapitalAccount.foots) &&
-        (this.footingDifference == null ? partnerCapitalAccount.footingDifference == null : (partnerCapitalAccount.footingDifference != null && this.footingDifference.compareTo(partnerCapitalAccount.getFootingDifference()) == 0));
+        (this.footingDifference == null ? partnerCapitalAccount.footingDifference == null : (partnerCapitalAccount.footingDifference != null && this.footingDifference.compareTo(partnerCapitalAccount.getFootingDifference()) == 0)) &&
+        Objects.equals(this.warnings, partnerCapitalAccount.warnings);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(fundId, investorRecordId, currency, periodStart, periodEnd, status, rows, memo, foots, footingDifference);
+    return Objects.hash(fundId, investorRecordId, currency, periodStart, periodEnd, status, rows, memo, foots, footingDifference, warnings);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -343,6 +390,7 @@ public class PartnerCapitalAccount {
     sb.append("    memo: ").append(toIndentedString(memo)).append("\n");
     sb.append("    foots: ").append(toIndentedString(foots)).append("\n");
     sb.append("    footingDifference: ").append(toIndentedString(footingDifference)).append("\n");
+    sb.append("    warnings: ").append(toIndentedString(warnings)).append("\n");
     sb.append("}");
     return sb.toString();
   }

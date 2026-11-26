@@ -40,6 +40,7 @@ import com.finbourne.sdk.JSON;
   AssetLeg.JSON_PROPERTY_ASSET_SWAP_STRUCTURE,
   AssetLeg.JSON_PROPERTY_INCOME_POLICY,
   AssetLeg.JSON_PROPERTY_INITIAL_PRICE,
+  AssetLeg.JSON_PROPERTY_NOTIONAL_RESET,
   AssetLeg.JSON_PROPERTY_PAY_RECEIVE,
   AssetLeg.JSON_PROPERTY_RESET_SCHEDULE
 })
@@ -64,6 +65,11 @@ public class AssetLeg {
   @JsonProperty(JSON_PROPERTY_INITIAL_PRICE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal initialPrice;
+
+  public static final String JSON_PROPERTY_NOTIONAL_RESET = "notionalReset";
+  @JsonProperty(JSON_PROPERTY_NOTIONAL_RESET)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean notionalReset;
 
   public static final String JSON_PROPERTY_PAY_RECEIVE = "payReceive";
   @JsonProperty(JSON_PROPERTY_PAY_RECEIVE)
@@ -154,6 +160,25 @@ public class AssetLeg {
   }
 
 
+  public AssetLeg notionalReset(Boolean notionalReset) {
+    this.notionalReset = notionalReset;
+    return this;
+  }
+
+  /**
+   * When true, the funding leg is re-struck at every asset price reset: from each reset date the funding  accrues on the units held times the reset price instead of on the funding leg&#39;s own notional, as  EquitySwap.NotionalReset does. A funding coupon spanning a reset is paid once and scaled by the  time-weighted average base over its accrual period. Defaults to false, preserving today&#39;s behaviour of  financing on the funding leg&#39;s notional for the swap&#39;s whole life. Requires a ResetSchedule.
+   * @return notionalReset
+   */
+  @javax.annotation.Nullable
+  public Boolean getNotionalReset() {
+    return notionalReset;
+  }
+
+  public void setNotionalReset(Boolean notionalReset) {
+    this.notionalReset = notionalReset;
+  }
+
+
   public AssetLeg payReceive(String payReceive) {
     this.payReceive = payReceive;
     return this;
@@ -205,6 +230,7 @@ public class AssetLeg {
         Objects.equals(this.assetSwapStructure, assetLeg.assetSwapStructure) &&
         Objects.equals(this.incomePolicy, assetLeg.incomePolicy) &&
         (this.initialPrice == null ? assetLeg.initialPrice == null : (assetLeg.initialPrice != null && this.initialPrice.compareTo(assetLeg.getInitialPrice()) == 0)) &&
+        Objects.equals(this.notionalReset, assetLeg.notionalReset) &&
         Objects.equals(this.payReceive, assetLeg.payReceive) &&
         Objects.equals(this.resetSchedule, assetLeg.resetSchedule);
   }
@@ -215,7 +241,7 @@ public class AssetLeg {
 
   @Override
  public int hashCode() {
-    return Objects.hash(asset, assetSwapStructure, incomePolicy, initialPrice, payReceive, resetSchedule);
+    return Objects.hash(asset, assetSwapStructure, incomePolicy, initialPrice, notionalReset, payReceive, resetSchedule);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -233,6 +259,7 @@ public class AssetLeg {
     sb.append("    assetSwapStructure: ").append(toIndentedString(assetSwapStructure)).append("\n");
     sb.append("    incomePolicy: ").append(toIndentedString(incomePolicy)).append("\n");
     sb.append("    initialPrice: ").append(toIndentedString(initialPrice)).append("\n");
+    sb.append("    notionalReset: ").append(toIndentedString(notionalReset)).append("\n");
     sb.append("    payReceive: ").append(toIndentedString(payReceive)).append("\n");
     sb.append("    resetSchedule: ").append(toIndentedString(resetSchedule)).append("\n");
     sb.append("}");

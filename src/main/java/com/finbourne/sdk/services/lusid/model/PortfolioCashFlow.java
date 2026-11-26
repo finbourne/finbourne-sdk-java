@@ -58,6 +58,9 @@ import com.finbourne.sdk.JSON;
   PortfolioCashFlow.JSON_PROPERTY_COST_BASIS_REPORTING_CURRENCY,
   PortfolioCashFlow.JSON_PROPERTY_TRANSACTION,
   PortfolioCashFlow.JSON_PROPERTY_UNREALISED_GAIN_LOSS_REPORTING_CURRENCY,
+  PortfolioCashFlow.JSON_PROPERTY_TRADE_DATE_TO_SETTLEMENT_DATE_GAIN_LOSS_REPORTING_CURRENCY,
+  PortfolioCashFlow.JSON_PROPERTY_BALANCE_FX_RATE,
+  PortfolioCashFlow.JSON_PROPERTY_BALANCE_FAILURE_REASON,
   PortfolioCashFlow.JSON_PROPERTY_LINKS
 })
 
@@ -114,7 +117,7 @@ public class PortfolioCashFlow {
 
   public static final String JSON_PROPERTY_BALANCE_REPORTING_CURRENCY = "balanceReportingCurrency";
   @JsonProperty(JSON_PROPERTY_BALANCE_REPORTING_CURRENCY)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private CurrencyAndAmount balanceReportingCurrency;
 
   public static final String JSON_PROPERTY_TRANSLATION_GAIN_LOSS = "translationGainLoss";
@@ -134,8 +137,23 @@ public class PortfolioCashFlow {
 
   public static final String JSON_PROPERTY_UNREALISED_GAIN_LOSS_REPORTING_CURRENCY = "unrealisedGainLossReportingCurrency";
   @JsonProperty(JSON_PROPERTY_UNREALISED_GAIN_LOSS_REPORTING_CURRENCY)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private CurrencyAndAmount unrealisedGainLossReportingCurrency;
+
+  public static final String JSON_PROPERTY_TRADE_DATE_TO_SETTLEMENT_DATE_GAIN_LOSS_REPORTING_CURRENCY = "tradeDateToSettlementDateGainLossReportingCurrency";
+  @JsonProperty(JSON_PROPERTY_TRADE_DATE_TO_SETTLEMENT_DATE_GAIN_LOSS_REPORTING_CURRENCY)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private CurrencyAndAmount tradeDateToSettlementDateGainLossReportingCurrency;
+
+  public static final String JSON_PROPERTY_BALANCE_FX_RATE = "balanceFxRate";
+  @JsonProperty(JSON_PROPERTY_BALANCE_FX_RATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal balanceFxRate;
+
+  public static final String JSON_PROPERTY_BALANCE_FAILURE_REASON = "balanceFailureReason";
+  @JsonProperty(JSON_PROPERTY_BALANCE_FAILURE_REASON)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String balanceFailureReason;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -352,7 +370,7 @@ public class PortfolioCashFlow {
    * Get balanceReportingCurrency
    * @return balanceReportingCurrency
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public CurrencyAndAmount getBalanceReportingCurrency() {
     return balanceReportingCurrency;
   }
@@ -428,13 +446,70 @@ public class PortfolioCashFlow {
    * Get unrealisedGainLossReportingCurrency
    * @return unrealisedGainLossReportingCurrency
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public CurrencyAndAmount getUnrealisedGainLossReportingCurrency() {
     return unrealisedGainLossReportingCurrency;
   }
 
   public void setUnrealisedGainLossReportingCurrency(CurrencyAndAmount unrealisedGainLossReportingCurrency) {
     this.unrealisedGainLossReportingCurrency = unrealisedGainLossReportingCurrency;
+  }
+
+
+  public PortfolioCashFlow tradeDateToSettlementDateGainLossReportingCurrency(CurrencyAndAmount tradeDateToSettlementDateGainLossReportingCurrency) {
+    this.tradeDateToSettlementDateGainLossReportingCurrency = tradeDateToSettlementDateGainLossReportingCurrency;
+    return this;
+  }
+
+  /**
+   * Get tradeDateToSettlementDateGainLossReportingCurrency
+   * @return tradeDateToSettlementDateGainLossReportingCurrency
+   */
+  @javax.annotation.Nonnull
+  public CurrencyAndAmount getTradeDateToSettlementDateGainLossReportingCurrency() {
+    return tradeDateToSettlementDateGainLossReportingCurrency;
+  }
+
+  public void setTradeDateToSettlementDateGainLossReportingCurrency(CurrencyAndAmount tradeDateToSettlementDateGainLossReportingCurrency) {
+    this.tradeDateToSettlementDateGainLossReportingCurrency = tradeDateToSettlementDateGainLossReportingCurrency;
+  }
+
+
+  public PortfolioCashFlow balanceFxRate(java.math.BigDecimal balanceFxRate) {
+    this.balanceFxRate = balanceFxRate;
+    return this;
+  }
+
+  /**
+   * The exchange rate the balance in the reporting currency was struck at: on an Activity row the recipe&#39;s quote for the row&#39;s date, after the recipe&#39;s quote lookback. Differs from FxRate when the cash flow was booked at another rate. The cash flow&#39;s own rate (FxRate) when no quote could be found; see BalanceFailureReason.
+   * @return balanceFxRate
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getBalanceFxRate() {
+    return balanceFxRate;
+  }
+
+  public void setBalanceFxRate(java.math.BigDecimal balanceFxRate) {
+    this.balanceFxRate = balanceFxRate;
+  }
+
+
+  public PortfolioCashFlow balanceFailureReason(String balanceFailureReason) {
+    this.balanceFailureReason = balanceFailureReason;
+    return this;
+  }
+
+  /**
+   * Why the balance in the reporting currency could not be struck at the recipe&#39;s quote for the row&#39;s date and is at the cash flow&#39;s own rate instead; absent when it was struck at the quote, including on a row whose local balance is zero.
+   * @return balanceFailureReason
+   */
+  @javax.annotation.Nullable
+  public String getBalanceFailureReason() {
+    return balanceFailureReason;
+  }
+
+  public void setBalanceFailureReason(String balanceFailureReason) {
+    this.balanceFailureReason = balanceFailureReason;
   }
 
 
@@ -489,6 +564,9 @@ public class PortfolioCashFlow {
         Objects.equals(this.costBasisReportingCurrency, portfolioCashFlow.costBasisReportingCurrency) &&
         Objects.equals(this.transaction, portfolioCashFlow.transaction) &&
         Objects.equals(this.unrealisedGainLossReportingCurrency, portfolioCashFlow.unrealisedGainLossReportingCurrency) &&
+        Objects.equals(this.tradeDateToSettlementDateGainLossReportingCurrency, portfolioCashFlow.tradeDateToSettlementDateGainLossReportingCurrency) &&
+        (this.balanceFxRate == null ? portfolioCashFlow.balanceFxRate == null : (portfolioCashFlow.balanceFxRate != null && this.balanceFxRate.compareTo(portfolioCashFlow.getBalanceFxRate()) == 0)) &&
+        Objects.equals(this.balanceFailureReason, portfolioCashFlow.balanceFailureReason) &&
         Objects.equals(this.links, portfolioCashFlow.links);
   }
 
@@ -498,7 +576,7 @@ public class PortfolioCashFlow {
 
   @Override
  public int hashCode() {
-    return Objects.hash(groupById, sequenceNumber, effectiveDate, subHoldingKeys, type, movementName, cashflow, balance, fxRate, cashflowReportingCurrency, balanceReportingCurrency, translationGainLoss, costBasisReportingCurrency, transaction, unrealisedGainLossReportingCurrency, links);
+    return Objects.hash(groupById, sequenceNumber, effectiveDate, subHoldingKeys, type, movementName, cashflow, balance, fxRate, cashflowReportingCurrency, balanceReportingCurrency, translationGainLoss, costBasisReportingCurrency, transaction, unrealisedGainLossReportingCurrency, tradeDateToSettlementDateGainLossReportingCurrency, balanceFxRate, balanceFailureReason, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -527,6 +605,9 @@ public class PortfolioCashFlow {
     sb.append("    costBasisReportingCurrency: ").append(toIndentedString(costBasisReportingCurrency)).append("\n");
     sb.append("    transaction: ").append(toIndentedString(transaction)).append("\n");
     sb.append("    unrealisedGainLossReportingCurrency: ").append(toIndentedString(unrealisedGainLossReportingCurrency)).append("\n");
+    sb.append("    tradeDateToSettlementDateGainLossReportingCurrency: ").append(toIndentedString(tradeDateToSettlementDateGainLossReportingCurrency)).append("\n");
+    sb.append("    balanceFxRate: ").append(toIndentedString(balanceFxRate)).append("\n");
+    sb.append("    balanceFailureReason: ").append(toIndentedString(balanceFailureReason)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

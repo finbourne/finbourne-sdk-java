@@ -279,7 +279,13 @@ public enum InstrumentEventType {
   
   CASH_DISTRIBUTION_FROM_NON_ELIGIBLE_SECURITIES_SALES_EVENT("CashDistributionFromNonEligibleSecuritiesSalesEvent"),
   
-  INFLATION_INDEXATION_EVENT("InflationIndexationEvent");
+  INFLATION_INDEXATION_EVENT("InflationIndexationEvent"),
+  
+  INTEREST_PAYMENT_WITH_PRINCIPAL_EVENT("InterestPaymentWithPrincipalEvent"),
+  
+  INCREASE_IN_VALUE_EVENT("IncreaseInValueEvent"),
+  
+  FLEXIBLE_REPO_COLLATERAL_SUBSTITUTION_EVENT("FlexibleRepoCollateralSubstitutionEvent");
 
   private String value;
 

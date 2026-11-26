@@ -31,7 +31,7 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * Response from resolving the failed deliveries for a batch without retry. Resolution is batch-level, so Finbourne.Horizon.Integrations.Web.Dto.Integrations.TradePublicationFramework.Response.ResolveFailedDeliveryResponse.ResolvedCount is the number of failed deliveries marked resolved.
+ * Response from resolving the failed deliveries for a batch without resending. Resolution is batch-level, so Finbourne.Horizon.Integrations.Web.Dto.Integrations.TradePublicationFramework.Response.ResolveFailedDeliveryResponse.ResolvedCount is the number of failed deliveries marked resolved.
  */
 @JsonPropertyOrder({
   ResolveFailedDeliveryResponse.JSON_PROPERTY_BATCH_REFERENCE_ID,

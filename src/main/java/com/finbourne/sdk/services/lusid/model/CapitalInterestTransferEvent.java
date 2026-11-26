@@ -61,7 +61,11 @@ import com.finbourne.sdk.JSON;
   CapitalInterestTransferEvent.JSON_PROPERTY_PAID_IN_CAPITAL_PORTFOLIO_CCY_AMOUNT,
   CapitalInterestTransferEvent.JSON_PROPERTY_RETURNED_CAPITAL_PORTFOLIO_CCY_AMOUNT,
   CapitalInterestTransferEvent.JSON_PROPERTY_EXCESS_CAPITAL_RETURNED_PORTFOLIO_CCY_AMOUNT,
-  CapitalInterestTransferEvent.JSON_PROPERTY_RECALLED_CAPITAL_AMOUNT
+  CapitalInterestTransferEvent.JSON_PROPERTY_RECALLED_CAPITAL_AMOUNT,
+  CapitalInterestTransferEvent.JSON_PROPERTY_TOTAL_DISTRIBUTIONS_AMOUNT,
+  CapitalInterestTransferEvent.JSON_PROPERTY_CALLS_OUTSIDE_COMMITMENT_AMOUNT,
+  CapitalInterestTransferEvent.JSON_PROPERTY_TOTAL_DISTRIBUTIONS_PORTFOLIO_CCY_AMOUNT,
+  CapitalInterestTransferEvent.JSON_PROPERTY_CALLS_OUTSIDE_COMMITMENT_PORTFOLIO_CCY_AMOUNT
 })
 
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(
@@ -200,6 +204,26 @@ public class CapitalInterestTransferEvent extends InstrumentEvent {
   @JsonProperty(JSON_PROPERTY_RECALLED_CAPITAL_AMOUNT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal recalledCapitalAmount;
+
+  public static final String JSON_PROPERTY_TOTAL_DISTRIBUTIONS_AMOUNT = "totalDistributionsAmount";
+  @JsonProperty(JSON_PROPERTY_TOTAL_DISTRIBUTIONS_AMOUNT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal totalDistributionsAmount;
+
+  public static final String JSON_PROPERTY_CALLS_OUTSIDE_COMMITMENT_AMOUNT = "callsOutsideCommitmentAmount";
+  @JsonProperty(JSON_PROPERTY_CALLS_OUTSIDE_COMMITMENT_AMOUNT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal callsOutsideCommitmentAmount;
+
+  public static final String JSON_PROPERTY_TOTAL_DISTRIBUTIONS_PORTFOLIO_CCY_AMOUNT = "totalDistributionsPortfolioCcyAmount";
+  @JsonProperty(JSON_PROPERTY_TOTAL_DISTRIBUTIONS_PORTFOLIO_CCY_AMOUNT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal totalDistributionsPortfolioCcyAmount;
+
+  public static final String JSON_PROPERTY_CALLS_OUTSIDE_COMMITMENT_PORTFOLIO_CCY_AMOUNT = "callsOutsideCommitmentPortfolioCcyAmount";
+  @JsonProperty(JSON_PROPERTY_CALLS_OUTSIDE_COMMITMENT_PORTFOLIO_CCY_AMOUNT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal callsOutsideCommitmentPortfolioCcyAmount;
 
   public CapitalInterestTransferEvent() {
   }
@@ -698,6 +722,82 @@ public class CapitalInterestTransferEvent extends InstrumentEvent {
   }
 
 
+  public CapitalInterestTransferEvent totalDistributionsAmount(java.math.BigDecimal totalDistributionsAmount) {
+    this.totalDistributionsAmount = totalDistributionsAmount;
+    return this;
+  }
+
+  /**
+   * The cumulative distributions that the destination line takes over, in the commitment currency. Used on the &#39;In&#39; side only; must not be negative. An In side that carries it must carry the source line&#39;s share of TotalDistributions, as the Out side gives it up. An In side may leave it out: the Out side still gives the share up and the destination line takes over none of it. The transaction type configuration must include the TotalDistributions movement for the balance to move.
+   * @return totalDistributionsAmount
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getTotalDistributionsAmount() {
+    return totalDistributionsAmount;
+  }
+
+  public void setTotalDistributionsAmount(java.math.BigDecimal totalDistributionsAmount) {
+    this.totalDistributionsAmount = totalDistributionsAmount;
+  }
+
+
+  public CapitalInterestTransferEvent callsOutsideCommitmentAmount(java.math.BigDecimal callsOutsideCommitmentAmount) {
+    this.callsOutsideCommitmentAmount = callsOutsideCommitmentAmount;
+    return this;
+  }
+
+  /**
+   * The cumulative capital paid outside the commitment that the destination line takes over, in the commitment currency. Used on the &#39;In&#39; side only; must not be negative. An In side that carries it must carry the source line&#39;s share of CallsOutsideCommitment, as the Out side gives it up. An In side may leave it out: the Out side still gives the share up and the destination line takes over none of it. The transaction type configuration must include the CallsOutsideCommitment movement for the balance to move.
+   * @return callsOutsideCommitmentAmount
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getCallsOutsideCommitmentAmount() {
+    return callsOutsideCommitmentAmount;
+  }
+
+  public void setCallsOutsideCommitmentAmount(java.math.BigDecimal callsOutsideCommitmentAmount) {
+    this.callsOutsideCommitmentAmount = callsOutsideCommitmentAmount;
+  }
+
+
+  public CapitalInterestTransferEvent totalDistributionsPortfolioCcyAmount(java.math.BigDecimal totalDistributionsPortfolioCcyAmount) {
+    this.totalDistributionsPortfolioCcyAmount = totalDistributionsPortfolioCcyAmount;
+    return this;
+  }
+
+  /**
+   * The cumulative distributions that the destination line takes over, already in the portfolio&#39;s base currency at the source line&#39;s historical rates. Used on the &#39;In&#39; side only; must not be negative. An In side that carries it must carry the source line&#39;s share of TotalDistributionsPortfolioCcy, as the Out side gives it up. An In side may leave it out: the Out side still gives the share up and the destination line takes over none of it. The transaction type configuration must include the TotalDistributionsPortfolioCcy movement for the twin to move.
+   * @return totalDistributionsPortfolioCcyAmount
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getTotalDistributionsPortfolioCcyAmount() {
+    return totalDistributionsPortfolioCcyAmount;
+  }
+
+  public void setTotalDistributionsPortfolioCcyAmount(java.math.BigDecimal totalDistributionsPortfolioCcyAmount) {
+    this.totalDistributionsPortfolioCcyAmount = totalDistributionsPortfolioCcyAmount;
+  }
+
+
+  public CapitalInterestTransferEvent callsOutsideCommitmentPortfolioCcyAmount(java.math.BigDecimal callsOutsideCommitmentPortfolioCcyAmount) {
+    this.callsOutsideCommitmentPortfolioCcyAmount = callsOutsideCommitmentPortfolioCcyAmount;
+    return this;
+  }
+
+  /**
+   * The cumulative capital paid outside the commitment that the destination line takes over, already in the portfolio&#39;s base currency at the source line&#39;s historical rates. Used on the &#39;In&#39; side only; must not be negative. An In side that carries it must carry the source line&#39;s share of CallsOutsideCommitmentPortfolioCcy, as the Out side gives it up. An In side may leave it out: the Out side still gives the share up and the destination line takes over none of it. The transaction type configuration must include the CallsOutsideCommitmentPortfolioCcy movement for the twin to move.
+   * @return callsOutsideCommitmentPortfolioCcyAmount
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getCallsOutsideCommitmentPortfolioCcyAmount() {
+    return callsOutsideCommitmentPortfolioCcyAmount;
+  }
+
+  public void setCallsOutsideCommitmentPortfolioCcyAmount(java.math.BigDecimal callsOutsideCommitmentPortfolioCcyAmount) {
+    this.callsOutsideCommitmentPortfolioCcyAmount = callsOutsideCommitmentPortfolioCcyAmount;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -733,6 +833,10 @@ public class CapitalInterestTransferEvent extends InstrumentEvent {
         (this.returnedCapitalPortfolioCcyAmount == null ? capitalInterestTransferEvent.returnedCapitalPortfolioCcyAmount == null : (capitalInterestTransferEvent.returnedCapitalPortfolioCcyAmount != null && this.returnedCapitalPortfolioCcyAmount.compareTo(capitalInterestTransferEvent.getReturnedCapitalPortfolioCcyAmount()) == 0)) &&
         (this.excessCapitalReturnedPortfolioCcyAmount == null ? capitalInterestTransferEvent.excessCapitalReturnedPortfolioCcyAmount == null : (capitalInterestTransferEvent.excessCapitalReturnedPortfolioCcyAmount != null && this.excessCapitalReturnedPortfolioCcyAmount.compareTo(capitalInterestTransferEvent.getExcessCapitalReturnedPortfolioCcyAmount()) == 0)) &&
         (this.recalledCapitalAmount == null ? capitalInterestTransferEvent.recalledCapitalAmount == null : (capitalInterestTransferEvent.recalledCapitalAmount != null && this.recalledCapitalAmount.compareTo(capitalInterestTransferEvent.getRecalledCapitalAmount()) == 0)) &&
+        (this.totalDistributionsAmount == null ? capitalInterestTransferEvent.totalDistributionsAmount == null : (capitalInterestTransferEvent.totalDistributionsAmount != null && this.totalDistributionsAmount.compareTo(capitalInterestTransferEvent.getTotalDistributionsAmount()) == 0)) &&
+        (this.callsOutsideCommitmentAmount == null ? capitalInterestTransferEvent.callsOutsideCommitmentAmount == null : (capitalInterestTransferEvent.callsOutsideCommitmentAmount != null && this.callsOutsideCommitmentAmount.compareTo(capitalInterestTransferEvent.getCallsOutsideCommitmentAmount()) == 0)) &&
+        (this.totalDistributionsPortfolioCcyAmount == null ? capitalInterestTransferEvent.totalDistributionsPortfolioCcyAmount == null : (capitalInterestTransferEvent.totalDistributionsPortfolioCcyAmount != null && this.totalDistributionsPortfolioCcyAmount.compareTo(capitalInterestTransferEvent.getTotalDistributionsPortfolioCcyAmount()) == 0)) &&
+        (this.callsOutsideCommitmentPortfolioCcyAmount == null ? capitalInterestTransferEvent.callsOutsideCommitmentPortfolioCcyAmount == null : (capitalInterestTransferEvent.callsOutsideCommitmentPortfolioCcyAmount != null && this.callsOutsideCommitmentPortfolioCcyAmount.compareTo(capitalInterestTransferEvent.getCallsOutsideCommitmentPortfolioCcyAmount()) == 0)) &&
         super.equals(o);
   }
 
@@ -742,7 +846,7 @@ public class CapitalInterestTransferEvent extends InstrumentEvent {
 
   @Override
  public int hashCode() {
-    return Objects.hash(date, direction, fraction, fromLineId, toLineId, mode, toPortfolioId, considerationAmount, considerationCurrency, considerationRecordOnly, reason, scope, dealId, taxTreatmentAcknowledged, committedCapitalAmount, calledCommitmentAmount, paidInCapitalAmount, returnedCapitalAmount, recallableCapitalAmount, nonRecallableCapitalAmount, fundedCapitalAmount, excessCapitalReturnedAmount, paidInCapitalPortfolioCcyAmount, returnedCapitalPortfolioCcyAmount, excessCapitalReturnedPortfolioCcyAmount, recalledCapitalAmount, super.hashCode());
+    return Objects.hash(date, direction, fraction, fromLineId, toLineId, mode, toPortfolioId, considerationAmount, considerationCurrency, considerationRecordOnly, reason, scope, dealId, taxTreatmentAcknowledged, committedCapitalAmount, calledCommitmentAmount, paidInCapitalAmount, returnedCapitalAmount, recallableCapitalAmount, nonRecallableCapitalAmount, fundedCapitalAmount, excessCapitalReturnedAmount, paidInCapitalPortfolioCcyAmount, returnedCapitalPortfolioCcyAmount, excessCapitalReturnedPortfolioCcyAmount, recalledCapitalAmount, totalDistributionsAmount, callsOutsideCommitmentAmount, totalDistributionsPortfolioCcyAmount, callsOutsideCommitmentPortfolioCcyAmount, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -783,6 +887,10 @@ public class CapitalInterestTransferEvent extends InstrumentEvent {
     sb.append("    returnedCapitalPortfolioCcyAmount: ").append(toIndentedString(returnedCapitalPortfolioCcyAmount)).append("\n");
     sb.append("    excessCapitalReturnedPortfolioCcyAmount: ").append(toIndentedString(excessCapitalReturnedPortfolioCcyAmount)).append("\n");
     sb.append("    recalledCapitalAmount: ").append(toIndentedString(recalledCapitalAmount)).append("\n");
+    sb.append("    totalDistributionsAmount: ").append(toIndentedString(totalDistributionsAmount)).append("\n");
+    sb.append("    callsOutsideCommitmentAmount: ").append(toIndentedString(callsOutsideCommitmentAmount)).append("\n");
+    sb.append("    totalDistributionsPortfolioCcyAmount: ").append(toIndentedString(totalDistributionsPortfolioCcyAmount)).append("\n");
+    sb.append("    callsOutsideCommitmentPortfolioCcyAmount: ").append(toIndentedString(callsOutsideCommitmentPortfolioCcyAmount)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -12,8 +12,12 @@
 
 package com.finbourne.sdk.services.horizon.model;
 
+import com.finbourne.sdk.services.horizon.model.ReplayTransactionOutcome;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -30,14 +34,15 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * Response from a replay transactions operation. For DryRun, Finbourne.Horizon.Integrations.Web.Dto.Integrations.TradePublicationFramework.Response.ReplayTransactionsResponse.PayloadOutput carries the preview payload in the instance&#39;s configured output format (CSV or XML); for Committed it is empty.
+ * Response from a replay transactions operation. For DryRun, &#x60;PayloadOutput&#x60; carries the preview payload in the instance&#39;s configured output format (CSV or XML) and &#x60;Outcomes&#x60; holds one entry per requested item; for Committed both are empty.
  */
 @JsonPropertyOrder({
   ReplayTransactionsResponse.JSON_PROPERTY_BATCH_REFERENCE_ID,
   ReplayTransactionsResponse.JSON_PROPERTY_MODE,
   ReplayTransactionsResponse.JSON_PROPERTY_TRANSACTION_COUNT,
   ReplayTransactionsResponse.JSON_PROPERTY_PAYLOAD_OUTPUT,
-  ReplayTransactionsResponse.JSON_PROPERTY_MESSAGE
+  ReplayTransactionsResponse.JSON_PROPERTY_MESSAGE,
+  ReplayTransactionsResponse.JSON_PROPERTY_OUTCOMES
 })
 
 public class ReplayTransactionsResponse {
@@ -65,6 +70,11 @@ public class ReplayTransactionsResponse {
   @JsonProperty(JSON_PROPERTY_MESSAGE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private String message;
+
+  public static final String JSON_PROPERTY_OUTCOMES = "outcomes";
+  @JsonProperty(JSON_PROPERTY_OUTCOMES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<ReplayTransactionOutcome> outcomes;
 
   public ReplayTransactionsResponse() {
   }
@@ -164,6 +174,33 @@ public class ReplayTransactionsResponse {
   }
 
 
+  public ReplayTransactionsResponse outcomes(List<ReplayTransactionOutcome> outcomes) {
+    this.outcomes = outcomes;
+    return this;
+  }
+
+  public ReplayTransactionsResponse addOutcomesItem(ReplayTransactionOutcome outcomesItem) {
+    if (this.outcomes == null) {
+      this.outcomes = new ArrayList<>();
+    }
+    this.outcomes.add(outcomesItem);
+    return this;
+  }
+
+  /**
+   * Get outcomes
+   * @return outcomes
+   */
+  @javax.annotation.Nullable
+  public List<ReplayTransactionOutcome> getOutcomes() {
+    return outcomes;
+  }
+
+  public void setOutcomes(List<ReplayTransactionOutcome> outcomes) {
+    this.outcomes = outcomes;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -177,12 +214,24 @@ public class ReplayTransactionsResponse {
         Objects.equals(this.mode, replayTransactionsResponse.mode) &&
         Objects.equals(this.transactionCount, replayTransactionsResponse.transactionCount) &&
         Objects.equals(this.payloadOutput, replayTransactionsResponse.payloadOutput) &&
-        Objects.equals(this.message, replayTransactionsResponse.message);
+        Objects.equals(this.message, replayTransactionsResponse.message) &&
+        Objects.equals(this.outcomes, replayTransactionsResponse.outcomes);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(batchReferenceId, mode, transactionCount, payloadOutput, message);
+    return Objects.hash(batchReferenceId, mode, transactionCount, payloadOutput, message, outcomes);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -194,6 +243,7 @@ public class ReplayTransactionsResponse {
     sb.append("    transactionCount: ").append(toIndentedString(transactionCount)).append("\n");
     sb.append("    payloadOutput: ").append(toIndentedString(payloadOutput)).append("\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
+    sb.append("    outcomes: ").append(toIndentedString(outcomes)).append("\n");
     sb.append("}");
     return sb.toString();
   }

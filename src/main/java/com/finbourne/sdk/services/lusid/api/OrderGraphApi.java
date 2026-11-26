@@ -85,7 +85,7 @@ public class OrderGraphApi {
      * @param filter See https://support.lusid.com/docs/filtering-information-retrieved-from-lusid (optional, default to )
      * @param propertyKeys Must be block-level properties. See https://support.lusid.com/docs/properties (optional)
      * @param useComplianceV2 Whether to use the V2 compliance engine when deriving compliance statuses for orders. (default: false) (optional, default to false)
-     * @param includeSwept Include Swept Order Blocks. (default: true) (optional, default to true)
+     * @param includeSwept Include Swept Order Blocks. (default: false) (optional, default to false)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -110,7 +110,7 @@ public class OrderGraphApi {
      * @param filter See https://support.lusid.com/docs/filtering-information-retrieved-from-lusid (optional, default to ). Use any specified configuration options to override any other configuration for this request only.
      * @param propertyKeys Must be block-level properties. See https://support.lusid.com/docs/properties (optional). Use any specified configuration options to override any other configuration for this request only.
      * @param useComplianceV2 Whether to use the V2 compliance engine when deriving compliance statuses for orders. (default: false) (optional, default to false). Use any specified configuration options to override any other configuration for this request only.
-     * @param includeSwept Include Swept Order Blocks. (default: true) (optional, default to true)
+     * @param includeSwept Include Swept Order Blocks. (default: false) (optional, default to false)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -216,7 +216,7 @@ public class OrderGraphApi {
      * @param filter See https://support.lusid.com/docs/filtering-information-retrieved-from-lusid (optional, default to )
      * @param propertyKeys Must be block-level properties. See https://support.lusid.com/docs/properties (optional)
      * @param useComplianceV2 Whether to use the V2 compliance engine when deriving compliance statuses for orders. (default: false) (optional, default to false)
-     * @param includeSwept Include Swept Order Blocks. (default: true) (optional, default to true)
+     * @param includeSwept Include Swept Order Blocks. (default: false) (optional, default to false)
      * @return ApiResponse&lt;PagedResourceListOfOrderGraphBlock&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -243,7 +243,7 @@ public class OrderGraphApi {
      * @param filter See https://support.lusid.com/docs/filtering-information-retrieved-from-lusid (optional, default to )
      * @param propertyKeys Must be block-level properties. See https://support.lusid.com/docs/properties (optional)
      * @param useComplianceV2 Whether to use the V2 compliance engine when deriving compliance statuses for orders. (default: false) (optional, default to false)
-     * @param includeSwept Include Swept Order Blocks. (default: true) (optional, default to true)
+     * @param includeSwept Include Swept Order Blocks. (default: false) (optional, default to false)
      * @return ApiResponse&lt;PagedResourceListOfOrderGraphBlock&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -270,7 +270,7 @@ public class OrderGraphApi {
      * @param filter See https://support.lusid.com/docs/filtering-information-retrieved-from-lusid (optional, default to )
      * @param propertyKeys Must be block-level properties. See https://support.lusid.com/docs/properties (optional)
      * @param useComplianceV2 Whether to use the V2 compliance engine when deriving compliance statuses for orders. (default: false) (optional, default to false)
-     * @param includeSwept Include Swept Order Blocks. (default: true) (optional, default to true)
+     * @param includeSwept Include Swept Order Blocks. (default: false) (optional, default to false)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -298,7 +298,7 @@ public class OrderGraphApi {
      * @param filter See https://support.lusid.com/docs/filtering-information-retrieved-from-lusid (optional, default to )
      * @param propertyKeys Must be block-level properties. See https://support.lusid.com/docs/properties (optional)
      * @param useComplianceV2 Whether to use the V2 compliance engine when deriving compliance statuses for orders. (default: false) (optional, default to false)
-     * @param includeSwept Include Swept Order Blocks. (default: true) (optional, default to true)
+     * @param includeSwept Include Swept Order Blocks. (default: false) (optional, default to false)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -401,7 +401,7 @@ public class OrderGraphApi {
 
         /**
          * Set includeSwept
-         * @param includeSwept Include Swept Order Blocks. (default: true) (optional, default to true)
+         * @param includeSwept Include Swept Order Blocks. (default: false) (optional, default to false)
          * @return APIlistOrderGraphBlocksRequest
          */
         public APIlistOrderGraphBlocksRequest includeSwept(Boolean includeSwept) {

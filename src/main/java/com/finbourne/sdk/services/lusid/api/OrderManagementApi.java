@@ -3021,6 +3021,7 @@ public class OrderManagementApi {
      * @param resourceId The List of Placement IDs for which you wish to allocate Executions. (required)
      * @param allocationAlgorithm A string representation of the allocation algorithm you would like to use to allocate shares from executions e.g. \&quot;PR-FIFO\&quot;.  This defaults to \&quot;PR-FIFO\&quot;. (optional)
      * @param cancelAndCorrect Whether to re-allocate allocations that already have booked transactions or to skip them.  The transactions booked against the re-allocated allocations are cancelled, and a subsequent call to  BookTransactions books corrected ones.  Defaults to true. Set to false to leave allocations with booked transactions untouched. (optional, default to true)
+     * @param dryRun When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \&quot;preview-\&quot; rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false. (optional, default to false)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -3032,15 +3033,16 @@ public class OrderManagementApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private HttpRequest runAllocationServiceCall(List<ResourceId> resourceId, String allocationAlgorithm, Boolean cancelAndCorrect, final ApiCallback _callback) throws ApiException {
-        return runAllocationServiceCall(resourceId, allocationAlgorithm, cancelAndCorrect,  _callback, new ConfigurationOptions());
+    private HttpRequest runAllocationServiceCall(List<ResourceId> resourceId, String allocationAlgorithm, Boolean cancelAndCorrect, Boolean dryRun, final ApiCallback _callback) throws ApiException {
+        return runAllocationServiceCall(resourceId, allocationAlgorithm, cancelAndCorrect, dryRun,  _callback, new ConfigurationOptions());
     }
 
     /**
      * Build call for runAllocationService. Use any specified configuration options to override any other configuration for this request only.
      * @param resourceId The List of Placement IDs for which you wish to allocate Executions. (required). Use any specified configuration options to override any other configuration for this request only.
      * @param allocationAlgorithm A string representation of the allocation algorithm you would like to use to allocate shares from executions e.g. \&quot;PR-FIFO\&quot;.  This defaults to \&quot;PR-FIFO\&quot;. (optional). Use any specified configuration options to override any other configuration for this request only.
-     * @param cancelAndCorrect Whether to re-allocate allocations that already have booked transactions or to skip them.  The transactions booked against the re-allocated allocations are cancelled, and a subsequent call to  BookTransactions books corrected ones.  Defaults to true. Set to false to leave allocations with booked transactions untouched. (optional, default to true)
+     * @param cancelAndCorrect Whether to re-allocate allocations that already have booked transactions or to skip them.  The transactions booked against the re-allocated allocations are cancelled, and a subsequent call to  BookTransactions books corrected ones.  Defaults to true. Set to false to leave allocations with booked transactions untouched. (optional, default to true). Use any specified configuration options to override any other configuration for this request only.
+     * @param dryRun When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \&quot;preview-\&quot; rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false. (optional, default to false)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -3052,7 +3054,7 @@ public class OrderManagementApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private HttpRequest runAllocationServiceCall(List<ResourceId> resourceId, String allocationAlgorithm, Boolean cancelAndCorrect, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private HttpRequest runAllocationServiceCall(List<ResourceId> resourceId, String allocationAlgorithm, Boolean cancelAndCorrect, Boolean dryRun, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -3085,6 +3087,10 @@ public class OrderManagementApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("cancelAndCorrect", cancelAndCorrect));
         }
 
+        if (dryRun != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("dryRun", dryRun));
+        }
+
         final String[] localVarAccepts = {
             "text/plain",
             "application/json",
@@ -3111,13 +3117,13 @@ public class OrderManagementApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private HttpRequest runAllocationServiceValidateBeforeCall(List<ResourceId> resourceId, String allocationAlgorithm, Boolean cancelAndCorrect, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private HttpRequest runAllocationServiceValidateBeforeCall(List<ResourceId> resourceId, String allocationAlgorithm, Boolean cancelAndCorrect, Boolean dryRun, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         // verify the required parameter 'resourceId' is set
         if (resourceId == null) {
             throw new ApiException("Missing the required parameter 'resourceId' when calling runAllocationService(Async)");
         }
 
-        return runAllocationServiceCall(resourceId, allocationAlgorithm, cancelAndCorrect, _callback, opts);
+        return runAllocationServiceCall(resourceId, allocationAlgorithm, cancelAndCorrect, dryRun, _callback, opts);
 
     }
 
@@ -3127,6 +3133,7 @@ public class OrderManagementApi {
      * @param resourceId The List of Placement IDs for which you wish to allocate Executions. (required)
      * @param allocationAlgorithm A string representation of the allocation algorithm you would like to use to allocate shares from executions e.g. \&quot;PR-FIFO\&quot;.  This defaults to \&quot;PR-FIFO\&quot;. (optional)
      * @param cancelAndCorrect Whether to re-allocate allocations that already have booked transactions or to skip them.  The transactions booked against the re-allocated allocations are cancelled, and a subsequent call to  BookTransactions books corrected ones.  Defaults to true. Set to false to leave allocations with booked transactions untouched. (optional, default to true)
+     * @param dryRun When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \&quot;preview-\&quot; rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false. (optional, default to false)
      * @return ApiResponse&lt;AllocationServiceRunResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -3137,8 +3144,8 @@ public class OrderManagementApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<AllocationServiceRunResponse> runAllocationServiceWithHttpInfo(List<ResourceId> resourceId, String allocationAlgorithm, Boolean cancelAndCorrect) throws ApiException {
-        HttpRequest localVarCall = runAllocationServiceValidateBeforeCall(resourceId, allocationAlgorithm, cancelAndCorrect, null, new ConfigurationOptions());
+    private ApiResponse<AllocationServiceRunResponse> runAllocationServiceWithHttpInfo(List<ResourceId> resourceId, String allocationAlgorithm, Boolean cancelAndCorrect, Boolean dryRun) throws ApiException {
+        HttpRequest localVarCall = runAllocationServiceValidateBeforeCall(resourceId, allocationAlgorithm, cancelAndCorrect, dryRun, null, new ConfigurationOptions());
         Type localVarReturnType = new TypeReference<AllocationServiceRunResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -3149,6 +3156,7 @@ public class OrderManagementApi {
      * @param resourceId The List of Placement IDs for which you wish to allocate Executions. (required)
      * @param allocationAlgorithm A string representation of the allocation algorithm you would like to use to allocate shares from executions e.g. \&quot;PR-FIFO\&quot;.  This defaults to \&quot;PR-FIFO\&quot;. (optional)
      * @param cancelAndCorrect Whether to re-allocate allocations that already have booked transactions or to skip them.  The transactions booked against the re-allocated allocations are cancelled, and a subsequent call to  BookTransactions books corrected ones.  Defaults to true. Set to false to leave allocations with booked transactions untouched. (optional, default to true)
+     * @param dryRun When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \&quot;preview-\&quot; rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false. (optional, default to false)
      * @return ApiResponse&lt;AllocationServiceRunResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -3159,8 +3167,8 @@ public class OrderManagementApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<AllocationServiceRunResponse> runAllocationServiceWithHttpInfo(List<ResourceId> resourceId, String allocationAlgorithm, Boolean cancelAndCorrect, ConfigurationOptions opts) throws ApiException {
-        HttpRequest localVarCall = runAllocationServiceValidateBeforeCall(resourceId, allocationAlgorithm, cancelAndCorrect, null, opts);
+    private ApiResponse<AllocationServiceRunResponse> runAllocationServiceWithHttpInfo(List<ResourceId> resourceId, String allocationAlgorithm, Boolean cancelAndCorrect, Boolean dryRun, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = runAllocationServiceValidateBeforeCall(resourceId, allocationAlgorithm, cancelAndCorrect, dryRun, null, opts);
         Type localVarReturnType = new TypeReference<AllocationServiceRunResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -3171,6 +3179,7 @@ public class OrderManagementApi {
      * @param resourceId The List of Placement IDs for which you wish to allocate Executions. (required)
      * @param allocationAlgorithm A string representation of the allocation algorithm you would like to use to allocate shares from executions e.g. \&quot;PR-FIFO\&quot;.  This defaults to \&quot;PR-FIFO\&quot;. (optional)
      * @param cancelAndCorrect Whether to re-allocate allocations that already have booked transactions or to skip them.  The transactions booked against the re-allocated allocations are cancelled, and a subsequent call to  BookTransactions books corrected ones.  Defaults to true. Set to false to leave allocations with booked transactions untouched. (optional, default to true)
+     * @param dryRun When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \&quot;preview-\&quot; rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false. (optional, default to false)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -3181,9 +3190,9 @@ public class OrderManagementApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private void runAllocationServiceAsync(List<ResourceId> resourceId, String allocationAlgorithm, Boolean cancelAndCorrect, final ApiCallback<AllocationServiceRunResponse> _callback) throws ApiException {
+    private void runAllocationServiceAsync(List<ResourceId> resourceId, String allocationAlgorithm, Boolean cancelAndCorrect, Boolean dryRun, final ApiCallback<AllocationServiceRunResponse> _callback) throws ApiException {
 
-        HttpRequest localVarCall = runAllocationServiceValidateBeforeCall(resourceId, allocationAlgorithm, cancelAndCorrect, _callback, new ConfigurationOptions());
+        HttpRequest localVarCall = runAllocationServiceValidateBeforeCall(resourceId, allocationAlgorithm, cancelAndCorrect, dryRun, _callback, new ConfigurationOptions());
         Type localVarReturnType = new TypeReference<AllocationServiceRunResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
@@ -3194,6 +3203,7 @@ public class OrderManagementApi {
      * @param resourceId The List of Placement IDs for which you wish to allocate Executions. (required)
      * @param allocationAlgorithm A string representation of the allocation algorithm you would like to use to allocate shares from executions e.g. \&quot;PR-FIFO\&quot;.  This defaults to \&quot;PR-FIFO\&quot;. (optional)
      * @param cancelAndCorrect Whether to re-allocate allocations that already have booked transactions or to skip them.  The transactions booked against the re-allocated allocations are cancelled, and a subsequent call to  BookTransactions books corrected ones.  Defaults to true. Set to false to leave allocations with booked transactions untouched. (optional, default to true)
+     * @param dryRun When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \&quot;preview-\&quot; rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false. (optional, default to false)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -3204,9 +3214,9 @@ public class OrderManagementApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private void runAllocationServiceAsync(List<ResourceId> resourceId, String allocationAlgorithm, Boolean cancelAndCorrect, final ApiCallback<AllocationServiceRunResponse> _callback, ConfigurationOptions opts) throws ApiException {
+    private void runAllocationServiceAsync(List<ResourceId> resourceId, String allocationAlgorithm, Boolean cancelAndCorrect, Boolean dryRun, final ApiCallback<AllocationServiceRunResponse> _callback, ConfigurationOptions opts) throws ApiException {
 
-        HttpRequest localVarCall = runAllocationServiceValidateBeforeCall(resourceId, allocationAlgorithm, cancelAndCorrect, _callback, opts);
+        HttpRequest localVarCall = runAllocationServiceValidateBeforeCall(resourceId, allocationAlgorithm, cancelAndCorrect, dryRun, _callback, opts);
         Type localVarReturnType = new TypeReference<AllocationServiceRunResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
@@ -3215,6 +3225,7 @@ public class OrderManagementApi {
         private final List<ResourceId> resourceId;
         private String allocationAlgorithm;
         private Boolean cancelAndCorrect;
+        private Boolean dryRun;
 
         private APIrunAllocationServiceRequest(List<ResourceId> resourceId) {
             this.resourceId = resourceId;
@@ -3241,6 +3252,16 @@ public class OrderManagementApi {
         }
 
         /**
+         * Set dryRun
+         * @param dryRun When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \&quot;preview-\&quot; rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false. (optional, default to false)
+         * @return APIrunAllocationServiceRequest
+         */
+        public APIrunAllocationServiceRequest dryRun(Boolean dryRun) {
+            this.dryRun = dryRun;
+            return this;
+        }
+
+        /**
          * Build call for runAllocationService
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -3254,7 +3275,7 @@ public class OrderManagementApi {
          </table>
          */
         public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
-            return runAllocationServiceCall(resourceId, allocationAlgorithm, cancelAndCorrect, _callback);
+            return runAllocationServiceCall(resourceId, allocationAlgorithm, cancelAndCorrect, dryRun, _callback);
         }
 
         /**
@@ -3270,7 +3291,7 @@ public class OrderManagementApi {
          </table>
          */
         public AllocationServiceRunResponse execute() throws ApiException {
-            ApiResponse<AllocationServiceRunResponse> localVarResp = runAllocationServiceWithHttpInfo(resourceId, allocationAlgorithm, cancelAndCorrect);
+            ApiResponse<AllocationServiceRunResponse> localVarResp = runAllocationServiceWithHttpInfo(resourceId, allocationAlgorithm, cancelAndCorrect, dryRun);
             return localVarResp.getData();
         }
 
@@ -3287,7 +3308,7 @@ public class OrderManagementApi {
          </table>
          */
         public AllocationServiceRunResponse execute(ConfigurationOptions opts) throws ApiException {
-            ApiResponse<AllocationServiceRunResponse> localVarResp = runAllocationServiceWithHttpInfo(resourceId, allocationAlgorithm, cancelAndCorrect, opts);
+            ApiResponse<AllocationServiceRunResponse> localVarResp = runAllocationServiceWithHttpInfo(resourceId, allocationAlgorithm, cancelAndCorrect, dryRun, opts);
             return localVarResp.getData();
         }
 
@@ -3304,7 +3325,7 @@ public class OrderManagementApi {
          </table>
          */
         public ApiResponse<AllocationServiceRunResponse> executeWithHttpInfo() throws ApiException {
-            return runAllocationServiceWithHttpInfo(resourceId, allocationAlgorithm, cancelAndCorrect);
+            return runAllocationServiceWithHttpInfo(resourceId, allocationAlgorithm, cancelAndCorrect, dryRun);
         }
 
         /**
@@ -3320,7 +3341,7 @@ public class OrderManagementApi {
          </table>
          */
         public ApiResponse<AllocationServiceRunResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
-            return runAllocationServiceWithHttpInfo(resourceId, allocationAlgorithm, cancelAndCorrect, opts);
+            return runAllocationServiceWithHttpInfo(resourceId, allocationAlgorithm, cancelAndCorrect, dryRun, opts);
         }
 
         /**
@@ -3336,7 +3357,7 @@ public class OrderManagementApi {
          </table>
          */
         public void executeAsync(final ApiCallback<AllocationServiceRunResponse> _callback) throws ApiException {
-            runAllocationServiceAsync(resourceId, allocationAlgorithm, cancelAndCorrect, _callback);
+            runAllocationServiceAsync(resourceId, allocationAlgorithm, cancelAndCorrect, dryRun, _callback);
         }
 
         /**
@@ -3352,7 +3373,7 @@ public class OrderManagementApi {
          </table>
          */
         public void executeAsync(final ApiCallback<AllocationServiceRunResponse> _callback, ConfigurationOptions opts) throws ApiException {
-            runAllocationServiceAsync(resourceId, allocationAlgorithm, cancelAndCorrect, _callback, opts);
+            runAllocationServiceAsync(resourceId, allocationAlgorithm, cancelAndCorrect, dryRun, _callback, opts);
         }
     }
 
@@ -3377,6 +3398,7 @@ public class OrderManagementApi {
      * @param weightedAllocationServiceRunRequest The placement IDs to allocate against, and the portfolio weights to use for the allocation split. (required)
      * @param allocationAlgorithm A string representation of the allocation algorithm you would like to use to allocate shares from executions e.g. \&quot;PR-LF\&quot;.  Allocating with weights means the base algorithm is always pro-rata, and the orphan allocation algorithm is either Largest First or Smallest First.  This defaults to \&quot;PR-LF\&quot;. Valid values are \&quot;PR-LF\&quot;, \&quot;PR-SF\&quot;, \&quot;LF\&quot;, \&quot;SF\&quot;. (optional)
      * @param cancelAndCorrect Whether to cancel the transactions booked against this placement&#39;s allocations once the run has re-split the  full executed quantity by the weights. A subsequent call to BookTransactions then books corrected ones.  Defaults to true. Set to false to leave the booked transactions in place. (optional, default to true)
+     * @param dryRun When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \&quot;preview-\&quot; rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false. (optional, default to false)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -3388,15 +3410,16 @@ public class OrderManagementApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private HttpRequest runAllocationServiceWithWeightsCall(WeightedAllocationServiceRunRequest weightedAllocationServiceRunRequest, String allocationAlgorithm, Boolean cancelAndCorrect, final ApiCallback _callback) throws ApiException {
-        return runAllocationServiceWithWeightsCall(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect,  _callback, new ConfigurationOptions());
+    private HttpRequest runAllocationServiceWithWeightsCall(WeightedAllocationServiceRunRequest weightedAllocationServiceRunRequest, String allocationAlgorithm, Boolean cancelAndCorrect, Boolean dryRun, final ApiCallback _callback) throws ApiException {
+        return runAllocationServiceWithWeightsCall(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, dryRun,  _callback, new ConfigurationOptions());
     }
 
     /**
      * Build call for runAllocationServiceWithWeights. Use any specified configuration options to override any other configuration for this request only.
      * @param weightedAllocationServiceRunRequest The placement IDs to allocate against, and the portfolio weights to use for the allocation split. (required). Use any specified configuration options to override any other configuration for this request only.
      * @param allocationAlgorithm A string representation of the allocation algorithm you would like to use to allocate shares from executions e.g. \&quot;PR-LF\&quot;.  Allocating with weights means the base algorithm is always pro-rata, and the orphan allocation algorithm is either Largest First or Smallest First.  This defaults to \&quot;PR-LF\&quot;. Valid values are \&quot;PR-LF\&quot;, \&quot;PR-SF\&quot;, \&quot;LF\&quot;, \&quot;SF\&quot;. (optional). Use any specified configuration options to override any other configuration for this request only.
-     * @param cancelAndCorrect Whether to cancel the transactions booked against this placement&#39;s allocations once the run has re-split the  full executed quantity by the weights. A subsequent call to BookTransactions then books corrected ones.  Defaults to true. Set to false to leave the booked transactions in place. (optional, default to true)
+     * @param cancelAndCorrect Whether to cancel the transactions booked against this placement&#39;s allocations once the run has re-split the  full executed quantity by the weights. A subsequent call to BookTransactions then books corrected ones.  Defaults to true. Set to false to leave the booked transactions in place. (optional, default to true). Use any specified configuration options to override any other configuration for this request only.
+     * @param dryRun When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \&quot;preview-\&quot; rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false. (optional, default to false)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -3408,7 +3431,7 @@ public class OrderManagementApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private HttpRequest runAllocationServiceWithWeightsCall(WeightedAllocationServiceRunRequest weightedAllocationServiceRunRequest, String allocationAlgorithm, Boolean cancelAndCorrect, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private HttpRequest runAllocationServiceWithWeightsCall(WeightedAllocationServiceRunRequest weightedAllocationServiceRunRequest, String allocationAlgorithm, Boolean cancelAndCorrect, Boolean dryRun, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -3441,6 +3464,10 @@ public class OrderManagementApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("cancelAndCorrect", cancelAndCorrect));
         }
 
+        if (dryRun != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("dryRun", dryRun));
+        }
+
         final String[] localVarAccepts = {
             "text/plain",
             "application/json",
@@ -3467,13 +3494,13 @@ public class OrderManagementApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private HttpRequest runAllocationServiceWithWeightsValidateBeforeCall(WeightedAllocationServiceRunRequest weightedAllocationServiceRunRequest, String allocationAlgorithm, Boolean cancelAndCorrect, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private HttpRequest runAllocationServiceWithWeightsValidateBeforeCall(WeightedAllocationServiceRunRequest weightedAllocationServiceRunRequest, String allocationAlgorithm, Boolean cancelAndCorrect, Boolean dryRun, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         // verify the required parameter 'weightedAllocationServiceRunRequest' is set
         if (weightedAllocationServiceRunRequest == null) {
             throw new ApiException("Missing the required parameter 'weightedAllocationServiceRunRequest' when calling runAllocationServiceWithWeights(Async)");
         }
 
-        return runAllocationServiceWithWeightsCall(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, _callback, opts);
+        return runAllocationServiceWithWeightsCall(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, dryRun, _callback, opts);
 
     }
 
@@ -3483,6 +3510,7 @@ public class OrderManagementApi {
      * @param weightedAllocationServiceRunRequest The placement IDs to allocate against, and the portfolio weights to use for the allocation split. (required)
      * @param allocationAlgorithm A string representation of the allocation algorithm you would like to use to allocate shares from executions e.g. \&quot;PR-LF\&quot;.  Allocating with weights means the base algorithm is always pro-rata, and the orphan allocation algorithm is either Largest First or Smallest First.  This defaults to \&quot;PR-LF\&quot;. Valid values are \&quot;PR-LF\&quot;, \&quot;PR-SF\&quot;, \&quot;LF\&quot;, \&quot;SF\&quot;. (optional)
      * @param cancelAndCorrect Whether to cancel the transactions booked against this placement&#39;s allocations once the run has re-split the  full executed quantity by the weights. A subsequent call to BookTransactions then books corrected ones.  Defaults to true. Set to false to leave the booked transactions in place. (optional, default to true)
+     * @param dryRun When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \&quot;preview-\&quot; rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false. (optional, default to false)
      * @return ApiResponse&lt;AllocationServiceRunResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -3493,8 +3521,8 @@ public class OrderManagementApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<AllocationServiceRunResponse> runAllocationServiceWithWeightsWithHttpInfo(WeightedAllocationServiceRunRequest weightedAllocationServiceRunRequest, String allocationAlgorithm, Boolean cancelAndCorrect) throws ApiException {
-        HttpRequest localVarCall = runAllocationServiceWithWeightsValidateBeforeCall(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, null, new ConfigurationOptions());
+    private ApiResponse<AllocationServiceRunResponse> runAllocationServiceWithWeightsWithHttpInfo(WeightedAllocationServiceRunRequest weightedAllocationServiceRunRequest, String allocationAlgorithm, Boolean cancelAndCorrect, Boolean dryRun) throws ApiException {
+        HttpRequest localVarCall = runAllocationServiceWithWeightsValidateBeforeCall(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, dryRun, null, new ConfigurationOptions());
         Type localVarReturnType = new TypeReference<AllocationServiceRunResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -3505,6 +3533,7 @@ public class OrderManagementApi {
      * @param weightedAllocationServiceRunRequest The placement IDs to allocate against, and the portfolio weights to use for the allocation split. (required)
      * @param allocationAlgorithm A string representation of the allocation algorithm you would like to use to allocate shares from executions e.g. \&quot;PR-LF\&quot;.  Allocating with weights means the base algorithm is always pro-rata, and the orphan allocation algorithm is either Largest First or Smallest First.  This defaults to \&quot;PR-LF\&quot;. Valid values are \&quot;PR-LF\&quot;, \&quot;PR-SF\&quot;, \&quot;LF\&quot;, \&quot;SF\&quot;. (optional)
      * @param cancelAndCorrect Whether to cancel the transactions booked against this placement&#39;s allocations once the run has re-split the  full executed quantity by the weights. A subsequent call to BookTransactions then books corrected ones.  Defaults to true. Set to false to leave the booked transactions in place. (optional, default to true)
+     * @param dryRun When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \&quot;preview-\&quot; rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false. (optional, default to false)
      * @return ApiResponse&lt;AllocationServiceRunResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -3515,8 +3544,8 @@ public class OrderManagementApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<AllocationServiceRunResponse> runAllocationServiceWithWeightsWithHttpInfo(WeightedAllocationServiceRunRequest weightedAllocationServiceRunRequest, String allocationAlgorithm, Boolean cancelAndCorrect, ConfigurationOptions opts) throws ApiException {
-        HttpRequest localVarCall = runAllocationServiceWithWeightsValidateBeforeCall(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, null, opts);
+    private ApiResponse<AllocationServiceRunResponse> runAllocationServiceWithWeightsWithHttpInfo(WeightedAllocationServiceRunRequest weightedAllocationServiceRunRequest, String allocationAlgorithm, Boolean cancelAndCorrect, Boolean dryRun, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = runAllocationServiceWithWeightsValidateBeforeCall(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, dryRun, null, opts);
         Type localVarReturnType = new TypeReference<AllocationServiceRunResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -3527,6 +3556,7 @@ public class OrderManagementApi {
      * @param weightedAllocationServiceRunRequest The placement IDs to allocate against, and the portfolio weights to use for the allocation split. (required)
      * @param allocationAlgorithm A string representation of the allocation algorithm you would like to use to allocate shares from executions e.g. \&quot;PR-LF\&quot;.  Allocating with weights means the base algorithm is always pro-rata, and the orphan allocation algorithm is either Largest First or Smallest First.  This defaults to \&quot;PR-LF\&quot;. Valid values are \&quot;PR-LF\&quot;, \&quot;PR-SF\&quot;, \&quot;LF\&quot;, \&quot;SF\&quot;. (optional)
      * @param cancelAndCorrect Whether to cancel the transactions booked against this placement&#39;s allocations once the run has re-split the  full executed quantity by the weights. A subsequent call to BookTransactions then books corrected ones.  Defaults to true. Set to false to leave the booked transactions in place. (optional, default to true)
+     * @param dryRun When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \&quot;preview-\&quot; rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false. (optional, default to false)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -3537,9 +3567,9 @@ public class OrderManagementApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private void runAllocationServiceWithWeightsAsync(WeightedAllocationServiceRunRequest weightedAllocationServiceRunRequest, String allocationAlgorithm, Boolean cancelAndCorrect, final ApiCallback<AllocationServiceRunResponse> _callback) throws ApiException {
+    private void runAllocationServiceWithWeightsAsync(WeightedAllocationServiceRunRequest weightedAllocationServiceRunRequest, String allocationAlgorithm, Boolean cancelAndCorrect, Boolean dryRun, final ApiCallback<AllocationServiceRunResponse> _callback) throws ApiException {
 
-        HttpRequest localVarCall = runAllocationServiceWithWeightsValidateBeforeCall(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, _callback, new ConfigurationOptions());
+        HttpRequest localVarCall = runAllocationServiceWithWeightsValidateBeforeCall(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, dryRun, _callback, new ConfigurationOptions());
         Type localVarReturnType = new TypeReference<AllocationServiceRunResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
@@ -3550,6 +3580,7 @@ public class OrderManagementApi {
      * @param weightedAllocationServiceRunRequest The placement IDs to allocate against, and the portfolio weights to use for the allocation split. (required)
      * @param allocationAlgorithm A string representation of the allocation algorithm you would like to use to allocate shares from executions e.g. \&quot;PR-LF\&quot;.  Allocating with weights means the base algorithm is always pro-rata, and the orphan allocation algorithm is either Largest First or Smallest First.  This defaults to \&quot;PR-LF\&quot;. Valid values are \&quot;PR-LF\&quot;, \&quot;PR-SF\&quot;, \&quot;LF\&quot;, \&quot;SF\&quot;. (optional)
      * @param cancelAndCorrect Whether to cancel the transactions booked against this placement&#39;s allocations once the run has re-split the  full executed quantity by the weights. A subsequent call to BookTransactions then books corrected ones.  Defaults to true. Set to false to leave the booked transactions in place. (optional, default to true)
+     * @param dryRun When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \&quot;preview-\&quot; rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false. (optional, default to false)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -3560,9 +3591,9 @@ public class OrderManagementApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private void runAllocationServiceWithWeightsAsync(WeightedAllocationServiceRunRequest weightedAllocationServiceRunRequest, String allocationAlgorithm, Boolean cancelAndCorrect, final ApiCallback<AllocationServiceRunResponse> _callback, ConfigurationOptions opts) throws ApiException {
+    private void runAllocationServiceWithWeightsAsync(WeightedAllocationServiceRunRequest weightedAllocationServiceRunRequest, String allocationAlgorithm, Boolean cancelAndCorrect, Boolean dryRun, final ApiCallback<AllocationServiceRunResponse> _callback, ConfigurationOptions opts) throws ApiException {
 
-        HttpRequest localVarCall = runAllocationServiceWithWeightsValidateBeforeCall(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, _callback, opts);
+        HttpRequest localVarCall = runAllocationServiceWithWeightsValidateBeforeCall(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, dryRun, _callback, opts);
         Type localVarReturnType = new TypeReference<AllocationServiceRunResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
@@ -3571,6 +3602,7 @@ public class OrderManagementApi {
         private final WeightedAllocationServiceRunRequest weightedAllocationServiceRunRequest;
         private String allocationAlgorithm;
         private Boolean cancelAndCorrect;
+        private Boolean dryRun;
 
         private APIrunAllocationServiceWithWeightsRequest(WeightedAllocationServiceRunRequest weightedAllocationServiceRunRequest) {
             this.weightedAllocationServiceRunRequest = weightedAllocationServiceRunRequest;
@@ -3597,6 +3629,16 @@ public class OrderManagementApi {
         }
 
         /**
+         * Set dryRun
+         * @param dryRun When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \&quot;preview-\&quot; rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false. (optional, default to false)
+         * @return APIrunAllocationServiceWithWeightsRequest
+         */
+        public APIrunAllocationServiceWithWeightsRequest dryRun(Boolean dryRun) {
+            this.dryRun = dryRun;
+            return this;
+        }
+
+        /**
          * Build call for runAllocationServiceWithWeights
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -3610,7 +3652,7 @@ public class OrderManagementApi {
          </table>
          */
         public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
-            return runAllocationServiceWithWeightsCall(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, _callback);
+            return runAllocationServiceWithWeightsCall(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, dryRun, _callback);
         }
 
         /**
@@ -3626,7 +3668,7 @@ public class OrderManagementApi {
          </table>
          */
         public AllocationServiceRunResponse execute() throws ApiException {
-            ApiResponse<AllocationServiceRunResponse> localVarResp = runAllocationServiceWithWeightsWithHttpInfo(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect);
+            ApiResponse<AllocationServiceRunResponse> localVarResp = runAllocationServiceWithWeightsWithHttpInfo(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, dryRun);
             return localVarResp.getData();
         }
 
@@ -3643,7 +3685,7 @@ public class OrderManagementApi {
          </table>
          */
         public AllocationServiceRunResponse execute(ConfigurationOptions opts) throws ApiException {
-            ApiResponse<AllocationServiceRunResponse> localVarResp = runAllocationServiceWithWeightsWithHttpInfo(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, opts);
+            ApiResponse<AllocationServiceRunResponse> localVarResp = runAllocationServiceWithWeightsWithHttpInfo(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, dryRun, opts);
             return localVarResp.getData();
         }
 
@@ -3660,7 +3702,7 @@ public class OrderManagementApi {
          </table>
          */
         public ApiResponse<AllocationServiceRunResponse> executeWithHttpInfo() throws ApiException {
-            return runAllocationServiceWithWeightsWithHttpInfo(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect);
+            return runAllocationServiceWithWeightsWithHttpInfo(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, dryRun);
         }
 
         /**
@@ -3676,7 +3718,7 @@ public class OrderManagementApi {
          </table>
          */
         public ApiResponse<AllocationServiceRunResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
-            return runAllocationServiceWithWeightsWithHttpInfo(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, opts);
+            return runAllocationServiceWithWeightsWithHttpInfo(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, dryRun, opts);
         }
 
         /**
@@ -3692,7 +3734,7 @@ public class OrderManagementApi {
          </table>
          */
         public void executeAsync(final ApiCallback<AllocationServiceRunResponse> _callback) throws ApiException {
-            runAllocationServiceWithWeightsAsync(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, _callback);
+            runAllocationServiceWithWeightsAsync(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, dryRun, _callback);
         }
 
         /**
@@ -3708,7 +3750,7 @@ public class OrderManagementApi {
          </table>
          */
         public void executeAsync(final ApiCallback<AllocationServiceRunResponse> _callback, ConfigurationOptions opts) throws ApiException {
-            runAllocationServiceWithWeightsAsync(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, _callback, opts);
+            runAllocationServiceWithWeightsAsync(weightedAllocationServiceRunRequest, allocationAlgorithm, cancelAndCorrect, dryRun, _callback, opts);
         }
     }
 
@@ -3777,7 +3819,7 @@ public class OrderManagementApi {
         Object localVarPostBody = sweepBlocksRequest;
 
         // create path and map variables
-        String localVarPath = "/api/api/ordermanagement/SweepBlocks";
+        String localVarPath = "/api/api/ordermanagement/sweepblocks";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();

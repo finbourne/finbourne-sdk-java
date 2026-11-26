@@ -14,9 +14,9 @@ package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.ResourceId;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.List;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -37,46 +37,52 @@ import com.finbourne.sdk.JSON;
  */
 @JsonPropertyOrder({
   SweepBlocksRequest.JSON_PROPERTY_BLOCK_IDS,
-  SweepBlocksRequest.JSON_PROPERTY_LATEST_ALLOWABLE_MODIFICATION_TIME
+  SweepBlocksRequest.JSON_PROPERTY_LATEST_ALLOWABLE_MODIFICATION_TIME,
+  SweepBlocksRequest.JSON_PROPERTY_CALENDAR_ID
 })
 
 public class SweepBlocksRequest {
   public static final String JSON_PROPERTY_BLOCK_IDS = "blockIds";
   @JsonProperty(JSON_PROPERTY_BLOCK_IDS)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  private Map<String, ResourceId> blockIds = new HashMap<>();
+  private List<ResourceId> blockIds = new ArrayList<>();
 
   public static final String JSON_PROPERTY_LATEST_ALLOWABLE_MODIFICATION_TIME = "latestAllowableModificationTime";
   @JsonProperty(JSON_PROPERTY_LATEST_ALLOWABLE_MODIFICATION_TIME)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private String latestAllowableModificationTime;
 
+  public static final String JSON_PROPERTY_CALENDAR_ID = "calendarId";
+  @JsonProperty(JSON_PROPERTY_CALENDAR_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private ResourceId calendarId;
+
   public SweepBlocksRequest() {
   }
 
-  public SweepBlocksRequest blockIds(Map<String, ResourceId> blockIds) {
+  public SweepBlocksRequest blockIds(List<ResourceId> blockIds) {
     this.blockIds = blockIds;
     return this;
   }
 
-  public SweepBlocksRequest putBlockIdsItem(String key, ResourceId blockIdsItem) {
+  public SweepBlocksRequest addBlockIdsItem(ResourceId blockIdsItem) {
     if (this.blockIds == null) {
-      this.blockIds = new HashMap<>();
+      this.blockIds = new ArrayList<>();
     }
-    this.blockIds.put(key, blockIdsItem);
+    this.blockIds.add(blockIdsItem);
     return this;
   }
 
   /**
-   * A dictionary mapping ephemeral identifiers, which live as long as the request, to specific blocks to sweep.
+   * The identifiers of the blocks to sweep.
    * @return blockIds
    */
   @javax.annotation.Nonnull
-  public Map<String, ResourceId> getBlockIds() {
+  public List<ResourceId> getBlockIds() {
     return blockIds;
   }
 
-  public void setBlockIds(Map<String, ResourceId> blockIds) {
+  public void setBlockIds(List<ResourceId> blockIds) {
     this.blockIds = blockIds;
   }
 
@@ -87,7 +93,7 @@ public class SweepBlocksRequest {
   }
 
   /**
-   * Timestamp or cut label which the  block or related entities must not have been updated after.
+   * Timestamp, cut label or tenor. A block can only be swept if none of its executions or allocations were modified after this time. A tenor is relative to the current time, for example &#39;1D&#39; means one day ago. A business day tenor, for example &#39;1BD&#39;, requires calendarId. A tenor cannot go back further than 1 January 1900. For more information on tenors, see [Specifying tenors in LUSID](https://support.lusid.com/docs/specifying-tenors-in-lusid)
    * @return latestAllowableModificationTime
    */
   @javax.annotation.Nonnull
@@ -97,6 +103,25 @@ public class SweepBlocksRequest {
 
   public void setLatestAllowableModificationTime(String latestAllowableModificationTime) {
     this.latestAllowableModificationTime = latestAllowableModificationTime;
+  }
+
+
+  public SweepBlocksRequest calendarId(ResourceId calendarId) {
+    this.calendarId = calendarId;
+    return this;
+  }
+
+  /**
+   * Get calendarId
+   * @return calendarId
+   */
+  @javax.annotation.Nullable
+  public ResourceId getCalendarId() {
+    return calendarId;
+  }
+
+  public void setCalendarId(ResourceId calendarId) {
+    this.calendarId = calendarId;
   }
 
 
@@ -110,12 +135,13 @@ public class SweepBlocksRequest {
     }
     SweepBlocksRequest sweepBlocksRequest = (SweepBlocksRequest) o;
     return Objects.equals(this.blockIds, sweepBlocksRequest.blockIds) &&
-        Objects.equals(this.latestAllowableModificationTime, sweepBlocksRequest.latestAllowableModificationTime);
+        Objects.equals(this.latestAllowableModificationTime, sweepBlocksRequest.latestAllowableModificationTime) &&
+        Objects.equals(this.calendarId, sweepBlocksRequest.calendarId);
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(blockIds, latestAllowableModificationTime);
+    return Objects.hash(blockIds, latestAllowableModificationTime, calendarId);
   }
 
   @Override
@@ -124,6 +150,7 @@ public class SweepBlocksRequest {
     sb.append("class SweepBlocksRequest {\n");
     sb.append("    blockIds: ").append(toIndentedString(blockIds)).append("\n");
     sb.append("    latestAllowableModificationTime: ").append(toIndentedString(latestAllowableModificationTime)).append("\n");
+    sb.append("    calendarId: ").append(toIndentedString(calendarId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

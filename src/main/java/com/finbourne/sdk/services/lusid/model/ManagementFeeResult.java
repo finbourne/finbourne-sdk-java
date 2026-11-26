@@ -20,6 +20,7 @@ import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -45,7 +46,9 @@ import com.finbourne.sdk.JSON;
   ManagementFeeResult.JSON_PROPERTY_BASIS,
   ManagementFeeResult.JSON_PROPERTY_LINES,
   ManagementFeeResult.JSON_PROPERTY_TOTALS,
-  ManagementFeeResult.JSON_PROPERTY_BOOKED_TRANSACTION_IDS
+  ManagementFeeResult.JSON_PROPERTY_BOOKED_TRANSACTION_IDS,
+  ManagementFeeResult.JSON_PROPERTY_FUND_TRANSACTION_IDS,
+  ManagementFeeResult.JSON_PROPERTY_WARNINGS
 })
 
 public class ManagementFeeResult {
@@ -83,6 +86,16 @@ public class ManagementFeeResult {
   @JsonProperty(JSON_PROPERTY_BOOKED_TRANSACTION_IDS)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private List<String> bookedTransactionIds = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_FUND_TRANSACTION_IDS = "fundTransactionIds";
+  @JsonProperty(JSON_PROPERTY_FUND_TRANSACTION_IDS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<String> fundTransactionIds;
+
+  public static final String JSON_PROPERTY_WARNINGS = "warnings";
+  @JsonProperty(JSON_PROPERTY_WARNINGS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<String> warnings;
 
   public ManagementFeeResult() {
   }
@@ -236,6 +249,60 @@ public class ManagementFeeResult {
   }
 
 
+  public ManagementFeeResult fundTransactionIds(List<String> fundTransactionIds) {
+    this.fundTransactionIds = fundTransactionIds;
+    return this;
+  }
+
+  public ManagementFeeResult addFundTransactionIdsItem(String fundTransactionIdsItem) {
+    if (this.fundTransactionIds == null) {
+      this.fundTransactionIds = new ArrayList<>();
+    }
+    this.fundTransactionIds.add(fundTransactionIdsItem);
+    return this;
+  }
+
+  /**
+   * The identifiers of the fee transactions the run holds in the fund&#39;s own books, one per partner and fee component, when the run was booked.
+   * @return fundTransactionIds
+   */
+  @javax.annotation.Nullable
+  public List<String> getFundTransactionIds() {
+    return fundTransactionIds;
+  }
+
+  public void setFundTransactionIds(List<String> fundTransactionIds) {
+    this.fundTransactionIds = fundTransactionIds;
+  }
+
+
+  public ManagementFeeResult warnings(List<String> warnings) {
+    this.warnings = warnings;
+    return this;
+  }
+
+  public ManagementFeeResult addWarningsItem(String warningsItem) {
+    if (this.warnings == null) {
+      this.warnings = new ArrayList<>();
+    }
+    this.warnings.add(warningsItem);
+    return this;
+  }
+
+  /**
+   * What booking the run noticed but did not refuse, each starting with its code, for example a payment to the manager on the fee payable in a currency other than the fee&#39;s, which settles none of the payable an offset is set against (FeePaymentCurrencyIgnored), or a prepaid period in the year to the run&#39;s period end whose split between the fee payable and the receivable from the manager is out of date, because a payment to the manager was booked, amended or cancelled since it was derived (FeePrepaidSplitStale): its balances are provisional until the period is re-split. Absent when there is nothing to warn of.
+   * @return warnings
+   */
+  @javax.annotation.Nullable
+  public List<String> getWarnings() {
+    return warnings;
+  }
+
+  public void setWarnings(List<String> warnings) {
+    this.warnings = warnings;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -251,12 +318,25 @@ public class ManagementFeeResult {
         Objects.equals(this.basis, managementFeeResult.basis) &&
         Objects.equals(this.lines, managementFeeResult.lines) &&
         Objects.equals(this.totals, managementFeeResult.totals) &&
-        Objects.equals(this.bookedTransactionIds, managementFeeResult.bookedTransactionIds);
+        Objects.equals(this.bookedTransactionIds, managementFeeResult.bookedTransactionIds) &&
+        Objects.equals(this.fundTransactionIds, managementFeeResult.fundTransactionIds) &&
+        Objects.equals(this.warnings, managementFeeResult.warnings);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(fundId, periodStart, periodEnd, basis, lines, totals, bookedTransactionIds);
+    return Objects.hash(fundId, periodStart, periodEnd, basis, lines, totals, bookedTransactionIds, fundTransactionIds, warnings);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -270,6 +350,8 @@ public class ManagementFeeResult {
     sb.append("    lines: ").append(toIndentedString(lines)).append("\n");
     sb.append("    totals: ").append(toIndentedString(totals)).append("\n");
     sb.append("    bookedTransactionIds: ").append(toIndentedString(bookedTransactionIds)).append("\n");
+    sb.append("    fundTransactionIds: ").append(toIndentedString(fundTransactionIds)).append("\n");
+    sb.append("    warnings: ").append(toIndentedString(warnings)).append("\n");
     sb.append("}");
     return sb.toString();
   }

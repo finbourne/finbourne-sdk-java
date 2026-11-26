@@ -7,12 +7,13 @@ A list of portfolios.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | [**ResourceId**](ResourceId.md) |  | [default to ResourceId]
-**type** | **String** | The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition. | [default to String]
+**type** | **String** | The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition, Composite. | [default to String]
 **displayName** | **String** | The name of the portfolio. | [default to String]
 **description** | **String** | The long form description of the portfolio. | [optional] [default to String]
 **created** | [**OffsetDateTime**](OffsetDateTime.md) | The effective datetime at which the portfolio was created. No transactions or constituents can be added to the portfolio before this date. | [default to OffsetDateTime]
 **enablementDate** | [**OffsetDateTime**](OffsetDateTime.md) | The effective datetime from which instrument events and corporate actions are generated and applied to the portfolio. Transactions and holdings booked to the portfolio contribute to holdings, valuations and other computed results from its creation date whatever the enablement date. Defaults to the portfolio&#39;s creation date when not explicitly set. | [optional] [default to OffsetDateTime]
 **parentPortfolioId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
+**parentPortfolioIds** | [**List&lt;ResourceId&gt;**](ResourceId.md) | The scope and code of each portfolio this portfolio takes its contents from: the parent of a derived transaction portfolio, or the constituents of a composite portfolio at the effective date. Empty for a portfolio with no parent. | [optional] [default to List<ResourceId>]
 **version** | [**Version**](Version.md) |  | [optional] [default to Version]
 **stagedModifications** | [**StagedModificationsInfo**](StagedModificationsInfo.md) |  | [optional] [default to StagedModificationsInfo]
 **isDerived** | **Boolean** | Whether or not this is a derived portfolio. | [optional] [default to Boolean]
@@ -50,6 +51,7 @@ String displayName = "example displayName";
 OffsetDateTime created = OffsetDateTime.now();
 @javax.annotation.Nullable OffsetDateTime enablementDate = OffsetDateTime.now();
 ResourceId parentPortfolioId = new ResourceId();
+@javax.annotation.Nullable List<ResourceId> parentPortfolioIds = new List<ResourceId>();
 Version version = new Version();
 StagedModificationsInfo stagedModifications = new StagedModificationsInfo();
 Boolean isDerived = true;
@@ -83,6 +85,7 @@ PortfolioWithoutHref portfolioWithoutHrefInstance = new PortfolioWithoutHref()
     .created(created)
     .enablementDate(enablementDate)
     .parentPortfolioId(parentPortfolioId)
+    .parentPortfolioIds(parentPortfolioIds)
     .version(version)
     .stagedModifications(stagedModifications)
     .isDerived(isDerived)

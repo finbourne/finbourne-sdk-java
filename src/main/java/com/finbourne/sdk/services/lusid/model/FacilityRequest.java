@@ -12,8 +12,12 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.FacilityLimitChange;
 import java.io.IOException;
+import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
@@ -43,7 +47,10 @@ import com.finbourne.sdk.JSON;
   FacilityRequest.JSON_PROPERTY_RATE_REFERENCE,
   FacilityRequest.JSON_PROPERTY_MARGIN,
   FacilityRequest.JSON_PROPERTY_COMMITMENT_FEE_RATE,
-  FacilityRequest.JSON_PROPERTY_DAY_COUNT_CONVENTION
+  FacilityRequest.JSON_PROPERTY_DAY_COUNT_CONVENTION,
+  FacilityRequest.JSON_PROPERTY_AVAILABLE_FROM,
+  FacilityRequest.JSON_PROPERTY_MATURITY_DATE,
+  FacilityRequest.JSON_PROPERTY_LIMIT_CHANGES
 })
 
 public class FacilityRequest {
@@ -96,6 +103,21 @@ public class FacilityRequest {
   @JsonProperty(JSON_PROPERTY_DAY_COUNT_CONVENTION)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private String dayCountConvention;
+
+  public static final String JSON_PROPERTY_AVAILABLE_FROM = "availableFrom";
+  @JsonProperty(JSON_PROPERTY_AVAILABLE_FROM)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private OffsetDateTime availableFrom;
+
+  public static final String JSON_PROPERTY_MATURITY_DATE = "maturityDate";
+  @JsonProperty(JSON_PROPERTY_MATURITY_DATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OffsetDateTime maturityDate;
+
+  public static final String JSON_PROPERTY_LIMIT_CHANGES = "limitChanges";
+  @JsonProperty(JSON_PROPERTY_LIMIT_CHANGES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<FacilityLimitChange> limitChanges;
 
   public FacilityRequest() {
   }
@@ -290,6 +312,71 @@ public class FacilityRequest {
   }
 
 
+  public FacilityRequest availableFrom(OffsetDateTime availableFrom) {
+    this.availableFrom = availableFrom;
+    return this;
+  }
+
+  /**
+   * The first date the Facility may be drawn, inclusive. A draw dated before it is refused. Required on creation; a Facility stored without one may be drawn on any date.
+   * @return availableFrom
+   */
+  @javax.annotation.Nonnull
+  public OffsetDateTime getAvailableFrom() {
+    return availableFrom;
+  }
+
+  public void setAvailableFrom(OffsetDateTime availableFrom) {
+    this.availableFrom = availableFrom;
+  }
+
+
+  public FacilityRequest maturityDate(OffsetDateTime maturityDate) {
+    this.maturityDate = maturityDate;
+    return this;
+  }
+
+  /**
+   * The last date the Facility may be drawn, inclusive. A draw dated after it is refused; a repayment is not. Optional; omit for a Facility with no maturity.
+   * @return maturityDate
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getMaturityDate() {
+    return maturityDate;
+  }
+
+  public void setMaturityDate(OffsetDateTime maturityDate) {
+    this.maturityDate = maturityDate;
+  }
+
+
+  public FacilityRequest limitChanges(List<FacilityLimitChange> limitChanges) {
+    this.limitChanges = limitChanges;
+    return this;
+  }
+
+  public FacilityRequest addLimitChangesItem(FacilityLimitChange limitChangesItem) {
+    if (this.limitChanges == null) {
+      this.limitChanges = new ArrayList<>();
+    }
+    this.limitChanges.add(limitChangesItem);
+    return this;
+  }
+
+  /**
+   * Changes to the committed limit after the initial limit, each in force from its effective date until the next. Each must take effect after AvailableFrom and, when set, on or before MaturityDate. A draw is held to the limit in force on its date.
+   * @return limitChanges
+   */
+  @javax.annotation.Nullable
+  public List<FacilityLimitChange> getLimitChanges() {
+    return limitChanges;
+  }
+
+  public void setLimitChanges(List<FacilityLimitChange> limitChanges) {
+    this.limitChanges = limitChanges;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -308,7 +395,10 @@ public class FacilityRequest {
         Objects.equals(this.rateReference, facilityRequest.rateReference) &&
         (this.margin == null ? facilityRequest.margin == null : (facilityRequest.margin != null && this.margin.compareTo(facilityRequest.getMargin()) == 0)) &&
         (this.commitmentFeeRate == null ? facilityRequest.commitmentFeeRate == null : (facilityRequest.commitmentFeeRate != null && this.commitmentFeeRate.compareTo(facilityRequest.getCommitmentFeeRate()) == 0)) &&
-        Objects.equals(this.dayCountConvention, facilityRequest.dayCountConvention);
+        Objects.equals(this.dayCountConvention, facilityRequest.dayCountConvention) &&
+        Objects.equals(this.availableFrom, facilityRequest.availableFrom) &&
+        Objects.equals(this.maturityDate, facilityRequest.maturityDate) &&
+        Objects.equals(this.limitChanges, facilityRequest.limitChanges);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -317,7 +407,7 @@ public class FacilityRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(code, displayName, description, lender, limit, currency, rateReference, margin, commitmentFeeRate, dayCountConvention);
+    return Objects.hash(code, displayName, description, lender, limit, currency, rateReference, margin, commitmentFeeRate, dayCountConvention, availableFrom, maturityDate, limitChanges);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -341,6 +431,9 @@ public class FacilityRequest {
     sb.append("    margin: ").append(toIndentedString(margin)).append("\n");
     sb.append("    commitmentFeeRate: ").append(toIndentedString(commitmentFeeRate)).append("\n");
     sb.append("    dayCountConvention: ").append(toIndentedString(dayCountConvention)).append("\n");
+    sb.append("    availableFrom: ").append(toIndentedString(availableFrom)).append("\n");
+    sb.append("    maturityDate: ").append(toIndentedString(maturityDate)).append("\n");
+    sb.append("    limitChanges: ").append(toIndentedString(limitChanges)).append("\n");
     sb.append("}");
     return sb.toString();
   }

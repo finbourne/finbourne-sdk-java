@@ -2398,7 +2398,7 @@ public class TaskDefinitionsApi {
     }
 
     /**
-     * [EXPERIMENTAL] UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.
+     * UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.
      * 
      * @param scope The scope that identifies a Task Definition (required)
      * @param code The code that identifies a Task Definition (required)
@@ -2422,7 +2422,7 @@ public class TaskDefinitionsApi {
     }
 
     /**
-     * [EXPERIMENTAL] UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.
+     * UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.
      * Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope that identifies a Task Definition (required)
      * @param code The code that identifies a Task Definition (required)
@@ -2446,7 +2446,7 @@ public class TaskDefinitionsApi {
     }
 
     /**
-     * [EXPERIMENTAL] UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk. (asynchronously)
+     * UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk. (asynchronously)
      * 
      * @param scope The scope that identifies a Task Definition (required)
      * @param code The code that identifies a Task Definition (required)
@@ -2471,7 +2471,7 @@ public class TaskDefinitionsApi {
     }
 
     /**
-     * [EXPERIMENTAL] UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk. (asynchronously)
+     * UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk. (asynchronously)
      * Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope that identifies a Task Definition (required)
      * @param code The code that identifies a Task Definition (required)
@@ -2641,7 +2641,7 @@ public class TaskDefinitionsApi {
     }
 
     /**
-     * [EXPERIMENTAL] UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.
+     * UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.
      * 
      * @param scope The scope that identifies a Task Definition (required)
      * @param code The code that identifies a Task Definition (required)

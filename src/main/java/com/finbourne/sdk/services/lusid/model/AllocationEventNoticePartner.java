@@ -12,8 +12,11 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.AllocationEventNoticePartnerLine;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
@@ -36,7 +39,8 @@ import com.finbourne.sdk.JSON;
 @JsonPropertyOrder({
   AllocationEventNoticePartner.JSON_PROPERTY_INVESTOR_RECORD_ID,
   AllocationEventNoticePartner.JSON_PROPERTY_DISPLAY_NAME,
-  AllocationEventNoticePartner.JSON_PROPERTY_COMMITMENT
+  AllocationEventNoticePartner.JSON_PROPERTY_COMMITMENT,
+  AllocationEventNoticePartner.JSON_PROPERTY_LINES
 })
 
 public class AllocationEventNoticePartner {
@@ -54,6 +58,11 @@ public class AllocationEventNoticePartner {
   @JsonProperty(JSON_PROPERTY_COMMITMENT)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private java.math.BigDecimal commitment;
+
+  public static final String JSON_PROPERTY_LINES = "lines";
+  @JsonProperty(JSON_PROPERTY_LINES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<AllocationEventNoticePartnerLine> lines;
 
   public AllocationEventNoticePartner() {
   }
@@ -102,7 +111,7 @@ public class AllocationEventNoticePartner {
   }
 
   /**
-   * The partner&#39;s total commitment.
+   * The partner&#39;s committed capital on the fund the event allocates over at the event date, summed over the lines the event allocates to there; for a partner looked through to, its line on the feeder. Never the partner&#39;s total across funds.
    * @return commitment
    */
   @javax.annotation.Nonnull
@@ -112,6 +121,33 @@ public class AllocationEventNoticePartner {
 
   public void setCommitment(java.math.BigDecimal commitment) {
     this.commitment = commitment;
+  }
+
+
+  public AllocationEventNoticePartner lines(List<AllocationEventNoticePartnerLine> lines) {
+    this.lines = lines;
+    return this;
+  }
+
+  public AllocationEventNoticePartner addLinesItem(AllocationEventNoticePartnerLine linesItem) {
+    if (this.lines == null) {
+      this.lines = new ArrayList<>();
+    }
+    this.lines.add(linesItem);
+    return this;
+  }
+
+  /**
+   * The register lines the partner was allocated on, one per line, each with the fund whose register holds it, its commitment at the event date and the partner&#39;s share landing on it. The shares sum to the net amount due before tax withheld.
+   * @return lines
+   */
+  @javax.annotation.Nullable
+  public List<AllocationEventNoticePartnerLine> getLines() {
+    return lines;
+  }
+
+  public void setLines(List<AllocationEventNoticePartnerLine> lines) {
+    this.lines = lines;
   }
 
 
@@ -126,7 +162,8 @@ public class AllocationEventNoticePartner {
     AllocationEventNoticePartner allocationEventNoticePartner = (AllocationEventNoticePartner) o;
     return Objects.equals(this.investorRecordId, allocationEventNoticePartner.investorRecordId) &&
         Objects.equals(this.displayName, allocationEventNoticePartner.displayName) &&
-        (this.commitment == null ? allocationEventNoticePartner.commitment == null : (allocationEventNoticePartner.commitment != null && this.commitment.compareTo(allocationEventNoticePartner.getCommitment()) == 0));
+        (this.commitment == null ? allocationEventNoticePartner.commitment == null : (allocationEventNoticePartner.commitment != null && this.commitment.compareTo(allocationEventNoticePartner.getCommitment()) == 0)) &&
+        Objects.equals(this.lines, allocationEventNoticePartner.lines);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -135,7 +172,7 @@ public class AllocationEventNoticePartner {
 
   @Override
  public int hashCode() {
-    return Objects.hash(investorRecordId, displayName, commitment);
+    return Objects.hash(investorRecordId, displayName, commitment, lines);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -152,6 +189,7 @@ public class AllocationEventNoticePartner {
     sb.append("    investorRecordId: ").append(toIndentedString(investorRecordId)).append("\n");
     sb.append("    displayName: ").append(toIndentedString(displayName)).append("\n");
     sb.append("    commitment: ").append(toIndentedString(commitment)).append("\n");
+    sb.append("    lines: ").append(toIndentedString(lines)).append("\n");
     sb.append("}");
     return sb.toString();
   }

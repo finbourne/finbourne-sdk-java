@@ -40,7 +40,11 @@ import com.finbourne.sdk.JSON;
   CustomMultiQueryExport.JSON_PROPERTY_MAY_OVERWRITE,
   CustomMultiQueryExport.JSON_PROPERTY_DRIVE_TEMPLATE_LOCATION,
   CustomMultiQueryExport.JSON_PROPERTY_DATE_TIME_FORMAT,
-  CustomMultiQueryExport.JSON_PROPERTY_WHEN_SOME_FAIL
+  CustomMultiQueryExport.JSON_PROPERTY_WHEN_SOME_FAIL,
+  CustomMultiQueryExport.JSON_PROPERTY_INCLUDE_FORMATTING,
+  CustomMultiQueryExport.JSON_PROPERTY_FEATURES,
+  CustomMultiQueryExport.JSON_PROPERTY_TIMEZONE,
+  CustomMultiQueryExport.JSON_PROPERTY_LOCALE
 })
 
 public class CustomMultiQueryExport {
@@ -73,6 +77,26 @@ public class CustomMultiQueryExport {
   @JsonProperty(JSON_PROPERTY_WHEN_SOME_FAIL)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean whenSomeFail;
+
+  public static final String JSON_PROPERTY_INCLUDE_FORMATTING = "includeFormatting";
+  @JsonProperty(JSON_PROPERTY_INCLUDE_FORMATTING)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean includeFormatting;
+
+  public static final String JSON_PROPERTY_FEATURES = "features";
+  @JsonProperty(JSON_PROPERTY_FEATURES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String features;
+
+  public static final String JSON_PROPERTY_TIMEZONE = "timezone";
+  @JsonProperty(JSON_PROPERTY_TIMEZONE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String timezone;
+
+  public static final String JSON_PROPERTY_LOCALE = "locale";
+  @JsonProperty(JSON_PROPERTY_LOCALE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String locale;
 
   public CustomMultiQueryExport() {
   }
@@ -191,6 +215,82 @@ public class CustomMultiQueryExport {
   }
 
 
+  public CustomMultiQueryExport includeFormatting(Boolean includeFormatting) {
+    this.includeFormatting = includeFormatting;
+    return this;
+  }
+
+  /**
+   * Should the result of each query be formatted as the grid shows it?  False by default. Each is then formatted as its query&#39;s &#x60;gridState&#x60; says, else (for a query of a Saved Query) as that Saved Query&#39;s does, as &#x60;PUT {executionId}/drive&#x60; formats them - but neither sorted nor filtered. Without &#x60;features&#x60;, ignored for a format that was not formatted before they could be chosen (all but csv, pipe, json (&#x60;JsonProper&#x60; or &#x60;JsonProperByTable&#x60;), xml and excel), when the results are saved as they are.
+   * @return includeFormatting
+   */
+  @javax.annotation.Nullable
+  public Boolean getIncludeFormatting() {
+    return includeFormatting;
+  }
+
+  public void setIncludeFormatting(Boolean includeFormatting) {
+    this.includeFormatting = includeFormatting;
+  }
+
+
+  public CustomMultiQueryExport features(String features) {
+    this.features = features;
+    return this;
+  }
+
+  /**
+   * Any combination of &#x60;none&#x60;, &#x60;sort&#x60;, &#x60;filter&#x60;, &#x60;links&#x60;, &#x60;textAndNumeric&#x60;, &#x60;fullColumnAggregations&#x60;, &#x60;grouping&#x60;, &#x60;columnProperties&#x60;, &#x60;colors&#x60;, separated by commas (e.g. &#x60;sort, filter&#x60;).
+   * @return features
+   */
+  @javax.annotation.Nullable
+  public String getFeatures() {
+    return features;
+  }
+
+  public void setFeatures(String features) {
+    this.features = features;
+  }
+
+
+  public CustomMultiQueryExport timezone(String timezone) {
+    this.timezone = timezone;
+    return this;
+  }
+
+  /**
+   * The IANA timezone the &#x60;dateTime&#x60; columns of every formatted result are shown in, e.g. &#x60;Europe/London&#x60;: UTC if not given. Only used when &#x60;includeFormatting&#x60;.
+   * @return timezone
+   */
+  @javax.annotation.Nullable
+  public String getTimezone() {
+    return timezone;
+  }
+
+  public void setTimezone(String timezone) {
+    this.timezone = timezone;
+  }
+
+
+  public CustomMultiQueryExport locale(String locale) {
+    this.locale = locale;
+    return this;
+  }
+
+  /**
+   * The BCP-47 locale the numbers of every formatted result are shown in (their decimal and thousands separators), and the &#x60;L&#x60; date format is of, e.g. &#x60;en-GB&#x60;: invariant if not given.  Only used when &#x60;includeFormatting&#x60;.
+   * @return locale
+   */
+  @javax.annotation.Nullable
+  public String getLocale() {
+    return locale;
+  }
+
+  public void setLocale(String locale) {
+    this.locale = locale;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -205,7 +305,11 @@ public class CustomMultiQueryExport {
         Objects.equals(this.mayOverwrite, customMultiQueryExport.mayOverwrite) &&
         Objects.equals(this.driveTemplateLocation, customMultiQueryExport.driveTemplateLocation) &&
         Objects.equals(this.dateTimeFormat, customMultiQueryExport.dateTimeFormat) &&
-        Objects.equals(this.whenSomeFail, customMultiQueryExport.whenSomeFail);
+        Objects.equals(this.whenSomeFail, customMultiQueryExport.whenSomeFail) &&
+        Objects.equals(this.includeFormatting, customMultiQueryExport.includeFormatting) &&
+        Objects.equals(this.features, customMultiQueryExport.features) &&
+        Objects.equals(this.timezone, customMultiQueryExport.timezone) &&
+        Objects.equals(this.locale, customMultiQueryExport.locale);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -214,7 +318,7 @@ public class CustomMultiQueryExport {
 
   @Override
  public int hashCode() {
-    return Objects.hash(driveLocationAndFileName, format, mayOverwrite, driveTemplateLocation, dateTimeFormat, whenSomeFail);
+    return Objects.hash(driveLocationAndFileName, format, mayOverwrite, driveTemplateLocation, dateTimeFormat, whenSomeFail, includeFormatting, features, timezone, locale);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -234,6 +338,10 @@ public class CustomMultiQueryExport {
     sb.append("    driveTemplateLocation: ").append(toIndentedString(driveTemplateLocation)).append("\n");
     sb.append("    dateTimeFormat: ").append(toIndentedString(dateTimeFormat)).append("\n");
     sb.append("    whenSomeFail: ").append(toIndentedString(whenSomeFail)).append("\n");
+    sb.append("    includeFormatting: ").append(toIndentedString(includeFormatting)).append("\n");
+    sb.append("    features: ").append(toIndentedString(features)).append("\n");
+    sb.append("    timezone: ").append(toIndentedString(timezone)).append("\n");
+    sb.append("    locale: ").append(toIndentedString(locale)).append("\n");
     sb.append("}");
     return sb.toString();
   }

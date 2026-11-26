@@ -18,7 +18,9 @@ Name | Type | Description | Notes
 **gpColumn** | [**AllocationEventNoticeCumulative**](AllocationEventNoticeCumulative.md) |  | [optional] [default to AllocationEventNoticeCumulative]
 **wire** | [**AllocationEventNoticeWire**](AllocationEventNoticeWire.md) |  | [optional] [default to AllocationEventNoticeWire]
 **paymentHold** | [**AllocationPaymentHold**](AllocationPaymentHold.md) |  | [optional] [default to AllocationPaymentHold]
+**transfer** | [**AllocationEventNoticeTransfer**](AllocationEventNoticeTransfer.md) |  | [optional] [default to AllocationEventNoticeTransfer]
 **watermark** | **String** | DRAFT until the allocation event is booked, otherwise null. | [optional] [default to String]
+**callCreditApplied** | **java.math.BigDecimal** | The call credit an earlier equalisation kept for the partner that this call draws on, as a positive amount. The lines show the partner&#39;s gross share; the net amount due is that share less the credit applied. Zero when no credit was applied. | [optional] [default to java.math.BigDecimal]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.AllocationEventNotice;
@@ -38,7 +40,9 @@ AllocationEventNoticeCumulative cumulative = new AllocationEventNoticeCumulative
 AllocationEventNoticeCumulative gpColumn = new AllocationEventNoticeCumulative();
 AllocationEventNoticeWire wire = new AllocationEventNoticeWire();
 AllocationPaymentHold paymentHold = new AllocationPaymentHold();
+AllocationEventNoticeTransfer transfer = new AllocationEventNoticeTransfer();
 @javax.annotation.Nullable String watermark = "example watermark";
+java.math.BigDecimal callCreditApplied = new java.math.BigDecimal("100.00");
 
 
 AllocationEventNotice allocationEventNoticeInstance = new AllocationEventNotice()
@@ -54,7 +58,9 @@ AllocationEventNotice allocationEventNoticeInstance = new AllocationEventNotice(
     .gpColumn(gpColumn)
     .wire(wire)
     .paymentHold(paymentHold)
-    .watermark(watermark);
+    .transfer(transfer)
+    .watermark(watermark)
+    .callCreditApplied(callCreditApplied);
 ```
 
 

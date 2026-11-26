@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **recipeId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 **scenarioDiagnostics** | [**ScenarioDiagnostics**](ScenarioDiagnostics.md) |  | [optional] [default to ScenarioDiagnostics]
 **recipeProvenance** | [**RecipeProvenance**](RecipeProvenance.md) |  | [optional] [default to RecipeProvenance]
+**warnings** | [**List&lt;Warning&gt;**](Warning.md) |  | [optional] [default to List<Warning>]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]
 
 ```java
@@ -33,6 +34,7 @@ ResultDataSchema dataSchema = new ResultDataSchema();
 ResourceId recipeId = new ResourceId();
 ScenarioDiagnostics scenarioDiagnostics = new ScenarioDiagnostics();
 RecipeProvenance recipeProvenance = new RecipeProvenance();
+@javax.annotation.Nullable List<Warning> warnings = new List<Warning>();
 @javax.annotation.Nullable List<Link> links = new List<Link>();
 
 
@@ -47,6 +49,7 @@ ListAggregationResponse listAggregationResponseInstance = new ListAggregationRes
     .recipeId(recipeId)
     .scenarioDiagnostics(scenarioDiagnostics)
     .recipeProvenance(recipeProvenance)
+    .warnings(warnings)
     .links(links);
 ```
 

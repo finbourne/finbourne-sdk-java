@@ -16,6 +16,7 @@ import com.finbourne.sdk.services.lusid.model.AdditionalPayment;
 import com.finbourne.sdk.services.lusid.model.CdsFlowConventions;
 import com.finbourne.sdk.services.lusid.model.CdsProtectionDetailSpecification;
 import com.finbourne.sdk.services.lusid.model.FlowConventionName;
+import com.finbourne.sdk.services.lusid.model.IndexConvention;
 import com.finbourne.sdk.services.lusid.model.LusidInstrument;
 import com.finbourne.sdk.services.lusid.model.TimeZoneConventions;
 import java.io.IOException;
@@ -51,6 +52,8 @@ import com.finbourne.sdk.JSON;
   CreditDefaultSwap.JSON_PROPERTY_CONVENTION_NAME,
   CreditDefaultSwap.JSON_PROPERTY_NOTIONAL,
   CreditDefaultSwap.JSON_PROPERTY_IS_NON_STANDARD,
+  CreditDefaultSwap.JSON_PROPERTY_INDEX_CONVENTION,
+  CreditDefaultSwap.JSON_PROPERTY_INDEX_CONVENTION_NAME,
   CreditDefaultSwap.JSON_PROPERTY_PROTECTION_DETAIL_SPECIFICATION,
   CreditDefaultSwap.JSON_PROPERTY_ADDITIONAL_PAYMENTS,
   CreditDefaultSwap.JSON_PROPERTY_TIME_ZONE_CONVENTIONS
@@ -102,6 +105,16 @@ public class CreditDefaultSwap extends LusidInstrument {
   @JsonProperty(JSON_PROPERTY_IS_NON_STANDARD)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean isNonStandard;
+
+  public static final String JSON_PROPERTY_INDEX_CONVENTION = "indexConvention";
+  @JsonProperty(JSON_PROPERTY_INDEX_CONVENTION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private IndexConvention indexConvention;
+
+  public static final String JSON_PROPERTY_INDEX_CONVENTION_NAME = "indexConventionName";
+  @JsonProperty(JSON_PROPERTY_INDEX_CONVENTION_NAME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private FlowConventionName indexConventionName;
 
   public static final String JSON_PROPERTY_PROTECTION_DETAIL_SPECIFICATION = "protectionDetailSpecification";
   @JsonProperty(JSON_PROPERTY_PROTECTION_DETAIL_SPECIFICATION)
@@ -273,6 +286,44 @@ public class CreditDefaultSwap extends LusidInstrument {
   }
 
 
+  public CreditDefaultSwap indexConvention(IndexConvention indexConvention) {
+    this.indexConvention = indexConvention;
+    return this;
+  }
+
+  /**
+   * Get indexConvention
+   * @return indexConvention
+   */
+  @javax.annotation.Nullable
+  public IndexConvention getIndexConvention() {
+    return indexConvention;
+  }
+
+  public void setIndexConvention(IndexConvention indexConvention) {
+    this.indexConvention = indexConvention;
+  }
+
+
+  public CreditDefaultSwap indexConventionName(FlowConventionName indexConventionName) {
+    this.indexConventionName = indexConventionName;
+    return this;
+  }
+
+  /**
+   * Get indexConventionName
+   * @return indexConventionName
+   */
+  @javax.annotation.Nullable
+  public FlowConventionName getIndexConventionName() {
+    return indexConventionName;
+  }
+
+  public void setIndexConventionName(FlowConventionName indexConventionName) {
+    this.indexConventionName = indexConventionName;
+  }
+
+
   public CreditDefaultSwap protectionDetailSpecification(CdsProtectionDetailSpecification protectionDetailSpecification) {
     this.protectionDetailSpecification = protectionDetailSpecification;
     return this;
@@ -355,6 +406,8 @@ public class CreditDefaultSwap extends LusidInstrument {
         Objects.equals(this.conventionName, creditDefaultSwap.conventionName) &&
         (this.notional == null ? creditDefaultSwap.notional == null : (creditDefaultSwap.notional != null && this.notional.compareTo(creditDefaultSwap.getNotional()) == 0)) &&
         Objects.equals(this.isNonStandard, creditDefaultSwap.isNonStandard) &&
+        Objects.equals(this.indexConvention, creditDefaultSwap.indexConvention) &&
+        Objects.equals(this.indexConventionName, creditDefaultSwap.indexConventionName) &&
         Objects.equals(this.protectionDetailSpecification, creditDefaultSwap.protectionDetailSpecification) &&
         Objects.equals(this.additionalPayments, creditDefaultSwap.additionalPayments) &&
         Objects.equals(this.timeZoneConventions, creditDefaultSwap.timeZoneConventions) &&
@@ -367,7 +420,7 @@ public class CreditDefaultSwap extends LusidInstrument {
 
   @Override
  public int hashCode() {
-    return Objects.hash(ticker, startDate, maturityDate, flowConventions, couponRate, conventionName, notional, isNonStandard, protectionDetailSpecification, additionalPayments, timeZoneConventions, super.hashCode());
+    return Objects.hash(ticker, startDate, maturityDate, flowConventions, couponRate, conventionName, notional, isNonStandard, indexConvention, indexConventionName, protectionDetailSpecification, additionalPayments, timeZoneConventions, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -390,6 +443,8 @@ public class CreditDefaultSwap extends LusidInstrument {
     sb.append("    conventionName: ").append(toIndentedString(conventionName)).append("\n");
     sb.append("    notional: ").append(toIndentedString(notional)).append("\n");
     sb.append("    isNonStandard: ").append(toIndentedString(isNonStandard)).append("\n");
+    sb.append("    indexConvention: ").append(toIndentedString(indexConvention)).append("\n");
+    sb.append("    indexConventionName: ").append(toIndentedString(indexConventionName)).append("\n");
     sb.append("    protectionDetailSpecification: ").append(toIndentedString(protectionDetailSpecification)).append("\n");
     sb.append("    additionalPayments: ").append(toIndentedString(additionalPayments)).append("\n");
     sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");

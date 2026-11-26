@@ -1,6 +1,6 @@
 # com.finbourne.sdk.services.horizon.model.ReplayTransactionsResponse
 classname ReplayTransactionsResponse
-Response from a replay transactions operation. For DryRun, Finbourne.Horizon.Integrations.Web.Dto.Integrations.TradePublicationFramework.Response.ReplayTransactionsResponse.PayloadOutput carries the preview payload in the instance's configured output format (CSV or XML); for Committed it is empty.
+Response from a replay transactions operation. For DryRun, `PayloadOutput` carries the preview payload in the instance's configured output format (CSV or XML) and `Outcomes` holds one entry per requested item; for Committed both are empty.
 
 ## Properties
 
@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **transactionCount** | **Integer** |  | [default to Integer]
 **payloadOutput** | **String** |  | [default to String]
 **message** | **String** |  | [default to String]
+**outcomes** | [**List&lt;ReplayTransactionOutcome&gt;**](ReplayTransactionOutcome.md) |  | [optional] [default to List<ReplayTransactionOutcome>]
 
 ```java
 import com.finbourne.sdk.services.horizon.model.ReplayTransactionsResponse;
@@ -23,6 +24,7 @@ String mode = "example mode";
 Integer transactionCount = new Integer("100.00");
 String payloadOutput = "example payloadOutput";
 String message = "example message";
+@javax.annotation.Nullable List<ReplayTransactionOutcome> outcomes = new List<ReplayTransactionOutcome>();
 
 
 ReplayTransactionsResponse replayTransactionsResponseInstance = new ReplayTransactionsResponse()
@@ -30,7 +32,8 @@ ReplayTransactionsResponse replayTransactionsResponseInstance = new ReplayTransa
     .mode(mode)
     .transactionCount(transactionCount)
     .payloadOutput(payloadOutput)
-    .message(message);
+    .message(message)
+    .outcomes(outcomes);
 ```
 
 

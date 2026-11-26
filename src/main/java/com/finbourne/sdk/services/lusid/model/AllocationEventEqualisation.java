@@ -47,7 +47,10 @@ import com.finbourne.sdk.JSON;
   AllocationEventEqualisation.JSON_PROPERTY_TREATMENT,
   AllocationEventEqualisation.JSON_PROPERTY_PNL,
   AllocationEventEqualisation.JSON_PROPERTY_FEE_CATCH_UPS,
-  AllocationEventEqualisation.JSON_PROPERTY_MARKS
+  AllocationEventEqualisation.JSON_PROPERTY_MARKS,
+  AllocationEventEqualisation.JSON_PROPERTY_PRIOR_DISTRIBUTION_IDS,
+  AllocationEventEqualisation.JSON_PROPERTY_INTEREST_TREATMENT,
+  AllocationEventEqualisation.JSON_PROPERTY_EXCLUDED_COMPONENTS
 })
 
 public class AllocationEventEqualisation {
@@ -95,6 +98,21 @@ public class AllocationEventEqualisation {
   @JsonProperty(JSON_PROPERTY_MARKS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<AllocationEventEqualisationMark> marks;
+
+  public static final String JSON_PROPERTY_PRIOR_DISTRIBUTION_IDS = "priorDistributionIds";
+  @JsonProperty(JSON_PROPERTY_PRIOR_DISTRIBUTION_IDS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<ResourceId> priorDistributionIds;
+
+  public static final String JSON_PROPERTY_INTEREST_TREATMENT = "interestTreatment";
+  @JsonProperty(JSON_PROPERTY_INTEREST_TREATMENT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String interestTreatment;
+
+  public static final String JSON_PROPERTY_EXCLUDED_COMPONENTS = "excludedComponents";
+  @JsonProperty(JSON_PROPERTY_EXCLUDED_COMPONENTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<String> excludedComponents;
 
   public AllocationEventEqualisation() {
   }
@@ -216,7 +234,7 @@ public class AllocationEventEqualisation {
   }
 
   /**
-   * How the existing partners&#39; excess is returned: ReturnOfExcess restores it to their uncalled commitment; RecallableDistribution distributes it as recallable capital. Defaults to ReturnOfExcess. Available values: ReturnOfExcess, RecallableDistribution.
+   * How the existing partners&#39; excess is returned: ReturnOfExcess restores it to their uncalled commitment; RecallableDistribution distributes it as recallable capital; CreditAgainstFutureCalls restores it to their uncalled commitment and keeps the cash in the fund as a credit their next calls draw down; RetainedByFund hands nothing back and instead calls the admitted partners up to the existing partners&#39; level on the commitments before the close. Defaults to ReturnOfExcess. Available values: ReturnOfExcess, RecallableDistribution, CreditAgainstFutureCalls, RetainedByFund.
    * @return treatment
    */
   @javax.annotation.Nullable
@@ -235,7 +253,7 @@ public class AllocationEventEqualisation {
   }
 
   /**
-   * Whether profit and loss already allocated is re-trued between partners with no cash so each holds its post-close share (ReTrue), or the equalisation is kept to capital (CapitalOnly). Defaults to ReTrue. Available values: ReTrue, CapitalOnly.
+   * Whether profit and loss already allocated is re-trued between partners with no cash so each holds its post-close share (ReTrue), or the equalisation is kept to capital (CapitalOnly). Defaults to CapitalOnly when omitted on a request. An equalisation stored before this default was introduced keeps the treatment it was stored with, which is ReTrue. Available values: ReTrue, CapitalOnly.
    * @return pnl
    */
   @javax.annotation.Nullable
@@ -302,6 +320,79 @@ public class AllocationEventEqualisation {
   }
 
 
+  public AllocationEventEqualisation priorDistributionIds(List<ResourceId> priorDistributionIds) {
+    this.priorDistributionIds = priorDistributionIds;
+    return this;
+  }
+
+  public AllocationEventEqualisation addPriorDistributionIdsItem(ResourceId priorDistributionIdsItem) {
+    if (this.priorDistributionIds == null) {
+      this.priorDistributionIds = new ArrayList<>();
+    }
+    this.priorDistributionIds.add(priorDistributionIdsItem);
+    return this;
+  }
+
+  /**
+   * The booked distributions on the same allocation map, dated before the close, whose return of capital is re-spread net of the prior calls. When omitted, every booked distribution on the map dated before the close counts.
+   * @return priorDistributionIds
+   */
+  @javax.annotation.Nullable
+  public List<ResourceId> getPriorDistributionIds() {
+    return priorDistributionIds;
+  }
+
+  public void setPriorDistributionIds(List<ResourceId> priorDistributionIds) {
+    this.priorDistributionIds = priorDistributionIds;
+  }
+
+
+  public AllocationEventEqualisation interestTreatment(String interestTreatment) {
+    this.interestTreatment = interestTreatment;
+    return this;
+  }
+
+  /**
+   * How the equalisation interest reaches the existing partners: Cash pays it to them; CapitalCredit credits it to their capital accounts with no cash; None charges and pays no equalisation interest. Defaults to Cash. Available values: Cash, CapitalCredit, None.
+   * @return interestTreatment
+   */
+  @javax.annotation.Nullable
+  public String getInterestTreatment() {
+    return interestTreatment;
+  }
+
+  public void setInterestTreatment(String interestTreatment) {
+    this.interestTreatment = interestTreatment;
+  }
+
+
+  public AllocationEventEqualisation excludedComponents(List<String> excludedComponents) {
+    this.excludedComponents = excludedComponents;
+    return this;
+  }
+
+  public AllocationEventEqualisation addExcludedComponentsItem(String excludedComponentsItem) {
+    if (this.excludedComponents == null) {
+      this.excludedComponents = new ArrayList<>();
+    }
+    this.excludedComponents.add(excludedComponentsItem);
+    return this;
+  }
+
+  /**
+   * The call components left out of the re-spread: ManagementFee, OtherFee, Expense, OrganisationCost or Recall. Defaults to ManagementFee. A component no prior call carries, other than ManagementFee, is refused. Available values: ManagementFee, OtherFee, Expense, OrganisationCost, Recall.
+   * @return excludedComponents
+   */
+  @javax.annotation.Nullable
+  public List<String> getExcludedComponents() {
+    return excludedComponents;
+  }
+
+  public void setExcludedComponents(List<String> excludedComponents) {
+    this.excludedComponents = excludedComponents;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -319,7 +410,10 @@ public class AllocationEventEqualisation {
         Objects.equals(this.treatment, allocationEventEqualisation.treatment) &&
         Objects.equals(this.pnl, allocationEventEqualisation.pnl) &&
         Objects.equals(this.feeCatchUps, allocationEventEqualisation.feeCatchUps) &&
-        Objects.equals(this.marks, allocationEventEqualisation.marks);
+        Objects.equals(this.marks, allocationEventEqualisation.marks) &&
+        Objects.equals(this.priorDistributionIds, allocationEventEqualisation.priorDistributionIds) &&
+        Objects.equals(this.interestTreatment, allocationEventEqualisation.interestTreatment) &&
+        Objects.equals(this.excludedComponents, allocationEventEqualisation.excludedComponents);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -328,7 +422,7 @@ public class AllocationEventEqualisation {
 
   @Override
  public int hashCode() {
-    return Objects.hash(priorCallIds, newInvestorRecordIds, interestRate, dayCountConvention, interestOnFees, treatment, pnl, feeCatchUps, marks);
+    return Objects.hash(priorCallIds, newInvestorRecordIds, interestRate, dayCountConvention, interestOnFees, treatment, pnl, feeCatchUps, marks, priorDistributionIds, interestTreatment, excludedComponents);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -351,6 +445,9 @@ public class AllocationEventEqualisation {
     sb.append("    pnl: ").append(toIndentedString(pnl)).append("\n");
     sb.append("    feeCatchUps: ").append(toIndentedString(feeCatchUps)).append("\n");
     sb.append("    marks: ").append(toIndentedString(marks)).append("\n");
+    sb.append("    priorDistributionIds: ").append(toIndentedString(priorDistributionIds)).append("\n");
+    sb.append("    interestTreatment: ").append(toIndentedString(interestTreatment)).append("\n");
+    sb.append("    excludedComponents: ").append(toIndentedString(excludedComponents)).append("\n");
     sb.append("}");
     return sb.toString();
   }

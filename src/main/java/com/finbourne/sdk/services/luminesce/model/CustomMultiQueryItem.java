@@ -37,7 +37,8 @@ import com.finbourne.sdk.JSON;
   CustomMultiQueryItem.JSON_PROPERTY_NAME,
   CustomMultiQueryItem.JSON_PROPERTY_SQL,
   CustomMultiQueryItem.JSON_PROPERTY_SAVED_QUERY,
-  CustomMultiQueryItem.JSON_PROPERTY_IS_EXTERNAL_RESULT
+  CustomMultiQueryItem.JSON_PROPERTY_IS_EXTERNAL_RESULT,
+  CustomMultiQueryItem.JSON_PROPERTY_GRID_STATE
 })
 
 public class CustomMultiQueryItem {
@@ -60,6 +61,11 @@ public class CustomMultiQueryItem {
   @JsonProperty(JSON_PROPERTY_IS_EXTERNAL_RESULT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean isExternalResult;
+
+  public static final String JSON_PROPERTY_GRID_STATE = "gridState";
+  @JsonProperty(JSON_PROPERTY_GRID_STATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Object gridState = null;
 
   public CustomMultiQueryItem() {
   }
@@ -140,6 +146,25 @@ public class CustomMultiQueryItem {
   }
 
 
+  public CustomMultiQueryItem gridState(Object gridState) {
+    this.gridState = gridState;
+    return this;
+  }
+
+  /**
+   * How its result is shown, as the grid saves it (as a Saved Query keeps its &#x60;gridState&#x60;: the grid&#39;s &#x60;context&#x60; and &#x60;table&#x60;), as a custom multi-query saved in Workspaces keeps it for each of its queries. It is only read by an &#x60;export&#x60; that &#x60;includeFormatting&#x60;, formatting the result as a &#x60;gridState&#x60; of the &#x60;queries&#x60; of &#x60;PUT {executionId}/download&#x60; does (so one that cannot be read never stops the queries running otherwise). Not given for a query of a Saved Query, the result is formatted as that Saved Query&#39;s &#x60;gridState&#x60; says; an empty one exports it as it is.
+   * @return gridState
+   */
+  @javax.annotation.Nullable
+  public Object getGridState() {
+    return gridState;
+  }
+
+  public void setGridState(Object gridState) {
+    this.gridState = gridState;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -152,7 +177,8 @@ public class CustomMultiQueryItem {
     return Objects.equals(this.name, customMultiQueryItem.name) &&
         Objects.equals(this.sql, customMultiQueryItem.sql) &&
         Objects.equals(this.savedQuery, customMultiQueryItem.savedQuery) &&
-        Objects.equals(this.isExternalResult, customMultiQueryItem.isExternalResult);
+        Objects.equals(this.isExternalResult, customMultiQueryItem.isExternalResult) &&
+        Objects.equals(this.gridState, customMultiQueryItem.gridState);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -161,7 +187,7 @@ public class CustomMultiQueryItem {
 
   @Override
  public int hashCode() {
-    return Objects.hash(name, sql, savedQuery, isExternalResult);
+    return Objects.hash(name, sql, savedQuery, isExternalResult, gridState);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -179,6 +205,7 @@ public class CustomMultiQueryItem {
     sb.append("    sql: ").append(toIndentedString(sql)).append("\n");
     sb.append("    savedQuery: ").append(toIndentedString(savedQuery)).append("\n");
     sb.append("    isExternalResult: ").append(toIndentedString(isExternalResult)).append("\n");
+    sb.append("    gridState: ").append(toIndentedString(gridState)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **decimalPlaces** | **Integer** | Number of decimal places for reporting | [optional] [default to Integer]
 **yearEndDate** | [**DayMonth**](DayMonth.md) |  | [default to DayMonth]
 **properties** | [**Map&lt;String, Property&gt;**](Property.md) | A set of properties for the Fund. | [optional] [default to Map<String, Property>]
+**partnershipAccountingPortfolioId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.FundRequest;
@@ -37,6 +38,7 @@ OffsetDateTime inceptionDate = OffsetDateTime.now();
 @javax.annotation.Nullable Integer decimalPlaces = new Integer("100.00");
 DayMonth yearEndDate = new DayMonth();
 @javax.annotation.Nullable Map<String, Property> properties = new Map<String, Property>();
+ResourceId partnershipAccountingPortfolioId = new ResourceId();
 
 
 FundRequest fundRequestInstance = new FundRequest()
@@ -51,7 +53,8 @@ FundRequest fundRequestInstance = new FundRequest()
     .inceptionDate(inceptionDate)
     .decimalPlaces(decimalPlaces)
     .yearEndDate(yearEndDate)
-    .properties(properties);
+    .properties(properties)
+    .partnershipAccountingPortfolioId(partnershipAccountingPortfolioId);
 ```
 
 

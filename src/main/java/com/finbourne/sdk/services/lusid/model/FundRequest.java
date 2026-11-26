@@ -54,7 +54,8 @@ import com.finbourne.sdk.JSON;
   FundRequest.JSON_PROPERTY_INCEPTION_DATE,
   FundRequest.JSON_PROPERTY_DECIMAL_PLACES,
   FundRequest.JSON_PROPERTY_YEAR_END_DATE,
-  FundRequest.JSON_PROPERTY_PROPERTIES
+  FundRequest.JSON_PROPERTY_PROPERTIES,
+  FundRequest.JSON_PROPERTY_PARTNERSHIP_ACCOUNTING_PORTFOLIO_ID
 })
 
 public class FundRequest {
@@ -117,6 +118,11 @@ public class FundRequest {
   @JsonProperty(JSON_PROPERTY_PROPERTIES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Map<String, Property> properties;
+
+  public static final String JSON_PROPERTY_PARTNERSHIP_ACCOUNTING_PORTFOLIO_ID = "partnershipAccountingPortfolioId";
+  @JsonProperty(JSON_PROPERTY_PARTNERSHIP_ACCOUNTING_PORTFOLIO_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private ResourceId partnershipAccountingPortfolioId;
 
   public FundRequest() {
   }
@@ -373,6 +379,25 @@ public class FundRequest {
   }
 
 
+  public FundRequest partnershipAccountingPortfolioId(ResourceId partnershipAccountingPortfolioId) {
+    this.partnershipAccountingPortfolioId = partnershipAccountingPortfolioId;
+    return this;
+  }
+
+  /**
+   * Get partnershipAccountingPortfolioId
+   * @return partnershipAccountingPortfolioId
+   */
+  @javax.annotation.Nullable
+  public ResourceId getPartnershipAccountingPortfolioId() {
+    return partnershipAccountingPortfolioId;
+  }
+
+  public void setPartnershipAccountingPortfolioId(ResourceId partnershipAccountingPortfolioId) {
+    this.partnershipAccountingPortfolioId = partnershipAccountingPortfolioId;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -393,7 +418,8 @@ public class FundRequest {
         Objects.equals(this.inceptionDate, fundRequest.inceptionDate) &&
         Objects.equals(this.decimalPlaces, fundRequest.decimalPlaces) &&
         Objects.equals(this.yearEndDate, fundRequest.yearEndDate) &&
-        Objects.equals(this.properties, fundRequest.properties);
+        Objects.equals(this.properties, fundRequest.properties) &&
+        Objects.equals(this.partnershipAccountingPortfolioId, fundRequest.partnershipAccountingPortfolioId);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -402,7 +428,7 @@ public class FundRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(code, displayName, description, fundConfigurationId, aborId, shareClassInstrumentScopes, shareClassInstruments, type, inceptionDate, decimalPlaces, yearEndDate, properties);
+    return Objects.hash(code, displayName, description, fundConfigurationId, aborId, shareClassInstrumentScopes, shareClassInstruments, type, inceptionDate, decimalPlaces, yearEndDate, properties, partnershipAccountingPortfolioId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -428,6 +454,7 @@ public class FundRequest {
     sb.append("    decimalPlaces: ").append(toIndentedString(decimalPlaces)).append("\n");
     sb.append("    yearEndDate: ").append(toIndentedString(yearEndDate)).append("\n");
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
+    sb.append("    partnershipAccountingPortfolioId: ").append(toIndentedString(partnershipAccountingPortfolioId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

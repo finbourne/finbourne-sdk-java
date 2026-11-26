@@ -13,6 +13,7 @@
 package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.AllocationEventBookingWarning;
+import com.finbourne.sdk.services.lusid.model.AllocationEventTransferee;
 import com.finbourne.sdk.services.lusid.model.AllocationPostingCounts;
 import com.finbourne.sdk.services.lusid.model.AllocationPostingFundLine;
 import com.finbourne.sdk.services.lusid.model.AllocationPostingLpLine;
@@ -45,7 +46,8 @@ import com.finbourne.sdk.JSON;
   AllocationPostingPlan.JSON_PROPERTY_ROLL_UPS,
   AllocationPostingPlan.JSON_PROPERTY_FUND_SIDE,
   AllocationPostingPlan.JSON_PROPERTY_COUNTS,
-  AllocationPostingPlan.JSON_PROPERTY_WARNINGS
+  AllocationPostingPlan.JSON_PROPERTY_WARNINGS,
+  AllocationPostingPlan.JSON_PROPERTY_TRANSFEREES
 })
 
 public class AllocationPostingPlan {
@@ -73,6 +75,11 @@ public class AllocationPostingPlan {
   @JsonProperty(JSON_PROPERTY_WARNINGS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<AllocationEventBookingWarning> warnings;
+
+  public static final String JSON_PROPERTY_TRANSFEREES = "transferees";
+  @JsonProperty(JSON_PROPERTY_TRANSFEREES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<AllocationEventTransferee> transferees;
 
   public AllocationPostingPlan() {
   }
@@ -204,6 +211,33 @@ public class AllocationPostingPlan {
   }
 
 
+  public AllocationPostingPlan transferees(List<AllocationEventTransferee> transferees) {
+    this.transferees = transferees;
+    return this;
+  }
+
+  public AllocationPostingPlan addTransfereesItem(AllocationEventTransferee transfereesItem) {
+    if (this.transferees == null) {
+      this.transferees = new ArrayList<>();
+    }
+    this.transferees.add(transfereesItem);
+    return this;
+  }
+
+  /**
+   * For a Transfer, each transferee the booking would give a line, with the investment account the line would be opened under and whether the booking would open that account too.
+   * @return transferees
+   */
+  @javax.annotation.Nullable
+  public List<AllocationEventTransferee> getTransferees() {
+    return transferees;
+  }
+
+  public void setTransferees(List<AllocationEventTransferee> transferees) {
+    this.transferees = transferees;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -217,7 +251,8 @@ public class AllocationPostingPlan {
         Objects.equals(this.rollUps, allocationPostingPlan.rollUps) &&
         Objects.equals(this.fundSide, allocationPostingPlan.fundSide) &&
         Objects.equals(this.counts, allocationPostingPlan.counts) &&
-        Objects.equals(this.warnings, allocationPostingPlan.warnings);
+        Objects.equals(this.warnings, allocationPostingPlan.warnings) &&
+        Objects.equals(this.transferees, allocationPostingPlan.transferees);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -226,7 +261,7 @@ public class AllocationPostingPlan {
 
   @Override
  public int hashCode() {
-    return Objects.hash(lpSide, rollUps, fundSide, counts, warnings);
+    return Objects.hash(lpSide, rollUps, fundSide, counts, warnings, transferees);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -245,6 +280,7 @@ public class AllocationPostingPlan {
     sb.append("    fundSide: ").append(toIndentedString(fundSide)).append("\n");
     sb.append("    counts: ").append(toIndentedString(counts)).append("\n");
     sb.append("    warnings: ").append(toIndentedString(warnings)).append("\n");
+    sb.append("    transferees: ").append(toIndentedString(transferees)).append("\n");
     sb.append("}");
     return sb.toString();
   }

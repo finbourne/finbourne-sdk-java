@@ -702,7 +702,7 @@ public class CandelaTracesApi {
     /**
      * Build call for listTraceEventLogs
      * @param traceId The identifier of the request to obtain the log for. (required)
-     * @param page  (optional)
+     * @param page The page token returned as &#x60;nextPage&#x60; or &#x60;previousPage&#x60; by an earlier call for the same trace. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -721,7 +721,7 @@ public class CandelaTracesApi {
     /**
      * Build call for listTraceEventLogs. Use any specified configuration options to override any other configuration for this request only.
      * @param traceId The identifier of the request to obtain the log for. (required). Use any specified configuration options to override any other configuration for this request only.
-     * @param page  (optional)
+     * @param page The page token returned as &#x60;nextPage&#x60; or &#x60;previousPage&#x60; by an earlier call for the same trace. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -797,9 +797,9 @@ public class CandelaTracesApi {
 
     /**
      * [EARLY ACCESS] ListTraceEventLogs: Get the trace event logs for a specific trace.
-     * 
+     * When a page cannot be returned, the response&#39;s &#x60;name&#x60; and HTTP status say what the caller should do:              - 400 &#x60;InvalidParameterValue&#x60;: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 &#x60;InvalidRequestFailure&#x60;, with an entry for &#x60;page&#x60; in &#x60;errors&#x60;: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 &#x60;SearchFailed&#x60;: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 &#x60;LogNotFound&#x60;: the trace does not exist, or the caller may not view trace logs.
      * @param traceId The identifier of the request to obtain the log for. (required)
-     * @param page  (optional)
+     * @param page The page token returned as &#x60;nextPage&#x60; or &#x60;previousPage&#x60; by an earlier call for the same trace. (optional)
      * @return ApiResponse&lt;ResourceListOfTraceEventLog&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -818,9 +818,9 @@ public class CandelaTracesApi {
 
     /**
      * [EARLY ACCESS] ListTraceEventLogs: Get the trace event logs for a specific trace.
-     * Use any specified configuration options to override any other configuration for this request only
+     * When a page cannot be returned, the response&#39;s &#x60;name&#x60; and HTTP status say what the caller should do:              - 400 &#x60;InvalidParameterValue&#x60;: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 &#x60;InvalidRequestFailure&#x60;, with an entry for &#x60;page&#x60; in &#x60;errors&#x60;: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 &#x60;SearchFailed&#x60;: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 &#x60;LogNotFound&#x60;: the trace does not exist, or the caller may not view trace logs.Use any specified configuration options to override any other configuration for this request only
      * @param traceId The identifier of the request to obtain the log for. (required)
-     * @param page  (optional)
+     * @param page The page token returned as &#x60;nextPage&#x60; or &#x60;previousPage&#x60; by an earlier call for the same trace. (optional)
      * @return ApiResponse&lt;ResourceListOfTraceEventLog&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -839,9 +839,9 @@ public class CandelaTracesApi {
 
     /**
      * [EARLY ACCESS] ListTraceEventLogs: Get the trace event logs for a specific trace. (asynchronously)
-     * 
+     * When a page cannot be returned, the response&#39;s &#x60;name&#x60; and HTTP status say what the caller should do:              - 400 &#x60;InvalidParameterValue&#x60;: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 &#x60;InvalidRequestFailure&#x60;, with an entry for &#x60;page&#x60; in &#x60;errors&#x60;: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 &#x60;SearchFailed&#x60;: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 &#x60;LogNotFound&#x60;: the trace does not exist, or the caller may not view trace logs.
      * @param traceId The identifier of the request to obtain the log for. (required)
-     * @param page  (optional)
+     * @param page The page token returned as &#x60;nextPage&#x60; or &#x60;previousPage&#x60; by an earlier call for the same trace. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -861,9 +861,9 @@ public class CandelaTracesApi {
 
     /**
      * [EARLY ACCESS] ListTraceEventLogs: Get the trace event logs for a specific trace. (asynchronously)
-     * Use any specified configuration options to override any other configuration for this request only
+     * When a page cannot be returned, the response&#39;s &#x60;name&#x60; and HTTP status say what the caller should do:              - 400 &#x60;InvalidParameterValue&#x60;: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 &#x60;InvalidRequestFailure&#x60;, with an entry for &#x60;page&#x60; in &#x60;errors&#x60;: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 &#x60;SearchFailed&#x60;: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 &#x60;LogNotFound&#x60;: the trace does not exist, or the caller may not view trace logs.Use any specified configuration options to override any other configuration for this request only
      * @param traceId The identifier of the request to obtain the log for. (required)
-     * @param page  (optional)
+     * @param page The page token returned as &#x60;nextPage&#x60; or &#x60;previousPage&#x60; by an earlier call for the same trace. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -891,7 +891,7 @@ public class CandelaTracesApi {
 
         /**
          * Set page
-         * @param page  (optional)
+         * @param page The page token returned as &#x60;nextPage&#x60; or &#x60;previousPage&#x60; by an earlier call for the same trace. (optional)
          * @return APIlistTraceEventLogsRequest
          */
         public APIlistTraceEventLogsRequest page(String page) {
@@ -1017,7 +1017,7 @@ public class CandelaTracesApi {
 
     /**
      * [EARLY ACCESS] ListTraceEventLogs: Get the trace event logs for a specific trace.
-     * 
+     * When a page cannot be returned, the response&#39;s &#x60;name&#x60; and HTTP status say what the caller should do:              - 400 &#x60;InvalidParameterValue&#x60;: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 &#x60;InvalidRequestFailure&#x60;, with an entry for &#x60;page&#x60; in &#x60;errors&#x60;: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 &#x60;SearchFailed&#x60;: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 &#x60;LogNotFound&#x60;: the trace does not exist, or the caller may not view trace logs.
      * @param traceId The identifier of the request to obtain the log for. (required)
      * @return APIlistTraceEventLogsRequest
      * @http.response.details

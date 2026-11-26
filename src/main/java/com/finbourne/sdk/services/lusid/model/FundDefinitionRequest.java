@@ -73,7 +73,8 @@ import com.finbourne.sdk.JSON;
   FundDefinitionRequest.JSON_PROPERTY_REPORTING_PRICES,
   FundDefinitionRequest.JSON_PROPERTY_DEALING_ESTIMATES,
   FundDefinitionRequest.JSON_PROPERTY_WHT_PARAMETERS,
-  FundDefinitionRequest.JSON_PROPERTY_VALUATION_TEMPLATE_ID
+  FundDefinitionRequest.JSON_PROPERTY_VALUATION_TEMPLATE_ID,
+  FundDefinitionRequest.JSON_PROPERTY_PARTNERSHIP_ACCOUNTING_PORTFOLIO_ID
 })
 
 public class FundDefinitionRequest {
@@ -201,6 +202,11 @@ public class FundDefinitionRequest {
   @JsonProperty(JSON_PROPERTY_VALUATION_TEMPLATE_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ResourceId valuationTemplateId;
+
+  public static final String JSON_PROPERTY_PARTNERSHIP_ACCOUNTING_PORTFOLIO_ID = "partnershipAccountingPortfolioId";
+  @JsonProperty(JSON_PROPERTY_PARTNERSHIP_ACCOUNTING_PORTFOLIO_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private ResourceId partnershipAccountingPortfolioId;
 
   public FundDefinitionRequest() {
   }
@@ -736,6 +742,25 @@ public class FundDefinitionRequest {
   }
 
 
+  public FundDefinitionRequest partnershipAccountingPortfolioId(ResourceId partnershipAccountingPortfolioId) {
+    this.partnershipAccountingPortfolioId = partnershipAccountingPortfolioId;
+    return this;
+  }
+
+  /**
+   * Get partnershipAccountingPortfolioId
+   * @return partnershipAccountingPortfolioId
+   */
+  @javax.annotation.Nullable
+  public ResourceId getPartnershipAccountingPortfolioId() {
+    return partnershipAccountingPortfolioId;
+  }
+
+  public void setPartnershipAccountingPortfolioId(ResourceId partnershipAccountingPortfolioId) {
+    this.partnershipAccountingPortfolioId = partnershipAccountingPortfolioId;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -769,7 +794,8 @@ public class FundDefinitionRequest {
         Objects.equals(this.reportingPrices, fundDefinitionRequest.reportingPrices) &&
         Objects.equals(this.dealingEstimates, fundDefinitionRequest.dealingEstimates) &&
         Objects.equals(this.whtParameters, fundDefinitionRequest.whtParameters) &&
-        Objects.equals(this.valuationTemplateId, fundDefinitionRequest.valuationTemplateId);
+        Objects.equals(this.valuationTemplateId, fundDefinitionRequest.valuationTemplateId) &&
+        Objects.equals(this.partnershipAccountingPortfolioId, fundDefinitionRequest.partnershipAccountingPortfolioId);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -778,7 +804,7 @@ public class FundDefinitionRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(code, shortCode, displayName, description, baseCurrency, investorStructure, portfolioIds, fundConfigurationId, shareClassInstrumentScopes, shareClassInstruments, type, taxTransparency, inceptionDate, decimalPlaces, primaryNavType, additionalNavTypes, properties, createInstrument, instrumentScope, shareClasses, pricingMethodology, reportingPrices, dealingEstimates, whtParameters, valuationTemplateId);
+    return Objects.hash(code, shortCode, displayName, description, baseCurrency, investorStructure, portfolioIds, fundConfigurationId, shareClassInstrumentScopes, shareClassInstruments, type, taxTransparency, inceptionDate, decimalPlaces, primaryNavType, additionalNavTypes, properties, createInstrument, instrumentScope, shareClasses, pricingMethodology, reportingPrices, dealingEstimates, whtParameters, valuationTemplateId, partnershipAccountingPortfolioId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -817,6 +843,7 @@ public class FundDefinitionRequest {
     sb.append("    dealingEstimates: ").append(toIndentedString(dealingEstimates)).append("\n");
     sb.append("    whtParameters: ").append(toIndentedString(whtParameters)).append("\n");
     sb.append("    valuationTemplateId: ").append(toIndentedString(valuationTemplateId)).append("\n");
+    sb.append("    partnershipAccountingPortfolioId: ").append(toIndentedString(partnershipAccountingPortfolioId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

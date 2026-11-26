@@ -47,7 +47,9 @@ import com.finbourne.sdk.JSON;
   OrderInstructionRequest.JSON_PROPERTY_QUANTITY,
   OrderInstructionRequest.JSON_PROPERTY_WEIGHT,
   OrderInstructionRequest.JSON_PROPERTY_PRICE,
-  OrderInstructionRequest.JSON_PROPERTY_PROPERTIES
+  OrderInstructionRequest.JSON_PROPERTY_PROPERTIES,
+  OrderInstructionRequest.JSON_PROPERTY_AMOUNT,
+  OrderInstructionRequest.JSON_PROPERTY_INSTRUCTION_TYPE
 })
 
 public class OrderInstructionRequest {
@@ -90,6 +92,16 @@ public class OrderInstructionRequest {
   @JsonProperty(JSON_PROPERTY_PROPERTIES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Map<String, PerpetualProperty> properties;
+
+  public static final String JSON_PROPERTY_AMOUNT = "amount";
+  @JsonProperty(JSON_PROPERTY_AMOUNT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private CurrencyAndAmount amount;
+
+  public static final String JSON_PROPERTY_INSTRUCTION_TYPE = "instructionType";
+  @JsonProperty(JSON_PROPERTY_INSTRUCTION_TYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String instructionType;
 
   public OrderInstructionRequest() {
   }
@@ -184,7 +196,7 @@ public class OrderInstructionRequest {
   }
 
   /**
-   * The quantity of given instrument ordered.
+   * The quantity of given instrument.
    * @return quantity
    */
   @javax.annotation.Nullable
@@ -203,7 +215,7 @@ public class OrderInstructionRequest {
   }
 
   /**
-   * The proportion of the total portfolio value ordered for the given instrument ordered.
+   * The proportion of the total portfolio value.
    * @return weight
    */
   @javax.annotation.Nullable
@@ -262,6 +274,44 @@ public class OrderInstructionRequest {
   }
 
 
+  public OrderInstructionRequest amount(CurrencyAndAmount amount) {
+    this.amount = amount;
+    return this;
+  }
+
+  /**
+   * Get amount
+   * @return amount
+   */
+  @javax.annotation.Nullable
+  public CurrencyAndAmount getAmount() {
+    return amount;
+  }
+
+  public void setAmount(CurrencyAndAmount amount) {
+    this.amount = amount;
+  }
+
+
+  public OrderInstructionRequest instructionType(String instructionType) {
+    this.instructionType = instructionType;
+    return this;
+  }
+
+  /**
+   * Whether the instruction is a change to the holding or a target for it, one of: Change, Target. Defaults to Target for a weight-only instruction and to Change otherwise.
+   * @return instructionType
+   */
+  @javax.annotation.Nullable
+  public String getInstructionType() {
+    return instructionType;
+  }
+
+  public void setInstructionType(String instructionType) {
+    this.instructionType = instructionType;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -278,7 +328,9 @@ public class OrderInstructionRequest {
         (this.quantity == null ? orderInstructionRequest.quantity == null : (orderInstructionRequest.quantity != null && this.quantity.compareTo(orderInstructionRequest.getQuantity()) == 0)) &&
         (this.weight == null ? orderInstructionRequest.weight == null : (orderInstructionRequest.weight != null && this.weight.compareTo(orderInstructionRequest.getWeight()) == 0)) &&
         Objects.equals(this.price, orderInstructionRequest.price) &&
-        Objects.equals(this.properties, orderInstructionRequest.properties);
+        Objects.equals(this.properties, orderInstructionRequest.properties) &&
+        Objects.equals(this.amount, orderInstructionRequest.amount) &&
+        Objects.equals(this.instructionType, orderInstructionRequest.instructionType);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -287,7 +339,7 @@ public class OrderInstructionRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(id, createdDate, portfolioId, instrumentIdentifiers, quantity, weight, price, properties);
+    return Objects.hash(id, createdDate, portfolioId, instrumentIdentifiers, quantity, weight, price, properties, amount, instructionType);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -309,6 +361,8 @@ public class OrderInstructionRequest {
     sb.append("    weight: ").append(toIndentedString(weight)).append("\n");
     sb.append("    price: ").append(toIndentedString(price)).append("\n");
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
+    sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
+    sb.append("    instructionType: ").append(toIndentedString(instructionType)).append("\n");
     sb.append("}");
     return sb.toString();
   }

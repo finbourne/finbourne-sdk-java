@@ -33,13 +33,7 @@ public enum ExportAggregationFunction {
   
   COUNT("count"),
   
-  MEDIAN("median"),
-  
-  SAME_VALUE("sameValue"),
-  
-  UNIQUE_STRING("uniqueString"),
-  
-  UNIQUE_BOOLEAN("uniqueBoolean"),
+  COUNTDISTINCT("countdistinct"),
   
   NONE("none");
 

@@ -36,6 +36,7 @@ Name | Type | Description | Notes
 **version** | [**Version**](Version.md) |  | [optional] [default to Version]
 **whtParameters** | [**WhtParameters**](WhtParameters.md) |  | [optional] [default to WhtParameters]
 **valuationTemplateId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
+**partnershipAccountingPortfolioId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]
 
 ```java
@@ -74,6 +75,7 @@ DealingEstimates dealingEstimates = new DealingEstimates();
 Version version = new Version();
 WhtParameters whtParameters = new WhtParameters();
 ResourceId valuationTemplateId = new ResourceId();
+ResourceId partnershipAccountingPortfolioId = new ResourceId();
 @javax.annotation.Nullable List<Link> links = new List<Link>();
 
 
@@ -108,6 +110,7 @@ Fund fundInstance = new Fund()
     .version(version)
     .whtParameters(whtParameters)
     .valuationTemplateId(valuationTemplateId)
+    .partnershipAccountingPortfolioId(partnershipAccountingPortfolioId)
     .links(links);
 ```
 

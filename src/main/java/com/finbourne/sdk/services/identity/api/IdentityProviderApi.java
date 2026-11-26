@@ -27,10 +27,13 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import java.io.IOException;
 
 
+import com.finbourne.sdk.services.identity.model.AddSamlConfigurationRequest;
 import com.finbourne.sdk.services.identity.model.AddScimResponse;
 import com.finbourne.sdk.services.identity.model.LusidProblemDetails;
 import com.finbourne.sdk.services.identity.model.LusidValidationProblemDetails;
 import java.time.OffsetDateTime;
+import com.finbourne.sdk.services.identity.model.SamlConfigurationResponse;
+import com.finbourne.sdk.services.identity.model.ScimStatusResponse;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -75,6 +78,323 @@ public class IdentityProviderApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for addSamlConfiguration
+     * @param addSamlConfigurationRequest The SAML configuration (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The created or updated SAML configuration </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest addSamlConfigurationCall(AddSamlConfigurationRequest addSamlConfigurationRequest, final ApiCallback _callback) throws ApiException {
+        return addSamlConfigurationCall(addSamlConfigurationRequest,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for addSamlConfiguration. Use any specified configuration options to override any other configuration for this request only.
+     * @param addSamlConfigurationRequest The SAML configuration (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The created or updated SAML configuration </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest addSamlConfigurationCall(AddSamlConfigurationRequest addSamlConfigurationRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = addSamlConfigurationRequest;
+
+        // create path and map variables
+        String localVarPath = "/identity/api/identityprovider/saml";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest addSamlConfigurationValidateBeforeCall(AddSamlConfigurationRequest addSamlConfigurationRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        return addSamlConfigurationCall(addSamlConfigurationRequest, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration
+     * Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured. When updating, omit the certificate to keep the current one, or provide a different certificate to rotate it. The previous certificate is deleted once the new one is in use
+     * @param addSamlConfigurationRequest The SAML configuration (optional)
+     * @return ApiResponse&lt;SamlConfigurationResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The created or updated SAML configuration </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<SamlConfigurationResponse> addSamlConfigurationWithHttpInfo(AddSamlConfigurationRequest addSamlConfigurationRequest) throws ApiException {
+        HttpRequest localVarCall = addSamlConfigurationValidateBeforeCall(addSamlConfigurationRequest, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<SamlConfigurationResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration
+     * Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured. When updating, omit the certificate to keep the current one, or provide a different certificate to rotate it. The previous certificate is deleted once the new one is in useUse any specified configuration options to override any other configuration for this request only
+     * @param addSamlConfigurationRequest The SAML configuration (optional)
+     * @return ApiResponse&lt;SamlConfigurationResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The created or updated SAML configuration </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<SamlConfigurationResponse> addSamlConfigurationWithHttpInfo(AddSamlConfigurationRequest addSamlConfigurationRequest, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = addSamlConfigurationValidateBeforeCall(addSamlConfigurationRequest, null, opts);
+        Type localVarReturnType = new TypeReference<SamlConfigurationResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration (asynchronously)
+     * Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured. When updating, omit the certificate to keep the current one, or provide a different certificate to rotate it. The previous certificate is deleted once the new one is in use
+     * @param addSamlConfigurationRequest The SAML configuration (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The created or updated SAML configuration </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void addSamlConfigurationAsync(AddSamlConfigurationRequest addSamlConfigurationRequest, final ApiCallback<SamlConfigurationResponse> _callback) throws ApiException {
+
+        HttpRequest localVarCall = addSamlConfigurationValidateBeforeCall(addSamlConfigurationRequest, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<SamlConfigurationResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration (asynchronously)
+     * Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured. When updating, omit the certificate to keep the current one, or provide a different certificate to rotate it. The previous certificate is deleted once the new one is in useUse any specified configuration options to override any other configuration for this request only
+     * @param addSamlConfigurationRequest The SAML configuration (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The created or updated SAML configuration </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void addSamlConfigurationAsync(AddSamlConfigurationRequest addSamlConfigurationRequest, final ApiCallback<SamlConfigurationResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = addSamlConfigurationValidateBeforeCall(addSamlConfigurationRequest, _callback, opts);
+        Type localVarReturnType = new TypeReference<SamlConfigurationResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIaddSamlConfigurationRequest {
+        private AddSamlConfigurationRequest addSamlConfigurationRequest;
+
+        private APIaddSamlConfigurationRequest() {
+        }
+
+        /**
+         * Set addSamlConfigurationRequest
+         * @param addSamlConfigurationRequest The SAML configuration (optional)
+         * @return APIaddSamlConfigurationRequest
+         */
+        public APIaddSamlConfigurationRequest addSamlConfigurationRequest(AddSamlConfigurationRequest addSamlConfigurationRequest) {
+            this.addSamlConfigurationRequest = addSamlConfigurationRequest;
+            return this;
+        }
+
+        /**
+         * Build call for addSamlConfiguration
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The created or updated SAML configuration </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return addSamlConfigurationCall(addSamlConfigurationRequest, _callback);
+        }
+
+        /**
+         * Execute addSamlConfiguration request
+         * @return SamlConfigurationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The created or updated SAML configuration </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public SamlConfigurationResponse execute() throws ApiException {
+            ApiResponse<SamlConfigurationResponse> localVarResp = addSamlConfigurationWithHttpInfo(addSamlConfigurationRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute addSamlConfiguration request. Use any specified configuration options to override any other configuration for this request only.
+         * @return SamlConfigurationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The created or updated SAML configuration </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public SamlConfigurationResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<SamlConfigurationResponse> localVarResp = addSamlConfigurationWithHttpInfo(addSamlConfigurationRequest, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute addSamlConfiguration request with HTTP info returned
+         * @return ApiResponse&lt;SamlConfigurationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The created or updated SAML configuration </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<SamlConfigurationResponse> executeWithHttpInfo() throws ApiException {
+            return addSamlConfigurationWithHttpInfo(addSamlConfigurationRequest);
+        }
+
+        /**
+         * Execute addSamlConfiguration request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;SamlConfigurationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The created or updated SAML configuration </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<SamlConfigurationResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return addSamlConfigurationWithHttpInfo(addSamlConfigurationRequest, opts);
+        }
+
+        /**
+         * Execute addSamlConfiguration request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The created or updated SAML configuration </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<SamlConfigurationResponse> _callback) throws ApiException {
+            addSamlConfigurationAsync(addSamlConfigurationRequest, _callback);
+        }
+
+        /**
+         * Execute addSamlConfiguration request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The created or updated SAML configuration </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<SamlConfigurationResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            addSamlConfigurationAsync(addSamlConfigurationRequest, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration
+     * Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured. When updating, omit the certificate to keep the current one, or provide a different certificate to rotate it. The previous certificate is deleted once the new one is in use
+     * @return APIaddSamlConfigurationRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The created or updated SAML configuration </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIaddSamlConfigurationRequest addSamlConfiguration() {
+        return new APIaddSamlConfigurationRequest();
+    }
     /**
      * Build call for addScim
      * @param apiTokenAction The action to take. For the API token. Defaults to \&quot;ensure\&quot; (optional)
@@ -412,6 +732,872 @@ public class IdentityProviderApi {
      */
     public APIaddScimRequest addScim() {
         return new APIaddScimRequest();
+    }
+    /**
+     * Build call for getSamlConfiguration
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The SAML configuration </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getSamlConfigurationCall(final ApiCallback _callback) throws ApiException {
+        return getSamlConfigurationCall( _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for getSamlConfiguration
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The SAML configuration </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getSamlConfigurationCall(final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/identity/api/identityprovider/saml";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest getSamlConfigurationValidateBeforeCall(final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        return getSamlConfigurationCall(_callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] GetSamlConfiguration: Get SAML configuration
+     * Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity provider
+     * @return ApiResponse&lt;SamlConfigurationResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The SAML configuration </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<SamlConfigurationResponse> getSamlConfigurationWithHttpInfo() throws ApiException {
+        HttpRequest localVarCall = getSamlConfigurationValidateBeforeCall(null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<SamlConfigurationResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] GetSamlConfiguration: Get SAML configuration
+     * Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity providerUse any specified configuration options to override any other configuration for this request only
+     * @return ApiResponse&lt;SamlConfigurationResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The SAML configuration </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<SamlConfigurationResponse> getSamlConfigurationWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = getSamlConfigurationValidateBeforeCall(null, opts);
+        Type localVarReturnType = new TypeReference<SamlConfigurationResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] GetSamlConfiguration: Get SAML configuration (asynchronously)
+     * Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity provider
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The SAML configuration </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getSamlConfigurationAsync(final ApiCallback<SamlConfigurationResponse> _callback) throws ApiException {
+
+        HttpRequest localVarCall = getSamlConfigurationValidateBeforeCall(_callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<SamlConfigurationResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] GetSamlConfiguration: Get SAML configuration (asynchronously)
+     * Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity providerUse any specified configuration options to override any other configuration for this request only
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The SAML configuration </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getSamlConfigurationAsync(final ApiCallback<SamlConfigurationResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = getSamlConfigurationValidateBeforeCall(_callback, opts);
+        Type localVarReturnType = new TypeReference<SamlConfigurationResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIgetSamlConfigurationRequest {
+
+        private APIgetSamlConfigurationRequest() {
+        }
+
+        /**
+         * Build call for getSamlConfiguration
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The SAML configuration </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return getSamlConfigurationCall(_callback);
+        }
+
+        /**
+         * Execute getSamlConfiguration request
+         * @return SamlConfigurationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The SAML configuration </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public SamlConfigurationResponse execute() throws ApiException {
+            ApiResponse<SamlConfigurationResponse> localVarResp = getSamlConfigurationWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getSamlConfiguration request. Use any specified configuration options to override any other configuration for this request only.
+         * @return SamlConfigurationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The SAML configuration </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public SamlConfigurationResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<SamlConfigurationResponse> localVarResp = getSamlConfigurationWithHttpInfo(opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getSamlConfiguration request with HTTP info returned
+         * @return ApiResponse&lt;SamlConfigurationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The SAML configuration </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<SamlConfigurationResponse> executeWithHttpInfo() throws ApiException {
+            return getSamlConfigurationWithHttpInfo();
+        }
+
+        /**
+         * Execute getSamlConfiguration request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;SamlConfigurationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The SAML configuration </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<SamlConfigurationResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return getSamlConfigurationWithHttpInfo(opts);
+        }
+
+        /**
+         * Execute getSamlConfiguration request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The SAML configuration </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<SamlConfigurationResponse> _callback) throws ApiException {
+            getSamlConfigurationAsync(_callback);
+        }
+
+        /**
+         * Execute getSamlConfiguration request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The SAML configuration </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<SamlConfigurationResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            getSamlConfigurationAsync(_callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] GetSamlConfiguration: Get SAML configuration
+     * Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity provider
+     * @return APIgetSamlConfigurationRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The SAML configuration </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetSamlConfigurationRequest getSamlConfiguration() {
+        return new APIgetSamlConfigurationRequest();
+    }
+    /**
+     * Build call for getScim
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The SCIM status </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getScimCall(final ApiCallback _callback) throws ApiException {
+        return getScimCall( _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for getScim
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The SCIM status </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getScimCall(final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/identity/api/identityprovider/scim";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest getScimValidateBeforeCall(final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        return getScimCall(_callback, opts);
+
+    }
+
+    /**
+     * GetScim: Get SCIM status
+     * Gets whether SCIM is enabled for the domain. The API token itself is never returned
+     * @return ApiResponse&lt;ScimStatusResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The SCIM status </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ScimStatusResponse> getScimWithHttpInfo() throws ApiException {
+        HttpRequest localVarCall = getScimValidateBeforeCall(null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ScimStatusResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * GetScim: Get SCIM status
+     * Gets whether SCIM is enabled for the domain. The API token itself is never returnedUse any specified configuration options to override any other configuration for this request only
+     * @return ApiResponse&lt;ScimStatusResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The SCIM status </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ScimStatusResponse> getScimWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = getScimValidateBeforeCall(null, opts);
+        Type localVarReturnType = new TypeReference<ScimStatusResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * GetScim: Get SCIM status (asynchronously)
+     * Gets whether SCIM is enabled for the domain. The API token itself is never returned
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The SCIM status </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getScimAsync(final ApiCallback<ScimStatusResponse> _callback) throws ApiException {
+
+        HttpRequest localVarCall = getScimValidateBeforeCall(_callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ScimStatusResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * GetScim: Get SCIM status (asynchronously)
+     * Gets whether SCIM is enabled for the domain. The API token itself is never returnedUse any specified configuration options to override any other configuration for this request only
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The SCIM status </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getScimAsync(final ApiCallback<ScimStatusResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = getScimValidateBeforeCall(_callback, opts);
+        Type localVarReturnType = new TypeReference<ScimStatusResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIgetScimRequest {
+
+        private APIgetScimRequest() {
+        }
+
+        /**
+         * Build call for getScim
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The SCIM status </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return getScimCall(_callback);
+        }
+
+        /**
+         * Execute getScim request
+         * @return ScimStatusResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The SCIM status </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ScimStatusResponse execute() throws ApiException {
+            ApiResponse<ScimStatusResponse> localVarResp = getScimWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getScim request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ScimStatusResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The SCIM status </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ScimStatusResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ScimStatusResponse> localVarResp = getScimWithHttpInfo(opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getScim request with HTTP info returned
+         * @return ApiResponse&lt;ScimStatusResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The SCIM status </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ScimStatusResponse> executeWithHttpInfo() throws ApiException {
+            return getScimWithHttpInfo();
+        }
+
+        /**
+         * Execute getScim request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ScimStatusResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The SCIM status </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ScimStatusResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return getScimWithHttpInfo(opts);
+        }
+
+        /**
+         * Execute getScim request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The SCIM status </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ScimStatusResponse> _callback) throws ApiException {
+            getScimAsync(_callback);
+        }
+
+        /**
+         * Execute getScim request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The SCIM status </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ScimStatusResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            getScimAsync(_callback, opts);
+        }
+    }
+
+    /**
+     * GetScim: Get SCIM status
+     * Gets whether SCIM is enabled for the domain. The API token itself is never returned
+     * @return APIgetScimRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The SCIM status </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetScimRequest getScim() {
+        return new APIgetScimRequest();
+    }
+    /**
+     * Build call for removeSamlConfiguration
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest removeSamlConfigurationCall(final ApiCallback _callback) throws ApiException {
+        return removeSamlConfigurationCall( _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for removeSamlConfiguration
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest removeSamlConfigurationCall(final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/identity/api/identityprovider/saml";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest removeSamlConfigurationValidateBeforeCall(final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        return removeSamlConfigurationCall(_callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration
+     * Removes the SAML configuration and deletes its X509 certificate
+     * @return ApiResponse&lt;Void&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<Void> removeSamlConfigurationWithHttpInfo() throws ApiException {
+        HttpRequest localVarCall = removeSamlConfigurationValidateBeforeCall(null, new ConfigurationOptions());
+        return localVarApiClient.execute(localVarCall);
+    }
+
+    /**
+     * [EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration
+     * Removes the SAML configuration and deletes its X509 certificateUse any specified configuration options to override any other configuration for this request only
+     * @return ApiResponse&lt;Void&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<Void> removeSamlConfigurationWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = removeSamlConfigurationValidateBeforeCall(null, opts);
+        return localVarApiClient.execute(localVarCall);
+    }
+
+    /**
+     * [EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration (asynchronously)
+     * Removes the SAML configuration and deletes its X509 certificate
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void removeSamlConfigurationAsync(final ApiCallback<Void> _callback) throws ApiException {
+
+        HttpRequest localVarCall = removeSamlConfigurationValidateBeforeCall(_callback, new ConfigurationOptions());
+        localVarApiClient.executeAsync(localVarCall, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration (asynchronously)
+     * Removes the SAML configuration and deletes its X509 certificateUse any specified configuration options to override any other configuration for this request only
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void removeSamlConfigurationAsync(final ApiCallback<Void> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = removeSamlConfigurationValidateBeforeCall(_callback, opts);
+        localVarApiClient.executeAsync(localVarCall, _callback);
+    }
+
+    public class APIremoveSamlConfigurationRequest {
+
+        private APIremoveSamlConfigurationRequest() {
+        }
+
+        /**
+         * Build call for removeSamlConfiguration
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return removeSamlConfigurationCall(_callback);
+        }
+
+        /**
+         * Execute removeSamlConfiguration request
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void execute() throws ApiException {
+            removeSamlConfigurationWithHttpInfo();
+        }
+
+        /**
+         * Execute removeSamlConfiguration request
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void execute(ConfigurationOptions opts) throws ApiException {
+            removeSamlConfigurationWithHttpInfo(opts);
+        }
+
+        /**
+         * Execute removeSamlConfiguration request with HTTP info returned
+         * @return ApiResponse&lt;Void&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<Void> executeWithHttpInfo() throws ApiException {
+            return removeSamlConfigurationWithHttpInfo();
+        }
+
+        /**
+         * Execute removeSamlConfiguration request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;Void&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<Void> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return removeSamlConfigurationWithHttpInfo(opts);
+        }
+
+        /**
+         * Execute removeSamlConfiguration request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<Void> _callback) throws ApiException {
+            removeSamlConfigurationAsync(_callback);
+        }
+
+        /**
+         * Execute removeSamlConfiguration request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<Void> _callback, ConfigurationOptions opts) throws ApiException {
+            removeSamlConfigurationAsync(_callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration
+     * Removes the SAML configuration and deletes its X509 certificate
+     * @return APIremoveSamlConfigurationRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No SAML configuration exists for the domain </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIremoveSamlConfigurationRequest removeSamlConfiguration() {
+        return new APIremoveSamlConfigurationRequest();
     }
     /**
      * Build call for removeScim

@@ -15,6 +15,7 @@ package com.finbourne.sdk.services.lusid.model;
 import com.finbourne.sdk.services.lusid.model.PackAccount;
 import com.finbourne.sdk.services.lusid.model.PackPostingRule;
 import com.finbourne.sdk.services.lusid.model.PackTransactionType;
+import com.finbourne.sdk.services.lusid.model.PackTypeContract;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -36,7 +37,7 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * The partnership configuration pack a fund resolves to: the transaction types, chart of accounts and posting rules  the partners&#39; ledger is booked under.
+ * The partnership configuration pack a fund resolves to: the transaction types, chart of accounts and posting rules  the partners&#39; ledger is booked under, and the register deltas each transaction type the partner register depends  on must carry.
  */
 @JsonPropertyOrder({
   PartnershipConfigPack.JSON_PROPERTY_SCOPE,
@@ -45,7 +46,8 @@ import com.finbourne.sdk.JSON;
   PartnershipConfigPack.JSON_PROPERTY_TRANSACTION_TYPES,
   PartnershipConfigPack.JSON_PROPERTY_CHART_OF_ACCOUNTS,
   PartnershipConfigPack.JSON_PROPERTY_POSTING_RULES,
-  PartnershipConfigPack.JSON_PROPERTY_GENERAL_LEDGER_PROFILE_CODE
+  PartnershipConfigPack.JSON_PROPERTY_GENERAL_LEDGER_PROFILE_CODE,
+  PartnershipConfigPack.JSON_PROPERTY_TYPE_CONTRACTS
 })
 
 public class PartnershipConfigPack {
@@ -83,6 +85,11 @@ public class PartnershipConfigPack {
   @JsonProperty(JSON_PROPERTY_GENERAL_LEDGER_PROFILE_CODE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String generalLedgerProfileCode;
+
+  public static final String JSON_PROPERTY_TYPE_CONTRACTS = "typeContracts";
+  @JsonProperty(JSON_PROPERTY_TYPE_CONTRACTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<PackTypeContract> typeContracts;
 
   public PartnershipConfigPack() {
   }
@@ -244,6 +251,33 @@ public class PartnershipConfigPack {
   }
 
 
+  public PartnershipConfigPack typeContracts(List<PackTypeContract> typeContracts) {
+    this.typeContracts = typeContracts;
+    return this;
+  }
+
+  public PartnershipConfigPack addTypeContractsItem(PackTypeContract typeContractsItem) {
+    if (this.typeContracts == null) {
+      this.typeContracts = new ArrayList<>();
+    }
+    this.typeContracts.add(typeContractsItem);
+    return this;
+  }
+
+  /**
+   * The register balance deltas each transaction type the partner register depends on must carry. A type not named must carry none.
+   * @return typeContracts
+   */
+  @javax.annotation.Nullable
+  public List<PackTypeContract> getTypeContracts() {
+    return typeContracts;
+  }
+
+  public void setTypeContracts(List<PackTypeContract> typeContracts) {
+    this.typeContracts = typeContracts;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -259,7 +293,8 @@ public class PartnershipConfigPack {
         Objects.equals(this.transactionTypes, partnershipConfigPack.transactionTypes) &&
         Objects.equals(this.chartOfAccounts, partnershipConfigPack.chartOfAccounts) &&
         Objects.equals(this.postingRules, partnershipConfigPack.postingRules) &&
-        Objects.equals(this.generalLedgerProfileCode, partnershipConfigPack.generalLedgerProfileCode);
+        Objects.equals(this.generalLedgerProfileCode, partnershipConfigPack.generalLedgerProfileCode) &&
+        Objects.equals(this.typeContracts, partnershipConfigPack.typeContracts);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -268,7 +303,7 @@ public class PartnershipConfigPack {
 
   @Override
  public int hashCode() {
-    return Objects.hash(scope, code, version, transactionTypes, chartOfAccounts, postingRules, generalLedgerProfileCode);
+    return Objects.hash(scope, code, version, transactionTypes, chartOfAccounts, postingRules, generalLedgerProfileCode, typeContracts);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -289,6 +324,7 @@ public class PartnershipConfigPack {
     sb.append("    chartOfAccounts: ").append(toIndentedString(chartOfAccounts)).append("\n");
     sb.append("    postingRules: ").append(toIndentedString(postingRules)).append("\n");
     sb.append("    generalLedgerProfileCode: ").append(toIndentedString(generalLedgerProfileCode)).append("\n");
+    sb.append("    typeContracts: ").append(toIndentedString(typeContracts)).append("\n");
     sb.append("}");
     return sb.toString();
   }

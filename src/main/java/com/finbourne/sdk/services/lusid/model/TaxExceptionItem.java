@@ -122,7 +122,7 @@ public class TaxExceptionItem {
   }
 
   /**
-   * The kind of exception: UnmatchedDisposal, NegativePool, MissingValuation or UnclassifiedInstrument.
+   * The kind of exception: UnmatchedDisposal, NegativePool, MissingValuation, UnclassifiedInstrument, CostWithoutUnits or DisposalBeforeIndexationFreeze.
    * @return category
    */
   @javax.annotation.Nonnull

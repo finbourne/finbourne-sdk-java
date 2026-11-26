@@ -43,7 +43,9 @@ import com.finbourne.sdk.JSON;
   MixedLotConstituentsElection.JSON_PROPERTY_IS_CHOSEN,
   MixedLotConstituentsElection.JSON_PROPERTY_SECURITIES_CONSTITUENTS,
   MixedLotConstituentsElection.JSON_PROPERTY_CASH_CONSTITUENTS,
-  MixedLotConstituentsElection.JSON_PROPERTY_COST_FACTOR
+  MixedLotConstituentsElection.JSON_PROPERTY_COST_FACTOR,
+  MixedLotConstituentsElection.JSON_PROPERTY_CONSENT_FEE_PRICE,
+  MixedLotConstituentsElection.JSON_PROPERTY_CONSENT_FEE_CURRENCY
 })
 
 public class MixedLotConstituentsElection {
@@ -76,6 +78,16 @@ public class MixedLotConstituentsElection {
   @JsonProperty(JSON_PROPERTY_COST_FACTOR)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal costFactor;
+
+  public static final String JSON_PROPERTY_CONSENT_FEE_PRICE = "consentFeePrice";
+  @JsonProperty(JSON_PROPERTY_CONSENT_FEE_PRICE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal consentFeePrice;
+
+  public static final String JSON_PROPERTY_CONSENT_FEE_CURRENCY = "consentFeeCurrency";
+  @JsonProperty(JSON_PROPERTY_CONSENT_FEE_CURRENCY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String consentFeeCurrency;
 
   public MixedLotConstituentsElection() {
   }
@@ -210,6 +222,44 @@ public class MixedLotConstituentsElection {
   }
 
 
+  public MixedLotConstituentsElection consentFeePrice(java.math.BigDecimal consentFeePrice) {
+    this.consentFeePrice = consentFeePrice;
+    return this;
+  }
+
+  /**
+   * Optional. The consent fee paid to holders who consent, on top of the exchange consideration. Quoted per 1,000 of face for bonds, using the current notional at the effective date of the event, and per unit for other instruments. Must be greater than 0. Required together with ConsentFeeCurrency, and only supported on an ExchangeOfferEvent.
+   * @return consentFeePrice
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getConsentFeePrice() {
+    return consentFeePrice;
+  }
+
+  public void setConsentFeePrice(java.math.BigDecimal consentFeePrice) {
+    this.consentFeePrice = consentFeePrice;
+  }
+
+
+  public MixedLotConstituentsElection consentFeeCurrency(String consentFeeCurrency) {
+    this.consentFeeCurrency = consentFeeCurrency;
+    return this;
+  }
+
+  /**
+   * Optional. Currency of the consent fee. Required if a consent fee price is provided, and only supported on an ExchangeOfferEvent.
+   * @return consentFeeCurrency
+   */
+  @javax.annotation.Nullable
+  public String getConsentFeeCurrency() {
+    return consentFeeCurrency;
+  }
+
+  public void setConsentFeeCurrency(String consentFeeCurrency) {
+    this.consentFeeCurrency = consentFeeCurrency;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -224,7 +274,9 @@ public class MixedLotConstituentsElection {
         Objects.equals(this.isChosen, mixedLotConstituentsElection.isChosen) &&
         Objects.equals(this.securitiesConstituents, mixedLotConstituentsElection.securitiesConstituents) &&
         Objects.equals(this.cashConstituents, mixedLotConstituentsElection.cashConstituents) &&
-        (this.costFactor == null ? mixedLotConstituentsElection.costFactor == null : (mixedLotConstituentsElection.costFactor != null && this.costFactor.compareTo(mixedLotConstituentsElection.getCostFactor()) == 0));
+        (this.costFactor == null ? mixedLotConstituentsElection.costFactor == null : (mixedLotConstituentsElection.costFactor != null && this.costFactor.compareTo(mixedLotConstituentsElection.getCostFactor()) == 0)) &&
+        (this.consentFeePrice == null ? mixedLotConstituentsElection.consentFeePrice == null : (mixedLotConstituentsElection.consentFeePrice != null && this.consentFeePrice.compareTo(mixedLotConstituentsElection.getConsentFeePrice()) == 0)) &&
+        Objects.equals(this.consentFeeCurrency, mixedLotConstituentsElection.consentFeeCurrency);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -233,7 +285,7 @@ public class MixedLotConstituentsElection {
 
   @Override
  public int hashCode() {
-    return Objects.hash(electionKey, isDefault, isChosen, securitiesConstituents, cashConstituents, costFactor);
+    return Objects.hash(electionKey, isDefault, isChosen, securitiesConstituents, cashConstituents, costFactor, consentFeePrice, consentFeeCurrency);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -253,6 +305,8 @@ public class MixedLotConstituentsElection {
     sb.append("    securitiesConstituents: ").append(toIndentedString(securitiesConstituents)).append("\n");
     sb.append("    cashConstituents: ").append(toIndentedString(cashConstituents)).append("\n");
     sb.append("    costFactor: ").append(toIndentedString(costFactor)).append("\n");
+    sb.append("    consentFeePrice: ").append(toIndentedString(consentFeePrice)).append("\n");
+    sb.append("    consentFeeCurrency: ").append(toIndentedString(consentFeeCurrency)).append("\n");
     sb.append("}");
     return sb.toString();
   }

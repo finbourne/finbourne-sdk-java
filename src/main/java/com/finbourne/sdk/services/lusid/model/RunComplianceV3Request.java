@@ -35,15 +35,14 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * A request to run one or more V3 compliance rules against a portfolio group, valuing holdings with the  supplied recipe. The pre-trade variant additionally includes the group&#39;s live order flow.
+ * A request to run one or more V3 compliance rules against one or more individual portfolios, valuing  holdings with the supplied recipe. Each portfolio is evaluated on its own. The pre-trade variant  additionally includes each portfolio&#39;s live order flow.
  */
 @JsonPropertyOrder({
   RunComplianceV3Request.JSON_PROPERTY_RULE_IDS,
-  RunComplianceV3Request.JSON_PROPERTY_PORTFOLIO_GROUP_ID,
+  RunComplianceV3Request.JSON_PROPERTY_PORTFOLIO_IDS,
   RunComplianceV3Request.JSON_PROPERTY_RECIPE_ID,
   RunComplianceV3Request.JSON_PROPERTY_EFFECTIVE_AT,
-  RunComplianceV3Request.JSON_PROPERTY_AS_AT,
-  RunComplianceV3Request.JSON_PROPERTY_EVALUATION_MODE
+  RunComplianceV3Request.JSON_PROPERTY_AS_AT
 })
 
 public class RunComplianceV3Request {
@@ -52,10 +51,10 @@ public class RunComplianceV3Request {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private List<ResourceId> ruleIds = new ArrayList<>();
 
-  public static final String JSON_PROPERTY_PORTFOLIO_GROUP_ID = "portfolioGroupId";
-  @JsonProperty(JSON_PROPERTY_PORTFOLIO_GROUP_ID)
+  public static final String JSON_PROPERTY_PORTFOLIO_IDS = "portfolioIds";
+  @JsonProperty(JSON_PROPERTY_PORTFOLIO_IDS)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  private ResourceId portfolioGroupId;
+  private List<ResourceId> portfolioIds = new ArrayList<>();
 
   public static final String JSON_PROPERTY_RECIPE_ID = "recipeId";
   @JsonProperty(JSON_PROPERTY_RECIPE_ID)
@@ -71,11 +70,6 @@ public class RunComplianceV3Request {
   @JsonProperty(JSON_PROPERTY_AS_AT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private OffsetDateTime asAt;
-
-  public static final String JSON_PROPERTY_EVALUATION_MODE = "evaluationMode";
-  @JsonProperty(JSON_PROPERTY_EVALUATION_MODE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private String evaluationMode;
 
   public RunComplianceV3Request() {
   }
@@ -107,22 +101,30 @@ public class RunComplianceV3Request {
   }
 
 
-  public RunComplianceV3Request portfolioGroupId(ResourceId portfolioGroupId) {
-    this.portfolioGroupId = portfolioGroupId;
+  public RunComplianceV3Request portfolioIds(List<ResourceId> portfolioIds) {
+    this.portfolioIds = portfolioIds;
+    return this;
+  }
+
+  public RunComplianceV3Request addPortfolioIdsItem(ResourceId portfolioIdsItem) {
+    if (this.portfolioIds == null) {
+      this.portfolioIds = new ArrayList<>();
+    }
+    this.portfolioIds.add(portfolioIdsItem);
     return this;
   }
 
   /**
-   * Get portfolioGroupId
-   * @return portfolioGroupId
+   * Get portfolioIds
+   * @return portfolioIds
    */
   @javax.annotation.Nonnull
-  public ResourceId getPortfolioGroupId() {
-    return portfolioGroupId;
+  public List<ResourceId> getPortfolioIds() {
+    return portfolioIds;
   }
 
-  public void setPortfolioGroupId(ResourceId portfolioGroupId) {
-    this.portfolioGroupId = portfolioGroupId;
+  public void setPortfolioIds(List<ResourceId> portfolioIds) {
+    this.portfolioIds = portfolioIds;
   }
 
 
@@ -183,25 +185,6 @@ public class RunComplianceV3Request {
   }
 
 
-  public RunComplianceV3Request evaluationMode(String evaluationMode) {
-    this.evaluationMode = evaluationMode;
-    return this;
-  }
-
-  /**
-   * Available values: PerPortfolio, GroupTotal.
-   * @return evaluationMode
-   */
-  @javax.annotation.Nullable
-  public String getEvaluationMode() {
-    return evaluationMode;
-  }
-
-  public void setEvaluationMode(String evaluationMode) {
-    this.evaluationMode = evaluationMode;
-  }
-
-
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -212,11 +195,10 @@ public class RunComplianceV3Request {
     }
     RunComplianceV3Request runComplianceV3Request = (RunComplianceV3Request) o;
     return Objects.equals(this.ruleIds, runComplianceV3Request.ruleIds) &&
-        Objects.equals(this.portfolioGroupId, runComplianceV3Request.portfolioGroupId) &&
+        Objects.equals(this.portfolioIds, runComplianceV3Request.portfolioIds) &&
         Objects.equals(this.recipeId, runComplianceV3Request.recipeId) &&
         Objects.equals(this.effectiveAt, runComplianceV3Request.effectiveAt) &&
-        Objects.equals(this.asAt, runComplianceV3Request.asAt) &&
-        Objects.equals(this.evaluationMode, runComplianceV3Request.evaluationMode);
+        Objects.equals(this.asAt, runComplianceV3Request.asAt);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -225,7 +207,7 @@ public class RunComplianceV3Request {
 
   @Override
  public int hashCode() {
-    return Objects.hash(ruleIds, portfolioGroupId, recipeId, effectiveAt, asAt, evaluationMode);
+    return Objects.hash(ruleIds, portfolioIds, recipeId, effectiveAt, asAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -240,11 +222,10 @@ public class RunComplianceV3Request {
     StringBuilder sb = new StringBuilder();
     sb.append("class RunComplianceV3Request {\n");
     sb.append("    ruleIds: ").append(toIndentedString(ruleIds)).append("\n");
-    sb.append("    portfolioGroupId: ").append(toIndentedString(portfolioGroupId)).append("\n");
+    sb.append("    portfolioIds: ").append(toIndentedString(portfolioIds)).append("\n");
     sb.append("    recipeId: ").append(toIndentedString(recipeId)).append("\n");
     sb.append("    effectiveAt: ").append(toIndentedString(effectiveAt)).append("\n");
     sb.append("    asAt: ").append(toIndentedString(asAt)).append("\n");
-    sb.append("    evaluationMode: ").append(toIndentedString(evaluationMode)).append("\n");
     sb.append("}");
     return sb.toString();
   }

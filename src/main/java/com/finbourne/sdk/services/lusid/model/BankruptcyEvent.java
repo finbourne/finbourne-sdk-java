@@ -15,6 +15,7 @@ package com.finbourne.sdk.services.lusid.model;
 import com.finbourne.sdk.services.lusid.model.CashOfferElection;
 import com.finbourne.sdk.services.lusid.model.InstrumentEvent;
 import com.finbourne.sdk.services.lusid.model.LapseElection;
+import com.finbourne.sdk.services.lusid.model.MixedLotConstituentsElection;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -37,7 +38,7 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * A Bankruptcy (BRUP) event recording the legal status of a company unable to meet its financial  obligations. With no elections it is a pure informational marker, generating no transactions and  having no position impact. It may also carry a ballot: one CashOfferElection per option that pays  cash and one LapseElection per option that pays nothing.
+ * A Bankruptcy (BRUP) event recording the legal status of a company unable to meet its financial  obligations. With no elections it is a pure informational marker, generating no transactions and  having no position impact. It may also carry a ballot: one CashOfferElection per option that pays  cash, one LapseElection per option that pays nothing, and one MixedLotConstituentsElection per option that  delivers new securities, cash, or both and removes the original position.
  */
 @JsonPropertyOrder({
   BankruptcyEvent.JSON_PROPERTY_EFFECTIVE_DATE,
@@ -46,7 +47,12 @@ import com.finbourne.sdk.JSON;
   BankruptcyEvent.JSON_PROPERTY_NARRATIVE,
   BankruptcyEvent.JSON_PROPERTY_PAYMENT_DATE,
   BankruptcyEvent.JSON_PROPERTY_CASH_OFFER_ELECTIONS,
-  BankruptcyEvent.JSON_PROPERTY_LAPSE_ELECTIONS
+  BankruptcyEvent.JSON_PROPERTY_LAPSE_ELECTIONS,
+  BankruptcyEvent.JSON_PROPERTY_MIXED_LOT_CONSTITUENTS_ELECTIONS,
+  BankruptcyEvent.JSON_PROPERTY_FRACTIONAL_UNITS_CASH_PRICE,
+  BankruptcyEvent.JSON_PROPERTY_FRACTIONAL_UNITS_CASH_CURRENCY,
+  BankruptcyEvent.JSON_PROPERTY_FRACTIONAL_UNITS_ROUNDING_CONVENTION,
+  BankruptcyEvent.JSON_PROPERTY_FRACTIONAL_UNITS_DECIMAL_PLACES
 })
 
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(
@@ -90,6 +96,31 @@ public class BankruptcyEvent extends InstrumentEvent {
   @JsonProperty(JSON_PROPERTY_LAPSE_ELECTIONS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<LapseElection> lapseElections;
+
+  public static final String JSON_PROPERTY_MIXED_LOT_CONSTITUENTS_ELECTIONS = "mixedLotConstituentsElections";
+  @JsonProperty(JSON_PROPERTY_MIXED_LOT_CONSTITUENTS_ELECTIONS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<MixedLotConstituentsElection> mixedLotConstituentsElections;
+
+  public static final String JSON_PROPERTY_FRACTIONAL_UNITS_CASH_PRICE = "fractionalUnitsCashPrice";
+  @JsonProperty(JSON_PROPERTY_FRACTIONAL_UNITS_CASH_PRICE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal fractionalUnitsCashPrice;
+
+  public static final String JSON_PROPERTY_FRACTIONAL_UNITS_CASH_CURRENCY = "fractionalUnitsCashCurrency";
+  @JsonProperty(JSON_PROPERTY_FRACTIONAL_UNITS_CASH_CURRENCY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String fractionalUnitsCashCurrency;
+
+  public static final String JSON_PROPERTY_FRACTIONAL_UNITS_ROUNDING_CONVENTION = "fractionalUnitsRoundingConvention";
+  @JsonProperty(JSON_PROPERTY_FRACTIONAL_UNITS_ROUNDING_CONVENTION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String fractionalUnitsRoundingConvention;
+
+  public static final String JSON_PROPERTY_FRACTIONAL_UNITS_DECIMAL_PLACES = "fractionalUnitsDecimalPlaces";
+  @JsonProperty(JSON_PROPERTY_FRACTIONAL_UNITS_DECIMAL_PLACES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Integer fractionalUnitsDecimalPlaces;
 
   public BankruptcyEvent() {
   }
@@ -243,6 +274,109 @@ public class BankruptcyEvent extends InstrumentEvent {
   }
 
 
+  public BankruptcyEvent mixedLotConstituentsElections(List<MixedLotConstituentsElection> mixedLotConstituentsElections) {
+    this.mixedLotConstituentsElections = mixedLotConstituentsElections;
+    return this;
+  }
+
+  public BankruptcyEvent addMixedLotConstituentsElectionsItem(MixedLotConstituentsElection mixedLotConstituentsElectionsItem) {
+    if (this.mixedLotConstituentsElections == null) {
+      this.mixedLotConstituentsElections = new ArrayList<>();
+    }
+    this.mixedLotConstituentsElections.add(mixedLotConstituentsElectionsItem);
+    return this;
+  }
+
+  /**
+   * List of possible mixed lot options for this event, if any. Each election removes the original position  and delivers one or more distinct new securities and/or cash legs of its own, each with its own  settlement date. The event has no event-level NewInstrument: every security constituent carries its own.  Defaults to an empty list.
+   * @return mixedLotConstituentsElections
+   */
+  @javax.annotation.Nullable
+  public List<MixedLotConstituentsElection> getMixedLotConstituentsElections() {
+    return mixedLotConstituentsElections;
+  }
+
+  public void setMixedLotConstituentsElections(List<MixedLotConstituentsElection> mixedLotConstituentsElections) {
+    this.mixedLotConstituentsElections = mixedLotConstituentsElections;
+  }
+
+
+  public BankruptcyEvent fractionalUnitsCashPrice(java.math.BigDecimal fractionalUnitsCashPrice) {
+    this.fractionalUnitsCashPrice = fractionalUnitsCashPrice;
+    return this;
+  }
+
+  /**
+   * The cash price paid in lieu of fractional units.
+   * @return fractionalUnitsCashPrice
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getFractionalUnitsCashPrice() {
+    return fractionalUnitsCashPrice;
+  }
+
+  public void setFractionalUnitsCashPrice(java.math.BigDecimal fractionalUnitsCashPrice) {
+    this.fractionalUnitsCashPrice = fractionalUnitsCashPrice;
+  }
+
+
+  public BankruptcyEvent fractionalUnitsCashCurrency(String fractionalUnitsCashCurrency) {
+    this.fractionalUnitsCashCurrency = fractionalUnitsCashCurrency;
+    return this;
+  }
+
+  /**
+   * The currency of the cash paid in lieu of fractional units.
+   * @return fractionalUnitsCashCurrency
+   */
+  @javax.annotation.Nullable
+  public String getFractionalUnitsCashCurrency() {
+    return fractionalUnitsCashCurrency;
+  }
+
+  public void setFractionalUnitsCashCurrency(String fractionalUnitsCashCurrency) {
+    this.fractionalUnitsCashCurrency = fractionalUnitsCashCurrency;
+  }
+
+
+  public BankruptcyEvent fractionalUnitsRoundingConvention(String fractionalUnitsRoundingConvention) {
+    this.fractionalUnitsRoundingConvention = fractionalUnitsRoundingConvention;
+    return this;
+  }
+
+  /**
+   * The convention used to round the fractional units entitlement. Defaults to Floor. BuyUp is not supported. Available values: Floor, Ceiling, RoundHalfUp, RoundHalfDown, RoundToDecimalPlaces, BuyUp, BankerRounding.
+   * @return fractionalUnitsRoundingConvention
+   */
+  @javax.annotation.Nullable
+  public String getFractionalUnitsRoundingConvention() {
+    return fractionalUnitsRoundingConvention;
+  }
+
+  public void setFractionalUnitsRoundingConvention(String fractionalUnitsRoundingConvention) {
+    this.fractionalUnitsRoundingConvention = fractionalUnitsRoundingConvention;
+  }
+
+
+  public BankruptcyEvent fractionalUnitsDecimalPlaces(Integer fractionalUnitsDecimalPlaces) {
+    this.fractionalUnitsDecimalPlaces = fractionalUnitsDecimalPlaces;
+    return this;
+  }
+
+  /**
+   * The number of decimal places to round to when FractionalUnitsRoundingConvention is RoundToDecimalPlaces.
+   * @return fractionalUnitsDecimalPlaces
+   */
+  @javax.annotation.Nullable
+  public Integer getFractionalUnitsDecimalPlaces() {
+    return fractionalUnitsDecimalPlaces;
+  }
+
+  public void setFractionalUnitsDecimalPlaces(Integer fractionalUnitsDecimalPlaces) {
+    this.fractionalUnitsDecimalPlaces = fractionalUnitsDecimalPlaces;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -259,6 +393,11 @@ public class BankruptcyEvent extends InstrumentEvent {
         Objects.equals(this.paymentDate, bankruptcyEvent.paymentDate) &&
         Objects.equals(this.cashOfferElections, bankruptcyEvent.cashOfferElections) &&
         Objects.equals(this.lapseElections, bankruptcyEvent.lapseElections) &&
+        Objects.equals(this.mixedLotConstituentsElections, bankruptcyEvent.mixedLotConstituentsElections) &&
+        (this.fractionalUnitsCashPrice == null ? bankruptcyEvent.fractionalUnitsCashPrice == null : (bankruptcyEvent.fractionalUnitsCashPrice != null && this.fractionalUnitsCashPrice.compareTo(bankruptcyEvent.getFractionalUnitsCashPrice()) == 0)) &&
+        Objects.equals(this.fractionalUnitsCashCurrency, bankruptcyEvent.fractionalUnitsCashCurrency) &&
+        Objects.equals(this.fractionalUnitsRoundingConvention, bankruptcyEvent.fractionalUnitsRoundingConvention) &&
+        Objects.equals(this.fractionalUnitsDecimalPlaces, bankruptcyEvent.fractionalUnitsDecimalPlaces) &&
         super.equals(o);
   }
 
@@ -268,7 +407,7 @@ public class BankruptcyEvent extends InstrumentEvent {
 
   @Override
  public int hashCode() {
-    return Objects.hash(effectiveDate, notificationType, claimFilingDeadline, narrative, paymentDate, cashOfferElections, lapseElections, super.hashCode());
+    return Objects.hash(effectiveDate, notificationType, claimFilingDeadline, narrative, paymentDate, cashOfferElections, lapseElections, mixedLotConstituentsElections, fractionalUnitsCashPrice, fractionalUnitsCashCurrency, fractionalUnitsRoundingConvention, fractionalUnitsDecimalPlaces, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -290,6 +429,11 @@ public class BankruptcyEvent extends InstrumentEvent {
     sb.append("    paymentDate: ").append(toIndentedString(paymentDate)).append("\n");
     sb.append("    cashOfferElections: ").append(toIndentedString(cashOfferElections)).append("\n");
     sb.append("    lapseElections: ").append(toIndentedString(lapseElections)).append("\n");
+    sb.append("    mixedLotConstituentsElections: ").append(toIndentedString(mixedLotConstituentsElections)).append("\n");
+    sb.append("    fractionalUnitsCashPrice: ").append(toIndentedString(fractionalUnitsCashPrice)).append("\n");
+    sb.append("    fractionalUnitsCashCurrency: ").append(toIndentedString(fractionalUnitsCashCurrency)).append("\n");
+    sb.append("    fractionalUnitsRoundingConvention: ").append(toIndentedString(fractionalUnitsRoundingConvention)).append("\n");
+    sb.append("    fractionalUnitsDecimalPlaces: ").append(toIndentedString(fractionalUnitsDecimalPlaces)).append("\n");
     sb.append("}");
     return sb.toString();
   }

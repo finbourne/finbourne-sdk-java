@@ -91,7 +91,7 @@ public class TradePublicationFrameworkApi {
     /**
      * Build call for getRunFileContent
      * @param instanceId Integration instance ID. (required)
-     * @param runId Run ID within the instance, or any retry attempt of it. (required)
+     * @param runId Run ID within the instance, or any later attempt of it. (required)
      * @param fileUuid File delivery UUID, as returned by the run-files listing. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -113,7 +113,7 @@ public class TradePublicationFrameworkApi {
     /**
      * Build call for getRunFileContent. Use any specified configuration options to override any other configuration for this request only.
      * @param instanceId Integration instance ID. (required). Use any specified configuration options to override any other configuration for this request only.
-     * @param runId Run ID within the instance, or any retry attempt of it. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param runId Run ID within the instance, or any later attempt of it. (required). Use any specified configuration options to override any other configuration for this request only.
      * @param fileUuid File delivery UUID, as returned by the run-files listing. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -202,7 +202,7 @@ public class TradePublicationFrameworkApi {
      * [EXPERIMENTAL] GetRunFileContent: Download a file a run delivered, rebuilt from the run&#39;s retained build rows in the instance&#39;s output format
      * Returns the file exactly as the instance built it, so it can be pushed by hand when Horizon cannot. The content is rebuilt the way a resend rebuilds it, so it is only available while the build rows are retained and the response is 410 once retention has purged them. An encrypted instance&#39;s file is returned as plaintext.
      * @param instanceId Integration instance ID. (required)
-     * @param runId Run ID within the instance, or any retry attempt of it. (required)
+     * @param runId Run ID within the instance, or any later attempt of it. (required)
      * @param fileUuid File delivery UUID, as returned by the run-files listing. (required)
      * @return ApiResponse&lt;File&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -226,7 +226,7 @@ public class TradePublicationFrameworkApi {
      * [EXPERIMENTAL] GetRunFileContent: Download a file a run delivered, rebuilt from the run&#39;s retained build rows in the instance&#39;s output format
      * Returns the file exactly as the instance built it, so it can be pushed by hand when Horizon cannot. The content is rebuilt the way a resend rebuilds it, so it is only available while the build rows are retained and the response is 410 once retention has purged them. An encrypted instance&#39;s file is returned as plaintext.Use any specified configuration options to override any other configuration for this request only
      * @param instanceId Integration instance ID. (required)
-     * @param runId Run ID within the instance, or any retry attempt of it. (required)
+     * @param runId Run ID within the instance, or any later attempt of it. (required)
      * @param fileUuid File delivery UUID, as returned by the run-files listing. (required)
      * @return ApiResponse&lt;File&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -250,7 +250,7 @@ public class TradePublicationFrameworkApi {
      * [EXPERIMENTAL] GetRunFileContent: Download a file a run delivered, rebuilt from the run&#39;s retained build rows in the instance&#39;s output format (asynchronously)
      * Returns the file exactly as the instance built it, so it can be pushed by hand when Horizon cannot. The content is rebuilt the way a resend rebuilds it, so it is only available while the build rows are retained and the response is 410 once retention has purged them. An encrypted instance&#39;s file is returned as plaintext.
      * @param instanceId Integration instance ID. (required)
-     * @param runId Run ID within the instance, or any retry attempt of it. (required)
+     * @param runId Run ID within the instance, or any later attempt of it. (required)
      * @param fileUuid File delivery UUID, as returned by the run-files listing. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -275,7 +275,7 @@ public class TradePublicationFrameworkApi {
      * [EXPERIMENTAL] GetRunFileContent: Download a file a run delivered, rebuilt from the run&#39;s retained build rows in the instance&#39;s output format (asynchronously)
      * Returns the file exactly as the instance built it, so it can be pushed by hand when Horizon cannot. The content is rebuilt the way a resend rebuilds it, so it is only available while the build rows are retained and the response is 410 once retention has purged them. An encrypted instance&#39;s file is returned as plaintext.Use any specified configuration options to override any other configuration for this request only
      * @param instanceId Integration instance ID. (required)
-     * @param runId Run ID within the instance, or any retry attempt of it. (required)
+     * @param runId Run ID within the instance, or any later attempt of it. (required)
      * @param fileUuid File delivery UUID, as returned by the run-files listing. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -441,7 +441,7 @@ public class TradePublicationFrameworkApi {
      * [EXPERIMENTAL] GetRunFileContent: Download a file a run delivered, rebuilt from the run&#39;s retained build rows in the instance&#39;s output format
      * Returns the file exactly as the instance built it, so it can be pushed by hand when Horizon cannot. The content is rebuilt the way a resend rebuilds it, so it is only available while the build rows are retained and the response is 410 once retention has purged them. An encrypted instance&#39;s file is returned as plaintext.
      * @param instanceId Integration instance ID. (required)
-     * @param runId Run ID within the instance, or any retry attempt of it. (required)
+     * @param runId Run ID within the instance, or any later attempt of it. (required)
      * @param fileUuid File delivery UUID, as returned by the run-files listing. (required)
      * @return APIgetRunFileContentRequest
      * @http.response.details
@@ -1174,6 +1174,8 @@ public class TradePublicationFrameworkApi {
      * @param pageSize Number of results per page. (optional, default to 100)
      * @param filter A Finbourne filter on: transactionId, publicationStatus (Sent, Failed) and the instance&#39;s own output columns, e.g. SIDE eq &#39;B&#39;. Values are compared as text, range operators included, so QTY gt &#39;50&#39; is a text comparison, and null is not accepted. Only output columns named with letters, digits and underscores can be filtered on; the rest can still be sorted. An unknown field is rejected with the fields the run accepts. (optional)
      * @param sortBy Up to two filterable fields, each suffixed \&quot; ASC\&quot; or \&quot; DESC\&quot;. Output columns order nulls, then numbers by value, then the rest as text. Defaults to transactionId ASC. (optional)
+     * @param portfolioScope  (optional)
+     * @param portfolioCode  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1186,8 +1188,8 @@ public class TradePublicationFrameworkApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private HttpRequest getTransactionPayloadCall(String instanceId, String runId, String transactionId, String page, Integer pageSize, String filter, List<String> sortBy, final ApiCallback _callback) throws ApiException {
-        return getTransactionPayloadCall(instanceId, runId, transactionId, page, pageSize, filter, sortBy,  _callback, new ConfigurationOptions());
+    private HttpRequest getTransactionPayloadCall(String instanceId, String runId, String transactionId, String page, Integer pageSize, String filter, List<String> sortBy, String portfolioScope, String portfolioCode, final ApiCallback _callback) throws ApiException {
+        return getTransactionPayloadCall(instanceId, runId, transactionId, page, pageSize, filter, sortBy, portfolioScope, portfolioCode,  _callback, new ConfigurationOptions());
     }
 
     /**
@@ -1198,7 +1200,9 @@ public class TradePublicationFrameworkApi {
      * @param page The pagination token from the previous response; &lt;i&gt;filter&lt;/i&gt; and &lt;i&gt;sortBy&lt;/i&gt; must be unchanged. (optional, default to ). Use any specified configuration options to override any other configuration for this request only.
      * @param pageSize Number of results per page. (optional, default to 100). Use any specified configuration options to override any other configuration for this request only.
      * @param filter A Finbourne filter on: transactionId, publicationStatus (Sent, Failed) and the instance&#39;s own output columns, e.g. SIDE eq &#39;B&#39;. Values are compared as text, range operators included, so QTY gt &#39;50&#39; is a text comparison, and null is not accepted. Only output columns named with letters, digits and underscores can be filtered on; the rest can still be sorted. An unknown field is rejected with the fields the run accepts. (optional). Use any specified configuration options to override any other configuration for this request only.
-     * @param sortBy Up to two filterable fields, each suffixed \&quot; ASC\&quot; or \&quot; DESC\&quot;. Output columns order nulls, then numbers by value, then the rest as text. Defaults to transactionId ASC. (optional)
+     * @param sortBy Up to two filterable fields, each suffixed \&quot; ASC\&quot; or \&quot; DESC\&quot;. Output columns order nulls, then numbers by value, then the rest as text. Defaults to transactionId ASC. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param portfolioScope  (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param portfolioCode  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1211,7 +1215,7 @@ public class TradePublicationFrameworkApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private HttpRequest getTransactionPayloadCall(String instanceId, String runId, String transactionId, String page, Integer pageSize, String filter, List<String> sortBy, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private HttpRequest getTransactionPayloadCall(String instanceId, String runId, String transactionId, String page, Integer pageSize, String filter, List<String> sortBy, String portfolioScope, String portfolioCode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1258,6 +1262,14 @@ public class TradePublicationFrameworkApi {
             localVarCollectionQueryParams.addAll(localVarApiClient.parameterToPairs("multi", "sortBy", sortBy));
         }
 
+        if (portfolioScope != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("portfolioScope", portfolioScope));
+        }
+
+        if (portfolioCode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("portfolioCode", portfolioCode));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1278,7 +1290,7 @@ public class TradePublicationFrameworkApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private HttpRequest getTransactionPayloadValidateBeforeCall(String instanceId, String runId, String transactionId, String page, Integer pageSize, String filter, List<String> sortBy, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private HttpRequest getTransactionPayloadValidateBeforeCall(String instanceId, String runId, String transactionId, String page, Integer pageSize, String filter, List<String> sortBy, String portfolioScope, String portfolioCode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         // verify the required parameter 'instanceId' is set
         if (instanceId == null) {
             throw new ApiException("Missing the required parameter 'instanceId' when calling getTransactionPayload(Async)");
@@ -1289,7 +1301,7 @@ public class TradePublicationFrameworkApi {
             throw new ApiException("Missing the required parameter 'runId' when calling getTransactionPayload(Async)");
         }
 
-        return getTransactionPayloadCall(instanceId, runId, transactionId, page, pageSize, filter, sortBy, _callback, opts);
+        return getTransactionPayloadCall(instanceId, runId, transactionId, page, pageSize, filter, sortBy, portfolioScope, portfolioCode, _callback, opts);
 
     }
 
@@ -1303,6 +1315,8 @@ public class TradePublicationFrameworkApi {
      * @param pageSize Number of results per page. (optional, default to 100)
      * @param filter A Finbourne filter on: transactionId, publicationStatus (Sent, Failed) and the instance&#39;s own output columns, e.g. SIDE eq &#39;B&#39;. Values are compared as text, range operators included, so QTY gt &#39;50&#39; is a text comparison, and null is not accepted. Only output columns named with letters, digits and underscores can be filtered on; the rest can still be sorted. An unknown field is rejected with the fields the run accepts. (optional)
      * @param sortBy Up to two filterable fields, each suffixed \&quot; ASC\&quot; or \&quot; DESC\&quot;. Output columns order nulls, then numbers by value, then the rest as text. Defaults to transactionId ASC. (optional)
+     * @param portfolioScope  (optional)
+     * @param portfolioCode  (optional)
      * @return ApiResponse&lt;PagedResourceListOfTransactionPayload&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1314,8 +1328,8 @@ public class TradePublicationFrameworkApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<PagedResourceListOfTransactionPayload> getTransactionPayloadWithHttpInfo(String instanceId, String runId, String transactionId, String page, Integer pageSize, String filter, List<String> sortBy) throws ApiException {
-        HttpRequest localVarCall = getTransactionPayloadValidateBeforeCall(instanceId, runId, transactionId, page, pageSize, filter, sortBy, null, new ConfigurationOptions());
+    private ApiResponse<PagedResourceListOfTransactionPayload> getTransactionPayloadWithHttpInfo(String instanceId, String runId, String transactionId, String page, Integer pageSize, String filter, List<String> sortBy, String portfolioScope, String portfolioCode) throws ApiException {
+        HttpRequest localVarCall = getTransactionPayloadValidateBeforeCall(instanceId, runId, transactionId, page, pageSize, filter, sortBy, portfolioScope, portfolioCode, null, new ConfigurationOptions());
         Type localVarReturnType = new TypeReference<PagedResourceListOfTransactionPayload>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1330,6 +1344,8 @@ public class TradePublicationFrameworkApi {
      * @param pageSize Number of results per page. (optional, default to 100)
      * @param filter A Finbourne filter on: transactionId, publicationStatus (Sent, Failed) and the instance&#39;s own output columns, e.g. SIDE eq &#39;B&#39;. Values are compared as text, range operators included, so QTY gt &#39;50&#39; is a text comparison, and null is not accepted. Only output columns named with letters, digits and underscores can be filtered on; the rest can still be sorted. An unknown field is rejected with the fields the run accepts. (optional)
      * @param sortBy Up to two filterable fields, each suffixed \&quot; ASC\&quot; or \&quot; DESC\&quot;. Output columns order nulls, then numbers by value, then the rest as text. Defaults to transactionId ASC. (optional)
+     * @param portfolioScope  (optional)
+     * @param portfolioCode  (optional)
      * @return ApiResponse&lt;PagedResourceListOfTransactionPayload&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1341,8 +1357,8 @@ public class TradePublicationFrameworkApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<PagedResourceListOfTransactionPayload> getTransactionPayloadWithHttpInfo(String instanceId, String runId, String transactionId, String page, Integer pageSize, String filter, List<String> sortBy, ConfigurationOptions opts) throws ApiException {
-        HttpRequest localVarCall = getTransactionPayloadValidateBeforeCall(instanceId, runId, transactionId, page, pageSize, filter, sortBy, null, opts);
+    private ApiResponse<PagedResourceListOfTransactionPayload> getTransactionPayloadWithHttpInfo(String instanceId, String runId, String transactionId, String page, Integer pageSize, String filter, List<String> sortBy, String portfolioScope, String portfolioCode, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = getTransactionPayloadValidateBeforeCall(instanceId, runId, transactionId, page, pageSize, filter, sortBy, portfolioScope, portfolioCode, null, opts);
         Type localVarReturnType = new TypeReference<PagedResourceListOfTransactionPayload>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1357,6 +1373,8 @@ public class TradePublicationFrameworkApi {
      * @param pageSize Number of results per page. (optional, default to 100)
      * @param filter A Finbourne filter on: transactionId, publicationStatus (Sent, Failed) and the instance&#39;s own output columns, e.g. SIDE eq &#39;B&#39;. Values are compared as text, range operators included, so QTY gt &#39;50&#39; is a text comparison, and null is not accepted. Only output columns named with letters, digits and underscores can be filtered on; the rest can still be sorted. An unknown field is rejected with the fields the run accepts. (optional)
      * @param sortBy Up to two filterable fields, each suffixed \&quot; ASC\&quot; or \&quot; DESC\&quot;. Output columns order nulls, then numbers by value, then the rest as text. Defaults to transactionId ASC. (optional)
+     * @param portfolioScope  (optional)
+     * @param portfolioCode  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -1368,9 +1386,9 @@ public class TradePublicationFrameworkApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private void getTransactionPayloadAsync(String instanceId, String runId, String transactionId, String page, Integer pageSize, String filter, List<String> sortBy, final ApiCallback<PagedResourceListOfTransactionPayload> _callback) throws ApiException {
+    private void getTransactionPayloadAsync(String instanceId, String runId, String transactionId, String page, Integer pageSize, String filter, List<String> sortBy, String portfolioScope, String portfolioCode, final ApiCallback<PagedResourceListOfTransactionPayload> _callback) throws ApiException {
 
-        HttpRequest localVarCall = getTransactionPayloadValidateBeforeCall(instanceId, runId, transactionId, page, pageSize, filter, sortBy, _callback, new ConfigurationOptions());
+        HttpRequest localVarCall = getTransactionPayloadValidateBeforeCall(instanceId, runId, transactionId, page, pageSize, filter, sortBy, portfolioScope, portfolioCode, _callback, new ConfigurationOptions());
         Type localVarReturnType = new TypeReference<PagedResourceListOfTransactionPayload>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
@@ -1385,6 +1403,8 @@ public class TradePublicationFrameworkApi {
      * @param pageSize Number of results per page. (optional, default to 100)
      * @param filter A Finbourne filter on: transactionId, publicationStatus (Sent, Failed) and the instance&#39;s own output columns, e.g. SIDE eq &#39;B&#39;. Values are compared as text, range operators included, so QTY gt &#39;50&#39; is a text comparison, and null is not accepted. Only output columns named with letters, digits and underscores can be filtered on; the rest can still be sorted. An unknown field is rejected with the fields the run accepts. (optional)
      * @param sortBy Up to two filterable fields, each suffixed \&quot; ASC\&quot; or \&quot; DESC\&quot;. Output columns order nulls, then numbers by value, then the rest as text. Defaults to transactionId ASC. (optional)
+     * @param portfolioScope  (optional)
+     * @param portfolioCode  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -1396,9 +1416,9 @@ public class TradePublicationFrameworkApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private void getTransactionPayloadAsync(String instanceId, String runId, String transactionId, String page, Integer pageSize, String filter, List<String> sortBy, final ApiCallback<PagedResourceListOfTransactionPayload> _callback, ConfigurationOptions opts) throws ApiException {
+    private void getTransactionPayloadAsync(String instanceId, String runId, String transactionId, String page, Integer pageSize, String filter, List<String> sortBy, String portfolioScope, String portfolioCode, final ApiCallback<PagedResourceListOfTransactionPayload> _callback, ConfigurationOptions opts) throws ApiException {
 
-        HttpRequest localVarCall = getTransactionPayloadValidateBeforeCall(instanceId, runId, transactionId, page, pageSize, filter, sortBy, _callback, opts);
+        HttpRequest localVarCall = getTransactionPayloadValidateBeforeCall(instanceId, runId, transactionId, page, pageSize, filter, sortBy, portfolioScope, portfolioCode, _callback, opts);
         Type localVarReturnType = new TypeReference<PagedResourceListOfTransactionPayload>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
@@ -1411,6 +1431,8 @@ public class TradePublicationFrameworkApi {
         private Integer pageSize;
         private String filter;
         private List<String> sortBy;
+        private String portfolioScope;
+        private String portfolioCode;
 
         private APIgetTransactionPayloadRequest(String instanceId, String runId) {
             this.instanceId = instanceId;
@@ -1468,6 +1490,26 @@ public class TradePublicationFrameworkApi {
         }
 
         /**
+         * Set portfolioScope
+         * @param portfolioScope  (optional)
+         * @return APIgetTransactionPayloadRequest
+         */
+        public APIgetTransactionPayloadRequest portfolioScope(String portfolioScope) {
+            this.portfolioScope = portfolioScope;
+            return this;
+        }
+
+        /**
+         * Set portfolioCode
+         * @param portfolioCode  (optional)
+         * @return APIgetTransactionPayloadRequest
+         */
+        public APIgetTransactionPayloadRequest portfolioCode(String portfolioCode) {
+            this.portfolioCode = portfolioCode;
+            return this;
+        }
+
+        /**
          * Build call for getTransactionPayload
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -1482,7 +1524,7 @@ public class TradePublicationFrameworkApi {
          </table>
          */
         public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
-            return getTransactionPayloadCall(instanceId, runId, transactionId, page, pageSize, filter, sortBy, _callback);
+            return getTransactionPayloadCall(instanceId, runId, transactionId, page, pageSize, filter, sortBy, portfolioScope, portfolioCode, _callback);
         }
 
         /**
@@ -1499,7 +1541,7 @@ public class TradePublicationFrameworkApi {
          </table>
          */
         public PagedResourceListOfTransactionPayload execute() throws ApiException {
-            ApiResponse<PagedResourceListOfTransactionPayload> localVarResp = getTransactionPayloadWithHttpInfo(instanceId, runId, transactionId, page, pageSize, filter, sortBy);
+            ApiResponse<PagedResourceListOfTransactionPayload> localVarResp = getTransactionPayloadWithHttpInfo(instanceId, runId, transactionId, page, pageSize, filter, sortBy, portfolioScope, portfolioCode);
             return localVarResp.getData();
         }
 
@@ -1517,7 +1559,7 @@ public class TradePublicationFrameworkApi {
          </table>
          */
         public PagedResourceListOfTransactionPayload execute(ConfigurationOptions opts) throws ApiException {
-            ApiResponse<PagedResourceListOfTransactionPayload> localVarResp = getTransactionPayloadWithHttpInfo(instanceId, runId, transactionId, page, pageSize, filter, sortBy, opts);
+            ApiResponse<PagedResourceListOfTransactionPayload> localVarResp = getTransactionPayloadWithHttpInfo(instanceId, runId, transactionId, page, pageSize, filter, sortBy, portfolioScope, portfolioCode, opts);
             return localVarResp.getData();
         }
 
@@ -1535,7 +1577,7 @@ public class TradePublicationFrameworkApi {
          </table>
          */
         public ApiResponse<PagedResourceListOfTransactionPayload> executeWithHttpInfo() throws ApiException {
-            return getTransactionPayloadWithHttpInfo(instanceId, runId, transactionId, page, pageSize, filter, sortBy);
+            return getTransactionPayloadWithHttpInfo(instanceId, runId, transactionId, page, pageSize, filter, sortBy, portfolioScope, portfolioCode);
         }
 
         /**
@@ -1552,7 +1594,7 @@ public class TradePublicationFrameworkApi {
          </table>
          */
         public ApiResponse<PagedResourceListOfTransactionPayload> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
-            return getTransactionPayloadWithHttpInfo(instanceId, runId, transactionId, page, pageSize, filter, sortBy, opts);
+            return getTransactionPayloadWithHttpInfo(instanceId, runId, transactionId, page, pageSize, filter, sortBy, portfolioScope, portfolioCode, opts);
         }
 
         /**
@@ -1569,7 +1611,7 @@ public class TradePublicationFrameworkApi {
          </table>
          */
         public void executeAsync(final ApiCallback<PagedResourceListOfTransactionPayload> _callback) throws ApiException {
-            getTransactionPayloadAsync(instanceId, runId, transactionId, page, pageSize, filter, sortBy, _callback);
+            getTransactionPayloadAsync(instanceId, runId, transactionId, page, pageSize, filter, sortBy, portfolioScope, portfolioCode, _callback);
         }
 
         /**
@@ -1586,7 +1628,7 @@ public class TradePublicationFrameworkApi {
          </table>
          */
         public void executeAsync(final ApiCallback<PagedResourceListOfTransactionPayload> _callback, ConfigurationOptions opts) throws ApiException {
-            getTransactionPayloadAsync(instanceId, runId, transactionId, page, pageSize, filter, sortBy, _callback, opts);
+            getTransactionPayloadAsync(instanceId, runId, transactionId, page, pageSize, filter, sortBy, portfolioScope, portfolioCode, _callback, opts);
         }
     }
 
@@ -3635,7 +3677,7 @@ public class TradePublicationFrameworkApi {
 
     /**
      * [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance
-     * 
+     * Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.
      * @param instanceId  (required)
      * @param replayTransactionsRequest  (required)
      * @return ApiResponse&lt;ReplayTransactionsResponse&gt;
@@ -3657,7 +3699,7 @@ public class TradePublicationFrameworkApi {
 
     /**
      * [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance
-     * Use any specified configuration options to override any other configuration for this request only
+     * Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.Use any specified configuration options to override any other configuration for this request only
      * @param instanceId  (required)
      * @param replayTransactionsRequest  (required)
      * @return ApiResponse&lt;ReplayTransactionsResponse&gt;
@@ -3679,7 +3721,7 @@ public class TradePublicationFrameworkApi {
 
     /**
      * [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance (asynchronously)
-     * 
+     * Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.
      * @param instanceId  (required)
      * @param replayTransactionsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -3702,7 +3744,7 @@ public class TradePublicationFrameworkApi {
 
     /**
      * [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance (asynchronously)
-     * Use any specified configuration options to override any other configuration for this request only
+     * Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.Use any specified configuration options to override any other configuration for this request only
      * @param instanceId  (required)
      * @param replayTransactionsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -3857,7 +3899,7 @@ public class TradePublicationFrameworkApi {
 
     /**
      * [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance
-     * 
+     * Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.
      * @param instanceId  (required)
      * @param replayTransactionsRequest  (required)
      * @return APIreplayTransactionsRequest
@@ -3985,7 +4027,7 @@ public class TradePublicationFrameworkApi {
     }
 
     /**
-     * [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without retry
+     * [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without resending
      * 
      * @param instanceId  (required)
      * @param batchReferenceId  (required)
@@ -4009,7 +4051,7 @@ public class TradePublicationFrameworkApi {
     }
 
     /**
-     * [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without retry
+     * [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without resending
      * Use any specified configuration options to override any other configuration for this request only
      * @param instanceId  (required)
      * @param batchReferenceId  (required)
@@ -4033,7 +4075,7 @@ public class TradePublicationFrameworkApi {
     }
 
     /**
-     * [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without retry (asynchronously)
+     * [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without resending (asynchronously)
      * 
      * @param instanceId  (required)
      * @param batchReferenceId  (required)
@@ -4058,7 +4100,7 @@ public class TradePublicationFrameworkApi {
     }
 
     /**
-     * [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without retry (asynchronously)
+     * [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without resending (asynchronously)
      * Use any specified configuration options to override any other configuration for this request only
      * @param instanceId  (required)
      * @param batchReferenceId  (required)
@@ -4224,7 +4266,7 @@ public class TradePublicationFrameworkApi {
     }
 
     /**
-     * [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without retry
+     * [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without resending
      * 
      * @param instanceId  (required)
      * @param batchReferenceId  (required)
@@ -4246,7 +4288,7 @@ public class TradePublicationFrameworkApi {
     /**
      * Build call for retryTpfSftpDelivery
      * @param instanceId Integration instance ID (required)
-     * @param fileUuid File delivery UUID to retry, as returned by the run-files and file-deliveries listings (required)
+     * @param fileUuid File delivery UUID to resend, as returned by the run-files and file-deliveries listings (required)
      * @param confirmDuplicate Resend even though the file already reached this destination (optional, default to false)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -4254,7 +4296,7 @@ public class TradePublicationFrameworkApi {
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Retry succeeded - file re-sent to SFTP </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
@@ -4268,7 +4310,7 @@ public class TradePublicationFrameworkApi {
     /**
      * Build call for retryTpfSftpDelivery. Use any specified configuration options to override any other configuration for this request only.
      * @param instanceId Integration instance ID (required). Use any specified configuration options to override any other configuration for this request only.
-     * @param fileUuid File delivery UUID to retry, as returned by the run-files and file-deliveries listings (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param fileUuid File delivery UUID to resend, as returned by the run-files and file-deliveries listings (required). Use any specified configuration options to override any other configuration for this request only.
      * @param confirmDuplicate Resend even though the file already reached this destination (optional, default to false)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -4276,7 +4318,7 @@ public class TradePublicationFrameworkApi {
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Retry succeeded - file re-sent to SFTP </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
@@ -4353,14 +4395,14 @@ public class TradePublicationFrameworkApi {
      * [EXPERIMENTAL] RetryTpfSftpDelivery: Resend a TPF file to the destination it was delivered to or failed to reach (SFTP or Drive)
      * 
      * @param instanceId Integration instance ID (required)
-     * @param fileUuid File delivery UUID to retry, as returned by the run-files and file-deliveries listings (required)
+     * @param fileUuid File delivery UUID to resend, as returned by the run-files and file-deliveries listings (required)
      * @param confirmDuplicate Resend even though the file already reached this destination (optional, default to false)
      * @return ApiResponse&lt;TpfRetrySftpResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Retry succeeded - file re-sent to SFTP </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
@@ -4377,14 +4419,14 @@ public class TradePublicationFrameworkApi {
      * [EXPERIMENTAL] RetryTpfSftpDelivery: Resend a TPF file to the destination it was delivered to or failed to reach (SFTP or Drive)
      * Use any specified configuration options to override any other configuration for this request only
      * @param instanceId Integration instance ID (required)
-     * @param fileUuid File delivery UUID to retry, as returned by the run-files and file-deliveries listings (required)
+     * @param fileUuid File delivery UUID to resend, as returned by the run-files and file-deliveries listings (required)
      * @param confirmDuplicate Resend even though the file already reached this destination (optional, default to false)
      * @return ApiResponse&lt;TpfRetrySftpResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Retry succeeded - file re-sent to SFTP </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
@@ -4401,14 +4443,14 @@ public class TradePublicationFrameworkApi {
      * [EXPERIMENTAL] RetryTpfSftpDelivery: Resend a TPF file to the destination it was delivered to or failed to reach (SFTP or Drive) (asynchronously)
      * 
      * @param instanceId Integration instance ID (required)
-     * @param fileUuid File delivery UUID to retry, as returned by the run-files and file-deliveries listings (required)
+     * @param fileUuid File delivery UUID to resend, as returned by the run-files and file-deliveries listings (required)
      * @param confirmDuplicate Resend even though the file already reached this destination (optional, default to false)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Retry succeeded - file re-sent to SFTP </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
@@ -4426,14 +4468,14 @@ public class TradePublicationFrameworkApi {
      * [EXPERIMENTAL] RetryTpfSftpDelivery: Resend a TPF file to the destination it was delivered to or failed to reach (SFTP or Drive) (asynchronously)
      * Use any specified configuration options to override any other configuration for this request only
      * @param instanceId Integration instance ID (required)
-     * @param fileUuid File delivery UUID to retry, as returned by the run-files and file-deliveries listings (required)
+     * @param fileUuid File delivery UUID to resend, as returned by the run-files and file-deliveries listings (required)
      * @param confirmDuplicate Resend even though the file already reached this destination (optional, default to false)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Retry succeeded - file re-sent to SFTP </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
@@ -4475,7 +4517,7 @@ public class TradePublicationFrameworkApi {
          * @http.response.details
          <table summary="Response Details" border="1">
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> Retry succeeded - file re-sent to SFTP </td><td>  -  </td></tr>
+            <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
             <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
             <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
@@ -4493,7 +4535,7 @@ public class TradePublicationFrameworkApi {
          * @http.response.details
          <table summary="Response Details" border="1">
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> Retry succeeded - file re-sent to SFTP </td><td>  -  </td></tr>
+            <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
             <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
             <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
@@ -4512,7 +4554,7 @@ public class TradePublicationFrameworkApi {
          * @http.response.details
          <table summary="Response Details" border="1">
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> Retry succeeded - file re-sent to SFTP </td><td>  -  </td></tr>
+            <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
             <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
             <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
@@ -4531,7 +4573,7 @@ public class TradePublicationFrameworkApi {
          * @http.response.details
          <table summary="Response Details" border="1">
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> Retry succeeded - file re-sent to SFTP </td><td>  -  </td></tr>
+            <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
             <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
             <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
@@ -4549,7 +4591,7 @@ public class TradePublicationFrameworkApi {
          * @http.response.details
          <table summary="Response Details" border="1">
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> Retry succeeded - file re-sent to SFTP </td><td>  -  </td></tr>
+            <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
             <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
             <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
@@ -4567,7 +4609,7 @@ public class TradePublicationFrameworkApi {
          * @http.response.details
          <table summary="Response Details" border="1">
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> Retry succeeded - file re-sent to SFTP </td><td>  -  </td></tr>
+            <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
             <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
             <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
@@ -4585,7 +4627,7 @@ public class TradePublicationFrameworkApi {
          * @http.response.details
          <table summary="Response Details" border="1">
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> Retry succeeded - file re-sent to SFTP </td><td>  -  </td></tr>
+            <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
             <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
             <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
@@ -4601,12 +4643,12 @@ public class TradePublicationFrameworkApi {
      * [EXPERIMENTAL] RetryTpfSftpDelivery: Resend a TPF file to the destination it was delivered to or failed to reach (SFTP or Drive)
      * 
      * @param instanceId Integration instance ID (required)
-     * @param fileUuid File delivery UUID to retry, as returned by the run-files and file-deliveries listings (required)
+     * @param fileUuid File delivery UUID to resend, as returned by the run-files and file-deliveries listings (required)
      * @return APIretryTpfSftpDeliveryRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Retry succeeded - file re-sent to SFTP </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>

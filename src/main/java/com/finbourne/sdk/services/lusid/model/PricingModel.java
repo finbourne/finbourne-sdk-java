@@ -75,7 +75,9 @@ public enum PricingModel {
   
   CAPITAL_INTEREST_PRICER("CapitalInterestPricer"),
   
-  DISCOUNTED_FORWARD("DiscountedForward");
+  DISCOUNTED_FORWARD("DiscountedForward"),
+  
+  ISDA_STANDARD_MODEL("IsdaStandardModel");
 
   private String value;
 

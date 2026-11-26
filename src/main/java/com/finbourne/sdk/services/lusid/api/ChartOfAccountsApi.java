@@ -38,6 +38,7 @@ import com.finbourne.sdk.services.lusid.model.CleardownModuleRequest;
 import com.finbourne.sdk.services.lusid.model.CleardownModuleResponse;
 import com.finbourne.sdk.services.lusid.model.CleardownModuleRule;
 import com.finbourne.sdk.services.lusid.model.CleardownModuleRulesUpdatedResponse;
+import com.finbourne.sdk.services.lusid.model.CorrectPostingModuleRuleVersionRequest;
 import com.finbourne.sdk.services.lusid.model.DeleteAccountsResponse;
 import com.finbourne.sdk.services.lusid.model.DeletedEntityResponse;
 import com.finbourne.sdk.services.lusid.model.GeneralLedgerProfileMapping;
@@ -105,6 +106,395 @@ public class ChartOfAccountsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for correctPostingModuleRuleVersion
+     * @param scope The scope of the Chart of Accounts. (required)
+     * @param code The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
+     * @param postingModuleCode The code of the Posting Module to be updated. (required)
+     * @param ruleId The identifier of the Posting Rule. (required)
+     * @param version The version of the Posting Rule to correct. (required)
+     * @param correctPostingModuleRuleVersionRequest The corrected content of the version. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest correctPostingModuleRuleVersionCall(String scope, String code, String postingModuleCode, String ruleId, Integer version, CorrectPostingModuleRuleVersionRequest correctPostingModuleRuleVersionRequest, final ApiCallback _callback) throws ApiException {
+        return correctPostingModuleRuleVersionCall(scope, code, postingModuleCode, ruleId, version, correctPostingModuleRuleVersionRequest,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for correctPostingModuleRuleVersion. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The scope of the Chart of Accounts. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param postingModuleCode The code of the Posting Module to be updated. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param ruleId The identifier of the Posting Rule. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param version The version of the Posting Rule to correct. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param correctPostingModuleRuleVersionRequest The corrected content of the version. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest correctPostingModuleRuleVersionCall(String scope, String code, String postingModuleCode, String ruleId, Integer version, CorrectPostingModuleRuleVersionRequest correctPostingModuleRuleVersionRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = correctPostingModuleRuleVersionRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/api/chartofaccounts/{scope}/{code}/postingmodules/{postingModuleCode}/postingrules/{ruleId}/versions/{version}"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()))
+            .replace("{" + "postingModuleCode" + "}", localVarApiClient.escapeString(postingModuleCode.toString()))
+            .replace("{" + "ruleId" + "}", localVarApiClient.escapeString(ruleId.toString()))
+            .replace("{" + "version" + "}", localVarApiClient.escapeString(version.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest correctPostingModuleRuleVersionValidateBeforeCall(String scope, String code, String postingModuleCode, String ruleId, Integer version, CorrectPostingModuleRuleVersionRequest correctPostingModuleRuleVersionRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling correctPostingModuleRuleVersion(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling correctPostingModuleRuleVersion(Async)");
+        }
+
+        // verify the required parameter 'postingModuleCode' is set
+        if (postingModuleCode == null) {
+            throw new ApiException("Missing the required parameter 'postingModuleCode' when calling correctPostingModuleRuleVersion(Async)");
+        }
+
+        // verify the required parameter 'ruleId' is set
+        if (ruleId == null) {
+            throw new ApiException("Missing the required parameter 'ruleId' when calling correctPostingModuleRuleVersion(Async)");
+        }
+
+        // verify the required parameter 'version' is set
+        if (version == null) {
+            throw new ApiException("Missing the required parameter 'version' when calling correctPostingModuleRuleVersion(Async)");
+        }
+
+        // verify the required parameter 'correctPostingModuleRuleVersionRequest' is set
+        if (correctPostingModuleRuleVersionRequest == null) {
+            throw new ApiException("Missing the required parameter 'correctPostingModuleRuleVersionRequest' when calling correctPostingModuleRuleVersion(Async)");
+        }
+
+        return correctPostingModuleRuleVersionCall(scope, code, postingModuleCode, ruleId, version, correctPostingModuleRuleVersionRequest, _callback, opts);
+
+    }
+
+    /**
+     * [EARLY ACCESS] CorrectPostingModuleRuleVersion: Correct a version of a rule of a Posting Module
+     * Replace the general ledger account, filter and effective window of one version of a Posting Rule, identified by  its ruleId and version. The version keeps its ruleId, version and originalRuleId. The rule&#39;s other versions and  every other rule are left as they are. The request replaces all four fields: an effectiveFrom or effectiveUntil  that is not provided is cleared, so provide the existing dates to keep the version&#39;s window.                Journal Entry Lines in closed periods are not changed. Activity in a closed period that falls in the corrected  version&#39;s window is moved to the corrected account in the next open period, by a reversal and a true-up. To  change the account from a date onwards without restating earlier activity, supersede the rule instead.
+     * @param scope The scope of the Chart of Accounts. (required)
+     * @param code The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
+     * @param postingModuleCode The code of the Posting Module to be updated. (required)
+     * @param ruleId The identifier of the Posting Rule. (required)
+     * @param version The version of the Posting Rule to correct. (required)
+     * @param correctPostingModuleRuleVersionRequest The corrected content of the version. (required)
+     * @return ApiResponse&lt;PostingModuleRulesUpdatedResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<PostingModuleRulesUpdatedResponse> correctPostingModuleRuleVersionWithHttpInfo(String scope, String code, String postingModuleCode, String ruleId, Integer version, CorrectPostingModuleRuleVersionRequest correctPostingModuleRuleVersionRequest) throws ApiException {
+        HttpRequest localVarCall = correctPostingModuleRuleVersionValidateBeforeCall(scope, code, postingModuleCode, ruleId, version, correctPostingModuleRuleVersionRequest, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<PostingModuleRulesUpdatedResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] CorrectPostingModuleRuleVersion: Correct a version of a rule of a Posting Module
+     * Replace the general ledger account, filter and effective window of one version of a Posting Rule, identified by  its ruleId and version. The version keeps its ruleId, version and originalRuleId. The rule&#39;s other versions and  every other rule are left as they are. The request replaces all four fields: an effectiveFrom or effectiveUntil  that is not provided is cleared, so provide the existing dates to keep the version&#39;s window.                Journal Entry Lines in closed periods are not changed. Activity in a closed period that falls in the corrected  version&#39;s window is moved to the corrected account in the next open period, by a reversal and a true-up. To  change the account from a date onwards without restating earlier activity, supersede the rule instead.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Chart of Accounts. (required)
+     * @param code The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
+     * @param postingModuleCode The code of the Posting Module to be updated. (required)
+     * @param ruleId The identifier of the Posting Rule. (required)
+     * @param version The version of the Posting Rule to correct. (required)
+     * @param correctPostingModuleRuleVersionRequest The corrected content of the version. (required)
+     * @return ApiResponse&lt;PostingModuleRulesUpdatedResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<PostingModuleRulesUpdatedResponse> correctPostingModuleRuleVersionWithHttpInfo(String scope, String code, String postingModuleCode, String ruleId, Integer version, CorrectPostingModuleRuleVersionRequest correctPostingModuleRuleVersionRequest, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = correctPostingModuleRuleVersionValidateBeforeCall(scope, code, postingModuleCode, ruleId, version, correctPostingModuleRuleVersionRequest, null, opts);
+        Type localVarReturnType = new TypeReference<PostingModuleRulesUpdatedResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] CorrectPostingModuleRuleVersion: Correct a version of a rule of a Posting Module (asynchronously)
+     * Replace the general ledger account, filter and effective window of one version of a Posting Rule, identified by  its ruleId and version. The version keeps its ruleId, version and originalRuleId. The rule&#39;s other versions and  every other rule are left as they are. The request replaces all four fields: an effectiveFrom or effectiveUntil  that is not provided is cleared, so provide the existing dates to keep the version&#39;s window.                Journal Entry Lines in closed periods are not changed. Activity in a closed period that falls in the corrected  version&#39;s window is moved to the corrected account in the next open period, by a reversal and a true-up. To  change the account from a date onwards without restating earlier activity, supersede the rule instead.
+     * @param scope The scope of the Chart of Accounts. (required)
+     * @param code The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
+     * @param postingModuleCode The code of the Posting Module to be updated. (required)
+     * @param ruleId The identifier of the Posting Rule. (required)
+     * @param version The version of the Posting Rule to correct. (required)
+     * @param correctPostingModuleRuleVersionRequest The corrected content of the version. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void correctPostingModuleRuleVersionAsync(String scope, String code, String postingModuleCode, String ruleId, Integer version, CorrectPostingModuleRuleVersionRequest correctPostingModuleRuleVersionRequest, final ApiCallback<PostingModuleRulesUpdatedResponse> _callback) throws ApiException {
+
+        HttpRequest localVarCall = correctPostingModuleRuleVersionValidateBeforeCall(scope, code, postingModuleCode, ruleId, version, correctPostingModuleRuleVersionRequest, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<PostingModuleRulesUpdatedResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EARLY ACCESS] CorrectPostingModuleRuleVersion: Correct a version of a rule of a Posting Module (asynchronously)
+     * Replace the general ledger account, filter and effective window of one version of a Posting Rule, identified by  its ruleId and version. The version keeps its ruleId, version and originalRuleId. The rule&#39;s other versions and  every other rule are left as they are. The request replaces all four fields: an effectiveFrom or effectiveUntil  that is not provided is cleared, so provide the existing dates to keep the version&#39;s window.                Journal Entry Lines in closed periods are not changed. Activity in a closed period that falls in the corrected  version&#39;s window is moved to the corrected account in the next open period, by a reversal and a true-up. To  change the account from a date onwards without restating earlier activity, supersede the rule instead.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Chart of Accounts. (required)
+     * @param code The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
+     * @param postingModuleCode The code of the Posting Module to be updated. (required)
+     * @param ruleId The identifier of the Posting Rule. (required)
+     * @param version The version of the Posting Rule to correct. (required)
+     * @param correctPostingModuleRuleVersionRequest The corrected content of the version. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void correctPostingModuleRuleVersionAsync(String scope, String code, String postingModuleCode, String ruleId, Integer version, CorrectPostingModuleRuleVersionRequest correctPostingModuleRuleVersionRequest, final ApiCallback<PostingModuleRulesUpdatedResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = correctPostingModuleRuleVersionValidateBeforeCall(scope, code, postingModuleCode, ruleId, version, correctPostingModuleRuleVersionRequest, _callback, opts);
+        Type localVarReturnType = new TypeReference<PostingModuleRulesUpdatedResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIcorrectPostingModuleRuleVersionRequest {
+        private final String scope;
+        private final String code;
+        private final String postingModuleCode;
+        private final String ruleId;
+        private final Integer version;
+        private final CorrectPostingModuleRuleVersionRequest correctPostingModuleRuleVersionRequest;
+
+        private APIcorrectPostingModuleRuleVersionRequest(String scope, String code, String postingModuleCode, String ruleId, Integer version, CorrectPostingModuleRuleVersionRequest correctPostingModuleRuleVersionRequest) {
+            this.scope = scope;
+            this.code = code;
+            this.postingModuleCode = postingModuleCode;
+            this.ruleId = ruleId;
+            this.version = version;
+            this.correctPostingModuleRuleVersionRequest = correctPostingModuleRuleVersionRequest;
+        }
+
+        /**
+         * Build call for correctPostingModuleRuleVersion
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return correctPostingModuleRuleVersionCall(scope, code, postingModuleCode, ruleId, version, correctPostingModuleRuleVersionRequest, _callback);
+        }
+
+        /**
+         * Execute correctPostingModuleRuleVersion request
+         * @return PostingModuleRulesUpdatedResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PostingModuleRulesUpdatedResponse execute() throws ApiException {
+            ApiResponse<PostingModuleRulesUpdatedResponse> localVarResp = correctPostingModuleRuleVersionWithHttpInfo(scope, code, postingModuleCode, ruleId, version, correctPostingModuleRuleVersionRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute correctPostingModuleRuleVersion request. Use any specified configuration options to override any other configuration for this request only.
+         * @return PostingModuleRulesUpdatedResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PostingModuleRulesUpdatedResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<PostingModuleRulesUpdatedResponse> localVarResp = correctPostingModuleRuleVersionWithHttpInfo(scope, code, postingModuleCode, ruleId, version, correctPostingModuleRuleVersionRequest, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute correctPostingModuleRuleVersion request with HTTP info returned
+         * @return ApiResponse&lt;PostingModuleRulesUpdatedResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PostingModuleRulesUpdatedResponse> executeWithHttpInfo() throws ApiException {
+            return correctPostingModuleRuleVersionWithHttpInfo(scope, code, postingModuleCode, ruleId, version, correctPostingModuleRuleVersionRequest);
+        }
+
+        /**
+         * Execute correctPostingModuleRuleVersion request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;PostingModuleRulesUpdatedResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PostingModuleRulesUpdatedResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return correctPostingModuleRuleVersionWithHttpInfo(scope, code, postingModuleCode, ruleId, version, correctPostingModuleRuleVersionRequest, opts);
+        }
+
+        /**
+         * Execute correctPostingModuleRuleVersion request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<PostingModuleRulesUpdatedResponse> _callback) throws ApiException {
+            correctPostingModuleRuleVersionAsync(scope, code, postingModuleCode, ruleId, version, correctPostingModuleRuleVersionRequest, _callback);
+        }
+
+        /**
+         * Execute correctPostingModuleRuleVersion request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<PostingModuleRulesUpdatedResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            correctPostingModuleRuleVersionAsync(scope, code, postingModuleCode, ruleId, version, correctPostingModuleRuleVersionRequest, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] CorrectPostingModuleRuleVersion: Correct a version of a rule of a Posting Module
+     * Replace the general ledger account, filter and effective window of one version of a Posting Rule, identified by  its ruleId and version. The version keeps its ruleId, version and originalRuleId. The rule&#39;s other versions and  every other rule are left as they are. The request replaces all four fields: an effectiveFrom or effectiveUntil  that is not provided is cleared, so provide the existing dates to keep the version&#39;s window.                Journal Entry Lines in closed periods are not changed. Activity in a closed period that falls in the corrected  version&#39;s window is moved to the corrected account in the next open period, by a reversal and a true-up. To  change the account from a date onwards without restating earlier activity, supersede the rule instead.
+     * @param scope The scope of the Chart of Accounts. (required)
+     * @param code The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
+     * @param postingModuleCode The code of the Posting Module to be updated. (required)
+     * @param ruleId The identifier of the Posting Rule. (required)
+     * @param version The version of the Posting Rule to correct. (required)
+     * @param correctPostingModuleRuleVersionRequest The corrected content of the version. (required)
+     * @return APIcorrectPostingModuleRuleVersionRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcorrectPostingModuleRuleVersionRequest correctPostingModuleRuleVersion(String scope, String code, String postingModuleCode, String ruleId, Integer version, CorrectPostingModuleRuleVersionRequest correctPostingModuleRuleVersionRequest) {
+        return new APIcorrectPostingModuleRuleVersionRequest(scope, code, postingModuleCode, ruleId, version, correctPostingModuleRuleVersionRequest);
+    }
     /**
      * Build call for createChartOfAccounts
      * @param scope The scope of the Chart of Accounts. (required)
@@ -3179,6 +3569,377 @@ public class ChartOfAccountsApi {
      */
     public APIdeletePostingModuleRequest deletePostingModule(String scope, String code, String postingModuleCode) {
         return new APIdeletePostingModuleRequest(scope, code, postingModuleCode);
+    }
+    /**
+     * Build call for deletePostingModuleRuleVersion
+     * @param scope The scope of the Chart of Accounts. (required)
+     * @param code The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
+     * @param postingModuleCode The code of the Posting Module to be updated. (required)
+     * @param ruleId The identifier of the Posting Rule. (required)
+     * @param version The version of the Posting Rule to delete. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest deletePostingModuleRuleVersionCall(String scope, String code, String postingModuleCode, String ruleId, Integer version, final ApiCallback _callback) throws ApiException {
+        return deletePostingModuleRuleVersionCall(scope, code, postingModuleCode, ruleId, version,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for deletePostingModuleRuleVersion. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The scope of the Chart of Accounts. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param postingModuleCode The code of the Posting Module to be updated. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param ruleId The identifier of the Posting Rule. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param version The version of the Posting Rule to delete. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest deletePostingModuleRuleVersionCall(String scope, String code, String postingModuleCode, String ruleId, Integer version, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/api/chartofaccounts/{scope}/{code}/postingmodules/{postingModuleCode}/postingrules/{ruleId}/versions/{version}"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()))
+            .replace("{" + "postingModuleCode" + "}", localVarApiClient.escapeString(postingModuleCode.toString()))
+            .replace("{" + "ruleId" + "}", localVarApiClient.escapeString(ruleId.toString()))
+            .replace("{" + "version" + "}", localVarApiClient.escapeString(version.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest deletePostingModuleRuleVersionValidateBeforeCall(String scope, String code, String postingModuleCode, String ruleId, Integer version, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling deletePostingModuleRuleVersion(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling deletePostingModuleRuleVersion(Async)");
+        }
+
+        // verify the required parameter 'postingModuleCode' is set
+        if (postingModuleCode == null) {
+            throw new ApiException("Missing the required parameter 'postingModuleCode' when calling deletePostingModuleRuleVersion(Async)");
+        }
+
+        // verify the required parameter 'ruleId' is set
+        if (ruleId == null) {
+            throw new ApiException("Missing the required parameter 'ruleId' when calling deletePostingModuleRuleVersion(Async)");
+        }
+
+        // verify the required parameter 'version' is set
+        if (version == null) {
+            throw new ApiException("Missing the required parameter 'version' when calling deletePostingModuleRuleVersion(Async)");
+        }
+
+        return deletePostingModuleRuleVersionCall(scope, code, postingModuleCode, ruleId, version, _callback, opts);
+
+    }
+
+    /**
+     * [EARLY ACCESS] DeletePostingModuleRuleVersion: Delete a version of a rule of a Posting Module
+     * Delete one version of a Posting Rule, identified by its ruleId and version. The rule&#39;s other versions and every  other rule are left as they are, and keep their version numbers.                Journal Entry Lines in closed periods are not changed. Activity in a closed period that the deleted version  posted is moved, in the next open period, to the account of the rule that now matches it, by a reversal and a  true-up.
+     * @param scope The scope of the Chart of Accounts. (required)
+     * @param code The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
+     * @param postingModuleCode The code of the Posting Module to be updated. (required)
+     * @param ruleId The identifier of the Posting Rule. (required)
+     * @param version The version of the Posting Rule to delete. (required)
+     * @return ApiResponse&lt;PostingModuleRulesUpdatedResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<PostingModuleRulesUpdatedResponse> deletePostingModuleRuleVersionWithHttpInfo(String scope, String code, String postingModuleCode, String ruleId, Integer version) throws ApiException {
+        HttpRequest localVarCall = deletePostingModuleRuleVersionValidateBeforeCall(scope, code, postingModuleCode, ruleId, version, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<PostingModuleRulesUpdatedResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] DeletePostingModuleRuleVersion: Delete a version of a rule of a Posting Module
+     * Delete one version of a Posting Rule, identified by its ruleId and version. The rule&#39;s other versions and every  other rule are left as they are, and keep their version numbers.                Journal Entry Lines in closed periods are not changed. Activity in a closed period that the deleted version  posted is moved, in the next open period, to the account of the rule that now matches it, by a reversal and a  true-up.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Chart of Accounts. (required)
+     * @param code The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
+     * @param postingModuleCode The code of the Posting Module to be updated. (required)
+     * @param ruleId The identifier of the Posting Rule. (required)
+     * @param version The version of the Posting Rule to delete. (required)
+     * @return ApiResponse&lt;PostingModuleRulesUpdatedResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<PostingModuleRulesUpdatedResponse> deletePostingModuleRuleVersionWithHttpInfo(String scope, String code, String postingModuleCode, String ruleId, Integer version, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = deletePostingModuleRuleVersionValidateBeforeCall(scope, code, postingModuleCode, ruleId, version, null, opts);
+        Type localVarReturnType = new TypeReference<PostingModuleRulesUpdatedResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] DeletePostingModuleRuleVersion: Delete a version of a rule of a Posting Module (asynchronously)
+     * Delete one version of a Posting Rule, identified by its ruleId and version. The rule&#39;s other versions and every  other rule are left as they are, and keep their version numbers.                Journal Entry Lines in closed periods are not changed. Activity in a closed period that the deleted version  posted is moved, in the next open period, to the account of the rule that now matches it, by a reversal and a  true-up.
+     * @param scope The scope of the Chart of Accounts. (required)
+     * @param code The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
+     * @param postingModuleCode The code of the Posting Module to be updated. (required)
+     * @param ruleId The identifier of the Posting Rule. (required)
+     * @param version The version of the Posting Rule to delete. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void deletePostingModuleRuleVersionAsync(String scope, String code, String postingModuleCode, String ruleId, Integer version, final ApiCallback<PostingModuleRulesUpdatedResponse> _callback) throws ApiException {
+
+        HttpRequest localVarCall = deletePostingModuleRuleVersionValidateBeforeCall(scope, code, postingModuleCode, ruleId, version, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<PostingModuleRulesUpdatedResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EARLY ACCESS] DeletePostingModuleRuleVersion: Delete a version of a rule of a Posting Module (asynchronously)
+     * Delete one version of a Posting Rule, identified by its ruleId and version. The rule&#39;s other versions and every  other rule are left as they are, and keep their version numbers.                Journal Entry Lines in closed periods are not changed. Activity in a closed period that the deleted version  posted is moved, in the next open period, to the account of the rule that now matches it, by a reversal and a  true-up.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Chart of Accounts. (required)
+     * @param code The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
+     * @param postingModuleCode The code of the Posting Module to be updated. (required)
+     * @param ruleId The identifier of the Posting Rule. (required)
+     * @param version The version of the Posting Rule to delete. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void deletePostingModuleRuleVersionAsync(String scope, String code, String postingModuleCode, String ruleId, Integer version, final ApiCallback<PostingModuleRulesUpdatedResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = deletePostingModuleRuleVersionValidateBeforeCall(scope, code, postingModuleCode, ruleId, version, _callback, opts);
+        Type localVarReturnType = new TypeReference<PostingModuleRulesUpdatedResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIdeletePostingModuleRuleVersionRequest {
+        private final String scope;
+        private final String code;
+        private final String postingModuleCode;
+        private final String ruleId;
+        private final Integer version;
+
+        private APIdeletePostingModuleRuleVersionRequest(String scope, String code, String postingModuleCode, String ruleId, Integer version) {
+            this.scope = scope;
+            this.code = code;
+            this.postingModuleCode = postingModuleCode;
+            this.ruleId = ruleId;
+            this.version = version;
+        }
+
+        /**
+         * Build call for deletePostingModuleRuleVersion
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return deletePostingModuleRuleVersionCall(scope, code, postingModuleCode, ruleId, version, _callback);
+        }
+
+        /**
+         * Execute deletePostingModuleRuleVersion request
+         * @return PostingModuleRulesUpdatedResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PostingModuleRulesUpdatedResponse execute() throws ApiException {
+            ApiResponse<PostingModuleRulesUpdatedResponse> localVarResp = deletePostingModuleRuleVersionWithHttpInfo(scope, code, postingModuleCode, ruleId, version);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deletePostingModuleRuleVersion request. Use any specified configuration options to override any other configuration for this request only.
+         * @return PostingModuleRulesUpdatedResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PostingModuleRulesUpdatedResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<PostingModuleRulesUpdatedResponse> localVarResp = deletePostingModuleRuleVersionWithHttpInfo(scope, code, postingModuleCode, ruleId, version, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deletePostingModuleRuleVersion request with HTTP info returned
+         * @return ApiResponse&lt;PostingModuleRulesUpdatedResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PostingModuleRulesUpdatedResponse> executeWithHttpInfo() throws ApiException {
+            return deletePostingModuleRuleVersionWithHttpInfo(scope, code, postingModuleCode, ruleId, version);
+        }
+
+        /**
+         * Execute deletePostingModuleRuleVersion request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;PostingModuleRulesUpdatedResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PostingModuleRulesUpdatedResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return deletePostingModuleRuleVersionWithHttpInfo(scope, code, postingModuleCode, ruleId, version, opts);
+        }
+
+        /**
+         * Execute deletePostingModuleRuleVersion request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<PostingModuleRulesUpdatedResponse> _callback) throws ApiException {
+            deletePostingModuleRuleVersionAsync(scope, code, postingModuleCode, ruleId, version, _callback);
+        }
+
+        /**
+         * Execute deletePostingModuleRuleVersion request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<PostingModuleRulesUpdatedResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            deletePostingModuleRuleVersionAsync(scope, code, postingModuleCode, ruleId, version, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] DeletePostingModuleRuleVersion: Delete a version of a rule of a Posting Module
+     * Delete one version of a Posting Rule, identified by its ruleId and version. The rule&#39;s other versions and every  other rule are left as they are, and keep their version numbers.                Journal Entry Lines in closed periods are not changed. Activity in a closed period that the deleted version  posted is moved, in the next open period, to the account of the rule that now matches it, by a reversal and a  true-up.
+     * @param scope The scope of the Chart of Accounts. (required)
+     * @param code The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
+     * @param postingModuleCode The code of the Posting Module to be updated. (required)
+     * @param ruleId The identifier of the Posting Rule. (required)
+     * @param version The version of the Posting Rule to delete. (required)
+     * @return APIdeletePostingModuleRuleVersionRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Posting Module with updated rules. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIdeletePostingModuleRuleVersionRequest deletePostingModuleRuleVersion(String scope, String code, String postingModuleCode, String ruleId, Integer version) {
+        return new APIdeletePostingModuleRuleVersionRequest(scope, code, postingModuleCode, ruleId, version);
     }
     /**
      * Build call for getAccount
@@ -11853,7 +12614,7 @@ public class ChartOfAccountsApi {
 
     /**
      * [EARLY ACCESS] SupersedePostingModuleRule: Supersede a rule of a Posting Module
-     * Supersede a Posting Rule by one or more rules in a single write. Every rule in the request records the superseded  ruleId as its originalRuleId. At most one of them may have the superseded ruleId: it becomes the rule&#39;s next  version, and the rule&#39;s latest version stops applying from its effectiveFrom, unless it already ends by then; it  is never extended. Any other rule is new and must not have the ruleId of an existing rule. The rules take the  latest version&#39;s place in the rule list, in the order given.
+     * Supersede a Posting Rule by one or more rules in a single write. The superseded rule&#39;s latest version stops  applying from the replacements&#39; effectiveFrom date. All replacement rules must share the same effectiveFrom.  Every rule in the request records the superseded ruleId as its originalRuleId. At most one of them may have  the superseded ruleId: it becomes the rule&#39;s next version. Any other rule is new and must not have the ruleId  of an existing rule. The rules take the latest version&#39;s place in the rule list, in the order given.
      * @param scope The scope of the Chart of Accounts. (required)
      * @param code The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
      * @param postingModuleCode The code of the Posting Module to be updated. (required)
@@ -11877,7 +12638,7 @@ public class ChartOfAccountsApi {
 
     /**
      * [EARLY ACCESS] SupersedePostingModuleRule: Supersede a rule of a Posting Module
-     * Supersede a Posting Rule by one or more rules in a single write. Every rule in the request records the superseded  ruleId as its originalRuleId. At most one of them may have the superseded ruleId: it becomes the rule&#39;s next  version, and the rule&#39;s latest version stops applying from its effectiveFrom, unless it already ends by then; it  is never extended. Any other rule is new and must not have the ruleId of an existing rule. The rules take the  latest version&#39;s place in the rule list, in the order given.Use any specified configuration options to override any other configuration for this request only
+     * Supersede a Posting Rule by one or more rules in a single write. The superseded rule&#39;s latest version stops  applying from the replacements&#39; effectiveFrom date. All replacement rules must share the same effectiveFrom.  Every rule in the request records the superseded ruleId as its originalRuleId. At most one of them may have  the superseded ruleId: it becomes the rule&#39;s next version. Any other rule is new and must not have the ruleId  of an existing rule. The rules take the latest version&#39;s place in the rule list, in the order given.Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope of the Chart of Accounts. (required)
      * @param code The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
      * @param postingModuleCode The code of the Posting Module to be updated. (required)
@@ -11901,7 +12662,7 @@ public class ChartOfAccountsApi {
 
     /**
      * [EARLY ACCESS] SupersedePostingModuleRule: Supersede a rule of a Posting Module (asynchronously)
-     * Supersede a Posting Rule by one or more rules in a single write. Every rule in the request records the superseded  ruleId as its originalRuleId. At most one of them may have the superseded ruleId: it becomes the rule&#39;s next  version, and the rule&#39;s latest version stops applying from its effectiveFrom, unless it already ends by then; it  is never extended. Any other rule is new and must not have the ruleId of an existing rule. The rules take the  latest version&#39;s place in the rule list, in the order given.
+     * Supersede a Posting Rule by one or more rules in a single write. The superseded rule&#39;s latest version stops  applying from the replacements&#39; effectiveFrom date. All replacement rules must share the same effectiveFrom.  Every rule in the request records the superseded ruleId as its originalRuleId. At most one of them may have  the superseded ruleId: it becomes the rule&#39;s next version. Any other rule is new and must not have the ruleId  of an existing rule. The rules take the latest version&#39;s place in the rule list, in the order given.
      * @param scope The scope of the Chart of Accounts. (required)
      * @param code The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
      * @param postingModuleCode The code of the Posting Module to be updated. (required)
@@ -11926,7 +12687,7 @@ public class ChartOfAccountsApi {
 
     /**
      * [EARLY ACCESS] SupersedePostingModuleRule: Supersede a rule of a Posting Module (asynchronously)
-     * Supersede a Posting Rule by one or more rules in a single write. Every rule in the request records the superseded  ruleId as its originalRuleId. At most one of them may have the superseded ruleId: it becomes the rule&#39;s next  version, and the rule&#39;s latest version stops applying from its effectiveFrom, unless it already ends by then; it  is never extended. Any other rule is new and must not have the ruleId of an existing rule. The rules take the  latest version&#39;s place in the rule list, in the order given.Use any specified configuration options to override any other configuration for this request only
+     * Supersede a Posting Rule by one or more rules in a single write. The superseded rule&#39;s latest version stops  applying from the replacements&#39; effectiveFrom date. All replacement rules must share the same effectiveFrom.  Every rule in the request records the superseded ruleId as its originalRuleId. At most one of them may have  the superseded ruleId: it becomes the rule&#39;s next version. Any other rule is new and must not have the ruleId  of an existing rule. The rules take the latest version&#39;s place in the rule list, in the order given.Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope of the Chart of Accounts. (required)
      * @param code The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
      * @param postingModuleCode The code of the Posting Module to be updated. (required)
@@ -12082,7 +12843,7 @@ public class ChartOfAccountsApi {
 
     /**
      * [EARLY ACCESS] SupersedePostingModuleRule: Supersede a rule of a Posting Module
-     * Supersede a Posting Rule by one or more rules in a single write. Every rule in the request records the superseded  ruleId as its originalRuleId. At most one of them may have the superseded ruleId: it becomes the rule&#39;s next  version, and the rule&#39;s latest version stops applying from its effectiveFrom, unless it already ends by then; it  is never extended. Any other rule is new and must not have the ruleId of an existing rule. The rules take the  latest version&#39;s place in the rule list, in the order given.
+     * Supersede a Posting Rule by one or more rules in a single write. The superseded rule&#39;s latest version stops  applying from the replacements&#39; effectiveFrom date. All replacement rules must share the same effectiveFrom.  Every rule in the request records the superseded ruleId as its originalRuleId. At most one of them may have  the superseded ruleId: it becomes the rule&#39;s next version. Any other rule is new and must not have the ruleId  of an existing rule. The rules take the latest version&#39;s place in the rule list, in the order given.
      * @param scope The scope of the Chart of Accounts. (required)
      * @param code The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
      * @param postingModuleCode The code of the Posting Module to be updated. (required)

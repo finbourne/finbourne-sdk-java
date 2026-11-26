@@ -4,11 +4,11 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
-| [**createLauncher**](LaunchersApi.md#createLauncher) | **POST** /workflow/api/workflows/{scope}/{code}/launchers | [EXPERIMENTAL] CreateLauncher: Create a new Launcher on a Workflow |
-| [**deleteLauncher**](LaunchersApi.md#deleteLauncher) | **DELETE** /workflow/api/workflows/{scope}/{code}/launchers/{launcherId} | [EXPERIMENTAL] DeleteLauncher: Delete a Launcher of a Workflow |
-| [**getLauncher**](LaunchersApi.md#getLauncher) | **GET** /workflow/api/workflows/{scope}/{code}/launchers/{launcherId} | [EXPERIMENTAL] GetLauncher: Get a Launcher of a Workflow |
-| [**listLaunchers**](LaunchersApi.md#listLaunchers) | **GET** /workflow/api/workflows/{scope}/{code}/launchers | [EXPERIMENTAL] ListLaunchers: List the Launchers of a Workflow |
-| [**updateLauncher**](LaunchersApi.md#updateLauncher) | **PUT** /workflow/api/workflows/{scope}/{code}/launchers/{launcherId} | [EXPERIMENTAL] UpdateLauncher: Update an existing Launcher of a Workflow |
+| [**createLauncher**](LaunchersApi.md#createLauncher) | **POST** /workflow/api/workflows/{scope}/{code}/launchers | CreateLauncher: Create a new Launcher on a Workflow |
+| [**deleteLauncher**](LaunchersApi.md#deleteLauncher) | **DELETE** /workflow/api/workflows/{scope}/{code}/launchers/{launcherId} | DeleteLauncher: Delete a Launcher of a Workflow |
+| [**getLauncher**](LaunchersApi.md#getLauncher) | **GET** /workflow/api/workflows/{scope}/{code}/launchers/{launcherId} | GetLauncher: Get a Launcher of a Workflow |
+| [**listLaunchers**](LaunchersApi.md#listLaunchers) | **GET** /workflow/api/workflows/{scope}/{code}/launchers | ListLaunchers: List the Launchers of a Workflow |
+| [**updateLauncher**](LaunchersApi.md#updateLauncher) | **PUT** /workflow/api/workflows/{scope}/{code}/launchers/{launcherId} | UpdateLauncher: Update an existing Launcher of a Workflow |
 
 
 
@@ -16,7 +16,7 @@ All URIs are relative to *http://localhost*
 
 > LauncherResponse createLauncher(scope, code, createLauncherRequest)
 
-[EXPERIMENTAL] CreateLauncher: Create a new Launcher on a Workflow
+CreateLauncher: Create a new Launcher on a Workflow
 
 ### Example
 
@@ -97,7 +97,7 @@ public class LaunchersApiExample {
 
 > DeletedEntityResponse deleteLauncher(scope, code, launcherId)
 
-[EXPERIMENTAL] DeleteLauncher: Delete a Launcher of a Workflow
+DeleteLauncher: Delete a Launcher of a Workflow
 
 If the Launcher does not exist a failure will be returned
 
@@ -179,7 +179,7 @@ public class LaunchersApiExample {
 
 > LauncherResponse getLauncher(scope, code, launcherId, asAt)
 
-[EXPERIMENTAL] GetLauncher: Get a Launcher of a Workflow
+GetLauncher: Get a Launcher of a Workflow
 
 ### Example
 
@@ -261,7 +261,7 @@ public class LaunchersApiExample {
 
 > PagedResourceListOfLauncherResponse listLaunchers(scope, code, asAt, filter, sortBy, limit, page)
 
-[EXPERIMENTAL] ListLaunchers: List the Launchers of a Workflow
+ListLaunchers: List the Launchers of a Workflow
 
 ### Example
 
@@ -349,7 +349,7 @@ public class LaunchersApiExample {
 
 > LauncherResponse updateLauncher(scope, code, launcherId, updateLauncherRequest)
 
-[EXPERIMENTAL] UpdateLauncher: Update an existing Launcher of a Workflow
+UpdateLauncher: Update an existing Launcher of a Workflow
 
 The type of a Launcher cannot be changed
 

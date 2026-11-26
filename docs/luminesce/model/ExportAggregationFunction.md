@@ -19,10 +19,7 @@ ExportAggregationFunction method = ExportAggregationFunction.MIN;
 ExportAggregationFunction method = ExportAggregationFunction.MAX;
 ExportAggregationFunction method = ExportAggregationFunction.AVG;
 ExportAggregationFunction method = ExportAggregationFunction.COUNT;
-ExportAggregationFunction method = ExportAggregationFunction.MEDIAN;
-ExportAggregationFunction method = ExportAggregationFunction.SAME_VALUE;
-ExportAggregationFunction method = ExportAggregationFunction.UNIQUE_STRING;
-ExportAggregationFunction method = ExportAggregationFunction.UNIQUE_BOOLEAN;
+ExportAggregationFunction method = ExportAggregationFunction.COUNTDISTINCT;
 ExportAggregationFunction method = ExportAggregationFunction.NONE;
 ```
 

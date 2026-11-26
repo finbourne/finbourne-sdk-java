@@ -31,6 +31,7 @@ Name | Type | Description | Notes
 **dealingEstimates** | [**DealingEstimates**](DealingEstimates.md) |  | [optional] [default to DealingEstimates]
 **whtParameters** | [**WhtParameters**](WhtParameters.md) |  | [optional] [default to WhtParameters]
 **valuationTemplateId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
+**partnershipAccountingPortfolioId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.FundDefinitionRequest;
@@ -63,6 +64,7 @@ PricingMethodology pricingMethodology = new PricingMethodology();
 DealingEstimates dealingEstimates = new DealingEstimates();
 WhtParameters whtParameters = new WhtParameters();
 ResourceId valuationTemplateId = new ResourceId();
+ResourceId partnershipAccountingPortfolioId = new ResourceId();
 
 
 FundDefinitionRequest fundDefinitionRequestInstance = new FundDefinitionRequest()
@@ -90,7 +92,8 @@ FundDefinitionRequest fundDefinitionRequestInstance = new FundDefinitionRequest(
     .reportingPrices(reportingPrices)
     .dealingEstimates(dealingEstimates)
     .whtParameters(whtParameters)
-    .valuationTemplateId(valuationTemplateId);
+    .valuationTemplateId(valuationTemplateId)
+    .partnershipAccountingPortfolioId(partnershipAccountingPortfolioId);
 ```
 
 

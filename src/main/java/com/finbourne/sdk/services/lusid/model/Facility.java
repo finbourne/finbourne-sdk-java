@@ -12,10 +12,13 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.FacilityLimitChange;
 import com.finbourne.sdk.services.lusid.model.Link;
 import com.finbourne.sdk.services.lusid.model.Version;
+import com.finbourne.sdk.services.lusid.model.Warning;
 import java.io.IOException;
 import java.net.URI;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -50,6 +53,10 @@ import com.finbourne.sdk.JSON;
   Facility.JSON_PROPERTY_MARGIN,
   Facility.JSON_PROPERTY_COMMITMENT_FEE_RATE,
   Facility.JSON_PROPERTY_DAY_COUNT_CONVENTION,
+  Facility.JSON_PROPERTY_AVAILABLE_FROM,
+  Facility.JSON_PROPERTY_MATURITY_DATE,
+  Facility.JSON_PROPERTY_LIMIT_CHANGES,
+  Facility.JSON_PROPERTY_WARNINGS,
   Facility.JSON_PROPERTY_VERSION,
   Facility.JSON_PROPERTY_LINKS
 })
@@ -109,6 +116,26 @@ public class Facility {
   @JsonProperty(JSON_PROPERTY_DAY_COUNT_CONVENTION)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private String dayCountConvention;
+
+  public static final String JSON_PROPERTY_AVAILABLE_FROM = "availableFrom";
+  @JsonProperty(JSON_PROPERTY_AVAILABLE_FROM)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OffsetDateTime availableFrom;
+
+  public static final String JSON_PROPERTY_MATURITY_DATE = "maturityDate";
+  @JsonProperty(JSON_PROPERTY_MATURITY_DATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OffsetDateTime maturityDate;
+
+  public static final String JSON_PROPERTY_LIMIT_CHANGES = "limitChanges";
+  @JsonProperty(JSON_PROPERTY_LIMIT_CHANGES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<FacilityLimitChange> limitChanges;
+
+  public static final String JSON_PROPERTY_WARNINGS = "warnings";
+  @JsonProperty(JSON_PROPERTY_WARNINGS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<Warning> warnings;
 
   public static final String JSON_PROPERTY_VERSION = "version";
   @JsonProperty(JSON_PROPERTY_VERSION)
@@ -332,6 +359,98 @@ public class Facility {
   }
 
 
+  public Facility availableFrom(OffsetDateTime availableFrom) {
+    this.availableFrom = availableFrom;
+    return this;
+  }
+
+  /**
+   * The first date the Facility may be drawn, inclusive. A draw dated before it is refused. Required on creation; a Facility stored without one may be drawn on any date.
+   * @return availableFrom
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getAvailableFrom() {
+    return availableFrom;
+  }
+
+  public void setAvailableFrom(OffsetDateTime availableFrom) {
+    this.availableFrom = availableFrom;
+  }
+
+
+  public Facility maturityDate(OffsetDateTime maturityDate) {
+    this.maturityDate = maturityDate;
+    return this;
+  }
+
+  /**
+   * The last date the Facility may be drawn, inclusive. A draw dated after it is refused; a repayment is not. Optional; omit for a Facility with no maturity.
+   * @return maturityDate
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getMaturityDate() {
+    return maturityDate;
+  }
+
+  public void setMaturityDate(OffsetDateTime maturityDate) {
+    this.maturityDate = maturityDate;
+  }
+
+
+  public Facility limitChanges(List<FacilityLimitChange> limitChanges) {
+    this.limitChanges = limitChanges;
+    return this;
+  }
+
+  public Facility addLimitChangesItem(FacilityLimitChange limitChangesItem) {
+    if (this.limitChanges == null) {
+      this.limitChanges = new ArrayList<>();
+    }
+    this.limitChanges.add(limitChangesItem);
+    return this;
+  }
+
+  /**
+   * Changes to the committed limit after the initial limit, each in force from its effective date until the next. Each must take effect after AvailableFrom and, when set, on or before MaturityDate. A draw is held to the limit in force on its date.
+   * @return limitChanges
+   */
+  @javax.annotation.Nullable
+  public List<FacilityLimitChange> getLimitChanges() {
+    return limitChanges;
+  }
+
+  public void setLimitChanges(List<FacilityLimitChange> limitChanges) {
+    this.limitChanges = limitChanges;
+  }
+
+
+  public Facility warnings(List<Warning> warnings) {
+    this.warnings = warnings;
+    return this;
+  }
+
+  public Facility addWarningsItem(Warning warningsItem) {
+    if (this.warnings == null) {
+      this.warnings = new ArrayList<>();
+    }
+    this.warnings.add(warningsItem);
+    return this;
+  }
+
+  /**
+   * Warnings about the Facility as stored, for example that its limit is now below what is already drawn. Only present on a successful update.
+   * @return warnings
+   */
+  @javax.annotation.Nullable
+  public List<Warning> getWarnings() {
+    return warnings;
+  }
+
+  public void setWarnings(List<Warning> warnings) {
+    this.warnings = warnings;
+  }
+
+
   public Facility version(Version version) {
     this.version = version;
     return this;
@@ -398,6 +517,10 @@ public class Facility {
         (this.margin == null ? facility.margin == null : (facility.margin != null && this.margin.compareTo(facility.getMargin()) == 0)) &&
         (this.commitmentFeeRate == null ? facility.commitmentFeeRate == null : (facility.commitmentFeeRate != null && this.commitmentFeeRate.compareTo(facility.getCommitmentFeeRate()) == 0)) &&
         Objects.equals(this.dayCountConvention, facility.dayCountConvention) &&
+        Objects.equals(this.availableFrom, facility.availableFrom) &&
+        Objects.equals(this.maturityDate, facility.maturityDate) &&
+        Objects.equals(this.limitChanges, facility.limitChanges) &&
+        Objects.equals(this.warnings, facility.warnings) &&
         Objects.equals(this.version, facility.version) &&
         Objects.equals(this.links, facility.links);
   }
@@ -408,7 +531,7 @@ public class Facility {
 
   @Override
  public int hashCode() {
-    return Objects.hash(href, facilityCode, displayName, description, lender, limit, currency, rateReference, margin, commitmentFeeRate, dayCountConvention, version, links);
+    return Objects.hash(href, facilityCode, displayName, description, lender, limit, currency, rateReference, margin, commitmentFeeRate, dayCountConvention, availableFrom, maturityDate, limitChanges, warnings, version, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -433,6 +556,10 @@ public class Facility {
     sb.append("    margin: ").append(toIndentedString(margin)).append("\n");
     sb.append("    commitmentFeeRate: ").append(toIndentedString(commitmentFeeRate)).append("\n");
     sb.append("    dayCountConvention: ").append(toIndentedString(dayCountConvention)).append("\n");
+    sb.append("    availableFrom: ").append(toIndentedString(availableFrom)).append("\n");
+    sb.append("    maturityDate: ").append(toIndentedString(maturityDate)).append("\n");
+    sb.append("    limitChanges: ").append(toIndentedString(limitChanges)).append("\n");
+    sb.append("    warnings: ").append(toIndentedString(warnings)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");

@@ -85,6 +85,7 @@ import com.finbourne.sdk.JSON;
   Fund.JSON_PROPERTY_VERSION,
   Fund.JSON_PROPERTY_WHT_PARAMETERS,
   Fund.JSON_PROPERTY_VALUATION_TEMPLATE_ID,
+  Fund.JSON_PROPERTY_PARTNERSHIP_ACCOUNTING_PORTFOLIO_ID,
   Fund.JSON_PROPERTY_LINKS
 })
 
@@ -238,6 +239,11 @@ public class Fund {
   @JsonProperty(JSON_PROPERTY_VALUATION_TEMPLATE_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ResourceId valuationTemplateId;
+
+  public static final String JSON_PROPERTY_PARTNERSHIP_ACCOUNTING_PORTFOLIO_ID = "partnershipAccountingPortfolioId";
+  @JsonProperty(JSON_PROPERTY_PARTNERSHIP_ACCOUNTING_PORTFOLIO_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private ResourceId partnershipAccountingPortfolioId;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -873,6 +879,25 @@ public class Fund {
   }
 
 
+  public Fund partnershipAccountingPortfolioId(ResourceId partnershipAccountingPortfolioId) {
+    this.partnershipAccountingPortfolioId = partnershipAccountingPortfolioId;
+    return this;
+  }
+
+  /**
+   * Get partnershipAccountingPortfolioId
+   * @return partnershipAccountingPortfolioId
+   */
+  @javax.annotation.Nullable
+  public ResourceId getPartnershipAccountingPortfolioId() {
+    return partnershipAccountingPortfolioId;
+  }
+
+  public void setPartnershipAccountingPortfolioId(ResourceId partnershipAccountingPortfolioId) {
+    this.partnershipAccountingPortfolioId = partnershipAccountingPortfolioId;
+  }
+
+
   public Fund links(List<Link> links) {
     this.links = links;
     return this;
@@ -939,6 +964,7 @@ public class Fund {
         Objects.equals(this.version, fund.version) &&
         Objects.equals(this.whtParameters, fund.whtParameters) &&
         Objects.equals(this.valuationTemplateId, fund.valuationTemplateId) &&
+        Objects.equals(this.partnershipAccountingPortfolioId, fund.partnershipAccountingPortfolioId) &&
         Objects.equals(this.links, fund.links);
   }
 
@@ -948,7 +974,7 @@ public class Fund {
 
   @Override
  public int hashCode() {
-    return Objects.hash(href, id, displayName, description, baseCurrency, investorStructure, portfolioIds, fundConfigurationId, shortCode, aborId, shareClassInstruments, type, taxTransparency, inceptionDate, decimalPlaces, yearEndDate, primaryNavType, additionalNavTypes, properties, createInstrument, instrumentScope, allocationGroups, shareClasses, fundInstrument, pricingMethodology, reportingPrices, dealingEstimates, version, whtParameters, valuationTemplateId, links);
+    return Objects.hash(href, id, displayName, description, baseCurrency, investorStructure, portfolioIds, fundConfigurationId, shortCode, aborId, shareClassInstruments, type, taxTransparency, inceptionDate, decimalPlaces, yearEndDate, primaryNavType, additionalNavTypes, properties, createInstrument, instrumentScope, allocationGroups, shareClasses, fundInstrument, pricingMethodology, reportingPrices, dealingEstimates, version, whtParameters, valuationTemplateId, partnershipAccountingPortfolioId, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -992,6 +1018,7 @@ public class Fund {
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    whtParameters: ").append(toIndentedString(whtParameters)).append("\n");
     sb.append("    valuationTemplateId: ").append(toIndentedString(valuationTemplateId)).append("\n");
+    sb.append("    partnershipAccountingPortfolioId: ").append(toIndentedString(partnershipAccountingPortfolioId)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

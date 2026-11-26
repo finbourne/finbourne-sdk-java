@@ -15,8 +15,10 @@ package com.finbourne.sdk.services.lusid.model;
 import com.finbourne.sdk.services.lusid.model.ErrorDetail;
 import com.finbourne.sdk.services.lusid.model.ResourceId;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
@@ -46,7 +48,7 @@ public class SweepBlocksResponse {
   public static final String JSON_PROPERTY_VALUES = "values";
   @JsonProperty(JSON_PROPERTY_VALUES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private Map<String, ResourceId> values;
+  private List<ResourceId> values;
 
   public static final String JSON_PROPERTY_FAILED = "failed";
   @JsonProperty(JSON_PROPERTY_FAILED)
@@ -56,29 +58,29 @@ public class SweepBlocksResponse {
   public SweepBlocksResponse() {
   }
 
-  public SweepBlocksResponse values(Map<String, ResourceId> values) {
+  public SweepBlocksResponse values(List<ResourceId> values) {
     this.values = values;
     return this;
   }
 
-  public SweepBlocksResponse putValuesItem(String key, ResourceId valuesItem) {
+  public SweepBlocksResponse addValuesItem(ResourceId valuesItem) {
     if (this.values == null) {
-      this.values = new HashMap<>();
+      this.values = new ArrayList<>();
     }
-    this.values.put(key, valuesItem);
+    this.values.add(valuesItem);
     return this;
   }
 
   /**
-   * The identifiers of blocks which have been successfully swept, indexed by ephemeral request-lived id.
+   * The identifiers of blocks which have been successfully swept.
    * @return values
    */
   @javax.annotation.Nullable
-  public Map<String, ResourceId> getValues() {
+  public List<ResourceId> getValues() {
     return values;
   }
 
-  public void setValues(Map<String, ResourceId> values) {
+  public void setValues(List<ResourceId> values) {
     this.values = values;
   }
 

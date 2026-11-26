@@ -57,6 +57,8 @@ import com.finbourne.sdk.JSON;
   OrderInstruction.JSON_PROPERTY_LUSID_INSTRUMENT_ID,
   OrderInstruction.JSON_PROPERTY_VERSION,
   OrderInstruction.JSON_PROPERTY_DATA_MODEL_MEMBERSHIP,
+  OrderInstruction.JSON_PROPERTY_AMOUNT,
+  OrderInstruction.JSON_PROPERTY_INSTRUCTION_TYPE,
   OrderInstruction.JSON_PROPERTY_LINKS
 })
 
@@ -120,6 +122,16 @@ public class OrderInstruction {
   @JsonProperty(JSON_PROPERTY_DATA_MODEL_MEMBERSHIP)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private DataModelMembership dataModelMembership;
+
+  public static final String JSON_PROPERTY_AMOUNT = "amount";
+  @JsonProperty(JSON_PROPERTY_AMOUNT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private CurrencyAndAmount amount;
+
+  public static final String JSON_PROPERTY_INSTRUCTION_TYPE = "instructionType";
+  @JsonProperty(JSON_PROPERTY_INSTRUCTION_TYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String instructionType;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -246,7 +258,7 @@ public class OrderInstruction {
   }
 
   /**
-   * The quantity of given instrument ordered.
+   * The quantity of given instrument.
    * @return quantity
    */
   @javax.annotation.Nullable
@@ -265,7 +277,7 @@ public class OrderInstruction {
   }
 
   /**
-   * The proportion of the total portfolio value ordered for the given instrument ordered.
+   * The proportion of the total portfolio value.
    * @return weight
    */
   @javax.annotation.Nullable
@@ -373,6 +385,44 @@ public class OrderInstruction {
   }
 
 
+  public OrderInstruction amount(CurrencyAndAmount amount) {
+    this.amount = amount;
+    return this;
+  }
+
+  /**
+   * Get amount
+   * @return amount
+   */
+  @javax.annotation.Nullable
+  public CurrencyAndAmount getAmount() {
+    return amount;
+  }
+
+  public void setAmount(CurrencyAndAmount amount) {
+    this.amount = amount;
+  }
+
+
+  public OrderInstruction instructionType(String instructionType) {
+    this.instructionType = instructionType;
+    return this;
+  }
+
+  /**
+   * Whether the instruction is a change to the holding or a target for it, one of: Change, Target. Defaults to Target for a weight-only instruction and to Change otherwise.
+   * @return instructionType
+   */
+  @javax.annotation.Nullable
+  public String getInstructionType() {
+    return instructionType;
+  }
+
+  public void setInstructionType(String instructionType) {
+    this.instructionType = instructionType;
+  }
+
+
   public OrderInstruction links(List<Link> links) {
     this.links = links;
     return this;
@@ -421,6 +471,8 @@ public class OrderInstruction {
         Objects.equals(this.lusidInstrumentId, orderInstruction.lusidInstrumentId) &&
         Objects.equals(this.version, orderInstruction.version) &&
         Objects.equals(this.dataModelMembership, orderInstruction.dataModelMembership) &&
+        Objects.equals(this.amount, orderInstruction.amount) &&
+        Objects.equals(this.instructionType, orderInstruction.instructionType) &&
         Objects.equals(this.links, orderInstruction.links);
   }
 
@@ -430,7 +482,7 @@ public class OrderInstruction {
 
   @Override
  public int hashCode() {
-    return Objects.hash(id, createdDate, properties, portfolioId, instrumentIdentifiers, quantity, weight, price, instrumentScope, lusidInstrumentId, version, dataModelMembership, links);
+    return Objects.hash(id, createdDate, properties, portfolioId, instrumentIdentifiers, quantity, weight, price, instrumentScope, lusidInstrumentId, version, dataModelMembership, amount, instructionType, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -456,6 +508,8 @@ public class OrderInstruction {
     sb.append("    lusidInstrumentId: ").append(toIndentedString(lusidInstrumentId)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    dataModelMembership: ").append(toIndentedString(dataModelMembership)).append("\n");
+    sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
+    sb.append("    instructionType: ").append(toIndentedString(instructionType)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

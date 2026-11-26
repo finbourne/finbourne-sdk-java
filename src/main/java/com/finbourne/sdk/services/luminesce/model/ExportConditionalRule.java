@@ -45,7 +45,7 @@ import com.finbourne.sdk.JSON;
   ExportConditionalRule.JSON_PROPERTY_SOURCE_COLUMN,
   ExportConditionalRule.JSON_PROPERTY_EFFECT,
   ExportConditionalRule.JSON_PROPERTY_COLOR,
-  ExportConditionalRule.JSON_PROPERTY_HEX,
+  ExportConditionalRule.JSON_PROPERTY_CUSTOM_COLOR,
   ExportConditionalRule.JSON_PROPERTY_TEXT,
   ExportConditionalRule.JSON_PROPERTY_FORMAT,
   ExportConditionalRule.JSON_PROPERTY_INCLUDE_AGGREGATES
@@ -92,10 +92,10 @@ public class ExportConditionalRule {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ExportRuleColor color;
 
-  public static final String JSON_PROPERTY_HEX = "hex";
-  @JsonProperty(JSON_PROPERTY_HEX)
+  public static final String JSON_PROPERTY_CUSTOM_COLOR = "customColor";
+  @JsonProperty(JSON_PROPERTY_CUSTOM_COLOR)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private String hex;
+  private String customColor;
 
   public static final String JSON_PROPERTY_TEXT = "text";
   @JsonProperty(JSON_PROPERTY_TEXT)
@@ -267,22 +267,22 @@ public class ExportConditionalRule {
   }
 
 
-  public ExportConditionalRule hex(String hex) {
-    this.hex = hex;
+  public ExportConditionalRule customColor(String customColor) {
+    this.customColor = customColor;
     return this;
   }
 
   /**
-   * Get hex
-   * @return hex
+   * Get customColor
+   * @return customColor
    */
   @javax.annotation.Nullable
-  public String getHex() {
-    return hex;
+  public String getCustomColor() {
+    return customColor;
   }
 
-  public void setHex(String hex) {
-    this.hex = hex;
+  public void setCustomColor(String customColor) {
+    this.customColor = customColor;
   }
 
 
@@ -360,7 +360,7 @@ public class ExportConditionalRule {
         Objects.equals(this.sourceColumn, exportConditionalRule.sourceColumn) &&
         Objects.equals(this.effect, exportConditionalRule.effect) &&
         Objects.equals(this.color, exportConditionalRule.color) &&
-        Objects.equals(this.hex, exportConditionalRule.hex) &&
+        Objects.equals(this.customColor, exportConditionalRule.customColor) &&
         Objects.equals(this.text, exportConditionalRule.text) &&
         Objects.equals(this.format, exportConditionalRule.format) &&
         Objects.equals(this.includeAggregates, exportConditionalRule.includeAggregates);
@@ -372,7 +372,7 @@ public class ExportConditionalRule {
 
   @Override
  public int hashCode() {
-    return Objects.hash(operator, value, valueTo, valueColumn, valueToColumn, sourceColumn, effect, color, hex, text, format, includeAggregates);
+    return Objects.hash(operator, value, valueTo, valueColumn, valueToColumn, sourceColumn, effect, color, customColor, text, format, includeAggregates);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -394,7 +394,7 @@ public class ExportConditionalRule {
     sb.append("    sourceColumn: ").append(toIndentedString(sourceColumn)).append("\n");
     sb.append("    effect: ").append(toIndentedString(effect)).append("\n");
     sb.append("    color: ").append(toIndentedString(color)).append("\n");
-    sb.append("    hex: ").append(toIndentedString(hex)).append("\n");
+    sb.append("    customColor: ").append(toIndentedString(customColor)).append("\n");
     sb.append("    text: ").append(toIndentedString(text)).append("\n");
     sb.append("    format: ").append(toIndentedString(format)).append("\n");
     sb.append("    includeAggregates: ").append(toIndentedString(includeAggregates)).append("\n");

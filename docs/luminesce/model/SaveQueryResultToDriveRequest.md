@@ -19,6 +19,8 @@ Name | Type | Description | Notes
 **dateTimeFormat** | **String** | Format to apply for DateTime data, leaving blank gives the Luminesce Exporter default, currently &#x60;yyyy-MM-dd HH:mm:ss.fff&#x60; | [optional] [default to String]
 **loadWaitMilliseconds** | **Integer** | Optional maximum additional wait period for post execution platform processing. | [optional] [default to Integer]
 **formatting** | [**ExportFormatting**](ExportFormatting.md) |  | [optional] [default to ExportFormatting]
+**limit** | **Integer** | When paginating, only this number of rows are exported (every row when less than 1), &#x60;page&#x60; choosing which: grouped, the groups and their totals are of these rows alone | [optional] [default to Integer]
+**page** | **Integer** | Which page (0 based) of &#x60;limit&#x60; rows is exported, ignored when &#x60;limit&#x60; is less than 1 | [optional] [default to Integer]
 
 ```java
 import com.finbourne.sdk.services.luminesce.model.SaveQueryResultToDriveRequest;
@@ -38,6 +40,8 @@ ExportType @javax.annotation.Nullable String driveTemplateLocation = "example dr
 @javax.annotation.Nullable String dateTimeFormat = "example dateTimeFormat";
 Integer loadWaitMilliseconds = new Integer("100.00");
 ExportFormatting formatting = new ExportFormatting();
+Integer limit = new Integer("100.00");
+Integer page = new Integer("100.00");
 
 
 SaveQueryResultToDriveRequest saveQueryResultToDriveRequestInstance = new SaveQueryResultToDriveRequest()
@@ -53,7 +57,9 @@ SaveQueryResultToDriveRequest saveQueryResultToDriveRequestInstance = new SaveQu
     .groupBy(groupBy)
     .dateTimeFormat(dateTimeFormat)
     .loadWaitMilliseconds(loadWaitMilliseconds)
-    .formatting(formatting);
+    .formatting(formatting)
+    .limit(limit)
+    .page(page);
 ```
 
 

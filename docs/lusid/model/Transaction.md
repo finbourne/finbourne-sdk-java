@@ -36,6 +36,7 @@ Name | Type | Description | Notes
 **stagedModifications** | [**StagedModificationsInfo**](StagedModificationsInfo.md) |  | [optional] [default to StagedModificationsInfo]
 **custodianEntries** | [**List&lt;CustodianEntry&gt;**](CustodianEntry.md) | A list of Custodian Entries associated with the transaction. | [optional] [default to List<CustodianEntry>]
 **entityLinks** | [**List&lt;TransactionEntityLink&gt;**](TransactionEntityLink.md) | Links to the entities that manage this transaction. | [optional] [default to List<TransactionEntityLink>]
+**sourcePortfolioId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.Transaction;
@@ -73,6 +74,7 @@ Version version = new Version();
 StagedModificationsInfo stagedModifications = new StagedModificationsInfo();
 @javax.annotation.Nullable List<CustodianEntry> custodianEntries = new List<CustodianEntry>();
 @javax.annotation.Nullable List<TransactionEntityLink> entityLinks = new List<TransactionEntityLink>();
+ResourceId sourcePortfolioId = new ResourceId();
 
 
 Transaction transactionInstance = new Transaction()
@@ -105,7 +107,8 @@ Transaction transactionInstance = new Transaction()
     .version(version)
     .stagedModifications(stagedModifications)
     .custodianEntries(custodianEntries)
-    .entityLinks(entityLinks);
+    .entityLinks(entityLinks)
+    .sourcePortfolioId(sourcePortfolioId);
 ```
 
 

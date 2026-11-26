@@ -144,6 +144,9 @@ InstrumentEventType method = InstrumentEventType.CAPITALISATION_EVENT;
 InstrumentEventType method = InstrumentEventType.SHARES_PREMIUM_DIVIDEND_EVENT;
 InstrumentEventType method = InstrumentEventType.CASH_DISTRIBUTION_FROM_NON_ELIGIBLE_SECURITIES_SALES_EVENT;
 InstrumentEventType method = InstrumentEventType.INFLATION_INDEXATION_EVENT;
+InstrumentEventType method = InstrumentEventType.INTEREST_PAYMENT_WITH_PRINCIPAL_EVENT;
+InstrumentEventType method = InstrumentEventType.INCREASE_IN_VALUE_EVENT;
+InstrumentEventType method = InstrumentEventType.FLEXIBLE_REPO_COLLATERAL_SUBSTITUTION_EVENT;
 ```
 
 

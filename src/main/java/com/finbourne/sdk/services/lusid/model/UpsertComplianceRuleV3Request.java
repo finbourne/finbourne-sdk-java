@@ -50,7 +50,8 @@ import com.finbourne.sdk.JSON;
   UpsertComplianceRuleV3Request.JSON_PROPERTY_GROUP_BY,
   UpsertComplianceRuleV3Request.JSON_PROPERTY_MEASURE,
   UpsertComplianceRuleV3Request.JSON_PROPERTY_CHECK,
-  UpsertComplianceRuleV3Request.JSON_PROPERTY_COMPUTED_FILTER
+  UpsertComplianceRuleV3Request.JSON_PROPERTY_COMPUTED_FILTER,
+  UpsertComplianceRuleV3Request.JSON_PROPERTY_SCHEDULE
 })
 
 public class UpsertComplianceRuleV3Request {
@@ -103,6 +104,11 @@ public class UpsertComplianceRuleV3Request {
   @JsonProperty(JSON_PROPERTY_COMPUTED_FILTER)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ComplianceRuleV3ComputedFilter computedFilter;
+
+  public static final String JSON_PROPERTY_SCHEDULE = "schedule";
+  @JsonProperty(JSON_PROPERTY_SCHEDULE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String schedule;
 
   public UpsertComplianceRuleV3Request() {
   }
@@ -305,6 +311,25 @@ public class UpsertComplianceRuleV3Request {
   }
 
 
+  public UpsertComplianceRuleV3Request schedule(String schedule) {
+    this.schedule = schedule;
+    return this;
+  }
+
+  /**
+   * Available values: PreTrade, PostTrade, PreAndPostTrade.
+   * @return schedule
+   */
+  @javax.annotation.Nullable
+  public String getSchedule() {
+    return schedule;
+  }
+
+  public void setSchedule(String schedule) {
+    this.schedule = schedule;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -323,7 +348,8 @@ public class UpsertComplianceRuleV3Request {
         Objects.equals(this.groupBy, upsertComplianceRuleV3Request.groupBy) &&
         Objects.equals(this.measure, upsertComplianceRuleV3Request.measure) &&
         Objects.equals(this.check, upsertComplianceRuleV3Request.check) &&
-        Objects.equals(this.computedFilter, upsertComplianceRuleV3Request.computedFilter);
+        Objects.equals(this.computedFilter, upsertComplianceRuleV3Request.computedFilter) &&
+        Objects.equals(this.schedule, upsertComplianceRuleV3Request.schedule);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -332,7 +358,7 @@ public class UpsertComplianceRuleV3Request {
 
   @Override
  public int hashCode() {
-    return Objects.hash(id, name, description, active, subject, filter, groupBy, measure, check, computedFilter);
+    return Objects.hash(id, name, description, active, subject, filter, groupBy, measure, check, computedFilter, schedule);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -356,6 +382,7 @@ public class UpsertComplianceRuleV3Request {
     sb.append("    measure: ").append(toIndentedString(measure)).append("\n");
     sb.append("    check: ").append(toIndentedString(check)).append("\n");
     sb.append("    computedFilter: ").append(toIndentedString(computedFilter)).append("\n");
+    sb.append("    schedule: ").append(toIndentedString(schedule)).append("\n");
     sb.append("}");
     return sb.toString();
   }

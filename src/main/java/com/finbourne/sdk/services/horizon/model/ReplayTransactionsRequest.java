@@ -12,7 +12,7 @@
 
 package com.finbourne.sdk.services.horizon.model;
 
-import com.finbourne.sdk.services.horizon.model.ReplayOptions;
+import com.finbourne.sdk.services.horizon.model.ReplayTransactionItem;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -36,54 +36,48 @@ import com.finbourne.sdk.JSON;
  * Request to replay one or more transactions through a TPF instance. The instance ID is specified in the route path.
  */
 @JsonPropertyOrder({
-  ReplayTransactionsRequest.JSON_PROPERTY_TRANSACTION_IDS,
-  ReplayTransactionsRequest.JSON_PROPERTY_MODE,
-  ReplayTransactionsRequest.JSON_PROPERTY_OPTIONS
+  ReplayTransactionsRequest.JSON_PROPERTY_TRANSACTIONS,
+  ReplayTransactionsRequest.JSON_PROPERTY_MODE
 })
 
 public class ReplayTransactionsRequest {
-  public static final String JSON_PROPERTY_TRANSACTION_IDS = "transactionIds";
-  @JsonProperty(JSON_PROPERTY_TRANSACTION_IDS)
+  public static final String JSON_PROPERTY_TRANSACTIONS = "transactions";
+  @JsonProperty(JSON_PROPERTY_TRANSACTIONS)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  private List<String> transactionIds = new ArrayList<>();
+  private List<ReplayTransactionItem> transactions = new ArrayList<>();
 
   public static final String JSON_PROPERTY_MODE = "mode";
   @JsonProperty(JSON_PROPERTY_MODE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private String mode;
 
-  public static final String JSON_PROPERTY_OPTIONS = "options";
-  @JsonProperty(JSON_PROPERTY_OPTIONS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private ReplayOptions options;
-
   public ReplayTransactionsRequest() {
   }
 
-  public ReplayTransactionsRequest transactionIds(List<String> transactionIds) {
-    this.transactionIds = transactionIds;
+  public ReplayTransactionsRequest transactions(List<ReplayTransactionItem> transactions) {
+    this.transactions = transactions;
     return this;
   }
 
-  public ReplayTransactionsRequest addTransactionIdsItem(String transactionIdsItem) {
-    if (this.transactionIds == null) {
-      this.transactionIds = new ArrayList<>();
+  public ReplayTransactionsRequest addTransactionsItem(ReplayTransactionItem transactionsItem) {
+    if (this.transactions == null) {
+      this.transactions = new ArrayList<>();
     }
-    this.transactionIds.add(transactionIdsItem);
+    this.transactions.add(transactionsItem);
     return this;
   }
 
   /**
-   * List of transaction IDs to replay.
-   * @return transactionIds
+   * The transactions to replay, each named by its portfolio.
+   * @return transactions
    */
   @javax.annotation.Nonnull
-  public List<String> getTransactionIds() {
-    return transactionIds;
+  public List<ReplayTransactionItem> getTransactions() {
+    return transactions;
   }
 
-  public void setTransactionIds(List<String> transactionIds) {
-    this.transactionIds = transactionIds;
+  public void setTransactions(List<ReplayTransactionItem> transactions) {
+    this.transactions = transactions;
   }
 
 
@@ -106,25 +100,6 @@ public class ReplayTransactionsRequest {
   }
 
 
-  public ReplayTransactionsRequest options(ReplayOptions options) {
-    this.options = options;
-    return this;
-  }
-
-  /**
-   * Get options
-   * @return options
-   */
-  @javax.annotation.Nullable
-  public ReplayOptions getOptions() {
-    return options;
-  }
-
-  public void setOptions(ReplayOptions options) {
-    this.options = options;
-  }
-
-
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -134,23 +109,21 @@ public class ReplayTransactionsRequest {
       return false;
     }
     ReplayTransactionsRequest replayTransactionsRequest = (ReplayTransactionsRequest) o;
-    return Objects.equals(this.transactionIds, replayTransactionsRequest.transactionIds) &&
-        Objects.equals(this.mode, replayTransactionsRequest.mode) &&
-        Objects.equals(this.options, replayTransactionsRequest.options);
+    return Objects.equals(this.transactions, replayTransactionsRequest.transactions) &&
+        Objects.equals(this.mode, replayTransactionsRequest.mode);
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(transactionIds, mode, options);
+    return Objects.hash(transactions, mode);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ReplayTransactionsRequest {\n");
-    sb.append("    transactionIds: ").append(toIndentedString(transactionIds)).append("\n");
+    sb.append("    transactions: ").append(toIndentedString(transactions)).append("\n");
     sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
-    sb.append("    options: ").append(toIndentedString(options)).append("\n");
     sb.append("}");
     return sb.toString();
   }

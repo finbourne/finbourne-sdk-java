@@ -14,6 +14,7 @@ package com.finbourne.sdk.services.lusid.model;
 
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -35,7 +36,8 @@ import com.finbourne.sdk.JSON;
 @JsonPropertyOrder({
   PartnerAllocation.JSON_PROPERTY_INVESTOR_RECORD_ID,
   PartnerAllocation.JSON_PROPERTY_BASIS_WEIGHT,
-  PartnerAllocation.JSON_PROPERTY_AMOUNT
+  PartnerAllocation.JSON_PROPERTY_AMOUNT,
+  PartnerAllocation.JSON_PROPERTY_REASON
 })
 
 public class PartnerAllocation {
@@ -53,6 +55,11 @@ public class PartnerAllocation {
   @JsonProperty(JSON_PROPERTY_AMOUNT)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private java.math.BigDecimal amount;
+
+  public static final String JSON_PROPERTY_REASON = "reason";
+  @JsonProperty(JSON_PROPERTY_REASON)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String reason;
 
   public PartnerAllocation() {
   }
@@ -114,6 +121,25 @@ public class PartnerAllocation {
   }
 
 
+  public PartnerAllocation reason(String reason) {
+    this.reason = reason;
+    return this;
+  }
+
+  /**
+   * Why a partner listed at 0.00 took no share of the pool. Available values: Excluded (the bucket&#39;s rule leaves the partner out), Exempt (the partner&#39;s register flag sits it out), ZeroBasis (the partner has nothing on the pool&#39;s basis). Absent on a partner that shares; a partner at 0.00 with no reason shares the pool, but its share rounded to nothing at the pool&#39;s scale.
+   * @return reason
+   */
+  @javax.annotation.Nullable
+  public String getReason() {
+    return reason;
+  }
+
+  public void setReason(String reason) {
+    this.reason = reason;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -125,12 +151,24 @@ public class PartnerAllocation {
     PartnerAllocation partnerAllocation = (PartnerAllocation) o;
     return Objects.equals(this.investorRecordId, partnerAllocation.investorRecordId) &&
         (this.basisWeight == null ? partnerAllocation.basisWeight == null : (partnerAllocation.basisWeight != null && this.basisWeight.compareTo(partnerAllocation.getBasisWeight()) == 0)) &&
-        (this.amount == null ? partnerAllocation.amount == null : (partnerAllocation.amount != null && this.amount.compareTo(partnerAllocation.getAmount()) == 0));
+        (this.amount == null ? partnerAllocation.amount == null : (partnerAllocation.amount != null && this.amount.compareTo(partnerAllocation.getAmount()) == 0)) &&
+        Objects.equals(this.reason, partnerAllocation.reason);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(investorRecordId, basisWeight, amount);
+    return Objects.hash(investorRecordId, basisWeight, amount, reason);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -140,6 +178,7 @@ public class PartnerAllocation {
     sb.append("    investorRecordId: ").append(toIndentedString(investorRecordId)).append("\n");
     sb.append("    basisWeight: ").append(toIndentedString(basisWeight)).append("\n");
     sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
+    sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **memo** | [**PartnerCapitalAccountMemo**](PartnerCapitalAccountMemo.md) |  | [default to PartnerCapitalAccountMemo]
 **foots** | **Boolean** | Whether the ending capital agrees across the quarter-to-date, year-to-date and inception-to-date columns within tolerance. | [default to Boolean]
 **footingDifference** | **java.math.BigDecimal** | The largest difference between the ending capital of any two columns. | [default to java.math.BigDecimal]
+**warnings** | [**List&lt;Warning&gt;**](Warning.md) | Warnings about the register the account was read from, for example a transaction type of the fund that books a register line outside the registry, so that line is not in the account. Empty when there is nothing to warn of. | [optional] [default to List<Warning>]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.PartnerCapitalAccount;
@@ -33,6 +34,7 @@ List<PartnerCapitalAccountRow> rows = new List<PartnerCapitalAccountRow>();
 PartnerCapitalAccountMemo memo = new PartnerCapitalAccountMemo();
 Boolean foots = true;
 java.math.BigDecimal footingDifference = new java.math.BigDecimal("100.00");
+@javax.annotation.Nullable List<Warning> warnings = new List<Warning>();
 
 
 PartnerCapitalAccount partnerCapitalAccountInstance = new PartnerCapitalAccount()
@@ -45,7 +47,8 @@ PartnerCapitalAccount partnerCapitalAccountInstance = new PartnerCapitalAccount(
     .rows(rows)
     .memo(memo)
     .foots(foots)
-    .footingDifference(footingDifference);
+    .footingDifference(footingDifference)
+    .warnings(warnings);
 ```
 
 

@@ -164,7 +164,7 @@ public class TraceDiagramNode {
   }
 
   /**
-   * Type classification of the node.
+   * Type classification of the node: &#x60;UserInput&#x60;, &#x60;Agent&#x60;, &#x60;Tool&#x60;, &#x60;AgentTransition&#x60;, or &#x60;IncompleteAgentTransition&#x60; (a handoff to another agent whose completion was not recorded).
    * @return type
    */
   @javax.annotation.Nullable

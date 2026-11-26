@@ -15,6 +15,7 @@ package com.finbourne.sdk.services.lusid.model;
 import com.finbourne.sdk.services.lusid.model.AccountedTransaction;
 import com.finbourne.sdk.services.lusid.model.DiaryEntry;
 import com.finbourne.sdk.services.lusid.model.Link;
+import com.finbourne.sdk.services.lusid.model.ValuationPointDiagnostic;
 import com.finbourne.sdk.services.lusid.model.Version;
 import java.io.IOException;
 import java.net.URI;
@@ -42,6 +43,7 @@ import com.finbourne.sdk.JSON;
  */
 @JsonPropertyOrder({
   ValuationPointResourceListOfAccountedTransaction.JSON_PROPERTY_START_VALUATION_POINT,
+  ValuationPointResourceListOfAccountedTransaction.JSON_PROPERTY_DIAGNOSTICS,
   ValuationPointResourceListOfAccountedTransaction.JSON_PROPERTY_VERSION,
   ValuationPointResourceListOfAccountedTransaction.JSON_PROPERTY_VALUES,
   ValuationPointResourceListOfAccountedTransaction.JSON_PROPERTY_HREF,
@@ -55,6 +57,11 @@ public class ValuationPointResourceListOfAccountedTransaction {
   @JsonProperty(JSON_PROPERTY_START_VALUATION_POINT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private DiaryEntry startValuationPoint;
+
+  public static final String JSON_PROPERTY_DIAGNOSTICS = "diagnostics";
+  @JsonProperty(JSON_PROPERTY_DIAGNOSTICS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<ValuationPointDiagnostic> diagnostics;
 
   public static final String JSON_PROPERTY_VERSION = "version";
   @JsonProperty(JSON_PROPERTY_VERSION)
@@ -105,6 +112,33 @@ public class ValuationPointResourceListOfAccountedTransaction {
 
   public void setStartValuationPoint(DiaryEntry startValuationPoint) {
     this.startValuationPoint = startValuationPoint;
+  }
+
+
+  public ValuationPointResourceListOfAccountedTransaction diagnostics(List<ValuationPointDiagnostic> diagnostics) {
+    this.diagnostics = diagnostics;
+    return this;
+  }
+
+  public ValuationPointResourceListOfAccountedTransaction addDiagnosticsItem(ValuationPointDiagnostic diagnosticsItem) {
+    if (this.diagnostics == null) {
+      this.diagnostics = new ArrayList<>();
+    }
+    this.diagnostics.add(diagnosticsItem);
+    return this;
+  }
+
+  /**
+   * Get diagnostics
+   * @return diagnostics
+   */
+  @javax.annotation.Nullable
+  public List<ValuationPointDiagnostic> getDiagnostics() {
+    return diagnostics;
+  }
+
+  public void setDiagnostics(List<ValuationPointDiagnostic> diagnostics) {
+    this.diagnostics = diagnostics;
   }
 
 
@@ -248,6 +282,7 @@ public class ValuationPointResourceListOfAccountedTransaction {
     }
     ValuationPointResourceListOfAccountedTransaction valuationPointResourceListOfAccountedTransaction = (ValuationPointResourceListOfAccountedTransaction) o;
     return Objects.equals(this.startValuationPoint, valuationPointResourceListOfAccountedTransaction.startValuationPoint) &&
+        Objects.equals(this.diagnostics, valuationPointResourceListOfAccountedTransaction.diagnostics) &&
         Objects.equals(this.version, valuationPointResourceListOfAccountedTransaction.version) &&
         Objects.equals(this.values, valuationPointResourceListOfAccountedTransaction.values) &&
         Objects.equals(this.href, valuationPointResourceListOfAccountedTransaction.href) &&
@@ -262,7 +297,7 @@ public class ValuationPointResourceListOfAccountedTransaction {
 
   @Override
  public int hashCode() {
-    return Objects.hash(startValuationPoint, version, values, href, nextPage, previousPage, links);
+    return Objects.hash(startValuationPoint, diagnostics, version, values, href, nextPage, previousPage, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -277,6 +312,7 @@ public class ValuationPointResourceListOfAccountedTransaction {
     StringBuilder sb = new StringBuilder();
     sb.append("class ValuationPointResourceListOfAccountedTransaction {\n");
     sb.append("    startValuationPoint: ").append(toIndentedString(startValuationPoint)).append("\n");
+    sb.append("    diagnostics: ").append(toIndentedString(diagnostics)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    values: ").append(toIndentedString(values)).append("\n");
     sb.append("    href: ").append(toIndentedString(href)).append("\n");

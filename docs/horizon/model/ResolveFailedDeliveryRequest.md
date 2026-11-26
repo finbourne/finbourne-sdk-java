@@ -1,12 +1,12 @@
 # com.finbourne.sdk.services.horizon.model.ResolveFailedDeliveryRequest
 classname ResolveFailedDeliveryRequest
-Request to resolve a failed delivery without retry.
+Request to resolve a failed delivery without resending.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**reason** | **String** | The reason for resolving the failed delivery without retrying. | [default to String]
+**reason** | **String** | The reason for resolving the failed delivery without resending. | [default to String]
 
 ```java
 import com.finbourne.sdk.services.horizon.model.ResolveFailedDeliveryRequest;

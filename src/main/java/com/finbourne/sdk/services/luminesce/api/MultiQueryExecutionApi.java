@@ -32,11 +32,13 @@ import com.finbourne.sdk.services.luminesce.model.BackgroundMultiQueryResponse;
 import com.finbourne.sdk.services.luminesce.model.BackgroundQueryCancelResponse;
 import com.finbourne.sdk.services.luminesce.model.CustomMultiQueryListItem;
 import com.finbourne.sdk.services.luminesce.model.CustomMultiQueryRequest;
+import com.finbourne.sdk.services.luminesce.model.DownloadMultiQueryResultsRequest;
 import com.finbourne.sdk.services.luminesce.model.ExportType;
 import java.io.File;
 import com.finbourne.sdk.services.luminesce.model.LusidProblemDetails;
 import com.finbourne.sdk.services.luminesce.model.MultiQueryDefinitionType;
 import java.time.OffsetDateTime;
+import com.finbourne.sdk.services.luminesce.model.SaveMultiQueryResultsToDriveRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -363,6 +365,335 @@ public class MultiQueryExecutionApi {
      */
     public APIcancelMultiQueryRequest cancelMultiQuery(String executionId) {
         return new APIcancelMultiQueryRequest(executionId);
+    }
+    /**
+     * Build call for downloadFormattedMultiQueryResults
+     * @param executionId ExecutionId returned when starting the query-set (required)
+     * @param downloadMultiQueryResultsRequest The format to download in, the name of the file, and how the result of each query is formatted, sorted and filtered (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest downloadFormattedMultiQueryResultsCall(String executionId, DownloadMultiQueryResultsRequest downloadMultiQueryResultsRequest, final ApiCallback _callback) throws ApiException {
+        return downloadFormattedMultiQueryResultsCall(executionId, downloadMultiQueryResultsRequest,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for downloadFormattedMultiQueryResults. Use any specified configuration options to override any other configuration for this request only.
+     * @param executionId ExecutionId returned when starting the query-set (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param downloadMultiQueryResultsRequest The format to download in, the name of the file, and how the result of each query is formatted, sorted and filtered (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest downloadFormattedMultiQueryResultsCall(String executionId, DownloadMultiQueryResultsRequest downloadMultiQueryResultsRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = downloadMultiQueryResultsRequest;
+
+        // create path and map variables
+        String localVarPath = "/honeycomb/api/MultiQueryBackground/{executionId}/download"
+            .replace("{" + "executionId" + "}", localVarApiClient.escapeString(executionId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest downloadFormattedMultiQueryResultsValidateBeforeCall(String executionId, DownloadMultiQueryResultsRequest downloadMultiQueryResultsRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'executionId' is set
+        if (executionId == null) {
+            throw new ApiException("Missing the required parameter 'executionId' when calling downloadFormattedMultiQueryResults(Async)");
+        }
+
+        // verify the required parameter 'downloadMultiQueryResultsRequest' is set
+        if (downloadMultiQueryResultsRequest == null) {
+            throw new ApiException("Missing the required parameter 'downloadMultiQueryResultsRequest' when calling downloadFormattedMultiQueryResults(Async)");
+        }
+
+        return downloadFormattedMultiQueryResultsCall(executionId, downloadMultiQueryResultsRequest, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] DownloadFormattedMultiQueryResults: Downloads the results of a custom query-set as one file, in the format specified in the body, each optionally formatted as the grid shows it
+     * Downloads the results of a custom query-set as one file, as &#x60;GET {executionId}/download&#x60; does, but specified by a JSON body rather than query parameters.  Each of &#x60;queries&#x60; (by its name, ignoring case) says how the result of that query is exported: - its &#x60;gridState&#x60;, in the structure a custom multi-query saved in Workspaces keeps for each of its queries (the grid&#39;s &#x60;context&#x60; and   &#x60;table&#x60;), formats it as the &#x60;formatting&#x60; of &#x60;PUT api/SqlBackground/{executionId}/download&#x60; does (as far as the format supports it),   in the &#x60;timezone&#x60; and &#x60;locale&#x60; of the request.   Not given for a query of a Saved Query, the result is formatted as that Saved Query&#39;s &#x60;gridState&#x60; (as it is now) says, if it is   formatted at all; an empty one exports it as it is. - its &#x60;features&#x60; choose which ways it is shaped, as the &#x60;features&#x60; of that &#x60;formatting&#x60; do (its &#x60;sortBy&#x60; and filters too). - its &#x60;sortBy&#x60;, &#x60;filter&#x60; and &#x60;sqlFilter&#x60; sort and filter its rows as those of &#x60;PUT api/SqlBackground/{executionId}/download&#x60; do.   The &#x60;context&#x60;&#39;s &#x60;filters&#x60; and &#x60;sort&#x60; are ignored. A query not given is exported as it is (unless it is of a Saved Query, as above). Several formatted results are each formatted as their own &#x60;gridState&#x60; says: one worksheet each for excel, one key each for JsonProperByTable, and otherwise one file each within a zip. A query named that is not one of the query-set&#39;s external results is a bad request, as is invalid formatting (naming the query). Exports the results of all the queries of a custom query-set (other than those which are not external results) as one file. Queries that failed, or were skipped as a query they depend on failed, are left out - though if none succeeded there is nothing to export.  The following error codes are to be anticipated most with standard Problem Detail reports: - 400 BadRequest : no query succeeded, or a placeholder or Drive parameter was incorrect in some way - 401 Unauthorized - 403 Forbidden - 404 Not Found : The requested query-set doesn&#39;t exist, isn&#39;t a custom one, or the calling user did not run it. - 429 Too Many Requests : Please try your request again soon   1. The query has been executed successfully in the past yet the server-instance receiving this request (e.g. from a load balancer) doesn&#39;t yet have this data available.   1. By virtue of the request you have just placed this will have started to load from the persisted cache and will soon be available.   1. It is also the case that the original server-instance to process the original query is likely to already be able to service this request.
+     * @param executionId ExecutionId returned when starting the query-set (required)
+     * @param downloadMultiQueryResultsRequest The format to download in, the name of the file, and how the result of each query is formatted, sorted and filtered (required)
+     * @return ApiResponse&lt;File&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<File> downloadFormattedMultiQueryResultsWithHttpInfo(String executionId, DownloadMultiQueryResultsRequest downloadMultiQueryResultsRequest) throws ApiException {
+        HttpRequest localVarCall = downloadFormattedMultiQueryResultsValidateBeforeCall(executionId, downloadMultiQueryResultsRequest, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<File>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] DownloadFormattedMultiQueryResults: Downloads the results of a custom query-set as one file, in the format specified in the body, each optionally formatted as the grid shows it
+     * Downloads the results of a custom query-set as one file, as &#x60;GET {executionId}/download&#x60; does, but specified by a JSON body rather than query parameters.  Each of &#x60;queries&#x60; (by its name, ignoring case) says how the result of that query is exported: - its &#x60;gridState&#x60;, in the structure a custom multi-query saved in Workspaces keeps for each of its queries (the grid&#39;s &#x60;context&#x60; and   &#x60;table&#x60;), formats it as the &#x60;formatting&#x60; of &#x60;PUT api/SqlBackground/{executionId}/download&#x60; does (as far as the format supports it),   in the &#x60;timezone&#x60; and &#x60;locale&#x60; of the request.   Not given for a query of a Saved Query, the result is formatted as that Saved Query&#39;s &#x60;gridState&#x60; (as it is now) says, if it is   formatted at all; an empty one exports it as it is. - its &#x60;features&#x60; choose which ways it is shaped, as the &#x60;features&#x60; of that &#x60;formatting&#x60; do (its &#x60;sortBy&#x60; and filters too). - its &#x60;sortBy&#x60;, &#x60;filter&#x60; and &#x60;sqlFilter&#x60; sort and filter its rows as those of &#x60;PUT api/SqlBackground/{executionId}/download&#x60; do.   The &#x60;context&#x60;&#39;s &#x60;filters&#x60; and &#x60;sort&#x60; are ignored. A query not given is exported as it is (unless it is of a Saved Query, as above). Several formatted results are each formatted as their own &#x60;gridState&#x60; says: one worksheet each for excel, one key each for JsonProperByTable, and otherwise one file each within a zip. A query named that is not one of the query-set&#39;s external results is a bad request, as is invalid formatting (naming the query). Exports the results of all the queries of a custom query-set (other than those which are not external results) as one file. Queries that failed, or were skipped as a query they depend on failed, are left out - though if none succeeded there is nothing to export.  The following error codes are to be anticipated most with standard Problem Detail reports: - 400 BadRequest : no query succeeded, or a placeholder or Drive parameter was incorrect in some way - 401 Unauthorized - 403 Forbidden - 404 Not Found : The requested query-set doesn&#39;t exist, isn&#39;t a custom one, or the calling user did not run it. - 429 Too Many Requests : Please try your request again soon   1. The query has been executed successfully in the past yet the server-instance receiving this request (e.g. from a load balancer) doesn&#39;t yet have this data available.   1. By virtue of the request you have just placed this will have started to load from the persisted cache and will soon be available.   1. It is also the case that the original server-instance to process the original query is likely to already be able to service this request.Use any specified configuration options to override any other configuration for this request only
+     * @param executionId ExecutionId returned when starting the query-set (required)
+     * @param downloadMultiQueryResultsRequest The format to download in, the name of the file, and how the result of each query is formatted, sorted and filtered (required)
+     * @return ApiResponse&lt;File&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<File> downloadFormattedMultiQueryResultsWithHttpInfo(String executionId, DownloadMultiQueryResultsRequest downloadMultiQueryResultsRequest, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = downloadFormattedMultiQueryResultsValidateBeforeCall(executionId, downloadMultiQueryResultsRequest, null, opts);
+        Type localVarReturnType = new TypeReference<File>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] DownloadFormattedMultiQueryResults: Downloads the results of a custom query-set as one file, in the format specified in the body, each optionally formatted as the grid shows it (asynchronously)
+     * Downloads the results of a custom query-set as one file, as &#x60;GET {executionId}/download&#x60; does, but specified by a JSON body rather than query parameters.  Each of &#x60;queries&#x60; (by its name, ignoring case) says how the result of that query is exported: - its &#x60;gridState&#x60;, in the structure a custom multi-query saved in Workspaces keeps for each of its queries (the grid&#39;s &#x60;context&#x60; and   &#x60;table&#x60;), formats it as the &#x60;formatting&#x60; of &#x60;PUT api/SqlBackground/{executionId}/download&#x60; does (as far as the format supports it),   in the &#x60;timezone&#x60; and &#x60;locale&#x60; of the request.   Not given for a query of a Saved Query, the result is formatted as that Saved Query&#39;s &#x60;gridState&#x60; (as it is now) says, if it is   formatted at all; an empty one exports it as it is. - its &#x60;features&#x60; choose which ways it is shaped, as the &#x60;features&#x60; of that &#x60;formatting&#x60; do (its &#x60;sortBy&#x60; and filters too). - its &#x60;sortBy&#x60;, &#x60;filter&#x60; and &#x60;sqlFilter&#x60; sort and filter its rows as those of &#x60;PUT api/SqlBackground/{executionId}/download&#x60; do.   The &#x60;context&#x60;&#39;s &#x60;filters&#x60; and &#x60;sort&#x60; are ignored. A query not given is exported as it is (unless it is of a Saved Query, as above). Several formatted results are each formatted as their own &#x60;gridState&#x60; says: one worksheet each for excel, one key each for JsonProperByTable, and otherwise one file each within a zip. A query named that is not one of the query-set&#39;s external results is a bad request, as is invalid formatting (naming the query). Exports the results of all the queries of a custom query-set (other than those which are not external results) as one file. Queries that failed, or were skipped as a query they depend on failed, are left out - though if none succeeded there is nothing to export.  The following error codes are to be anticipated most with standard Problem Detail reports: - 400 BadRequest : no query succeeded, or a placeholder or Drive parameter was incorrect in some way - 401 Unauthorized - 403 Forbidden - 404 Not Found : The requested query-set doesn&#39;t exist, isn&#39;t a custom one, or the calling user did not run it. - 429 Too Many Requests : Please try your request again soon   1. The query has been executed successfully in the past yet the server-instance receiving this request (e.g. from a load balancer) doesn&#39;t yet have this data available.   1. By virtue of the request you have just placed this will have started to load from the persisted cache and will soon be available.   1. It is also the case that the original server-instance to process the original query is likely to already be able to service this request.
+     * @param executionId ExecutionId returned when starting the query-set (required)
+     * @param downloadMultiQueryResultsRequest The format to download in, the name of the file, and how the result of each query is formatted, sorted and filtered (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+     </table>
+     */
+    private void downloadFormattedMultiQueryResultsAsync(String executionId, DownloadMultiQueryResultsRequest downloadMultiQueryResultsRequest, final ApiCallback<File> _callback) throws ApiException {
+
+        HttpRequest localVarCall = downloadFormattedMultiQueryResultsValidateBeforeCall(executionId, downloadMultiQueryResultsRequest, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<File>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] DownloadFormattedMultiQueryResults: Downloads the results of a custom query-set as one file, in the format specified in the body, each optionally formatted as the grid shows it (asynchronously)
+     * Downloads the results of a custom query-set as one file, as &#x60;GET {executionId}/download&#x60; does, but specified by a JSON body rather than query parameters.  Each of &#x60;queries&#x60; (by its name, ignoring case) says how the result of that query is exported: - its &#x60;gridState&#x60;, in the structure a custom multi-query saved in Workspaces keeps for each of its queries (the grid&#39;s &#x60;context&#x60; and   &#x60;table&#x60;), formats it as the &#x60;formatting&#x60; of &#x60;PUT api/SqlBackground/{executionId}/download&#x60; does (as far as the format supports it),   in the &#x60;timezone&#x60; and &#x60;locale&#x60; of the request.   Not given for a query of a Saved Query, the result is formatted as that Saved Query&#39;s &#x60;gridState&#x60; (as it is now) says, if it is   formatted at all; an empty one exports it as it is. - its &#x60;features&#x60; choose which ways it is shaped, as the &#x60;features&#x60; of that &#x60;formatting&#x60; do (its &#x60;sortBy&#x60; and filters too). - its &#x60;sortBy&#x60;, &#x60;filter&#x60; and &#x60;sqlFilter&#x60; sort and filter its rows as those of &#x60;PUT api/SqlBackground/{executionId}/download&#x60; do.   The &#x60;context&#x60;&#39;s &#x60;filters&#x60; and &#x60;sort&#x60; are ignored. A query not given is exported as it is (unless it is of a Saved Query, as above). Several formatted results are each formatted as their own &#x60;gridState&#x60; says: one worksheet each for excel, one key each for JsonProperByTable, and otherwise one file each within a zip. A query named that is not one of the query-set&#39;s external results is a bad request, as is invalid formatting (naming the query). Exports the results of all the queries of a custom query-set (other than those which are not external results) as one file. Queries that failed, or were skipped as a query they depend on failed, are left out - though if none succeeded there is nothing to export.  The following error codes are to be anticipated most with standard Problem Detail reports: - 400 BadRequest : no query succeeded, or a placeholder or Drive parameter was incorrect in some way - 401 Unauthorized - 403 Forbidden - 404 Not Found : The requested query-set doesn&#39;t exist, isn&#39;t a custom one, or the calling user did not run it. - 429 Too Many Requests : Please try your request again soon   1. The query has been executed successfully in the past yet the server-instance receiving this request (e.g. from a load balancer) doesn&#39;t yet have this data available.   1. By virtue of the request you have just placed this will have started to load from the persisted cache and will soon be available.   1. It is also the case that the original server-instance to process the original query is likely to already be able to service this request.Use any specified configuration options to override any other configuration for this request only
+     * @param executionId ExecutionId returned when starting the query-set (required)
+     * @param downloadMultiQueryResultsRequest The format to download in, the name of the file, and how the result of each query is formatted, sorted and filtered (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+     </table>
+     */
+    private void downloadFormattedMultiQueryResultsAsync(String executionId, DownloadMultiQueryResultsRequest downloadMultiQueryResultsRequest, final ApiCallback<File> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = downloadFormattedMultiQueryResultsValidateBeforeCall(executionId, downloadMultiQueryResultsRequest, _callback, opts);
+        Type localVarReturnType = new TypeReference<File>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIdownloadFormattedMultiQueryResultsRequest {
+        private final String executionId;
+        private final DownloadMultiQueryResultsRequest downloadMultiQueryResultsRequest;
+
+        private APIdownloadFormattedMultiQueryResultsRequest(String executionId, DownloadMultiQueryResultsRequest downloadMultiQueryResultsRequest) {
+            this.executionId = executionId;
+            this.downloadMultiQueryResultsRequest = downloadMultiQueryResultsRequest;
+        }
+
+        /**
+         * Build call for downloadFormattedMultiQueryResults
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return downloadFormattedMultiQueryResultsCall(executionId, downloadMultiQueryResultsRequest, _callback);
+        }
+
+        /**
+         * Execute downloadFormattedMultiQueryResults request
+         * @return File
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+         </table>
+         */
+        public File execute() throws ApiException {
+            ApiResponse<File> localVarResp = downloadFormattedMultiQueryResultsWithHttpInfo(executionId, downloadMultiQueryResultsRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute downloadFormattedMultiQueryResults request. Use any specified configuration options to override any other configuration for this request only.
+         * @return File
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+         </table>
+         */
+        public File execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<File> localVarResp = downloadFormattedMultiQueryResultsWithHttpInfo(executionId, downloadMultiQueryResultsRequest, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute downloadFormattedMultiQueryResults request with HTTP info returned
+         * @return ApiResponse&lt;File&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<File> executeWithHttpInfo() throws ApiException {
+            return downloadFormattedMultiQueryResultsWithHttpInfo(executionId, downloadMultiQueryResultsRequest);
+        }
+
+        /**
+         * Execute downloadFormattedMultiQueryResults request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;File&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<File> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return downloadFormattedMultiQueryResultsWithHttpInfo(executionId, downloadMultiQueryResultsRequest, opts);
+        }
+
+        /**
+         * Execute downloadFormattedMultiQueryResults request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<File> _callback) throws ApiException {
+            downloadFormattedMultiQueryResultsAsync(executionId, downloadMultiQueryResultsRequest, _callback);
+        }
+
+        /**
+         * Execute downloadFormattedMultiQueryResults request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<File> _callback, ConfigurationOptions opts) throws ApiException {
+            downloadFormattedMultiQueryResultsAsync(executionId, downloadMultiQueryResultsRequest, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] DownloadFormattedMultiQueryResults: Downloads the results of a custom query-set as one file, in the format specified in the body, each optionally formatted as the grid shows it
+     * Downloads the results of a custom query-set as one file, as &#x60;GET {executionId}/download&#x60; does, but specified by a JSON body rather than query parameters.  Each of &#x60;queries&#x60; (by its name, ignoring case) says how the result of that query is exported: - its &#x60;gridState&#x60;, in the structure a custom multi-query saved in Workspaces keeps for each of its queries (the grid&#39;s &#x60;context&#x60; and   &#x60;table&#x60;), formats it as the &#x60;formatting&#x60; of &#x60;PUT api/SqlBackground/{executionId}/download&#x60; does (as far as the format supports it),   in the &#x60;timezone&#x60; and &#x60;locale&#x60; of the request.   Not given for a query of a Saved Query, the result is formatted as that Saved Query&#39;s &#x60;gridState&#x60; (as it is now) says, if it is   formatted at all; an empty one exports it as it is. - its &#x60;features&#x60; choose which ways it is shaped, as the &#x60;features&#x60; of that &#x60;formatting&#x60; do (its &#x60;sortBy&#x60; and filters too). - its &#x60;sortBy&#x60;, &#x60;filter&#x60; and &#x60;sqlFilter&#x60; sort and filter its rows as those of &#x60;PUT api/SqlBackground/{executionId}/download&#x60; do.   The &#x60;context&#x60;&#39;s &#x60;filters&#x60; and &#x60;sort&#x60; are ignored. A query not given is exported as it is (unless it is of a Saved Query, as above). Several formatted results are each formatted as their own &#x60;gridState&#x60; says: one worksheet each for excel, one key each for JsonProperByTable, and otherwise one file each within a zip. A query named that is not one of the query-set&#39;s external results is a bad request, as is invalid formatting (naming the query). Exports the results of all the queries of a custom query-set (other than those which are not external results) as one file. Queries that failed, or were skipped as a query they depend on failed, are left out - though if none succeeded there is nothing to export.  The following error codes are to be anticipated most with standard Problem Detail reports: - 400 BadRequest : no query succeeded, or a placeholder or Drive parameter was incorrect in some way - 401 Unauthorized - 403 Forbidden - 404 Not Found : The requested query-set doesn&#39;t exist, isn&#39;t a custom one, or the calling user did not run it. - 429 Too Many Requests : Please try your request again soon   1. The query has been executed successfully in the past yet the server-instance receiving this request (e.g. from a load balancer) doesn&#39;t yet have this data available.   1. By virtue of the request you have just placed this will have started to load from the persisted cache and will soon be available.   1. It is also the case that the original server-instance to process the original query is likely to already be able to service this request.
+     * @param executionId ExecutionId returned when starting the query-set (required)
+     * @param downloadMultiQueryResultsRequest The format to download in, the name of the file, and how the result of each query is formatted, sorted and filtered (required)
+     * @return APIdownloadFormattedMultiQueryResultsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIdownloadFormattedMultiQueryResultsRequest downloadFormattedMultiQueryResults(String executionId, DownloadMultiQueryResultsRequest downloadMultiQueryResultsRequest) {
+        return new APIdownloadFormattedMultiQueryResultsRequest(executionId, downloadMultiQueryResultsRequest);
     }
     /**
      * Build call for downloadMultiQueryResults
@@ -1332,6 +1663,335 @@ public class MultiQueryExecutionApi {
         return new APIlistCustomQueriesRequest();
     }
     /**
+     * Build call for saveFormattedMultiQueryResultsToDrive
+     * @param executionId ExecutionId returned when starting the query-set (required)
+     * @param saveMultiQueryResultsToDriveRequest Where (and how) to save the results, and how the result of each query is formatted, sorted and filtered (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest saveFormattedMultiQueryResultsToDriveCall(String executionId, SaveMultiQueryResultsToDriveRequest saveMultiQueryResultsToDriveRequest, final ApiCallback _callback) throws ApiException {
+        return saveFormattedMultiQueryResultsToDriveCall(executionId, saveMultiQueryResultsToDriveRequest,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for saveFormattedMultiQueryResultsToDrive. Use any specified configuration options to override any other configuration for this request only.
+     * @param executionId ExecutionId returned when starting the query-set (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param saveMultiQueryResultsToDriveRequest Where (and how) to save the results, and how the result of each query is formatted, sorted and filtered (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest saveFormattedMultiQueryResultsToDriveCall(String executionId, SaveMultiQueryResultsToDriveRequest saveMultiQueryResultsToDriveRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = saveMultiQueryResultsToDriveRequest;
+
+        // create path and map variables
+        String localVarPath = "/honeycomb/api/MultiQueryBackground/{executionId}/drive"
+            .replace("{" + "executionId" + "}", localVarApiClient.escapeString(executionId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest saveFormattedMultiQueryResultsToDriveValidateBeforeCall(String executionId, SaveMultiQueryResultsToDriveRequest saveMultiQueryResultsToDriveRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'executionId' is set
+        if (executionId == null) {
+            throw new ApiException("Missing the required parameter 'executionId' when calling saveFormattedMultiQueryResultsToDrive(Async)");
+        }
+
+        // verify the required parameter 'saveMultiQueryResultsToDriveRequest' is set
+        if (saveMultiQueryResultsToDriveRequest == null) {
+            throw new ApiException("Missing the required parameter 'saveMultiQueryResultsToDriveRequest' when calling saveFormattedMultiQueryResultsToDrive(Async)");
+        }
+
+        return saveFormattedMultiQueryResultsToDriveCall(executionId, saveMultiQueryResultsToDriveRequest, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] SaveFormattedMultiQueryResultsToDrive: Saves the results of a custom query-set directly to Drive as one file, as specified in the body, each optionally formatted as the grid shows it
+     * Saves the results of a custom query-set directly to Drive as one file, as &#x60;GET {executionId}/drive&#x60; does, but specified by a JSON body rather than query parameters.  Each of &#x60;queries&#x60; (by its name, ignoring case) says how the result of that query is exported: - its &#x60;gridState&#x60;, in the structure a custom multi-query saved in Workspaces keeps for each of its queries (the grid&#39;s &#x60;context&#x60; and   &#x60;table&#x60;), formats it as the &#x60;formatting&#x60; of &#x60;PUT api/SqlBackground/{executionId}/download&#x60; does (as far as the format supports it),   in the &#x60;timezone&#x60; and &#x60;locale&#x60; of the request.   Not given for a query of a Saved Query, the result is formatted as that Saved Query&#39;s &#x60;gridState&#x60; (as it is now) says, if it is   formatted at all; an empty one exports it as it is. - its &#x60;features&#x60; choose which ways it is shaped, as the &#x60;features&#x60; of that &#x60;formatting&#x60; do (its &#x60;sortBy&#x60; and filters too). - its &#x60;sortBy&#x60;, &#x60;filter&#x60; and &#x60;sqlFilter&#x60; sort and filter its rows as those of &#x60;PUT api/SqlBackground/{executionId}/download&#x60; do.   The &#x60;context&#x60;&#39;s &#x60;filters&#x60; and &#x60;sort&#x60; are ignored. A query not given is exported as it is (unless it is of a Saved Query, as above). Several formatted results are each formatted as their own &#x60;gridState&#x60; says: one worksheet each for excel, one key each for JsonProperByTable, and otherwise one file each within a zip. A query named that is not one of the query-set&#39;s external results is a bad request, as is invalid formatting (naming the query).  Given a template (&#x60;driveTemplateLocation&#x60;), no result is formatted as its Saved Query is, as the template styles the cells itself; and as a formatted excel save may not start from one, giving any query a &#x60;gridState&#x60; for one is a bad request. Exports the results of all the queries of a custom query-set (other than those which are not external results) as one file. Queries that failed, or were skipped as a query they depend on failed, are left out - though if none succeeded there is nothing to export.  The following error codes are to be anticipated most with standard Problem Detail reports: - 400 BadRequest : no query succeeded, or a placeholder or Drive parameter was incorrect in some way - 401 Unauthorized - 403 Forbidden - 404 Not Found : The requested query-set doesn&#39;t exist, isn&#39;t a custom one, or the calling user did not run it. - 429 Too Many Requests : Please try your request again soon   1. The query has been executed successfully in the past yet the server-instance receiving this request (e.g. from a load balancer) doesn&#39;t yet have this data available.   1. By virtue of the request you have just placed this will have started to load from the persisted cache and will soon be available.   1. It is also the case that the original server-instance to process the original query is likely to already be able to service this request.
+     * @param executionId ExecutionId returned when starting the query-set (required)
+     * @param saveMultiQueryResultsToDriveRequest Where (and how) to save the results, and how the result of each query is formatted, sorted and filtered (required)
+     * @return ApiResponse&lt;String&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<String> saveFormattedMultiQueryResultsToDriveWithHttpInfo(String executionId, SaveMultiQueryResultsToDriveRequest saveMultiQueryResultsToDriveRequest) throws ApiException {
+        HttpRequest localVarCall = saveFormattedMultiQueryResultsToDriveValidateBeforeCall(executionId, saveMultiQueryResultsToDriveRequest, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<String>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] SaveFormattedMultiQueryResultsToDrive: Saves the results of a custom query-set directly to Drive as one file, as specified in the body, each optionally formatted as the grid shows it
+     * Saves the results of a custom query-set directly to Drive as one file, as &#x60;GET {executionId}/drive&#x60; does, but specified by a JSON body rather than query parameters.  Each of &#x60;queries&#x60; (by its name, ignoring case) says how the result of that query is exported: - its &#x60;gridState&#x60;, in the structure a custom multi-query saved in Workspaces keeps for each of its queries (the grid&#39;s &#x60;context&#x60; and   &#x60;table&#x60;), formats it as the &#x60;formatting&#x60; of &#x60;PUT api/SqlBackground/{executionId}/download&#x60; does (as far as the format supports it),   in the &#x60;timezone&#x60; and &#x60;locale&#x60; of the request.   Not given for a query of a Saved Query, the result is formatted as that Saved Query&#39;s &#x60;gridState&#x60; (as it is now) says, if it is   formatted at all; an empty one exports it as it is. - its &#x60;features&#x60; choose which ways it is shaped, as the &#x60;features&#x60; of that &#x60;formatting&#x60; do (its &#x60;sortBy&#x60; and filters too). - its &#x60;sortBy&#x60;, &#x60;filter&#x60; and &#x60;sqlFilter&#x60; sort and filter its rows as those of &#x60;PUT api/SqlBackground/{executionId}/download&#x60; do.   The &#x60;context&#x60;&#39;s &#x60;filters&#x60; and &#x60;sort&#x60; are ignored. A query not given is exported as it is (unless it is of a Saved Query, as above). Several formatted results are each formatted as their own &#x60;gridState&#x60; says: one worksheet each for excel, one key each for JsonProperByTable, and otherwise one file each within a zip. A query named that is not one of the query-set&#39;s external results is a bad request, as is invalid formatting (naming the query).  Given a template (&#x60;driveTemplateLocation&#x60;), no result is formatted as its Saved Query is, as the template styles the cells itself; and as a formatted excel save may not start from one, giving any query a &#x60;gridState&#x60; for one is a bad request. Exports the results of all the queries of a custom query-set (other than those which are not external results) as one file. Queries that failed, or were skipped as a query they depend on failed, are left out - though if none succeeded there is nothing to export.  The following error codes are to be anticipated most with standard Problem Detail reports: - 400 BadRequest : no query succeeded, or a placeholder or Drive parameter was incorrect in some way - 401 Unauthorized - 403 Forbidden - 404 Not Found : The requested query-set doesn&#39;t exist, isn&#39;t a custom one, or the calling user did not run it. - 429 Too Many Requests : Please try your request again soon   1. The query has been executed successfully in the past yet the server-instance receiving this request (e.g. from a load balancer) doesn&#39;t yet have this data available.   1. By virtue of the request you have just placed this will have started to load from the persisted cache and will soon be available.   1. It is also the case that the original server-instance to process the original query is likely to already be able to service this request.Use any specified configuration options to override any other configuration for this request only
+     * @param executionId ExecutionId returned when starting the query-set (required)
+     * @param saveMultiQueryResultsToDriveRequest Where (and how) to save the results, and how the result of each query is formatted, sorted and filtered (required)
+     * @return ApiResponse&lt;String&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<String> saveFormattedMultiQueryResultsToDriveWithHttpInfo(String executionId, SaveMultiQueryResultsToDriveRequest saveMultiQueryResultsToDriveRequest, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = saveFormattedMultiQueryResultsToDriveValidateBeforeCall(executionId, saveMultiQueryResultsToDriveRequest, null, opts);
+        Type localVarReturnType = new TypeReference<String>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] SaveFormattedMultiQueryResultsToDrive: Saves the results of a custom query-set directly to Drive as one file, as specified in the body, each optionally formatted as the grid shows it (asynchronously)
+     * Saves the results of a custom query-set directly to Drive as one file, as &#x60;GET {executionId}/drive&#x60; does, but specified by a JSON body rather than query parameters.  Each of &#x60;queries&#x60; (by its name, ignoring case) says how the result of that query is exported: - its &#x60;gridState&#x60;, in the structure a custom multi-query saved in Workspaces keeps for each of its queries (the grid&#39;s &#x60;context&#x60; and   &#x60;table&#x60;), formats it as the &#x60;formatting&#x60; of &#x60;PUT api/SqlBackground/{executionId}/download&#x60; does (as far as the format supports it),   in the &#x60;timezone&#x60; and &#x60;locale&#x60; of the request.   Not given for a query of a Saved Query, the result is formatted as that Saved Query&#39;s &#x60;gridState&#x60; (as it is now) says, if it is   formatted at all; an empty one exports it as it is. - its &#x60;features&#x60; choose which ways it is shaped, as the &#x60;features&#x60; of that &#x60;formatting&#x60; do (its &#x60;sortBy&#x60; and filters too). - its &#x60;sortBy&#x60;, &#x60;filter&#x60; and &#x60;sqlFilter&#x60; sort and filter its rows as those of &#x60;PUT api/SqlBackground/{executionId}/download&#x60; do.   The &#x60;context&#x60;&#39;s &#x60;filters&#x60; and &#x60;sort&#x60; are ignored. A query not given is exported as it is (unless it is of a Saved Query, as above). Several formatted results are each formatted as their own &#x60;gridState&#x60; says: one worksheet each for excel, one key each for JsonProperByTable, and otherwise one file each within a zip. A query named that is not one of the query-set&#39;s external results is a bad request, as is invalid formatting (naming the query).  Given a template (&#x60;driveTemplateLocation&#x60;), no result is formatted as its Saved Query is, as the template styles the cells itself; and as a formatted excel save may not start from one, giving any query a &#x60;gridState&#x60; for one is a bad request. Exports the results of all the queries of a custom query-set (other than those which are not external results) as one file. Queries that failed, or were skipped as a query they depend on failed, are left out - though if none succeeded there is nothing to export.  The following error codes are to be anticipated most with standard Problem Detail reports: - 400 BadRequest : no query succeeded, or a placeholder or Drive parameter was incorrect in some way - 401 Unauthorized - 403 Forbidden - 404 Not Found : The requested query-set doesn&#39;t exist, isn&#39;t a custom one, or the calling user did not run it. - 429 Too Many Requests : Please try your request again soon   1. The query has been executed successfully in the past yet the server-instance receiving this request (e.g. from a load balancer) doesn&#39;t yet have this data available.   1. By virtue of the request you have just placed this will have started to load from the persisted cache and will soon be available.   1. It is also the case that the original server-instance to process the original query is likely to already be able to service this request.
+     * @param executionId ExecutionId returned when starting the query-set (required)
+     * @param saveMultiQueryResultsToDriveRequest Where (and how) to save the results, and how the result of each query is formatted, sorted and filtered (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+     </table>
+     */
+    private void saveFormattedMultiQueryResultsToDriveAsync(String executionId, SaveMultiQueryResultsToDriveRequest saveMultiQueryResultsToDriveRequest, final ApiCallback<String> _callback) throws ApiException {
+
+        HttpRequest localVarCall = saveFormattedMultiQueryResultsToDriveValidateBeforeCall(executionId, saveMultiQueryResultsToDriveRequest, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<String>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] SaveFormattedMultiQueryResultsToDrive: Saves the results of a custom query-set directly to Drive as one file, as specified in the body, each optionally formatted as the grid shows it (asynchronously)
+     * Saves the results of a custom query-set directly to Drive as one file, as &#x60;GET {executionId}/drive&#x60; does, but specified by a JSON body rather than query parameters.  Each of &#x60;queries&#x60; (by its name, ignoring case) says how the result of that query is exported: - its &#x60;gridState&#x60;, in the structure a custom multi-query saved in Workspaces keeps for each of its queries (the grid&#39;s &#x60;context&#x60; and   &#x60;table&#x60;), formats it as the &#x60;formatting&#x60; of &#x60;PUT api/SqlBackground/{executionId}/download&#x60; does (as far as the format supports it),   in the &#x60;timezone&#x60; and &#x60;locale&#x60; of the request.   Not given for a query of a Saved Query, the result is formatted as that Saved Query&#39;s &#x60;gridState&#x60; (as it is now) says, if it is   formatted at all; an empty one exports it as it is. - its &#x60;features&#x60; choose which ways it is shaped, as the &#x60;features&#x60; of that &#x60;formatting&#x60; do (its &#x60;sortBy&#x60; and filters too). - its &#x60;sortBy&#x60;, &#x60;filter&#x60; and &#x60;sqlFilter&#x60; sort and filter its rows as those of &#x60;PUT api/SqlBackground/{executionId}/download&#x60; do.   The &#x60;context&#x60;&#39;s &#x60;filters&#x60; and &#x60;sort&#x60; are ignored. A query not given is exported as it is (unless it is of a Saved Query, as above). Several formatted results are each formatted as their own &#x60;gridState&#x60; says: one worksheet each for excel, one key each for JsonProperByTable, and otherwise one file each within a zip. A query named that is not one of the query-set&#39;s external results is a bad request, as is invalid formatting (naming the query).  Given a template (&#x60;driveTemplateLocation&#x60;), no result is formatted as its Saved Query is, as the template styles the cells itself; and as a formatted excel save may not start from one, giving any query a &#x60;gridState&#x60; for one is a bad request. Exports the results of all the queries of a custom query-set (other than those which are not external results) as one file. Queries that failed, or were skipped as a query they depend on failed, are left out - though if none succeeded there is nothing to export.  The following error codes are to be anticipated most with standard Problem Detail reports: - 400 BadRequest : no query succeeded, or a placeholder or Drive parameter was incorrect in some way - 401 Unauthorized - 403 Forbidden - 404 Not Found : The requested query-set doesn&#39;t exist, isn&#39;t a custom one, or the calling user did not run it. - 429 Too Many Requests : Please try your request again soon   1. The query has been executed successfully in the past yet the server-instance receiving this request (e.g. from a load balancer) doesn&#39;t yet have this data available.   1. By virtue of the request you have just placed this will have started to load from the persisted cache and will soon be available.   1. It is also the case that the original server-instance to process the original query is likely to already be able to service this request.Use any specified configuration options to override any other configuration for this request only
+     * @param executionId ExecutionId returned when starting the query-set (required)
+     * @param saveMultiQueryResultsToDriveRequest Where (and how) to save the results, and how the result of each query is formatted, sorted and filtered (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+     </table>
+     */
+    private void saveFormattedMultiQueryResultsToDriveAsync(String executionId, SaveMultiQueryResultsToDriveRequest saveMultiQueryResultsToDriveRequest, final ApiCallback<String> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = saveFormattedMultiQueryResultsToDriveValidateBeforeCall(executionId, saveMultiQueryResultsToDriveRequest, _callback, opts);
+        Type localVarReturnType = new TypeReference<String>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIsaveFormattedMultiQueryResultsToDriveRequest {
+        private final String executionId;
+        private final SaveMultiQueryResultsToDriveRequest saveMultiQueryResultsToDriveRequest;
+
+        private APIsaveFormattedMultiQueryResultsToDriveRequest(String executionId, SaveMultiQueryResultsToDriveRequest saveMultiQueryResultsToDriveRequest) {
+            this.executionId = executionId;
+            this.saveMultiQueryResultsToDriveRequest = saveMultiQueryResultsToDriveRequest;
+        }
+
+        /**
+         * Build call for saveFormattedMultiQueryResultsToDrive
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return saveFormattedMultiQueryResultsToDriveCall(executionId, saveMultiQueryResultsToDriveRequest, _callback);
+        }
+
+        /**
+         * Execute saveFormattedMultiQueryResultsToDrive request
+         * @return String
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+         </table>
+         */
+        public String execute() throws ApiException {
+            ApiResponse<String> localVarResp = saveFormattedMultiQueryResultsToDriveWithHttpInfo(executionId, saveMultiQueryResultsToDriveRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute saveFormattedMultiQueryResultsToDrive request. Use any specified configuration options to override any other configuration for this request only.
+         * @return String
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+         </table>
+         */
+        public String execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<String> localVarResp = saveFormattedMultiQueryResultsToDriveWithHttpInfo(executionId, saveMultiQueryResultsToDriveRequest, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute saveFormattedMultiQueryResultsToDrive request with HTTP info returned
+         * @return ApiResponse&lt;String&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<String> executeWithHttpInfo() throws ApiException {
+            return saveFormattedMultiQueryResultsToDriveWithHttpInfo(executionId, saveMultiQueryResultsToDriveRequest);
+        }
+
+        /**
+         * Execute saveFormattedMultiQueryResultsToDrive request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;String&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<String> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return saveFormattedMultiQueryResultsToDriveWithHttpInfo(executionId, saveMultiQueryResultsToDriveRequest, opts);
+        }
+
+        /**
+         * Execute saveFormattedMultiQueryResultsToDrive request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<String> _callback) throws ApiException {
+            saveFormattedMultiQueryResultsToDriveAsync(executionId, saveMultiQueryResultsToDriveRequest, _callback);
+        }
+
+        /**
+         * Execute saveFormattedMultiQueryResultsToDrive request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<String> _callback, ConfigurationOptions opts) throws ApiException {
+            saveFormattedMultiQueryResultsToDriveAsync(executionId, saveMultiQueryResultsToDriveRequest, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] SaveFormattedMultiQueryResultsToDrive: Saves the results of a custom query-set directly to Drive as one file, as specified in the body, each optionally formatted as the grid shows it
+     * Saves the results of a custom query-set directly to Drive as one file, as &#x60;GET {executionId}/drive&#x60; does, but specified by a JSON body rather than query parameters.  Each of &#x60;queries&#x60; (by its name, ignoring case) says how the result of that query is exported: - its &#x60;gridState&#x60;, in the structure a custom multi-query saved in Workspaces keeps for each of its queries (the grid&#39;s &#x60;context&#x60; and   &#x60;table&#x60;), formats it as the &#x60;formatting&#x60; of &#x60;PUT api/SqlBackground/{executionId}/download&#x60; does (as far as the format supports it),   in the &#x60;timezone&#x60; and &#x60;locale&#x60; of the request.   Not given for a query of a Saved Query, the result is formatted as that Saved Query&#39;s &#x60;gridState&#x60; (as it is now) says, if it is   formatted at all; an empty one exports it as it is. - its &#x60;features&#x60; choose which ways it is shaped, as the &#x60;features&#x60; of that &#x60;formatting&#x60; do (its &#x60;sortBy&#x60; and filters too). - its &#x60;sortBy&#x60;, &#x60;filter&#x60; and &#x60;sqlFilter&#x60; sort and filter its rows as those of &#x60;PUT api/SqlBackground/{executionId}/download&#x60; do.   The &#x60;context&#x60;&#39;s &#x60;filters&#x60; and &#x60;sort&#x60; are ignored. A query not given is exported as it is (unless it is of a Saved Query, as above). Several formatted results are each formatted as their own &#x60;gridState&#x60; says: one worksheet each for excel, one key each for JsonProperByTable, and otherwise one file each within a zip. A query named that is not one of the query-set&#39;s external results is a bad request, as is invalid formatting (naming the query).  Given a template (&#x60;driveTemplateLocation&#x60;), no result is formatted as its Saved Query is, as the template styles the cells itself; and as a formatted excel save may not start from one, giving any query a &#x60;gridState&#x60; for one is a bad request. Exports the results of all the queries of a custom query-set (other than those which are not external results) as one file. Queries that failed, or were skipped as a query they depend on failed, are left out - though if none succeeded there is nothing to export.  The following error codes are to be anticipated most with standard Problem Detail reports: - 400 BadRequest : no query succeeded, or a placeholder or Drive parameter was incorrect in some way - 401 Unauthorized - 403 Forbidden - 404 Not Found : The requested query-set doesn&#39;t exist, isn&#39;t a custom one, or the calling user did not run it. - 429 Too Many Requests : Please try your request again soon   1. The query has been executed successfully in the past yet the server-instance receiving this request (e.g. from a load balancer) doesn&#39;t yet have this data available.   1. By virtue of the request you have just placed this will have started to load from the persisted cache and will soon be available.   1. It is also the case that the original server-instance to process the original query is likely to already be able to service this request.
+     * @param executionId ExecutionId returned when starting the query-set (required)
+     * @param saveMultiQueryResultsToDriveRequest Where (and how) to save the results, and how the result of each query is formatted, sorted and filtered (required)
+     * @return APIsaveFormattedMultiQueryResultsToDriveRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIsaveFormattedMultiQueryResultsToDriveRequest saveFormattedMultiQueryResultsToDrive(String executionId, SaveMultiQueryResultsToDriveRequest saveMultiQueryResultsToDriveRequest) {
+        return new APIsaveFormattedMultiQueryResultsToDriveRequest(executionId, saveMultiQueryResultsToDriveRequest);
+    }
+    /**
      * Build call for saveMultiQueryResultsToDrive
      * @param executionId ExecutionId returned when starting the query-set (required)
      * @param driveLocationAndFileName Location and file name within drive where this should be saved to. Missing paths will be created, and extension (if given) will be ignored and inferred from the chosen format (zip where several results are zipped). May contain the placeholders &#x60;{executionId}&#x60;, &#x60;{date:format}&#x60; (when the queries started, UTC, e.g. &#x60;{date:yyyyMMdd}&#x60;) and &#x60;{param:name}&#x60; (the value of a scalar parameter). (required)
@@ -1859,7 +2519,7 @@ public class MultiQueryExecutionApi {
 
     /**
      * StartCustomQueries: Run a caller-supplied set of Sql queries in the background
-     *  Starts a caller-supplied set of named queries in the background, getting back an immediate response with how to - fetch the data of each (external) query in various formats, view progress information and cancel / clear them, as for any multi-query - download, or save to Drive, the results of all the (external) queries that succeeded as one file  The queries are started in the order given, at most &#x60;maxInParallel&#x60; at a time (1 by default, null for as many as possible). A query may use the results of an earlier one as a table variable of its name, e.g. &#x60;select * from @Holdings&#x60;, and is then only started once that has succeeded (and is skipped if it does not).  The scalar parameters are given to every query.  The multi-query as a whole is reported as failed if any of its queries fails or is skipped.  Rather than giving the &#x60;queries&#x60;, &#x60;queriesFromWorkspace&#x60; may name a custom multi-query saved in the Workspaces API to take them from, e.g. &#x60;shared/SomeWorkspace/items/sets/SomeSet&#x60;. It is read when the request is made, so it runs as it is saved at that time. It may instead name a Saved Query, e.g. &#x60;shared/SomeWorkspace/items/queries/SomeQuery&#x60;, which is then run as the one query, named &#x60;Result&#x60;. Whichever of &#x60;maxInParallel&#x60;, &#x60;timeoutSeconds&#x60;, &#x60;keepForSeconds&#x60; and &#x60;queryName&#x60; the request does not give are taken from it, as are the scalar parameter values saved with it for any the request does not give.  Given an &#x60;export&#x60;, the results of the (external) queries are saved to Drive as one file once they are done, as by &#x60;{executionId}/drive&#x60;, before the multi-query is reported as done: the progress&#39;s &#x60;export.savedTo&#x60; is then the Drive path of the file (or &#x60;export.error&#x60; why it was not saved). By default nothing is saved if any query did not succeed, unless &#x60;export.whenSomeFail&#x60; is set (the multi-query is reported as failed either way), and the multi-query is reported as failed if the file could not be saved. Its results may still be saved via &#x60;{executionId}/drive&#x60; too, as often as wanted. With &#x60;queriesFromWorkspace&#x60;, whatever the &#x60;export&#x60; leaves unspecified is taken from the export settings saved with it. Specify &#x60;executionFlags&#x60; of &#x60;ProvideLineage&#x60; to have the lineage calculated for each result.  An explicit &#x60;executionId&#x60; already in use (by a multi-query of the caller&#39;s that is running, or whose results are still kept) is a conflict, rather than it being started again: so a caller may rejoin one it started by its &#x60;executionId&#x60;, e.g. after it was itself restarted.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden - 409 Conflict - the &#x60;executionId&#x60; given is already in use (not a Problem Detail report) 
+     *  Starts a caller-supplied set of named queries in the background, getting back an immediate response with how to - fetch the data of each (external) query in various formats, view progress information and cancel / clear them, as for any multi-query - download, or save to Drive, the results of all the (external) queries that succeeded as one file  The queries are started in the order given, at most &#x60;maxInParallel&#x60; at a time (1 by default, null for as many as possible). A query may use the results of an earlier one as a table variable of its name, e.g. &#x60;select * from @Holdings&#x60;, and is then only started once that has succeeded (and is skipped if it does not).  The scalar parameters are given to every query.  The multi-query as a whole is reported as failed if any of its queries fails or is skipped.  Rather than giving the &#x60;queries&#x60;, &#x60;queriesFromWorkspace&#x60; may name a custom multi-query saved in the Workspaces API to take them from, e.g. &#x60;shared/SomeWorkspace/items/sets/SomeSet&#x60;. It is read when the request is made, so it runs as it is saved at that time. It may instead name a Saved Query, e.g. &#x60;shared/SomeWorkspace/items/queries/SomeQuery&#x60;, which is then run as the one query, named &#x60;Result&#x60;. Whichever of &#x60;maxInParallel&#x60;, &#x60;timeoutSeconds&#x60;, &#x60;keepForSeconds&#x60; and &#x60;queryName&#x60; the request does not give are taken from it, as are the scalar parameter values saved with it for any the request does not give.  Given an &#x60;export&#x60;, the results of the (external) queries are saved to Drive as one file once they are done, as by &#x60;{executionId}/drive&#x60;, before the multi-query is reported as done: the progress&#39;s &#x60;export.savedTo&#x60; is then the Drive path of the file (or &#x60;export.error&#x60; why it was not saved). By default nothing is saved if any query did not succeed, unless &#x60;export.whenSomeFail&#x60; is set (the multi-query is reported as failed either way), and the multi-query is reported as failed if the file could not be saved. Its results may still be saved via &#x60;{executionId}/drive&#x60; too, as often as wanted. With &#x60;export.includeFormatting&#x60;, each result is saved formatted as &#x60;PUT {executionId}/drive&#x60; formats it (in the export&#39;s &#x60;timezone&#x60; and &#x60;locale&#x60;), as its query&#39;s &#x60;gridState&#x60; says, else (for a query of a Saved Query) as that Saved Query&#39;s &#x60;gridState&#x60; does when the request is made - though neither sorted nor filtered. Formatting that cannot be read or is invalid is a bad request before anything runs, though without &#x60;export.features&#x60; a format that was not formatted before they could be chosen is just saved as it is. With &#x60;queriesFromWorkspace&#x60;, whatever the &#x60;export&#x60; leaves unspecified is taken from the export settings saved with it, and each query&#39;s &#x60;gridState&#x60; from it. Specify &#x60;executionFlags&#x60; of &#x60;ProvideLineage&#x60; to have the lineage calculated for each result.  An explicit &#x60;executionId&#x60; already in use (by a multi-query of the caller&#39;s that is running, or whose results are still kept) is a conflict, rather than it being started again: so a caller may rejoin one it started by its &#x60;executionId&#x60;, e.g. after it was itself restarted.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden - 409 Conflict - the &#x60;executionId&#x60; given is already in use (not a Problem Detail report) 
      * @param customMultiQueryRequest The queries to run (as LuminesceSql or Saved Query references), the scalar parameters for them all, etc. (required)
      * @return ApiResponse&lt;BackgroundMultiQueryResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1880,7 +2540,7 @@ public class MultiQueryExecutionApi {
 
     /**
      * StartCustomQueries: Run a caller-supplied set of Sql queries in the background
-     *  Starts a caller-supplied set of named queries in the background, getting back an immediate response with how to - fetch the data of each (external) query in various formats, view progress information and cancel / clear them, as for any multi-query - download, or save to Drive, the results of all the (external) queries that succeeded as one file  The queries are started in the order given, at most &#x60;maxInParallel&#x60; at a time (1 by default, null for as many as possible). A query may use the results of an earlier one as a table variable of its name, e.g. &#x60;select * from @Holdings&#x60;, and is then only started once that has succeeded (and is skipped if it does not).  The scalar parameters are given to every query.  The multi-query as a whole is reported as failed if any of its queries fails or is skipped.  Rather than giving the &#x60;queries&#x60;, &#x60;queriesFromWorkspace&#x60; may name a custom multi-query saved in the Workspaces API to take them from, e.g. &#x60;shared/SomeWorkspace/items/sets/SomeSet&#x60;. It is read when the request is made, so it runs as it is saved at that time. It may instead name a Saved Query, e.g. &#x60;shared/SomeWorkspace/items/queries/SomeQuery&#x60;, which is then run as the one query, named &#x60;Result&#x60;. Whichever of &#x60;maxInParallel&#x60;, &#x60;timeoutSeconds&#x60;, &#x60;keepForSeconds&#x60; and &#x60;queryName&#x60; the request does not give are taken from it, as are the scalar parameter values saved with it for any the request does not give.  Given an &#x60;export&#x60;, the results of the (external) queries are saved to Drive as one file once they are done, as by &#x60;{executionId}/drive&#x60;, before the multi-query is reported as done: the progress&#39;s &#x60;export.savedTo&#x60; is then the Drive path of the file (or &#x60;export.error&#x60; why it was not saved). By default nothing is saved if any query did not succeed, unless &#x60;export.whenSomeFail&#x60; is set (the multi-query is reported as failed either way), and the multi-query is reported as failed if the file could not be saved. Its results may still be saved via &#x60;{executionId}/drive&#x60; too, as often as wanted. With &#x60;queriesFromWorkspace&#x60;, whatever the &#x60;export&#x60; leaves unspecified is taken from the export settings saved with it. Specify &#x60;executionFlags&#x60; of &#x60;ProvideLineage&#x60; to have the lineage calculated for each result.  An explicit &#x60;executionId&#x60; already in use (by a multi-query of the caller&#39;s that is running, or whose results are still kept) is a conflict, rather than it being started again: so a caller may rejoin one it started by its &#x60;executionId&#x60;, e.g. after it was itself restarted.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden - 409 Conflict - the &#x60;executionId&#x60; given is already in use (not a Problem Detail report) Use any specified configuration options to override any other configuration for this request only
+     *  Starts a caller-supplied set of named queries in the background, getting back an immediate response with how to - fetch the data of each (external) query in various formats, view progress information and cancel / clear them, as for any multi-query - download, or save to Drive, the results of all the (external) queries that succeeded as one file  The queries are started in the order given, at most &#x60;maxInParallel&#x60; at a time (1 by default, null for as many as possible). A query may use the results of an earlier one as a table variable of its name, e.g. &#x60;select * from @Holdings&#x60;, and is then only started once that has succeeded (and is skipped if it does not).  The scalar parameters are given to every query.  The multi-query as a whole is reported as failed if any of its queries fails or is skipped.  Rather than giving the &#x60;queries&#x60;, &#x60;queriesFromWorkspace&#x60; may name a custom multi-query saved in the Workspaces API to take them from, e.g. &#x60;shared/SomeWorkspace/items/sets/SomeSet&#x60;. It is read when the request is made, so it runs as it is saved at that time. It may instead name a Saved Query, e.g. &#x60;shared/SomeWorkspace/items/queries/SomeQuery&#x60;, which is then run as the one query, named &#x60;Result&#x60;. Whichever of &#x60;maxInParallel&#x60;, &#x60;timeoutSeconds&#x60;, &#x60;keepForSeconds&#x60; and &#x60;queryName&#x60; the request does not give are taken from it, as are the scalar parameter values saved with it for any the request does not give.  Given an &#x60;export&#x60;, the results of the (external) queries are saved to Drive as one file once they are done, as by &#x60;{executionId}/drive&#x60;, before the multi-query is reported as done: the progress&#39;s &#x60;export.savedTo&#x60; is then the Drive path of the file (or &#x60;export.error&#x60; why it was not saved). By default nothing is saved if any query did not succeed, unless &#x60;export.whenSomeFail&#x60; is set (the multi-query is reported as failed either way), and the multi-query is reported as failed if the file could not be saved. Its results may still be saved via &#x60;{executionId}/drive&#x60; too, as often as wanted. With &#x60;export.includeFormatting&#x60;, each result is saved formatted as &#x60;PUT {executionId}/drive&#x60; formats it (in the export&#39;s &#x60;timezone&#x60; and &#x60;locale&#x60;), as its query&#39;s &#x60;gridState&#x60; says, else (for a query of a Saved Query) as that Saved Query&#39;s &#x60;gridState&#x60; does when the request is made - though neither sorted nor filtered. Formatting that cannot be read or is invalid is a bad request before anything runs, though without &#x60;export.features&#x60; a format that was not formatted before they could be chosen is just saved as it is. With &#x60;queriesFromWorkspace&#x60;, whatever the &#x60;export&#x60; leaves unspecified is taken from the export settings saved with it, and each query&#39;s &#x60;gridState&#x60; from it. Specify &#x60;executionFlags&#x60; of &#x60;ProvideLineage&#x60; to have the lineage calculated for each result.  An explicit &#x60;executionId&#x60; already in use (by a multi-query of the caller&#39;s that is running, or whose results are still kept) is a conflict, rather than it being started again: so a caller may rejoin one it started by its &#x60;executionId&#x60;, e.g. after it was itself restarted.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden - 409 Conflict - the &#x60;executionId&#x60; given is already in use (not a Problem Detail report) Use any specified configuration options to override any other configuration for this request only
      * @param customMultiQueryRequest The queries to run (as LuminesceSql or Saved Query references), the scalar parameters for them all, etc. (required)
      * @return ApiResponse&lt;BackgroundMultiQueryResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1901,7 +2561,7 @@ public class MultiQueryExecutionApi {
 
     /**
      * StartCustomQueries: Run a caller-supplied set of Sql queries in the background (asynchronously)
-     *  Starts a caller-supplied set of named queries in the background, getting back an immediate response with how to - fetch the data of each (external) query in various formats, view progress information and cancel / clear them, as for any multi-query - download, or save to Drive, the results of all the (external) queries that succeeded as one file  The queries are started in the order given, at most &#x60;maxInParallel&#x60; at a time (1 by default, null for as many as possible). A query may use the results of an earlier one as a table variable of its name, e.g. &#x60;select * from @Holdings&#x60;, and is then only started once that has succeeded (and is skipped if it does not).  The scalar parameters are given to every query.  The multi-query as a whole is reported as failed if any of its queries fails or is skipped.  Rather than giving the &#x60;queries&#x60;, &#x60;queriesFromWorkspace&#x60; may name a custom multi-query saved in the Workspaces API to take them from, e.g. &#x60;shared/SomeWorkspace/items/sets/SomeSet&#x60;. It is read when the request is made, so it runs as it is saved at that time. It may instead name a Saved Query, e.g. &#x60;shared/SomeWorkspace/items/queries/SomeQuery&#x60;, which is then run as the one query, named &#x60;Result&#x60;. Whichever of &#x60;maxInParallel&#x60;, &#x60;timeoutSeconds&#x60;, &#x60;keepForSeconds&#x60; and &#x60;queryName&#x60; the request does not give are taken from it, as are the scalar parameter values saved with it for any the request does not give.  Given an &#x60;export&#x60;, the results of the (external) queries are saved to Drive as one file once they are done, as by &#x60;{executionId}/drive&#x60;, before the multi-query is reported as done: the progress&#39;s &#x60;export.savedTo&#x60; is then the Drive path of the file (or &#x60;export.error&#x60; why it was not saved). By default nothing is saved if any query did not succeed, unless &#x60;export.whenSomeFail&#x60; is set (the multi-query is reported as failed either way), and the multi-query is reported as failed if the file could not be saved. Its results may still be saved via &#x60;{executionId}/drive&#x60; too, as often as wanted. With &#x60;queriesFromWorkspace&#x60;, whatever the &#x60;export&#x60; leaves unspecified is taken from the export settings saved with it. Specify &#x60;executionFlags&#x60; of &#x60;ProvideLineage&#x60; to have the lineage calculated for each result.  An explicit &#x60;executionId&#x60; already in use (by a multi-query of the caller&#39;s that is running, or whose results are still kept) is a conflict, rather than it being started again: so a caller may rejoin one it started by its &#x60;executionId&#x60;, e.g. after it was itself restarted.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden - 409 Conflict - the &#x60;executionId&#x60; given is already in use (not a Problem Detail report) 
+     *  Starts a caller-supplied set of named queries in the background, getting back an immediate response with how to - fetch the data of each (external) query in various formats, view progress information and cancel / clear them, as for any multi-query - download, or save to Drive, the results of all the (external) queries that succeeded as one file  The queries are started in the order given, at most &#x60;maxInParallel&#x60; at a time (1 by default, null for as many as possible). A query may use the results of an earlier one as a table variable of its name, e.g. &#x60;select * from @Holdings&#x60;, and is then only started once that has succeeded (and is skipped if it does not).  The scalar parameters are given to every query.  The multi-query as a whole is reported as failed if any of its queries fails or is skipped.  Rather than giving the &#x60;queries&#x60;, &#x60;queriesFromWorkspace&#x60; may name a custom multi-query saved in the Workspaces API to take them from, e.g. &#x60;shared/SomeWorkspace/items/sets/SomeSet&#x60;. It is read when the request is made, so it runs as it is saved at that time. It may instead name a Saved Query, e.g. &#x60;shared/SomeWorkspace/items/queries/SomeQuery&#x60;, which is then run as the one query, named &#x60;Result&#x60;. Whichever of &#x60;maxInParallel&#x60;, &#x60;timeoutSeconds&#x60;, &#x60;keepForSeconds&#x60; and &#x60;queryName&#x60; the request does not give are taken from it, as are the scalar parameter values saved with it for any the request does not give.  Given an &#x60;export&#x60;, the results of the (external) queries are saved to Drive as one file once they are done, as by &#x60;{executionId}/drive&#x60;, before the multi-query is reported as done: the progress&#39;s &#x60;export.savedTo&#x60; is then the Drive path of the file (or &#x60;export.error&#x60; why it was not saved). By default nothing is saved if any query did not succeed, unless &#x60;export.whenSomeFail&#x60; is set (the multi-query is reported as failed either way), and the multi-query is reported as failed if the file could not be saved. Its results may still be saved via &#x60;{executionId}/drive&#x60; too, as often as wanted. With &#x60;export.includeFormatting&#x60;, each result is saved formatted as &#x60;PUT {executionId}/drive&#x60; formats it (in the export&#39;s &#x60;timezone&#x60; and &#x60;locale&#x60;), as its query&#39;s &#x60;gridState&#x60; says, else (for a query of a Saved Query) as that Saved Query&#39;s &#x60;gridState&#x60; does when the request is made - though neither sorted nor filtered. Formatting that cannot be read or is invalid is a bad request before anything runs, though without &#x60;export.features&#x60; a format that was not formatted before they could be chosen is just saved as it is. With &#x60;queriesFromWorkspace&#x60;, whatever the &#x60;export&#x60; leaves unspecified is taken from the export settings saved with it, and each query&#39;s &#x60;gridState&#x60; from it. Specify &#x60;executionFlags&#x60; of &#x60;ProvideLineage&#x60; to have the lineage calculated for each result.  An explicit &#x60;executionId&#x60; already in use (by a multi-query of the caller&#39;s that is running, or whose results are still kept) is a conflict, rather than it being started again: so a caller may rejoin one it started by its &#x60;executionId&#x60;, e.g. after it was itself restarted.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden - 409 Conflict - the &#x60;executionId&#x60; given is already in use (not a Problem Detail report) 
      * @param customMultiQueryRequest The queries to run (as LuminesceSql or Saved Query references), the scalar parameters for them all, etc. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1923,7 +2583,7 @@ public class MultiQueryExecutionApi {
 
     /**
      * StartCustomQueries: Run a caller-supplied set of Sql queries in the background (asynchronously)
-     *  Starts a caller-supplied set of named queries in the background, getting back an immediate response with how to - fetch the data of each (external) query in various formats, view progress information and cancel / clear them, as for any multi-query - download, or save to Drive, the results of all the (external) queries that succeeded as one file  The queries are started in the order given, at most &#x60;maxInParallel&#x60; at a time (1 by default, null for as many as possible). A query may use the results of an earlier one as a table variable of its name, e.g. &#x60;select * from @Holdings&#x60;, and is then only started once that has succeeded (and is skipped if it does not).  The scalar parameters are given to every query.  The multi-query as a whole is reported as failed if any of its queries fails or is skipped.  Rather than giving the &#x60;queries&#x60;, &#x60;queriesFromWorkspace&#x60; may name a custom multi-query saved in the Workspaces API to take them from, e.g. &#x60;shared/SomeWorkspace/items/sets/SomeSet&#x60;. It is read when the request is made, so it runs as it is saved at that time. It may instead name a Saved Query, e.g. &#x60;shared/SomeWorkspace/items/queries/SomeQuery&#x60;, which is then run as the one query, named &#x60;Result&#x60;. Whichever of &#x60;maxInParallel&#x60;, &#x60;timeoutSeconds&#x60;, &#x60;keepForSeconds&#x60; and &#x60;queryName&#x60; the request does not give are taken from it, as are the scalar parameter values saved with it for any the request does not give.  Given an &#x60;export&#x60;, the results of the (external) queries are saved to Drive as one file once they are done, as by &#x60;{executionId}/drive&#x60;, before the multi-query is reported as done: the progress&#39;s &#x60;export.savedTo&#x60; is then the Drive path of the file (or &#x60;export.error&#x60; why it was not saved). By default nothing is saved if any query did not succeed, unless &#x60;export.whenSomeFail&#x60; is set (the multi-query is reported as failed either way), and the multi-query is reported as failed if the file could not be saved. Its results may still be saved via &#x60;{executionId}/drive&#x60; too, as often as wanted. With &#x60;queriesFromWorkspace&#x60;, whatever the &#x60;export&#x60; leaves unspecified is taken from the export settings saved with it. Specify &#x60;executionFlags&#x60; of &#x60;ProvideLineage&#x60; to have the lineage calculated for each result.  An explicit &#x60;executionId&#x60; already in use (by a multi-query of the caller&#39;s that is running, or whose results are still kept) is a conflict, rather than it being started again: so a caller may rejoin one it started by its &#x60;executionId&#x60;, e.g. after it was itself restarted.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden - 409 Conflict - the &#x60;executionId&#x60; given is already in use (not a Problem Detail report) Use any specified configuration options to override any other configuration for this request only
+     *  Starts a caller-supplied set of named queries in the background, getting back an immediate response with how to - fetch the data of each (external) query in various formats, view progress information and cancel / clear them, as for any multi-query - download, or save to Drive, the results of all the (external) queries that succeeded as one file  The queries are started in the order given, at most &#x60;maxInParallel&#x60; at a time (1 by default, null for as many as possible). A query may use the results of an earlier one as a table variable of its name, e.g. &#x60;select * from @Holdings&#x60;, and is then only started once that has succeeded (and is skipped if it does not).  The scalar parameters are given to every query.  The multi-query as a whole is reported as failed if any of its queries fails or is skipped.  Rather than giving the &#x60;queries&#x60;, &#x60;queriesFromWorkspace&#x60; may name a custom multi-query saved in the Workspaces API to take them from, e.g. &#x60;shared/SomeWorkspace/items/sets/SomeSet&#x60;. It is read when the request is made, so it runs as it is saved at that time. It may instead name a Saved Query, e.g. &#x60;shared/SomeWorkspace/items/queries/SomeQuery&#x60;, which is then run as the one query, named &#x60;Result&#x60;. Whichever of &#x60;maxInParallel&#x60;, &#x60;timeoutSeconds&#x60;, &#x60;keepForSeconds&#x60; and &#x60;queryName&#x60; the request does not give are taken from it, as are the scalar parameter values saved with it for any the request does not give.  Given an &#x60;export&#x60;, the results of the (external) queries are saved to Drive as one file once they are done, as by &#x60;{executionId}/drive&#x60;, before the multi-query is reported as done: the progress&#39;s &#x60;export.savedTo&#x60; is then the Drive path of the file (or &#x60;export.error&#x60; why it was not saved). By default nothing is saved if any query did not succeed, unless &#x60;export.whenSomeFail&#x60; is set (the multi-query is reported as failed either way), and the multi-query is reported as failed if the file could not be saved. Its results may still be saved via &#x60;{executionId}/drive&#x60; too, as often as wanted. With &#x60;export.includeFormatting&#x60;, each result is saved formatted as &#x60;PUT {executionId}/drive&#x60; formats it (in the export&#39;s &#x60;timezone&#x60; and &#x60;locale&#x60;), as its query&#39;s &#x60;gridState&#x60; says, else (for a query of a Saved Query) as that Saved Query&#39;s &#x60;gridState&#x60; does when the request is made - though neither sorted nor filtered. Formatting that cannot be read or is invalid is a bad request before anything runs, though without &#x60;export.features&#x60; a format that was not formatted before they could be chosen is just saved as it is. With &#x60;queriesFromWorkspace&#x60;, whatever the &#x60;export&#x60; leaves unspecified is taken from the export settings saved with it, and each query&#39;s &#x60;gridState&#x60; from it. Specify &#x60;executionFlags&#x60; of &#x60;ProvideLineage&#x60; to have the lineage calculated for each result.  An explicit &#x60;executionId&#x60; already in use (by a multi-query of the caller&#39;s that is running, or whose results are still kept) is a conflict, rather than it being started again: so a caller may rejoin one it started by its &#x60;executionId&#x60;, e.g. after it was itself restarted.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden - 409 Conflict - the &#x60;executionId&#x60; given is already in use (not a Problem Detail report) Use any specified configuration options to override any other configuration for this request only
      * @param customMultiQueryRequest The queries to run (as LuminesceSql or Saved Query references), the scalar parameters for them all, etc. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2075,7 +2735,7 @@ public class MultiQueryExecutionApi {
 
     /**
      * StartCustomQueries: Run a caller-supplied set of Sql queries in the background
-     *  Starts a caller-supplied set of named queries in the background, getting back an immediate response with how to - fetch the data of each (external) query in various formats, view progress information and cancel / clear them, as for any multi-query - download, or save to Drive, the results of all the (external) queries that succeeded as one file  The queries are started in the order given, at most &#x60;maxInParallel&#x60; at a time (1 by default, null for as many as possible). A query may use the results of an earlier one as a table variable of its name, e.g. &#x60;select * from @Holdings&#x60;, and is then only started once that has succeeded (and is skipped if it does not).  The scalar parameters are given to every query.  The multi-query as a whole is reported as failed if any of its queries fails or is skipped.  Rather than giving the &#x60;queries&#x60;, &#x60;queriesFromWorkspace&#x60; may name a custom multi-query saved in the Workspaces API to take them from, e.g. &#x60;shared/SomeWorkspace/items/sets/SomeSet&#x60;. It is read when the request is made, so it runs as it is saved at that time. It may instead name a Saved Query, e.g. &#x60;shared/SomeWorkspace/items/queries/SomeQuery&#x60;, which is then run as the one query, named &#x60;Result&#x60;. Whichever of &#x60;maxInParallel&#x60;, &#x60;timeoutSeconds&#x60;, &#x60;keepForSeconds&#x60; and &#x60;queryName&#x60; the request does not give are taken from it, as are the scalar parameter values saved with it for any the request does not give.  Given an &#x60;export&#x60;, the results of the (external) queries are saved to Drive as one file once they are done, as by &#x60;{executionId}/drive&#x60;, before the multi-query is reported as done: the progress&#39;s &#x60;export.savedTo&#x60; is then the Drive path of the file (or &#x60;export.error&#x60; why it was not saved). By default nothing is saved if any query did not succeed, unless &#x60;export.whenSomeFail&#x60; is set (the multi-query is reported as failed either way), and the multi-query is reported as failed if the file could not be saved. Its results may still be saved via &#x60;{executionId}/drive&#x60; too, as often as wanted. With &#x60;queriesFromWorkspace&#x60;, whatever the &#x60;export&#x60; leaves unspecified is taken from the export settings saved with it. Specify &#x60;executionFlags&#x60; of &#x60;ProvideLineage&#x60; to have the lineage calculated for each result.  An explicit &#x60;executionId&#x60; already in use (by a multi-query of the caller&#39;s that is running, or whose results are still kept) is a conflict, rather than it being started again: so a caller may rejoin one it started by its &#x60;executionId&#x60;, e.g. after it was itself restarted.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden - 409 Conflict - the &#x60;executionId&#x60; given is already in use (not a Problem Detail report) 
+     *  Starts a caller-supplied set of named queries in the background, getting back an immediate response with how to - fetch the data of each (external) query in various formats, view progress information and cancel / clear them, as for any multi-query - download, or save to Drive, the results of all the (external) queries that succeeded as one file  The queries are started in the order given, at most &#x60;maxInParallel&#x60; at a time (1 by default, null for as many as possible). A query may use the results of an earlier one as a table variable of its name, e.g. &#x60;select * from @Holdings&#x60;, and is then only started once that has succeeded (and is skipped if it does not).  The scalar parameters are given to every query.  The multi-query as a whole is reported as failed if any of its queries fails or is skipped.  Rather than giving the &#x60;queries&#x60;, &#x60;queriesFromWorkspace&#x60; may name a custom multi-query saved in the Workspaces API to take them from, e.g. &#x60;shared/SomeWorkspace/items/sets/SomeSet&#x60;. It is read when the request is made, so it runs as it is saved at that time. It may instead name a Saved Query, e.g. &#x60;shared/SomeWorkspace/items/queries/SomeQuery&#x60;, which is then run as the one query, named &#x60;Result&#x60;. Whichever of &#x60;maxInParallel&#x60;, &#x60;timeoutSeconds&#x60;, &#x60;keepForSeconds&#x60; and &#x60;queryName&#x60; the request does not give are taken from it, as are the scalar parameter values saved with it for any the request does not give.  Given an &#x60;export&#x60;, the results of the (external) queries are saved to Drive as one file once they are done, as by &#x60;{executionId}/drive&#x60;, before the multi-query is reported as done: the progress&#39;s &#x60;export.savedTo&#x60; is then the Drive path of the file (or &#x60;export.error&#x60; why it was not saved). By default nothing is saved if any query did not succeed, unless &#x60;export.whenSomeFail&#x60; is set (the multi-query is reported as failed either way), and the multi-query is reported as failed if the file could not be saved. Its results may still be saved via &#x60;{executionId}/drive&#x60; too, as often as wanted. With &#x60;export.includeFormatting&#x60;, each result is saved formatted as &#x60;PUT {executionId}/drive&#x60; formats it (in the export&#39;s &#x60;timezone&#x60; and &#x60;locale&#x60;), as its query&#39;s &#x60;gridState&#x60; says, else (for a query of a Saved Query) as that Saved Query&#39;s &#x60;gridState&#x60; does when the request is made - though neither sorted nor filtered. Formatting that cannot be read or is invalid is a bad request before anything runs, though without &#x60;export.features&#x60; a format that was not formatted before they could be chosen is just saved as it is. With &#x60;queriesFromWorkspace&#x60;, whatever the &#x60;export&#x60; leaves unspecified is taken from the export settings saved with it, and each query&#39;s &#x60;gridState&#x60; from it. Specify &#x60;executionFlags&#x60; of &#x60;ProvideLineage&#x60; to have the lineage calculated for each result.  An explicit &#x60;executionId&#x60; already in use (by a multi-query of the caller&#39;s that is running, or whose results are still kept) is a conflict, rather than it being started again: so a caller may rejoin one it started by its &#x60;executionId&#x60;, e.g. after it was itself restarted.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden - 409 Conflict - the &#x60;executionId&#x60; given is already in use (not a Problem Detail report) 
      * @param customMultiQueryRequest The queries to run (as LuminesceSql or Saved Query references), the scalar parameters for them all, etc. (required)
      * @return APIstartCustomQueriesRequest
      * @http.response.details

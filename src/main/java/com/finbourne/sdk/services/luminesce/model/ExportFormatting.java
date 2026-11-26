@@ -12,11 +12,10 @@
 
 package com.finbourne.sdk.services.luminesce.model;
 
-import com.finbourne.sdk.services.luminesce.model.TableExport;
+import com.finbourne.sdk.services.luminesce.model.ExportContext;
+import com.finbourne.sdk.services.luminesce.model.ExportTable;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
@@ -39,7 +38,9 @@ import com.finbourne.sdk.JSON;
 @JsonPropertyOrder({
   ExportFormatting.JSON_PROPERTY_TIMEZONE,
   ExportFormatting.JSON_PROPERTY_LOCALE,
-  ExportFormatting.JSON_PROPERTY_TABLES
+  ExportFormatting.JSON_PROPERTY_CONTEXT,
+  ExportFormatting.JSON_PROPERTY_TABLE,
+  ExportFormatting.JSON_PROPERTY_FEATURES
 })
 
 public class ExportFormatting {
@@ -53,10 +54,20 @@ public class ExportFormatting {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String locale;
 
-  public static final String JSON_PROPERTY_TABLES = "tables";
-  @JsonProperty(JSON_PROPERTY_TABLES)
+  public static final String JSON_PROPERTY_CONTEXT = "context";
+  @JsonProperty(JSON_PROPERTY_CONTEXT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private List<TableExport> tables;
+  private ExportContext context;
+
+  public static final String JSON_PROPERTY_TABLE = "table";
+  @JsonProperty(JSON_PROPERTY_TABLE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private ExportTable table;
+
+  public static final String JSON_PROPERTY_FEATURES = "features";
+  @JsonProperty(JSON_PROPERTY_FEATURES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String features;
 
   public ExportFormatting() {
   }
@@ -99,30 +110,60 @@ public class ExportFormatting {
   }
 
 
-  public ExportFormatting tables(List<TableExport> tables) {
-    this.tables = tables;
-    return this;
-  }
-
-  public ExportFormatting addTablesItem(TableExport tablesItem) {
-    if (this.tables == null) {
-      this.tables = new ArrayList<>();
-    }
-    this.tables.add(tablesItem);
+  public ExportFormatting context(ExportContext context) {
+    this.context = context;
     return this;
   }
 
   /**
-   * Get tables
-   * @return tables
+   * Get context
+   * @return context
    */
   @javax.annotation.Nullable
-  public List<TableExport> getTables() {
-    return tables;
+  public ExportContext getContext() {
+    return context;
   }
 
-  public void setTables(List<TableExport> tables) {
-    this.tables = tables;
+  public void setContext(ExportContext context) {
+    this.context = context;
+  }
+
+
+  public ExportFormatting table(ExportTable table) {
+    this.table = table;
+    return this;
+  }
+
+  /**
+   * Get table
+   * @return table
+   */
+  @javax.annotation.Nullable
+  public ExportTable getTable() {
+    return table;
+  }
+
+  public void setTable(ExportTable table) {
+    this.table = table;
+  }
+
+
+  public ExportFormatting features(String features) {
+    this.features = features;
+    return this;
+  }
+
+  /**
+   * Any combination of &#x60;none&#x60;, &#x60;sort&#x60;, &#x60;filter&#x60;, &#x60;links&#x60;, &#x60;textAndNumeric&#x60;, &#x60;fullColumnAggregations&#x60;, &#x60;grouping&#x60;, &#x60;columnProperties&#x60;, &#x60;colors&#x60;, separated by commas (e.g. &#x60;sort, filter&#x60;).
+   * @return features
+   */
+  @javax.annotation.Nullable
+  public String getFeatures() {
+    return features;
+  }
+
+  public void setFeatures(String features) {
+    this.features = features;
   }
 
 
@@ -137,7 +178,9 @@ public class ExportFormatting {
     ExportFormatting exportFormatting = (ExportFormatting) o;
     return Objects.equals(this.timezone, exportFormatting.timezone) &&
         Objects.equals(this.locale, exportFormatting.locale) &&
-        Objects.equals(this.tables, exportFormatting.tables);
+        Objects.equals(this.context, exportFormatting.context) &&
+        Objects.equals(this.table, exportFormatting.table) &&
+        Objects.equals(this.features, exportFormatting.features);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -146,7 +189,7 @@ public class ExportFormatting {
 
   @Override
  public int hashCode() {
-    return Objects.hash(timezone, locale, tables);
+    return Objects.hash(timezone, locale, context, table, features);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -162,7 +205,9 @@ public class ExportFormatting {
     sb.append("class ExportFormatting {\n");
     sb.append("    timezone: ").append(toIndentedString(timezone)).append("\n");
     sb.append("    locale: ").append(toIndentedString(locale)).append("\n");
-    sb.append("    tables: ").append(toIndentedString(tables)).append("\n");
+    sb.append("    context: ").append(toIndentedString(context)).append("\n");
+    sb.append("    table: ").append(toIndentedString(table)).append("\n");
+    sb.append("    features: ").append(toIndentedString(features)).append("\n");
     sb.append("}");
     return sb.toString();
   }

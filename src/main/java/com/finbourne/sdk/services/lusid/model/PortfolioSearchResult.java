@@ -49,6 +49,7 @@ import com.finbourne.sdk.JSON;
   PortfolioSearchResult.JSON_PROPERTY_IS_DERIVED,
   PortfolioSearchResult.JSON_PROPERTY_CREATED,
   PortfolioSearchResult.JSON_PROPERTY_PARENT_PORTFOLIO_ID,
+  PortfolioSearchResult.JSON_PROPERTY_PARENT_PORTFOLIO_IDS,
   PortfolioSearchResult.JSON_PROPERTY_BASE_CURRENCY,
   PortfolioSearchResult.JSON_PROPERTY_PROPERTIES,
   PortfolioSearchResult.JSON_PROPERTY_LINKS
@@ -61,7 +62,7 @@ public class PortfolioSearchResult {
   private ResourceId id;
 
   /**
-   * The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition.
+   * The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition, Composite.
    */
   public enum TypeEnum {
     TRANSACTION("Transaction"),
@@ -70,7 +71,9 @@ public class PortfolioSearchResult {
     
     DERIVED_TRANSACTION("DerivedTransaction"),
     
-    SIMPLE_POSITION("SimplePosition");
+    SIMPLE_POSITION("SimplePosition"),
+    
+    COMPOSITE("Composite");
 
     private String value;
 
@@ -133,6 +136,11 @@ public class PortfolioSearchResult {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ResourceId parentPortfolioId;
 
+  public static final String JSON_PROPERTY_PARENT_PORTFOLIO_IDS = "parentPortfolioIds";
+  @JsonProperty(JSON_PROPERTY_PARENT_PORTFOLIO_IDS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<ResourceId> parentPortfolioIds;
+
   public static final String JSON_PROPERTY_BASE_CURRENCY = "baseCurrency";
   @JsonProperty(JSON_PROPERTY_BASE_CURRENCY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -183,7 +191,7 @@ public class PortfolioSearchResult {
   }
 
   /**
-   * The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition.
+   * The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition, Composite.
    * @return type
    */
   @javax.annotation.Nonnull
@@ -302,6 +310,33 @@ public class PortfolioSearchResult {
   }
 
 
+  public PortfolioSearchResult parentPortfolioIds(List<ResourceId> parentPortfolioIds) {
+    this.parentPortfolioIds = parentPortfolioIds;
+    return this;
+  }
+
+  public PortfolioSearchResult addParentPortfolioIdsItem(ResourceId parentPortfolioIdsItem) {
+    if (this.parentPortfolioIds == null) {
+      this.parentPortfolioIds = new ArrayList<>();
+    }
+    this.parentPortfolioIds.add(parentPortfolioIdsItem);
+    return this;
+  }
+
+  /**
+   * The scope and code of each portfolio this portfolio takes its contents from: the parent of a derived transaction portfolio, or the constituents of a composite portfolio at the effective date. Empty for a portfolio with no parent.
+   * @return parentPortfolioIds
+   */
+  @javax.annotation.Nullable
+  public List<ResourceId> getParentPortfolioIds() {
+    return parentPortfolioIds;
+  }
+
+  public void setParentPortfolioIds(List<ResourceId> parentPortfolioIds) {
+    this.parentPortfolioIds = parentPortfolioIds;
+  }
+
+
   public PortfolioSearchResult baseCurrency(String baseCurrency) {
     this.baseCurrency = baseCurrency;
     return this;
@@ -392,6 +427,7 @@ public class PortfolioSearchResult {
         Objects.equals(this.isDerived, portfolioSearchResult.isDerived) &&
         Objects.equals(this.created, portfolioSearchResult.created) &&
         Objects.equals(this.parentPortfolioId, portfolioSearchResult.parentPortfolioId) &&
+        Objects.equals(this.parentPortfolioIds, portfolioSearchResult.parentPortfolioIds) &&
         Objects.equals(this.baseCurrency, portfolioSearchResult.baseCurrency) &&
         Objects.equals(this.properties, portfolioSearchResult.properties) &&
         Objects.equals(this.links, portfolioSearchResult.links);
@@ -403,7 +439,7 @@ public class PortfolioSearchResult {
 
   @Override
  public int hashCode() {
-    return Objects.hash(id, type, href, description, displayName, isDerived, created, parentPortfolioId, baseCurrency, properties, links);
+    return Objects.hash(id, type, href, description, displayName, isDerived, created, parentPortfolioId, parentPortfolioIds, baseCurrency, properties, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -425,6 +461,7 @@ public class PortfolioSearchResult {
     sb.append("    isDerived: ").append(toIndentedString(isDerived)).append("\n");
     sb.append("    created: ").append(toIndentedString(created)).append("\n");
     sb.append("    parentPortfolioId: ").append(toIndentedString(parentPortfolioId)).append("\n");
+    sb.append("    parentPortfolioIds: ").append(toIndentedString(parentPortfolioIds)).append("\n");
     sb.append("    baseCurrency: ").append(toIndentedString(baseCurrency)).append("\n");
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");

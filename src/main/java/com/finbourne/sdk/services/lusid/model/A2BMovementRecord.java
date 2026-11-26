@@ -13,6 +13,7 @@
 package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.A2BCategory;
+import com.finbourne.sdk.services.lusid.model.A2BCorrectionCause;
 import com.finbourne.sdk.services.lusid.model.PerpetualProperty;
 import com.finbourne.sdk.services.lusid.model.Property;
 import com.finbourne.sdk.services.lusid.model.ResourceId;
@@ -64,7 +65,8 @@ import com.finbourne.sdk.JSON;
   A2BMovementRecord.JSON_PROPERTY_END,
   A2BMovementRecord.JSON_PROPERTY_PROPERTIES,
   A2BMovementRecord.JSON_PROPERTY_GROUP_ID,
-  A2BMovementRecord.JSON_PROPERTY_ERRORS
+  A2BMovementRecord.JSON_PROPERTY_ERRORS,
+  A2BMovementRecord.JSON_PROPERTY_CAUSES
 })
 
 public class A2BMovementRecord {
@@ -172,6 +174,11 @@ public class A2BMovementRecord {
   @JsonProperty(JSON_PROPERTY_ERRORS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<ResponseMetaData> errors;
+
+  public static final String JSON_PROPERTY_CAUSES = "causes";
+  @JsonProperty(JSON_PROPERTY_CAUSES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<A2BCorrectionCause> causes;
 
   public A2BMovementRecord() {
   }
@@ -599,6 +606,33 @@ public class A2BMovementRecord {
   }
 
 
+  public A2BMovementRecord causes(List<A2BCorrectionCause> causes) {
+    this.causes = causes;
+    return this;
+  }
+
+  public A2BMovementRecord addCausesItem(A2BCorrectionCause causesItem) {
+    if (this.causes == null) {
+      this.causes = new ArrayList<>();
+    }
+    this.causes.add(causesItem);
+    return this;
+  }
+
+  /**
+   * For a BackdatedCorrection movement, the transactions booked, amended or cancelled after the previous period closed that the correction reconciles, each with the journal action that explains it. Empty for any other movement.
+   * @return causes
+   */
+  @javax.annotation.Nullable
+  public List<A2BCorrectionCause> getCauses() {
+    return causes;
+  }
+
+  public void setCauses(List<A2BCorrectionCause> causes) {
+    this.causes = causes;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -628,7 +662,8 @@ public class A2BMovementRecord {
         Objects.equals(this.end, a2BMovementRecord.end) &&
         Objects.equals(this.properties, a2BMovementRecord.properties) &&
         Objects.equals(this.groupId, a2BMovementRecord.groupId) &&
-        Objects.equals(this.errors, a2BMovementRecord.errors);
+        Objects.equals(this.errors, a2BMovementRecord.errors) &&
+        Objects.equals(this.causes, a2BMovementRecord.causes);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -637,7 +672,7 @@ public class A2BMovementRecord {
 
   @Override
  public int hashCode() {
-    return Objects.hash(portfolioId, holdingType, instrumentScope, instrumentUid, subHoldingKeys, currency, transactionId, movementName, effectiveDate, units, runningUnits, runningBalance, runningCost, start, flows, gains, carry, end, properties, groupId, errors);
+    return Objects.hash(portfolioId, holdingType, instrumentScope, instrumentUid, subHoldingKeys, currency, transactionId, movementName, effectiveDate, units, runningUnits, runningBalance, runningCost, start, flows, gains, carry, end, properties, groupId, errors, causes);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -672,6 +707,7 @@ public class A2BMovementRecord {
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
     sb.append("    groupId: ").append(toIndentedString(groupId)).append("\n");
     sb.append("    errors: ").append(toIndentedString(errors)).append("\n");
+    sb.append("    causes: ").append(toIndentedString(causes)).append("\n");
     sb.append("}");
     return sb.toString();
   }

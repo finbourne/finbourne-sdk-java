@@ -83,7 +83,7 @@ public class TpfFileDeliveryInfo {
   }
 
   /**
-   * File delivery UUID — the identifier the retry endpoint accepts
+   * File delivery UUID — the identifier the resend endpoint accepts
    * @return fileUuid
    */
   @javax.annotation.Nonnull
