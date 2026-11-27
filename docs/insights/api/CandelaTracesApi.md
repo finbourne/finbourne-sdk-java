@@ -167,7 +167,7 @@ public class CandelaTracesApiExample {
 
 [EARLY ACCESS] ListTraceEventLogs: Get the trace event logs for a specific trace.
 
-When a page cannot be returned, the response&#39;s &#x60;name&#x60; and HTTP status say what the caller should do:              - 400 &#x60;InvalidParameterValue&#x60;: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 &#x60;InvalidRequestFailure&#x60;, with an entry for &#x60;page&#x60; in &#x60;errors&#x60;: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 &#x60;SearchFailed&#x60;: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 &#x60;LogNotFound&#x60;: the trace does not exist, or the caller may not view trace logs.
+A page can hold fewer than 10,000 events while more follow; keep following &#x60;nextPage&#x60; until it is absent. When a page cannot be returned, the response&#39;s &#x60;name&#x60; and HTTP status say what the caller should do: - 400 &#x60;InvalidParameterValue&#x60;: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 &#x60;InvalidRequestFailure&#x60;, with an entry for &#x60;page&#x60; in &#x60;errors&#x60;: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 &#x60;SearchFailed&#x60;: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 &#x60;LogNotFound&#x60;: the trace does not exist, or the caller may not view trace logs.
 
 ### Example
 

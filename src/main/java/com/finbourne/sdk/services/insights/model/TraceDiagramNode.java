@@ -164,7 +164,7 @@ public class TraceDiagramNode {
   }
 
   /**
-   * Type classification of the node: &#x60;UserInput&#x60;, &#x60;Agent&#x60;, &#x60;Tool&#x60;, &#x60;AgentTransition&#x60;, or &#x60;IncompleteAgentTransition&#x60; (a handoff to another agent whose completion was not recorded).
+   * Type classification of the node: &#x60;UserInput&#x60;, &#x60;Agent&#x60;, &#x60;Tool&#x60;, &#x60;AgentTransition&#x60;, &#x60;IncompleteAgentTransition&#x60; (a handoff to another agent whose completion was not recorded), or &#x60;AppTool&#x60; (a call an MCP App made itself, not the model).
    * @return type
    */
   @javax.annotation.Nullable
