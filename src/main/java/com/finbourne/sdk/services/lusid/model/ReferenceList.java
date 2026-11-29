@@ -52,11 +52,12 @@ import com.finbourne.sdk.JSON;
   @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = PortfolioIdList.class, name = "PortfolioIdList"),
   @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = PropertyList.class, name = "PropertyList"),
   @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = StringList.class, name = "StringList"),
+  @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = StringMapList.class, name = "StringMapList"),
 })
 
 public class ReferenceList {
   /**
-   * The reference list values. Available values: PortfolioGroupIdList, PortfolioIdList, AddressKeyList, StringList, InstrumentList, DecimalList, PropertyList, FundIdList, FilteredFundIdList, FilteredPortfolioIdList.
+   * The reference list values. Available values: PortfolioGroupIdList, PortfolioIdList, AddressKeyList, StringList, InstrumentList, DecimalList, PropertyList, FundIdList, FilteredFundIdList, FilteredPortfolioIdList, StringMapList.
    */
   public enum ReferenceListTypeEnum {
     PORTFOLIO_GROUP_ID_LIST("PortfolioGroupIdList"),
@@ -77,7 +78,9 @@ public class ReferenceList {
     
     FILTERED_FUND_ID_LIST("FilteredFundIdList"),
     
-    FILTERED_PORTFOLIO_ID_LIST("FilteredPortfolioIdList");
+    FILTERED_PORTFOLIO_ID_LIST("FilteredPortfolioIdList"),
+    
+    STRING_MAP_LIST("StringMapList");
 
     private String value;
 
@@ -119,7 +122,7 @@ public class ReferenceList {
   }
 
   /**
-   * The reference list values. Available values: PortfolioGroupIdList, PortfolioIdList, AddressKeyList, StringList, InstrumentList, DecimalList, PropertyList, FundIdList, FilteredFundIdList, FilteredPortfolioIdList.
+   * The reference list values. Available values: PortfolioGroupIdList, PortfolioIdList, AddressKeyList, StringList, InstrumentList, DecimalList, PropertyList, FundIdList, FilteredFundIdList, FilteredPortfolioIdList, StringMapList.
    * @return referenceListType
    */
   @javax.annotation.Nonnull

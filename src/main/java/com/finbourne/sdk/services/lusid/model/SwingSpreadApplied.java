@@ -15,6 +15,7 @@ package com.finbourne.sdk.services.lusid.model;
 import com.finbourne.sdk.services.lusid.model.SwingSpreadTierBounds;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -35,7 +36,8 @@ import com.finbourne.sdk.JSON;
  */
 @JsonPropertyOrder({
   SwingSpreadApplied.JSON_PROPERTY_BPS,
-  SwingSpreadApplied.JSON_PROPERTY_TIER_MATCHED
+  SwingSpreadApplied.JSON_PROPERTY_TIER_MATCHED,
+  SwingSpreadApplied.JSON_PROPERTY_MEASURE
 })
 
 public class SwingSpreadApplied {
@@ -48,6 +50,11 @@ public class SwingSpreadApplied {
   @JsonProperty(JSON_PROPERTY_TIER_MATCHED)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private SwingSpreadTierBounds tierMatched;
+
+  public static final String JSON_PROPERTY_MEASURE = "measure";
+  @JsonProperty(JSON_PROPERTY_MEASURE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal measure;
 
   public SwingSpreadApplied() {
   }
@@ -90,6 +97,25 @@ public class SwingSpreadApplied {
   }
 
 
+  public SwingSpreadApplied measure(java.math.BigDecimal measure) {
+    this.measure = measure;
+    return this;
+  }
+
+  /**
+   * For a DilutionOfNav basis, the dilution of NAV the tier was matched on, as a percentage of the previous valuation point&#39;s NAV. Absent for the other bases, whose measure is the audit&#39;s netCashflow or netCashflowPctOfNav, and under an override that chose its tier.
+   * @return measure
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getMeasure() {
+    return measure;
+  }
+
+  public void setMeasure(java.math.BigDecimal measure) {
+    this.measure = measure;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -100,12 +126,24 @@ public class SwingSpreadApplied {
     }
     SwingSpreadApplied swingSpreadApplied = (SwingSpreadApplied) o;
     return (this.bps == null ? swingSpreadApplied.bps == null : (swingSpreadApplied.bps != null && this.bps.compareTo(swingSpreadApplied.getBps()) == 0)) &&
-        Objects.equals(this.tierMatched, swingSpreadApplied.tierMatched);
+        Objects.equals(this.tierMatched, swingSpreadApplied.tierMatched) &&
+        (this.measure == null ? swingSpreadApplied.measure == null : (swingSpreadApplied.measure != null && this.measure.compareTo(swingSpreadApplied.getMeasure()) == 0));
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(bps, tierMatched);
+    return Objects.hash(bps, tierMatched, measure);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -114,6 +152,7 @@ public class SwingSpreadApplied {
     sb.append("class SwingSpreadApplied {\n");
     sb.append("    bps: ").append(toIndentedString(bps)).append("\n");
     sb.append("    tierMatched: ").append(toIndentedString(tierMatched)).append("\n");
+    sb.append("    measure: ").append(toIndentedString(measure)).append("\n");
     sb.append("}");
     return sb.toString();
   }

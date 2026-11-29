@@ -47,7 +47,8 @@ import com.finbourne.sdk.JSON;
   AggregatedReturnsEntityRequest.JSON_PROPERTY_FROM_EFFECTIVE_AT,
   AggregatedReturnsEntityRequest.JSON_PROPERTY_TO_EFFECTIVE_AT,
   AggregatedReturnsEntityRequest.JSON_PROPERTY_AS_AT,
-  AggregatedReturnsEntityRequest.JSON_PROPERTY_CURRENCY
+  AggregatedReturnsEntityRequest.JSON_PROPERTY_CURRENCY,
+  AggregatedReturnsEntityRequest.JSON_PROPERTY_OUTPUT_FREQUENCY
 })
 
 public class AggregatedReturnsEntityRequest {
@@ -90,6 +91,11 @@ public class AggregatedReturnsEntityRequest {
   @JsonProperty(JSON_PROPERTY_CURRENCY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String currency;
+
+  public static final String JSON_PROPERTY_OUTPUT_FREQUENCY = "outputFrequency";
+  @JsonProperty(JSON_PROPERTY_OUTPUT_FREQUENCY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String outputFrequency;
 
   public AggregatedReturnsEntityRequest() {
   }
@@ -254,6 +260,25 @@ public class AggregatedReturnsEntityRequest {
   }
 
 
+  public AggregatedReturnsEntityRequest outputFrequency(String outputFrequency) {
+    this.outputFrequency = outputFrequency;
+    return this;
+  }
+
+  /**
+   * Available values: Daily, Weekly, Monthly, Quarterly, HalfYearly, Yearly.
+   * @return outputFrequency
+   */
+  @javax.annotation.Nullable
+  public String getOutputFrequency() {
+    return outputFrequency;
+  }
+
+  public void setOutputFrequency(String outputFrequency) {
+    this.outputFrequency = outputFrequency;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -270,7 +295,8 @@ public class AggregatedReturnsEntityRequest {
         Objects.equals(this.fromEffectiveAt, aggregatedReturnsEntityRequest.fromEffectiveAt) &&
         Objects.equals(this.toEffectiveAt, aggregatedReturnsEntityRequest.toEffectiveAt) &&
         Objects.equals(this.asAt, aggregatedReturnsEntityRequest.asAt) &&
-        Objects.equals(this.currency, aggregatedReturnsEntityRequest.currency);
+        Objects.equals(this.currency, aggregatedReturnsEntityRequest.currency) &&
+        Objects.equals(this.outputFrequency, aggregatedReturnsEntityRequest.outputFrequency);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -279,7 +305,7 @@ public class AggregatedReturnsEntityRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(entity, returnsId, metrics, period, fromEffectiveAt, toEffectiveAt, asAt, currency);
+    return Objects.hash(entity, returnsId, metrics, period, fromEffectiveAt, toEffectiveAt, asAt, currency, outputFrequency);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -301,6 +327,7 @@ public class AggregatedReturnsEntityRequest {
     sb.append("    toEffectiveAt: ").append(toIndentedString(toEffectiveAt)).append("\n");
     sb.append("    asAt: ").append(toIndentedString(asAt)).append("\n");
     sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
+    sb.append("    outputFrequency: ").append(toIndentedString(outputFrequency)).append("\n");
     sb.append("}");
     return sb.toString();
   }

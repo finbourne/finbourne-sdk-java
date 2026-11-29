@@ -13638,7 +13638,7 @@ public class TransactionPortfoliosApi {
      * @param asAt The asAt datetime at which to retrieve the registry of the transaction portfolio. Defaults              to return the latest version if not specified. (optional)
      * @param filter Expression to filter the result set.              For example, to filter on the Holding Type, use \&quot;holdingType eq &#39;p&#39;\&quot;.              For more information about filtering LUSID results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)
      * @param propertyKeys A list of property keys from the \&quot;Instrument\&quot; or \&quot;Holding\&quot; domain to decorate onto              the lines. These must have the format {domain}/{scope}/{code}, for example \&quot;Instrument/system/Name\&quot; or \&quot;Holding/system/CommittedCapital\&quot;. (optional)
-     * @param investorRecordId When provided, only the lines of this investor record are returned. (optional)
+     * @param investorRecordId When provided, only the lines of this investor record are returned, named as the lines&#39; investorRecordId serves it. (optional)
      * @param commitmentLineId When provided, only the lines of this commitment line are returned. (optional)
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 5000 if not specified. (optional)
      * @param page The pagination token to use to continue listing registry lines from a previous call to get the registry.              This value is returned from the previous call. If a pagination token is provided, the effectiveAt, asAt, filter,              propertyKeys, investorRecordId and commitmentLineId must not change between calls. (optional)
@@ -13665,7 +13665,7 @@ public class TransactionPortfoliosApi {
      * @param asAt The asAt datetime at which to retrieve the registry of the transaction portfolio. Defaults              to return the latest version if not specified. (optional). Use any specified configuration options to override any other configuration for this request only.
      * @param filter Expression to filter the result set.              For example, to filter on the Holding Type, use \&quot;holdingType eq &#39;p&#39;\&quot;.              For more information about filtering LUSID results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional). Use any specified configuration options to override any other configuration for this request only.
      * @param propertyKeys A list of property keys from the \&quot;Instrument\&quot; or \&quot;Holding\&quot; domain to decorate onto              the lines. These must have the format {domain}/{scope}/{code}, for example \&quot;Instrument/system/Name\&quot; or \&quot;Holding/system/CommittedCapital\&quot;. (optional). Use any specified configuration options to override any other configuration for this request only.
-     * @param investorRecordId When provided, only the lines of this investor record are returned. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param investorRecordId When provided, only the lines of this investor record are returned, named as the lines&#39; investorRecordId serves it. (optional). Use any specified configuration options to override any other configuration for this request only.
      * @param commitmentLineId When provided, only the lines of this commitment line are returned. (optional). Use any specified configuration options to override any other configuration for this request only.
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 5000 if not specified. (optional). Use any specified configuration options to override any other configuration for this request only.
      * @param page The pagination token to use to continue listing registry lines from a previous call to get the registry.              This value is returned from the previous call. If a pagination token is provided, the effectiveAt, asAt, filter,              propertyKeys, investorRecordId and commitmentLineId must not change between calls. (optional)
@@ -13785,7 +13785,7 @@ public class TransactionPortfoliosApi {
      * @param asAt The asAt datetime at which to retrieve the registry of the transaction portfolio. Defaults              to return the latest version if not specified. (optional)
      * @param filter Expression to filter the result set.              For example, to filter on the Holding Type, use \&quot;holdingType eq &#39;p&#39;\&quot;.              For more information about filtering LUSID results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)
      * @param propertyKeys A list of property keys from the \&quot;Instrument\&quot; or \&quot;Holding\&quot; domain to decorate onto              the lines. These must have the format {domain}/{scope}/{code}, for example \&quot;Instrument/system/Name\&quot; or \&quot;Holding/system/CommittedCapital\&quot;. (optional)
-     * @param investorRecordId When provided, only the lines of this investor record are returned. (optional)
+     * @param investorRecordId When provided, only the lines of this investor record are returned, named as the lines&#39; investorRecordId serves it. (optional)
      * @param commitmentLineId When provided, only the lines of this commitment line are returned. (optional)
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 5000 if not specified. (optional)
      * @param page The pagination token to use to continue listing registry lines from a previous call to get the registry.              This value is returned from the previous call. If a pagination token is provided, the effectiveAt, asAt, filter,              propertyKeys, investorRecordId and commitmentLineId must not change between calls. (optional)
@@ -13814,7 +13814,7 @@ public class TransactionPortfoliosApi {
      * @param asAt The asAt datetime at which to retrieve the registry of the transaction portfolio. Defaults              to return the latest version if not specified. (optional)
      * @param filter Expression to filter the result set.              For example, to filter on the Holding Type, use \&quot;holdingType eq &#39;p&#39;\&quot;.              For more information about filtering LUSID results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)
      * @param propertyKeys A list of property keys from the \&quot;Instrument\&quot; or \&quot;Holding\&quot; domain to decorate onto              the lines. These must have the format {domain}/{scope}/{code}, for example \&quot;Instrument/system/Name\&quot; or \&quot;Holding/system/CommittedCapital\&quot;. (optional)
-     * @param investorRecordId When provided, only the lines of this investor record are returned. (optional)
+     * @param investorRecordId When provided, only the lines of this investor record are returned, named as the lines&#39; investorRecordId serves it. (optional)
      * @param commitmentLineId When provided, only the lines of this commitment line are returned. (optional)
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 5000 if not specified. (optional)
      * @param page The pagination token to use to continue listing registry lines from a previous call to get the registry.              This value is returned from the previous call. If a pagination token is provided, the effectiveAt, asAt, filter,              propertyKeys, investorRecordId and commitmentLineId must not change between calls. (optional)
@@ -13843,7 +13843,7 @@ public class TransactionPortfoliosApi {
      * @param asAt The asAt datetime at which to retrieve the registry of the transaction portfolio. Defaults              to return the latest version if not specified. (optional)
      * @param filter Expression to filter the result set.              For example, to filter on the Holding Type, use \&quot;holdingType eq &#39;p&#39;\&quot;.              For more information about filtering LUSID results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)
      * @param propertyKeys A list of property keys from the \&quot;Instrument\&quot; or \&quot;Holding\&quot; domain to decorate onto              the lines. These must have the format {domain}/{scope}/{code}, for example \&quot;Instrument/system/Name\&quot; or \&quot;Holding/system/CommittedCapital\&quot;. (optional)
-     * @param investorRecordId When provided, only the lines of this investor record are returned. (optional)
+     * @param investorRecordId When provided, only the lines of this investor record are returned, named as the lines&#39; investorRecordId serves it. (optional)
      * @param commitmentLineId When provided, only the lines of this commitment line are returned. (optional)
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 5000 if not specified. (optional)
      * @param page The pagination token to use to continue listing registry lines from a previous call to get the registry.              This value is returned from the previous call. If a pagination token is provided, the effectiveAt, asAt, filter,              propertyKeys, investorRecordId and commitmentLineId must not change between calls. (optional)
@@ -13873,7 +13873,7 @@ public class TransactionPortfoliosApi {
      * @param asAt The asAt datetime at which to retrieve the registry of the transaction portfolio. Defaults              to return the latest version if not specified. (optional)
      * @param filter Expression to filter the result set.              For example, to filter on the Holding Type, use \&quot;holdingType eq &#39;p&#39;\&quot;.              For more information about filtering LUSID results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)
      * @param propertyKeys A list of property keys from the \&quot;Instrument\&quot; or \&quot;Holding\&quot; domain to decorate onto              the lines. These must have the format {domain}/{scope}/{code}, for example \&quot;Instrument/system/Name\&quot; or \&quot;Holding/system/CommittedCapital\&quot;. (optional)
-     * @param investorRecordId When provided, only the lines of this investor record are returned. (optional)
+     * @param investorRecordId When provided, only the lines of this investor record are returned, named as the lines&#39; investorRecordId serves it. (optional)
      * @param commitmentLineId When provided, only the lines of this commitment line are returned. (optional)
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 5000 if not specified. (optional)
      * @param page The pagination token to use to continue listing registry lines from a previous call to get the registry.              This value is returned from the previous call. If a pagination token is provided, the effectiveAt, asAt, filter,              propertyKeys, investorRecordId and commitmentLineId must not change between calls. (optional)
@@ -13953,7 +13953,7 @@ public class TransactionPortfoliosApi {
 
         /**
          * Set investorRecordId
-         * @param investorRecordId When provided, only the lines of this investor record are returned. (optional)
+         * @param investorRecordId When provided, only the lines of this investor record are returned, named as the lines&#39; investorRecordId serves it. (optional)
          * @return APIgetRegistryRequest
          */
         public APIgetRegistryRequest investorRecordId(String investorRecordId) {

@@ -48,7 +48,9 @@ import com.finbourne.sdk.JSON;
   FlexibleRepoCollateralSubstitutionEvent.JSON_PROPERTY_ADJUST_COLLATERAL_UNITS,
   FlexibleRepoCollateralSubstitutionEvent.JSON_PROPERTY_DEFER_CASH_PAYMENT,
   FlexibleRepoCollateralSubstitutionEvent.JSON_PROPERTY_ACCRUE_DEFERRED_CASH_PAYMENT,
-  FlexibleRepoCollateralSubstitutionEvent.JSON_PROPERTY_PAY_ACCRUED_REPO_INTEREST_AT_SUBSTITUTION
+  FlexibleRepoCollateralSubstitutionEvent.JSON_PROPERTY_PAY_ACCRUED_REPO_INTEREST_AT_SUBSTITUTION,
+  FlexibleRepoCollateralSubstitutionEvent.JSON_PROPERTY_CASH_PAYMENT_AMOUNT,
+  FlexibleRepoCollateralSubstitutionEvent.JSON_PROPERTY_CASH_PAYMENT_CURRENCY
 })
 
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(
@@ -107,6 +109,16 @@ public class FlexibleRepoCollateralSubstitutionEvent extends InstrumentEvent {
   @JsonProperty(JSON_PROPERTY_PAY_ACCRUED_REPO_INTEREST_AT_SUBSTITUTION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean payAccruedRepoInterestAtSubstitution;
+
+  public static final String JSON_PROPERTY_CASH_PAYMENT_AMOUNT = "cashPaymentAmount";
+  @JsonProperty(JSON_PROPERTY_CASH_PAYMENT_AMOUNT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal cashPaymentAmount;
+
+  public static final String JSON_PROPERTY_CASH_PAYMENT_CURRENCY = "cashPaymentCurrency";
+  @JsonProperty(JSON_PROPERTY_CASH_PAYMENT_CURRENCY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String cashPaymentCurrency;
 
   public FlexibleRepoCollateralSubstitutionEvent() {
   }
@@ -317,6 +329,44 @@ public class FlexibleRepoCollateralSubstitutionEvent extends InstrumentEvent {
   }
 
 
+  public FlexibleRepoCollateralSubstitutionEvent cashPaymentAmount(java.math.BigDecimal cashPaymentAmount) {
+    this.cashPaymentAmount = cashPaymentAmount;
+    return this;
+  }
+
+  /**
+   * The cash paid on the settlement date, per unit of the FlexibleRepo held, for the difference between the dirty  market value of the incoming collateral and that of the outgoing collateral. Signed from the repo holder&#39;s  point of view: positive is received, negative is paid.  Optional. If left empty, will be resolved internally from the collateral&#39;s market value on the settlement  date, which may need market data. A supplied amount must be given when the event is first upserted: a stored  event cannot be amended.
+   * @return cashPaymentAmount
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getCashPaymentAmount() {
+    return cashPaymentAmount;
+  }
+
+  public void setCashPaymentAmount(java.math.BigDecimal cashPaymentAmount) {
+    this.cashPaymentAmount = cashPaymentAmount;
+  }
+
+
+  public FlexibleRepoCollateralSubstitutionEvent cashPaymentCurrency(String cashPaymentCurrency) {
+    this.cashPaymentCurrency = cashPaymentCurrency;
+    return this;
+  }
+
+  /**
+   * The currency of CashPaymentAmount. Must be the repo currency. Required when CashPaymentAmount is supplied;  otherwise optional, and resolved internally to the repo currency alongside the amount.
+   * @return cashPaymentCurrency
+   */
+  @javax.annotation.Nullable
+  public String getCashPaymentCurrency() {
+    return cashPaymentCurrency;
+  }
+
+  public void setCashPaymentCurrency(String cashPaymentCurrency) {
+    this.cashPaymentCurrency = cashPaymentCurrency;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -336,6 +386,8 @@ public class FlexibleRepoCollateralSubstitutionEvent extends InstrumentEvent {
         Objects.equals(this.deferCashPayment, flexibleRepoCollateralSubstitutionEvent.deferCashPayment) &&
         Objects.equals(this.accrueDeferredCashPayment, flexibleRepoCollateralSubstitutionEvent.accrueDeferredCashPayment) &&
         Objects.equals(this.payAccruedRepoInterestAtSubstitution, flexibleRepoCollateralSubstitutionEvent.payAccruedRepoInterestAtSubstitution) &&
+        (this.cashPaymentAmount == null ? flexibleRepoCollateralSubstitutionEvent.cashPaymentAmount == null : (flexibleRepoCollateralSubstitutionEvent.cashPaymentAmount != null && this.cashPaymentAmount.compareTo(flexibleRepoCollateralSubstitutionEvent.getCashPaymentAmount()) == 0)) &&
+        Objects.equals(this.cashPaymentCurrency, flexibleRepoCollateralSubstitutionEvent.cashPaymentCurrency) &&
         super.equals(o);
   }
 
@@ -345,7 +397,7 @@ public class FlexibleRepoCollateralSubstitutionEvent extends InstrumentEvent {
 
   @Override
  public int hashCode() {
-    return Objects.hash(entitlementDate, settlementDate, collateralOut, collateralIn, amount, amountType, adjustCollateralUnits, deferCashPayment, accrueDeferredCashPayment, payAccruedRepoInterestAtSubstitution, super.hashCode());
+    return Objects.hash(entitlementDate, settlementDate, collateralOut, collateralIn, amount, amountType, adjustCollateralUnits, deferCashPayment, accrueDeferredCashPayment, payAccruedRepoInterestAtSubstitution, cashPaymentAmount, cashPaymentCurrency, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -370,6 +422,8 @@ public class FlexibleRepoCollateralSubstitutionEvent extends InstrumentEvent {
     sb.append("    deferCashPayment: ").append(toIndentedString(deferCashPayment)).append("\n");
     sb.append("    accrueDeferredCashPayment: ").append(toIndentedString(accrueDeferredCashPayment)).append("\n");
     sb.append("    payAccruedRepoInterestAtSubstitution: ").append(toIndentedString(payAccruedRepoInterestAtSubstitution)).append("\n");
+    sb.append("    cashPaymentAmount: ").append(toIndentedString(cashPaymentAmount)).append("\n");
+    sb.append("    cashPaymentCurrency: ").append(toIndentedString(cashPaymentCurrency)).append("\n");
     sb.append("}");
     return sb.toString();
   }

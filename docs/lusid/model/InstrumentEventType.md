@@ -147,6 +147,8 @@ InstrumentEventType method = InstrumentEventType.INFLATION_INDEXATION_EVENT;
 InstrumentEventType method = InstrumentEventType.INTEREST_PAYMENT_WITH_PRINCIPAL_EVENT;
 InstrumentEventType method = InstrumentEventType.INCREASE_IN_VALUE_EVENT;
 InstrumentEventType method = InstrumentEventType.FLEXIBLE_REPO_COLLATERAL_SUBSTITUTION_EVENT;
+InstrumentEventType method = InstrumentEventType.DECREASE_IN_VALUE_EVENT;
+InstrumentEventType method = InstrumentEventType.ODD_LOT_SALE_PURCHASE_EVENT;
 ```
 
 

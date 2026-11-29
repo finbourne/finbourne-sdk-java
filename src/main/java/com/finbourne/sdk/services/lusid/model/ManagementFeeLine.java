@@ -14,6 +14,7 @@ package com.finbourne.sdk.services.lusid.model;
 
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -41,7 +42,8 @@ import com.finbourne.sdk.JSON;
   ManagementFeeLine.JSON_PROPERTY_OFFSET,
   ManagementFeeLine.JSON_PROPERTY_NET,
   ManagementFeeLine.JSON_PROPERTY_CARRIED_FORWARD,
-  ManagementFeeLine.JSON_PROPERTY_WAIVED
+  ManagementFeeLine.JSON_PROPERTY_WAIVED,
+  ManagementFeeLine.JSON_PROPERTY_CURRENCY
 })
 
 public class ManagementFeeLine {
@@ -89,6 +91,11 @@ public class ManagementFeeLine {
   @JsonProperty(JSON_PROPERTY_WAIVED)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private Boolean waived;
+
+  public static final String JSON_PROPERTY_CURRENCY = "currency";
+  @JsonProperty(JSON_PROPERTY_CURRENCY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String currency;
 
   public ManagementFeeLine() {
   }
@@ -175,7 +182,7 @@ public class ManagementFeeLine {
   }
 
   /**
-   * The fee before offsets.
+   * The fee before offsets, rounded to the minor unit of the currency the fee is charged in.
    * @return gross
    */
   @javax.annotation.Nonnull
@@ -264,6 +271,25 @@ public class ManagementFeeLine {
   }
 
 
+  public ManagementFeeLine currency(String currency) {
+    this.currency = currency;
+    return this;
+  }
+
+  /**
+   * The currency the fee is charged in and rounded to: the partner&#39;s commitment currency, or the fund&#39;s base currency when the partner names none.
+   * @return currency
+   */
+  @javax.annotation.Nullable
+  public String getCurrency() {
+    return currency;
+  }
+
+  public void setCurrency(String currency) {
+    this.currency = currency;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -281,12 +307,24 @@ public class ManagementFeeLine {
         (this.offset == null ? managementFeeLine.offset == null : (managementFeeLine.offset != null && this.offset.compareTo(managementFeeLine.getOffset()) == 0)) &&
         (this.net == null ? managementFeeLine.net == null : (managementFeeLine.net != null && this.net.compareTo(managementFeeLine.getNet()) == 0)) &&
         (this.carriedForward == null ? managementFeeLine.carriedForward == null : (managementFeeLine.carriedForward != null && this.carriedForward.compareTo(managementFeeLine.getCarriedForward()) == 0)) &&
-        Objects.equals(this.waived, managementFeeLine.waived);
+        Objects.equals(this.waived, managementFeeLine.waived) &&
+        Objects.equals(this.currency, managementFeeLine.currency);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(investorRecordId, basisAmount, rate, dayCountFraction, gross, offset, net, carriedForward, waived);
+    return Objects.hash(investorRecordId, basisAmount, rate, dayCountFraction, gross, offset, net, carriedForward, waived, currency);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -302,6 +340,7 @@ public class ManagementFeeLine {
     sb.append("    net: ").append(toIndentedString(net)).append("\n");
     sb.append("    carriedForward: ").append(toIndentedString(carriedForward)).append("\n");
     sb.append("    waived: ").append(toIndentedString(waived)).append("\n");
+    sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     sb.append("}");
     return sb.toString();
   }

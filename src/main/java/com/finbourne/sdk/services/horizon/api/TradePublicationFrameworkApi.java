@@ -3677,7 +3677,7 @@ public class TradePublicationFrameworkApi {
 
     /**
      * [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance
-     * Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.
+     * Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item. A Committed replay queues a run and returns no outcomes. The run skips an item whose latest row is an instrument event or failed at delivery, with the reason the DryRun gives, and sends the rest.
      * @param instanceId  (required)
      * @param replayTransactionsRequest  (required)
      * @return ApiResponse&lt;ReplayTransactionsResponse&gt;
@@ -3699,7 +3699,7 @@ public class TradePublicationFrameworkApi {
 
     /**
      * [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance
-     * Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.Use any specified configuration options to override any other configuration for this request only
+     * Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item. A Committed replay queues a run and returns no outcomes. The run skips an item whose latest row is an instrument event or failed at delivery, with the reason the DryRun gives, and sends the rest.Use any specified configuration options to override any other configuration for this request only
      * @param instanceId  (required)
      * @param replayTransactionsRequest  (required)
      * @return ApiResponse&lt;ReplayTransactionsResponse&gt;
@@ -3721,7 +3721,7 @@ public class TradePublicationFrameworkApi {
 
     /**
      * [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance (asynchronously)
-     * Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.
+     * Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item. A Committed replay queues a run and returns no outcomes. The run skips an item whose latest row is an instrument event or failed at delivery, with the reason the DryRun gives, and sends the rest.
      * @param instanceId  (required)
      * @param replayTransactionsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -3744,7 +3744,7 @@ public class TradePublicationFrameworkApi {
 
     /**
      * [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance (asynchronously)
-     * Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.Use any specified configuration options to override any other configuration for this request only
+     * Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item. A Committed replay queues a run and returns no outcomes. The run skips an item whose latest row is an instrument event or failed at delivery, with the reason the DryRun gives, and sends the rest.Use any specified configuration options to override any other configuration for this request only
      * @param instanceId  (required)
      * @param replayTransactionsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -3899,7 +3899,7 @@ public class TradePublicationFrameworkApi {
 
     /**
      * [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance
-     * Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.
+     * Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item. A Committed replay queues a run and returns no outcomes. The run skips an item whose latest row is an instrument event or failed at delivery, with the reason the DryRun gives, and sends the rest.
      * @param instanceId  (required)
      * @param replayTransactionsRequest  (required)
      * @return APIreplayTransactionsRequest

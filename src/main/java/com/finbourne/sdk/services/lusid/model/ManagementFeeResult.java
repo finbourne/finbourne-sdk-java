@@ -12,6 +12,7 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.ManagementFeeCurrencyTotals;
 import com.finbourne.sdk.services.lusid.model.ManagementFeeLine;
 import com.finbourne.sdk.services.lusid.model.ManagementFeeTotals;
 import com.finbourne.sdk.services.lusid.model.ResourceId;
@@ -48,7 +49,8 @@ import com.finbourne.sdk.JSON;
   ManagementFeeResult.JSON_PROPERTY_TOTALS,
   ManagementFeeResult.JSON_PROPERTY_BOOKED_TRANSACTION_IDS,
   ManagementFeeResult.JSON_PROPERTY_FUND_TRANSACTION_IDS,
-  ManagementFeeResult.JSON_PROPERTY_WARNINGS
+  ManagementFeeResult.JSON_PROPERTY_WARNINGS,
+  ManagementFeeResult.JSON_PROPERTY_TOTALS_BY_CURRENCY
 })
 
 public class ManagementFeeResult {
@@ -79,7 +81,7 @@ public class ManagementFeeResult {
 
   public static final String JSON_PROPERTY_TOTALS = "totals";
   @JsonProperty(JSON_PROPERTY_TOTALS)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ManagementFeeTotals totals;
 
   public static final String JSON_PROPERTY_BOOKED_TRANSACTION_IDS = "bookedTransactionIds";
@@ -96,6 +98,11 @@ public class ManagementFeeResult {
   @JsonProperty(JSON_PROPERTY_WARNINGS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<String> warnings;
+
+  public static final String JSON_PROPERTY_TOTALS_BY_CURRENCY = "totalsByCurrency";
+  @JsonProperty(JSON_PROPERTY_TOTALS_BY_CURRENCY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<ManagementFeeCurrencyTotals> totalsByCurrency;
 
   public ManagementFeeResult() {
   }
@@ -212,7 +219,7 @@ public class ManagementFeeResult {
    * Get totals
    * @return totals
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public ManagementFeeTotals getTotals() {
     return totals;
   }
@@ -303,6 +310,33 @@ public class ManagementFeeResult {
   }
 
 
+  public ManagementFeeResult totalsByCurrency(List<ManagementFeeCurrencyTotals> totalsByCurrency) {
+    this.totalsByCurrency = totalsByCurrency;
+    return this;
+  }
+
+  public ManagementFeeResult addTotalsByCurrencyItem(ManagementFeeCurrencyTotals totalsByCurrencyItem) {
+    if (this.totalsByCurrency == null) {
+      this.totalsByCurrency = new ArrayList<>();
+    }
+    this.totalsByCurrency.add(totalsByCurrencyItem);
+    return this;
+  }
+
+  /**
+   * The totals per currency the partners are charged the fee in, on every run, whether they are charged in one currency or several.
+   * @return totalsByCurrency
+   */
+  @javax.annotation.Nullable
+  public List<ManagementFeeCurrencyTotals> getTotalsByCurrency() {
+    return totalsByCurrency;
+  }
+
+  public void setTotalsByCurrency(List<ManagementFeeCurrencyTotals> totalsByCurrency) {
+    this.totalsByCurrency = totalsByCurrency;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -320,7 +354,8 @@ public class ManagementFeeResult {
         Objects.equals(this.totals, managementFeeResult.totals) &&
         Objects.equals(this.bookedTransactionIds, managementFeeResult.bookedTransactionIds) &&
         Objects.equals(this.fundTransactionIds, managementFeeResult.fundTransactionIds) &&
-        Objects.equals(this.warnings, managementFeeResult.warnings);
+        Objects.equals(this.warnings, managementFeeResult.warnings) &&
+        Objects.equals(this.totalsByCurrency, managementFeeResult.totalsByCurrency);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -329,7 +364,7 @@ public class ManagementFeeResult {
 
   @Override
  public int hashCode() {
-    return Objects.hash(fundId, periodStart, periodEnd, basis, lines, totals, bookedTransactionIds, fundTransactionIds, warnings);
+    return Objects.hash(fundId, periodStart, periodEnd, basis, lines, totals, bookedTransactionIds, fundTransactionIds, warnings, totalsByCurrency);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -352,6 +387,7 @@ public class ManagementFeeResult {
     sb.append("    bookedTransactionIds: ").append(toIndentedString(bookedTransactionIds)).append("\n");
     sb.append("    fundTransactionIds: ").append(toIndentedString(fundTransactionIds)).append("\n");
     sb.append("    warnings: ").append(toIndentedString(warnings)).append("\n");
+    sb.append("    totalsByCurrency: ").append(toIndentedString(totalsByCurrency)).append("\n");
     sb.append("}");
     return sb.toString();
   }

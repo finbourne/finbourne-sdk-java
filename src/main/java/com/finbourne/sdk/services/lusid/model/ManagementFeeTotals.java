@@ -30,7 +30,7 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * The management fee totals over every partner.
+ * The management fee totals over every partner, when the fee-bearing partners are all charged in one currency.
  */
 @JsonPropertyOrder({
   ManagementFeeTotals.JSON_PROPERTY_GROSS,
@@ -69,7 +69,7 @@ public class ManagementFeeTotals {
   }
 
   /**
-   * The fee before offsets.
+   * The fee before offsets, rounded to the minor unit of the currency the fee is charged in.
    * @return gross
    */
   @javax.annotation.Nonnull

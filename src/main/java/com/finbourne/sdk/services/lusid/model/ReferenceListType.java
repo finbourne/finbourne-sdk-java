@@ -41,7 +41,9 @@ public enum ReferenceListType {
   
   FILTERED_FUND_ID_LIST("FilteredFundIdList"),
   
-  FILTERED_PORTFOLIO_ID_LIST("FilteredPortfolioIdList");
+  FILTERED_PORTFOLIO_ID_LIST("FilteredPortfolioIdList"),
+  
+  STRING_MAP_LIST("StringMapList");
 
   private String value;
 

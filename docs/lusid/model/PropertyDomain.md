@@ -72,6 +72,7 @@ PropertyDomain method = PropertyDomain.CLEARDOWN_MODULE;
 PropertyDomain method = PropertyDomain.COMPLEX_MARKET_DATA;
 PropertyDomain method = PropertyDomain.COMPLIANCE_RUN_SUMMARY;
 PropertyDomain method = PropertyDomain.COMPLIANCE_RULE;
+PropertyDomain method = PropertyDomain.COMPLIANCE_RULE_GROUP_V3;
 PropertyDomain method = PropertyDomain.COMPLIANCE_RUN_INFO;
 PropertyDomain method = PropertyDomain.CORPORATE_ACTION_SOURCE;
 PropertyDomain method = PropertyDomain.COUNTERPARTY_AGREEMENT;
@@ -115,6 +116,7 @@ PropertyDomain method = PropertyDomain.JOURNAL_ENTRY;
 PropertyDomain method = PropertyDomain.COLLATERAL_AGREEMENT;
 PropertyDomain method = PropertyDomain.ELIGIBLE_COLLATERAL_SCHEDULE;
 PropertyDomain method = PropertyDomain.RELATIONAL_DATASET_DEFINITION;
+PropertyDomain method = PropertyDomain.COMPLIANCE_RULE_V3;
 ```
 
 

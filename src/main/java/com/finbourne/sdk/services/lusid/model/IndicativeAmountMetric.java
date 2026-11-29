@@ -32,7 +32,7 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * The amount a seed amount has grown to by the end of each period of the grid: the seed amount multiplied by  one plus the return since the start of the requested range, geometrically linking the period returns, or  by one plus the return over a window looking back from each period when one is given.
+ * The amount a seed amount grows to: the seed amount multiplied by one plus the return over the metric&#39;s  window. Without a window that is the return of each period, as for the lookback &#39;PERIODRETURN&#39;, so every  period starts again from the seed amount.
  */
 @JsonPropertyOrder({
   IndicativeAmountMetric.JSON_PROPERTY_SEED_AMOUNT,

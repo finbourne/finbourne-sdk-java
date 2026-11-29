@@ -88,6 +88,10 @@ public class RecResultItem extends AbstractOpenApiSchema {
                         deserialized = JSON.getMapper().treeToValue(node, RecResultExternalIdentifiersItem.class);
                         result.setActualInstance(deserialized);
                         return result;
+                    case "Person":
+                        deserialized = JSON.getMapper().treeToValue(node, RecResultExternalIdentifiersItem.class);
+                        result.setActualInstance(deserialized);
+                        return result;
                     case "Portfolio":
                         deserialized = JSON.getMapper().treeToValue(node, RecResultResourceIdItem.class);
                         result.setActualInstance(deserialized);
@@ -109,7 +113,7 @@ public class RecResultItem extends AbstractOpenApiSchema {
                         result.setActualInstance(deserialized);
                         return result;
                     default:
-                        log.log(Level.WARNING, String.format("Failed to lookup discriminator value `%s` for RecResultItem. Possible values: CustomEntity Holding Instrument LegalEntity Portfolio RelationalDataPoint SettlementActivity Transaction ValuedHolding", discriminatorValue));
+                        log.log(Level.WARNING, String.format("Failed to lookup discriminator value `%s` for RecResultItem. Possible values: CustomEntity Holding Instrument LegalEntity Person Portfolio RelationalDataPoint SettlementActivity Transaction ValuedHolding", discriminatorValue));
                 }
             }
 

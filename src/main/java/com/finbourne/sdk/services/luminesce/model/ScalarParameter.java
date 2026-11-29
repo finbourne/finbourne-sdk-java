@@ -41,9 +41,12 @@ import com.finbourne.sdk.JSON;
   ScalarParameter.JSON_PROPERTY_TYPE,
   ScalarParameter.JSON_PROPERTY_VALUE,
   ScalarParameter.JSON_PROPERTY_VALUE_OPTIONS,
+  ScalarParameter.JSON_PROPERTY_VALUE_OPTIONS_COLUMNS,
+  ScalarParameter.JSON_PROPERTY_VALUE_OPTIONS_DETAILS,
   ScalarParameter.JSON_PROPERTY_VALUE_MUST_BE_FROM_OPTIONS,
   ScalarParameter.JSON_PROPERTY_PARAMETER_VALUE_OPTIONS_QUERY,
-  ScalarParameter.JSON_PROPERTY_PARAMETER_VALUE_OPTIONS_QUERY_ERROR
+  ScalarParameter.JSON_PROPERTY_PARAMETER_VALUE_OPTIONS_QUERY_ERROR,
+  ScalarParameter.JSON_PROPERTY_DEPENDS_ON
 })
 
 public class ScalarParameter {
@@ -67,6 +70,16 @@ public class ScalarParameter {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<Object> valueOptions;
 
+  public static final String JSON_PROPERTY_VALUE_OPTIONS_COLUMNS = "valueOptionsColumns";
+  @JsonProperty(JSON_PROPERTY_VALUE_OPTIONS_COLUMNS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<String> valueOptionsColumns;
+
+  public static final String JSON_PROPERTY_VALUE_OPTIONS_DETAILS = "valueOptionsDetails";
+  @JsonProperty(JSON_PROPERTY_VALUE_OPTIONS_DETAILS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<List<Object>> valueOptionsDetails;
+
   public static final String JSON_PROPERTY_VALUE_MUST_BE_FROM_OPTIONS = "valueMustBeFromOptions";
   @JsonProperty(JSON_PROPERTY_VALUE_MUST_BE_FROM_OPTIONS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -81,6 +94,11 @@ public class ScalarParameter {
   @JsonProperty(JSON_PROPERTY_PARAMETER_VALUE_OPTIONS_QUERY_ERROR)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String parameterValueOptionsQueryError;
+
+  public static final String JSON_PROPERTY_DEPENDS_ON = "dependsOn";
+  @JsonProperty(JSON_PROPERTY_DEPENDS_ON)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<String> dependsOn;
 
   public ScalarParameter() {
   }
@@ -169,6 +187,60 @@ public class ScalarParameter {
   }
 
 
+  public ScalarParameter valueOptionsColumns(List<String> valueOptionsColumns) {
+    this.valueOptionsColumns = valueOptionsColumns;
+    return this;
+  }
+
+  public ScalarParameter addValueOptionsColumnsItem(String valueOptionsColumnsItem) {
+    if (this.valueOptionsColumns == null) {
+      this.valueOptionsColumns = new ArrayList<>();
+    }
+    this.valueOptionsColumns.add(valueOptionsColumnsItem);
+    return this;
+  }
+
+  /**
+   * Names of the columns describing each of ValueOptions, where ParameterValueOptionsQuery gave more than the one column of values (otherwise unset). The value is always the first column, these the up to 5 after it.
+   * @return valueOptionsColumns
+   */
+  @javax.annotation.Nullable
+  public List<String> getValueOptionsColumns() {
+    return valueOptionsColumns;
+  }
+
+  public void setValueOptionsColumns(List<String> valueOptionsColumns) {
+    this.valueOptionsColumns = valueOptionsColumns;
+  }
+
+
+  public ScalarParameter valueOptionsDetails(List<List<Object>> valueOptionsDetails) {
+    this.valueOptionsDetails = valueOptionsDetails;
+    return this;
+  }
+
+  public ScalarParameter addValueOptionsDetailsItem(List<Object> valueOptionsDetailsItem) {
+    if (this.valueOptionsDetails == null) {
+      this.valueOptionsDetails = new ArrayList<>();
+    }
+    this.valueOptionsDetails.add(valueOptionsDetailsItem);
+    return this;
+  }
+
+  /**
+   * What describes each of ValueOptions (in the same order), one value per ValueOptionsColumns: e.g. the name of what an id is the id of, for showing as the option rather than (or as well as) the id itself. Unset when ValueOptionsColumns is.
+   * @return valueOptionsDetails
+   */
+  @javax.annotation.Nullable
+  public List<List<Object>> getValueOptionsDetails() {
+    return valueOptionsDetails;
+  }
+
+  public void setValueOptionsDetails(List<List<Object>> valueOptionsDetails) {
+    this.valueOptionsDetails = valueOptionsDetails;
+  }
+
+
   public ScalarParameter valueMustBeFromOptions(Boolean valueMustBeFromOptions) {
     this.valueMustBeFromOptions = valueMustBeFromOptions;
     return this;
@@ -226,6 +298,33 @@ public class ScalarParameter {
   }
 
 
+  public ScalarParameter dependsOn(List<String> dependsOn) {
+    this.dependsOn = dependsOn;
+    return this;
+  }
+
+  public ScalarParameter addDependsOnItem(String dependsOnItem) {
+    if (this.dependsOn == null) {
+      this.dependsOn = new ArrayList<>();
+    }
+    this.dependsOn.add(dependsOnItem);
+    return this;
+  }
+
+  /**
+   * Names of the other scalar parameters that ParameterValueOptionsQuery refers to (none if it refers to none). Until values for all of them are given, it is not run and ValueOptions remains unset.
+   * @return dependsOn
+   */
+  @javax.annotation.Nullable
+  public List<String> getDependsOn() {
+    return dependsOn;
+  }
+
+  public void setDependsOn(List<String> dependsOn) {
+    this.dependsOn = dependsOn;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -239,9 +338,12 @@ public class ScalarParameter {
         Objects.equals(this.type, scalarParameter.type) &&
         Objects.equals(this.value, scalarParameter.value) &&
         Objects.equals(this.valueOptions, scalarParameter.valueOptions) &&
+        Objects.equals(this.valueOptionsColumns, scalarParameter.valueOptionsColumns) &&
+        Objects.equals(this.valueOptionsDetails, scalarParameter.valueOptionsDetails) &&
         Objects.equals(this.valueMustBeFromOptions, scalarParameter.valueMustBeFromOptions) &&
         Objects.equals(this.parameterValueOptionsQuery, scalarParameter.parameterValueOptionsQuery) &&
-        Objects.equals(this.parameterValueOptionsQueryError, scalarParameter.parameterValueOptionsQueryError);
+        Objects.equals(this.parameterValueOptionsQueryError, scalarParameter.parameterValueOptionsQueryError) &&
+        Objects.equals(this.dependsOn, scalarParameter.dependsOn);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -250,7 +352,7 @@ public class ScalarParameter {
 
   @Override
  public int hashCode() {
-    return Objects.hash(name, type, value, valueOptions, valueMustBeFromOptions, parameterValueOptionsQuery, parameterValueOptionsQueryError);
+    return Objects.hash(name, type, value, valueOptions, valueOptionsColumns, valueOptionsDetails, valueMustBeFromOptions, parameterValueOptionsQuery, parameterValueOptionsQueryError, dependsOn);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -268,9 +370,12 @@ public class ScalarParameter {
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    value: ").append(toIndentedString(value)).append("\n");
     sb.append("    valueOptions: ").append(toIndentedString(valueOptions)).append("\n");
+    sb.append("    valueOptionsColumns: ").append(toIndentedString(valueOptionsColumns)).append("\n");
+    sb.append("    valueOptionsDetails: ").append(toIndentedString(valueOptionsDetails)).append("\n");
     sb.append("    valueMustBeFromOptions: ").append(toIndentedString(valueMustBeFromOptions)).append("\n");
     sb.append("    parameterValueOptionsQuery: ").append(toIndentedString(parameterValueOptionsQuery)).append("\n");
     sb.append("    parameterValueOptionsQueryError: ").append(toIndentedString(parameterValueOptionsQueryError)).append("\n");
+    sb.append("    dependsOn: ").append(toIndentedString(dependsOn)).append("\n");
     sb.append("}");
     return sb.toString();
   }

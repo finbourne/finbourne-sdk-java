@@ -14,6 +14,7 @@ package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.RecResultDecisionGroup;
 import java.io.IOException;
+import java.time.OffsetDateTime;
 import java.util.Arrays;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
@@ -37,7 +38,10 @@ import com.finbourne.sdk.JSON;
 @JsonPropertyOrder({
   RecResultReview.JSON_PROPERTY_STATUS,
   RecResultReview.JSON_PROPERTY_DECISION,
-  RecResultReview.JSON_PROPERTY_DECISION_GROUP
+  RecResultReview.JSON_PROPERTY_DECISION_GROUP,
+  RecResultReview.JSON_PROPERTY_AS_AT_DECIDED,
+  RecResultReview.JSON_PROPERTY_PROPAGATE_UNTIL,
+  RecResultReview.JSON_PROPERTY_PROPAGATED
 })
 
 public class RecResultReview {
@@ -55,6 +59,21 @@ public class RecResultReview {
   @JsonProperty(JSON_PROPERTY_DECISION_GROUP)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private RecResultDecisionGroup decisionGroup;
+
+  public static final String JSON_PROPERTY_AS_AT_DECIDED = "asAtDecided";
+  @JsonProperty(JSON_PROPERTY_AS_AT_DECIDED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OffsetDateTime asAtDecided;
+
+  public static final String JSON_PROPERTY_PROPAGATE_UNTIL = "propagateUntil";
+  @JsonProperty(JSON_PROPERTY_PROPAGATE_UNTIL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OffsetDateTime propagateUntil;
+
+  public static final String JSON_PROPERTY_PROPAGATED = "propagated";
+  @JsonProperty(JSON_PROPERTY_PROPAGATED)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private Boolean propagated;
 
   public RecResultReview() {
   }
@@ -116,6 +135,63 @@ public class RecResultReview {
   }
 
 
+  public RecResultReview asAtDecided(OffsetDateTime asAtDecided) {
+    this.asAtDecided = asAtDecided;
+    return this;
+  }
+
+  /**
+   * When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed.
+   * @return asAtDecided
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getAsAtDecided() {
+    return asAtDecided;
+  }
+
+  public void setAsAtDecided(OffsetDateTime asAtDecided) {
+    this.asAtDecided = asAtDecided;
+  }
+
+
+  public RecResultReview propagateUntil(OffsetDateTime propagateUntil) {
+    this.propagateUntil = propagateUntil;
+    return this;
+  }
+
+  /**
+   * The propagation date given with the decision, or null if none was given.
+   * @return propagateUntil
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getPropagateUntil() {
+    return propagateUntil;
+  }
+
+  public void setPropagateUntil(OffsetDateTime propagateUntil) {
+    this.propagateUntil = propagateUntil;
+  }
+
+
+  public RecResultReview propagated(Boolean propagated) {
+    this.propagated = propagated;
+    return this;
+  }
+
+  /**
+   * Whether the decision was propagated from the previous instance rather than recorded by a person.
+   * @return propagated
+   */
+  @javax.annotation.Nonnull
+  public Boolean getPropagated() {
+    return propagated;
+  }
+
+  public void setPropagated(Boolean propagated) {
+    this.propagated = propagated;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -127,7 +203,10 @@ public class RecResultReview {
     RecResultReview recResultReview = (RecResultReview) o;
     return Objects.equals(this.status, recResultReview.status) &&
         Objects.equals(this.decision, recResultReview.decision) &&
-        Objects.equals(this.decisionGroup, recResultReview.decisionGroup);
+        Objects.equals(this.decisionGroup, recResultReview.decisionGroup) &&
+        Objects.equals(this.asAtDecided, recResultReview.asAtDecided) &&
+        Objects.equals(this.propagateUntil, recResultReview.propagateUntil) &&
+        Objects.equals(this.propagated, recResultReview.propagated);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -136,7 +215,7 @@ public class RecResultReview {
 
   @Override
  public int hashCode() {
-    return Objects.hash(status, decision, decisionGroup);
+    return Objects.hash(status, decision, decisionGroup, asAtDecided, propagateUntil, propagated);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -153,6 +232,9 @@ public class RecResultReview {
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    decision: ").append(toIndentedString(decision)).append("\n");
     sb.append("    decisionGroup: ").append(toIndentedString(decisionGroup)).append("\n");
+    sb.append("    asAtDecided: ").append(toIndentedString(asAtDecided)).append("\n");
+    sb.append("    propagateUntil: ").append(toIndentedString(propagateUntil)).append("\n");
+    sb.append("    propagated: ").append(toIndentedString(propagated)).append("\n");
     sb.append("}");
     return sb.toString();
   }

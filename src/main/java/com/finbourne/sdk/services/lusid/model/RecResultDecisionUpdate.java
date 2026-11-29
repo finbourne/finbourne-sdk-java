@@ -38,7 +38,8 @@ import com.finbourne.sdk.JSON;
 @JsonPropertyOrder({
   RecResultDecisionUpdate.JSON_PROPERTY_VALUE,
   RecResultDecisionUpdate.JSON_PROPERTY_AFFIRM,
-  RecResultDecisionUpdate.JSON_PROPERTY_CORE_RULES_EXCUSED
+  RecResultDecisionUpdate.JSON_PROPERTY_CORE_RULES_EXCUSED,
+  RecResultDecisionUpdate.JSON_PROPERTY_PROPAGATE_UNTIL
 })
 
 public class RecResultDecisionUpdate {
@@ -56,6 +57,11 @@ public class RecResultDecisionUpdate {
   @JsonProperty(JSON_PROPERTY_CORE_RULES_EXCUSED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<String> coreRulesExcused;
+
+  public static final String JSON_PROPERTY_PROPAGATE_UNTIL = "propagateUntil";
+  @JsonProperty(JSON_PROPERTY_PROPAGATE_UNTIL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String propagateUntil;
 
   public RecResultDecisionUpdate() {
   }
@@ -125,6 +131,25 @@ public class RecResultDecisionUpdate {
   }
 
 
+  public RecResultDecisionUpdate propagateUntil(String propagateUntil) {
+    this.propagateUntil = propagateUntil;
+    return this;
+  }
+
+  /**
+   * A date-time or cut label up to which the decision propagates to later instances. Exclusive: an instance instantiated on it does not receive the decision. Allowed with any decision value, not with affirm or without a value. Must be later than the asAtInstantiated of the result&#39;s instance. Identical on every member of a group decision. Recording a decision again replaces it; omitting it leaves none.
+   * @return propagateUntil
+   */
+  @javax.annotation.Nullable
+  public String getPropagateUntil() {
+    return propagateUntil;
+  }
+
+  public void setPropagateUntil(String propagateUntil) {
+    this.propagateUntil = propagateUntil;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -136,7 +161,8 @@ public class RecResultDecisionUpdate {
     RecResultDecisionUpdate recResultDecisionUpdate = (RecResultDecisionUpdate) o;
     return Objects.equals(this.value, recResultDecisionUpdate.value) &&
         Objects.equals(this.affirm, recResultDecisionUpdate.affirm) &&
-        Objects.equals(this.coreRulesExcused, recResultDecisionUpdate.coreRulesExcused);
+        Objects.equals(this.coreRulesExcused, recResultDecisionUpdate.coreRulesExcused) &&
+        Objects.equals(this.propagateUntil, recResultDecisionUpdate.propagateUntil);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -145,7 +171,7 @@ public class RecResultDecisionUpdate {
 
   @Override
  public int hashCode() {
-    return Objects.hash(value, affirm, coreRulesExcused);
+    return Objects.hash(value, affirm, coreRulesExcused, propagateUntil);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -162,6 +188,7 @@ public class RecResultDecisionUpdate {
     sb.append("    value: ").append(toIndentedString(value)).append("\n");
     sb.append("    affirm: ").append(toIndentedString(affirm)).append("\n");
     sb.append("    coreRulesExcused: ").append(toIndentedString(coreRulesExcused)).append("\n");
+    sb.append("    propagateUntil: ").append(toIndentedString(propagateUntil)).append("\n");
     sb.append("}");
     return sb.toString();
   }

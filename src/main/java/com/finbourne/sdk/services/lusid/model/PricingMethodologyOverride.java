@@ -12,6 +12,7 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.PricingMethodologyOverrideTier;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
@@ -39,7 +40,8 @@ import com.finbourne.sdk.JSON;
   PricingMethodologyOverride.JSON_PROPERTY_REASON,
   PricingMethodologyOverride.JSON_PROPERTY_USER,
   PricingMethodologyOverride.JSON_PROPERTY_TIMESTAMP,
-  PricingMethodologyOverride.JSON_PROPERTY_NET_CASHFLOW
+  PricingMethodologyOverride.JSON_PROPERTY_NET_CASHFLOW,
+  PricingMethodologyOverride.JSON_PROPERTY_TIER
 })
 
 public class PricingMethodologyOverride {
@@ -68,6 +70,11 @@ public class PricingMethodologyOverride {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal netCashflow;
 
+  public static final String JSON_PROPERTY_TIER = "tier";
+  @JsonProperty(JSON_PROPERTY_TIER)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private PricingMethodologyOverrideTier tier;
+
   public PricingMethodologyOverride() {
   }
 
@@ -77,7 +84,7 @@ public class PricingMethodologyOverride {
   }
 
   /**
-   * The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the net cashflow matches in that direction, or that direction&#39;s first tier when the flow is below every tier. Under a Market spread source Bid or Offer reads that side&#39;s price including notional dealing costs, which every active NAV type&#39;s valuation recipe must publish.
+   * The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the override chooses or, for an approval, the tier the engine&#39;s proposal to that side matched, whatever the net cashflow is afterwards. Under a Market spread source Bid or Offer reads that side&#39;s price including notional dealing costs, which every active NAV type&#39;s valuation recipe must publish.
    * @return decision
    */
   @javax.annotation.Nonnull
@@ -166,6 +173,25 @@ public class PricingMethodologyOverride {
   }
 
 
+  public PricingMethodologyOverride tier(PricingMethodologyOverrideTier tier) {
+    this.tier = tier;
+    return this;
+  }
+
+  /**
+   * Get tier
+   * @return tier
+   */
+  @javax.annotation.Nullable
+  public PricingMethodologyOverrideTier getTier() {
+    return tier;
+  }
+
+  public void setTier(PricingMethodologyOverrideTier tier) {
+    this.tier = tier;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -179,7 +205,8 @@ public class PricingMethodologyOverride {
         Objects.equals(this.reason, pricingMethodologyOverride.reason) &&
         Objects.equals(this.user, pricingMethodologyOverride.user) &&
         Objects.equals(this.timestamp, pricingMethodologyOverride.timestamp) &&
-        (this.netCashflow == null ? pricingMethodologyOverride.netCashflow == null : (pricingMethodologyOverride.netCashflow != null && this.netCashflow.compareTo(pricingMethodologyOverride.getNetCashflow()) == 0));
+        (this.netCashflow == null ? pricingMethodologyOverride.netCashflow == null : (pricingMethodologyOverride.netCashflow != null && this.netCashflow.compareTo(pricingMethodologyOverride.getNetCashflow()) == 0)) &&
+        Objects.equals(this.tier, pricingMethodologyOverride.tier);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -188,7 +215,7 @@ public class PricingMethodologyOverride {
 
   @Override
  public int hashCode() {
-    return Objects.hash(decision, reason, user, timestamp, netCashflow);
+    return Objects.hash(decision, reason, user, timestamp, netCashflow, tier);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -207,6 +234,7 @@ public class PricingMethodologyOverride {
     sb.append("    user: ").append(toIndentedString(user)).append("\n");
     sb.append("    timestamp: ").append(toIndentedString(timestamp)).append("\n");
     sb.append("    netCashflow: ").append(toIndentedString(netCashflow)).append("\n");
+    sb.append("    tier: ").append(toIndentedString(tier)).append("\n");
     sb.append("}");
     return sb.toString();
   }

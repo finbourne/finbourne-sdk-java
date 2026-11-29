@@ -166,6 +166,8 @@ public class CreateDerivedPropertyDefinitionRequest {
     
     COMPLIANCE_RULE("ComplianceRule"),
     
+    COMPLIANCE_RULE_GROUP_V3("ComplianceRuleGroupV3"),
+    
     COMPLIANCE_RUN_INFO("ComplianceRunInfo"),
     
     CORPORATE_ACTION_SOURCE("CorporateActionSource"),
@@ -250,7 +252,9 @@ public class CreateDerivedPropertyDefinitionRequest {
     
     ELIGIBLE_COLLATERAL_SCHEDULE("EligibleCollateralSchedule"),
     
-    RELATIONAL_DATASET_DEFINITION("RelationalDatasetDefinition");
+    RELATIONAL_DATASET_DEFINITION("RelationalDatasetDefinition"),
+    
+    COMPLIANCE_RULE_V3("ComplianceRuleV3");
 
     private String value;
 

@@ -14,6 +14,7 @@ package com.finbourne.sdk.services.lusid.model;
 
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -34,7 +35,8 @@ import com.finbourne.sdk.JSON;
  */
 @JsonPropertyOrder({
   PricingMethodologyOverrideRequest.JSON_PROPERTY_DECISION,
-  PricingMethodologyOverrideRequest.JSON_PROPERTY_REASON
+  PricingMethodologyOverrideRequest.JSON_PROPERTY_REASON,
+  PricingMethodologyOverrideRequest.JSON_PROPERTY_TIER_INDEX
 })
 
 public class PricingMethodologyOverrideRequest {
@@ -48,6 +50,11 @@ public class PricingMethodologyOverrideRequest {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private String reason;
 
+  public static final String JSON_PROPERTY_TIER_INDEX = "tierIndex";
+  @JsonProperty(JSON_PROPERTY_TIER_INDEX)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Integer tierIndex;
+
   public PricingMethodologyOverrideRequest() {
   }
 
@@ -57,7 +64,7 @@ public class PricingMethodologyOverrideRequest {
   }
 
   /**
-   * The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the net cashflow matches in that direction, or that direction&#39;s first tier when the flow is below every tier. Under a Market spread source Bid or Offer reads that side&#39;s price including notional dealing costs, which every active NAV type&#39;s valuation recipe must publish. Available values: Mid, Bid, Offer.
+   * The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the override chooses or, for an approval, the tier the engine&#39;s proposal to that side matched, whatever the net cashflow is afterwards. Under a Market spread source Bid or Offer reads that side&#39;s price including notional dealing costs, which every active NAV type&#39;s valuation recipe must publish. Available values: Mid, Bid, Offer.
    * @return decision
    */
   @javax.annotation.Nonnull
@@ -89,6 +96,25 @@ public class PricingMethodologyOverrideRequest {
   }
 
 
+  public PricingMethodologyOverrideRequest tierIndex(Integer tierIndex) {
+    this.tierIndex = tierIndex;
+    return this;
+  }
+
+  /**
+   * Defaults to null. The position, counted from zero, of the stored spread tier to swing by, for a Bid or Offer decision under a Stored spread source: among the methodology&#39;s outflow tiers for Bid and its inflow tiers for Offer, whatever the net cashflow. Null approves the engine&#39;s proposal to that side and records the tier it matched, so it is refused unless the engine proposes a swing to it, including when the proposal was withheld. Must be null for a Mid decision and under a Market spread source.
+   * @return tierIndex
+   */
+  @javax.annotation.Nullable
+  public Integer getTierIndex() {
+    return tierIndex;
+  }
+
+  public void setTierIndex(Integer tierIndex) {
+    this.tierIndex = tierIndex;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -99,12 +125,24 @@ public class PricingMethodologyOverrideRequest {
     }
     PricingMethodologyOverrideRequest pricingMethodologyOverrideRequest = (PricingMethodologyOverrideRequest) o;
     return Objects.equals(this.decision, pricingMethodologyOverrideRequest.decision) &&
-        Objects.equals(this.reason, pricingMethodologyOverrideRequest.reason);
+        Objects.equals(this.reason, pricingMethodologyOverrideRequest.reason) &&
+        Objects.equals(this.tierIndex, pricingMethodologyOverrideRequest.tierIndex);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(decision, reason);
+    return Objects.hash(decision, reason, tierIndex);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -113,6 +151,7 @@ public class PricingMethodologyOverrideRequest {
     sb.append("class PricingMethodologyOverrideRequest {\n");
     sb.append("    decision: ").append(toIndentedString(decision)).append("\n");
     sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
+    sb.append("    tierIndex: ").append(toIndentedString(tierIndex)).append("\n");
     sb.append("}");
     return sb.toString();
   }

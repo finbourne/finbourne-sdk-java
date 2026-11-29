@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **toEffectiveAt** | **String** |  | [optional] [default to String]
 **asAt** | [**OffsetDateTime**](OffsetDateTime.md) |  | [optional] [default to OffsetDateTime]
 **currency** | **String** |  | [optional] [default to String]
+**outputFrequency** | **String** | Available values: Daily, Weekly, Monthly, Quarterly, HalfYearly, Yearly. | [optional] [default to String]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.AggregatedReturnsEntityRequest;
@@ -29,6 +30,7 @@ List<ReturnsMetric> metrics = new List<ReturnsMetric>();
 @javax.annotation.Nullable String toEffectiveAt = "example toEffectiveAt";
 @javax.annotation.Nullable OffsetDateTime asAt = OffsetDateTime.now();
 @javax.annotation.Nullable String currency = "example currency";
+@javax.annotation.Nullable String outputFrequency = "example outputFrequency";
 
 
 AggregatedReturnsEntityRequest aggregatedReturnsEntityRequestInstance = new AggregatedReturnsEntityRequest()
@@ -39,7 +41,8 @@ AggregatedReturnsEntityRequest aggregatedReturnsEntityRequestInstance = new Aggr
     .fromEffectiveAt(fromEffectiveAt)
     .toEffectiveAt(toEffectiveAt)
     .asAt(asAt)
-    .currency(currency);
+    .currency(currency)
+    .outputFrequency(outputFrequency);
 ```
 
 

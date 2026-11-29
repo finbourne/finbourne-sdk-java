@@ -40,6 +40,7 @@ import com.finbourne.sdk.JSON;
  */
 @JsonPropertyOrder({
   NavType.JSON_PROPERTY_STATUS,
+  NavType.JSON_PROPERTY_REPORTING_FROM_VALUATION_POINT_CODE,
   NavType.JSON_PROPERTY_CODE,
   NavType.JSON_PROPERTY_DISPLAY_NAME,
   NavType.JSON_PROPERTY_DESCRIPTION,
@@ -71,6 +72,11 @@ public class NavType {
   @JsonProperty(JSON_PROPERTY_STATUS)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private String status;
+
+  public static final String JSON_PROPERTY_REPORTING_FROM_VALUATION_POINT_CODE = "reportingFromValuationPointCode";
+  @JsonProperty(JSON_PROPERTY_REPORTING_FROM_VALUATION_POINT_CODE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String reportingFromValuationPointCode;
 
   public static final String JSON_PROPERTY_CODE = "code";
   @JsonProperty(JSON_PROPERTY_CODE)
@@ -201,7 +207,7 @@ public class NavType {
   }
 
   /**
-   * The Status of the Nav Type. Available values: Active, Inactive.
+   * The Status of the Nav Type: Active, Inactive or InFlux. A follower added to a leader that already has finalised valuation points is InFlux until those points have been back-filled for it; it cannot be reported on while InFlux. Available values: Active, Inactive, InFlux.
    * @return status
    */
   @javax.annotation.Nonnull
@@ -211,6 +217,25 @@ public class NavType {
 
   public void setStatus(String status) {
     this.status = status;
+  }
+
+
+  public NavType reportingFromValuationPointCode(String reportingFromValuationPointCode) {
+    this.reportingFromValuationPointCode = reportingFromValuationPointCode;
+    return this;
+  }
+
+  /**
+   * The code of the earliest of the leader&#39;s finalised valuation points a back-filled follower Nav Type can be reported from. That point carries the true-up of every earlier period the back-fill could not value and is reported with the status Initialising. Read-only; not set on a leader, on a follower that needed no back-fill, or while the follower is InFlux.
+   * @return reportingFromValuationPointCode
+   */
+  @javax.annotation.Nullable
+  public String getReportingFromValuationPointCode() {
+    return reportingFromValuationPointCode;
+  }
+
+  public void setReportingFromValuationPointCode(String reportingFromValuationPointCode) {
+    this.reportingFromValuationPointCode = reportingFromValuationPointCode;
   }
 
 
@@ -704,6 +729,7 @@ public class NavType {
     }
     NavType navType = (NavType) o;
     return Objects.equals(this.status, navType.status) &&
+        Objects.equals(this.reportingFromValuationPointCode, navType.reportingFromValuationPointCode) &&
         Objects.equals(this.code, navType.code) &&
         Objects.equals(this.displayName, navType.displayName) &&
         Objects.equals(this.description, navType.description) &&
@@ -736,7 +762,7 @@ public class NavType {
 
   @Override
  public int hashCode() {
-    return Objects.hash(status, code, displayName, description, chartOfAccountsId, postingModuleCodes, cleardownModuleCodes, settlementConfiguration, valuationRecipeId, holdingRecipeId, accountingMethod, subHoldingKeys, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, amortisationRuleSetId, leaderNavTypeCode, transactionTemplateScope, transactionExclusionFilter, pricingBasis, swingPricing, notionalDealingCostTableId, valuationTemplateId, chargeableGainsRegime, cashCostReliefMethod);
+    return Objects.hash(status, reportingFromValuationPointCode, code, displayName, description, chartOfAccountsId, postingModuleCodes, cleardownModuleCodes, settlementConfiguration, valuationRecipeId, holdingRecipeId, accountingMethod, subHoldingKeys, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, amortisationRuleSetId, leaderNavTypeCode, transactionTemplateScope, transactionExclusionFilter, pricingBasis, swingPricing, notionalDealingCostTableId, valuationTemplateId, chargeableGainsRegime, cashCostReliefMethod);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -751,6 +777,7 @@ public class NavType {
     StringBuilder sb = new StringBuilder();
     sb.append("class NavType {\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    reportingFromValuationPointCode: ").append(toIndentedString(reportingFromValuationPointCode)).append("\n");
     sb.append("    code: ").append(toIndentedString(code)).append("\n");
     sb.append("    displayName: ").append(toIndentedString(displayName)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");

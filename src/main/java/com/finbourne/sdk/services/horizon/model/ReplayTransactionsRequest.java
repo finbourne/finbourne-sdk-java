@@ -87,7 +87,7 @@ public class ReplayTransactionsRequest {
   }
 
   /**
-   * Replay mode - DryRun (preview only) or Committed (real send).
+   * Replay mode - DryRun (preview only) or Committed (real send). A DryRun previews at most 50 transactions.
    * @return mode
    */
   @javax.annotation.Nonnull

@@ -109,7 +109,7 @@ public class RecSubmission {
   }
 
   /**
-   * The asAt datetime at which the submission was made.
+   * The asAt the submission used. For a manual submission, this is the latest asAt when it was requested. For an automatic submission, this is the asAt of the review that triggered it.
    * @return asAtSubmitted
    */
   @javax.annotation.Nonnull

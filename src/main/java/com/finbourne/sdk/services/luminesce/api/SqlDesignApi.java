@@ -1052,6 +1052,7 @@ public class SqlDesignApi {
     /**
      * Build call for putCustomQueriesToExtractScalarParameters
      * @param customMultiQueryRequest The same set of queries as would be given to start them via &#x60;api/MultiQueryBackground/custom&#x60; (required)
+     * @param newWorkOnly Give only the parameters whose options have just become possible to work out (see the description) (optional, default to false)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1063,13 +1064,14 @@ public class SqlDesignApi {
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
      </table>
      */
-    private HttpRequest putCustomQueriesToExtractScalarParametersCall(CustomMultiQueryRequest customMultiQueryRequest, final ApiCallback _callback) throws ApiException {
-        return putCustomQueriesToExtractScalarParametersCall(customMultiQueryRequest,  _callback, new ConfigurationOptions());
+    private HttpRequest putCustomQueriesToExtractScalarParametersCall(CustomMultiQueryRequest customMultiQueryRequest, Boolean newWorkOnly, final ApiCallback _callback) throws ApiException {
+        return putCustomQueriesToExtractScalarParametersCall(customMultiQueryRequest, newWorkOnly,  _callback, new ConfigurationOptions());
     }
 
     /**
      * Build call for putCustomQueriesToExtractScalarParameters. Use any specified configuration options to override any other configuration for this request only.
-     * @param customMultiQueryRequest The same set of queries as would be given to start them via &#x60;api/MultiQueryBackground/custom&#x60; (required)
+     * @param customMultiQueryRequest The same set of queries as would be given to start them via &#x60;api/MultiQueryBackground/custom&#x60; (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param newWorkOnly Give only the parameters whose options have just become possible to work out (see the description) (optional, default to false)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1081,7 +1083,7 @@ public class SqlDesignApi {
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
      </table>
      */
-    private HttpRequest putCustomQueriesToExtractScalarParametersCall(CustomMultiQueryRequest customMultiQueryRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private HttpRequest putCustomQueriesToExtractScalarParametersCall(CustomMultiQueryRequest customMultiQueryRequest, Boolean newWorkOnly, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1106,6 +1108,10 @@ public class SqlDesignApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (newWorkOnly != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("newWorkOnly", newWorkOnly));
+        }
+
         final String[] localVarAccepts = {
             "text/plain",
             "application/json",
@@ -1129,20 +1135,21 @@ public class SqlDesignApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private HttpRequest putCustomQueriesToExtractScalarParametersValidateBeforeCall(CustomMultiQueryRequest customMultiQueryRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private HttpRequest putCustomQueriesToExtractScalarParametersValidateBeforeCall(CustomMultiQueryRequest customMultiQueryRequest, Boolean newWorkOnly, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         // verify the required parameter 'customMultiQueryRequest' is set
         if (customMultiQueryRequest == null) {
             throw new ApiException("Missing the required parameter 'customMultiQueryRequest' when calling putCustomQueriesToExtractScalarParameters(Async)");
         }
 
-        return putCustomQueriesToExtractScalarParametersCall(customMultiQueryRequest, _callback, opts);
+        return putCustomQueriesToExtractScalarParametersCall(customMultiQueryRequest, newWorkOnly, _callback, opts);
 
     }
 
     /**
      * PutCustomQueriesToExtractScalarParameters: Extract scalar parameter information from all the queries of a custom multi-query
-     *  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are ignored.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
+     *  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are the values chosen so far, see below.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
      * @param customMultiQueryRequest The same set of queries as would be given to start them via &#x60;api/MultiQueryBackground/custom&#x60; (required)
+     * @param newWorkOnly Give only the parameters whose options have just become possible to work out (see the description) (optional, default to false)
      * @return ApiResponse&lt;List&lt;ScalarParameter&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1153,16 +1160,17 @@ public class SqlDesignApi {
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<List<ScalarParameter>> putCustomQueriesToExtractScalarParametersWithHttpInfo(CustomMultiQueryRequest customMultiQueryRequest) throws ApiException {
-        HttpRequest localVarCall = putCustomQueriesToExtractScalarParametersValidateBeforeCall(customMultiQueryRequest, null, new ConfigurationOptions());
+    private ApiResponse<List<ScalarParameter>> putCustomQueriesToExtractScalarParametersWithHttpInfo(CustomMultiQueryRequest customMultiQueryRequest, Boolean newWorkOnly) throws ApiException {
+        HttpRequest localVarCall = putCustomQueriesToExtractScalarParametersValidateBeforeCall(customMultiQueryRequest, newWorkOnly, null, new ConfigurationOptions());
         Type localVarReturnType = new TypeReference<List<ScalarParameter>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * PutCustomQueriesToExtractScalarParameters: Extract scalar parameter information from all the queries of a custom multi-query
-     *  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are ignored.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. Use any specified configuration options to override any other configuration for this request only
+     *  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are the values chosen so far, see below.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. Use any specified configuration options to override any other configuration for this request only
      * @param customMultiQueryRequest The same set of queries as would be given to start them via &#x60;api/MultiQueryBackground/custom&#x60; (required)
+     * @param newWorkOnly Give only the parameters whose options have just become possible to work out (see the description) (optional, default to false)
      * @return ApiResponse&lt;List&lt;ScalarParameter&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1173,16 +1181,17 @@ public class SqlDesignApi {
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<List<ScalarParameter>> putCustomQueriesToExtractScalarParametersWithHttpInfo(CustomMultiQueryRequest customMultiQueryRequest, ConfigurationOptions opts) throws ApiException {
-        HttpRequest localVarCall = putCustomQueriesToExtractScalarParametersValidateBeforeCall(customMultiQueryRequest, null, opts);
+    private ApiResponse<List<ScalarParameter>> putCustomQueriesToExtractScalarParametersWithHttpInfo(CustomMultiQueryRequest customMultiQueryRequest, Boolean newWorkOnly, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = putCustomQueriesToExtractScalarParametersValidateBeforeCall(customMultiQueryRequest, newWorkOnly, null, opts);
         Type localVarReturnType = new TypeReference<List<ScalarParameter>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * PutCustomQueriesToExtractScalarParameters: Extract scalar parameter information from all the queries of a custom multi-query (asynchronously)
-     *  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are ignored.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
+     *  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are the values chosen so far, see below.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
      * @param customMultiQueryRequest The same set of queries as would be given to start them via &#x60;api/MultiQueryBackground/custom&#x60; (required)
+     * @param newWorkOnly Give only the parameters whose options have just become possible to work out (see the description) (optional, default to false)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -1193,17 +1202,18 @@ public class SqlDesignApi {
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
      </table>
      */
-    private void putCustomQueriesToExtractScalarParametersAsync(CustomMultiQueryRequest customMultiQueryRequest, final ApiCallback<List<ScalarParameter>> _callback) throws ApiException {
+    private void putCustomQueriesToExtractScalarParametersAsync(CustomMultiQueryRequest customMultiQueryRequest, Boolean newWorkOnly, final ApiCallback<List<ScalarParameter>> _callback) throws ApiException {
 
-        HttpRequest localVarCall = putCustomQueriesToExtractScalarParametersValidateBeforeCall(customMultiQueryRequest, _callback, new ConfigurationOptions());
+        HttpRequest localVarCall = putCustomQueriesToExtractScalarParametersValidateBeforeCall(customMultiQueryRequest, newWorkOnly, _callback, new ConfigurationOptions());
         Type localVarReturnType = new TypeReference<List<ScalarParameter>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
 
     /**
      * PutCustomQueriesToExtractScalarParameters: Extract scalar parameter information from all the queries of a custom multi-query (asynchronously)
-     *  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are ignored.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. Use any specified configuration options to override any other configuration for this request only
+     *  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are the values chosen so far, see below.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. Use any specified configuration options to override any other configuration for this request only
      * @param customMultiQueryRequest The same set of queries as would be given to start them via &#x60;api/MultiQueryBackground/custom&#x60; (required)
+     * @param newWorkOnly Give only the parameters whose options have just become possible to work out (see the description) (optional, default to false)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -1214,18 +1224,29 @@ public class SqlDesignApi {
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
      </table>
      */
-    private void putCustomQueriesToExtractScalarParametersAsync(CustomMultiQueryRequest customMultiQueryRequest, final ApiCallback<List<ScalarParameter>> _callback, ConfigurationOptions opts) throws ApiException {
+    private void putCustomQueriesToExtractScalarParametersAsync(CustomMultiQueryRequest customMultiQueryRequest, Boolean newWorkOnly, final ApiCallback<List<ScalarParameter>> _callback, ConfigurationOptions opts) throws ApiException {
 
-        HttpRequest localVarCall = putCustomQueriesToExtractScalarParametersValidateBeforeCall(customMultiQueryRequest, _callback, opts);
+        HttpRequest localVarCall = putCustomQueriesToExtractScalarParametersValidateBeforeCall(customMultiQueryRequest, newWorkOnly, _callback, opts);
         Type localVarReturnType = new TypeReference<List<ScalarParameter>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
 
     public class APIputCustomQueriesToExtractScalarParametersRequest {
         private final CustomMultiQueryRequest customMultiQueryRequest;
+        private Boolean newWorkOnly;
 
         private APIputCustomQueriesToExtractScalarParametersRequest(CustomMultiQueryRequest customMultiQueryRequest) {
             this.customMultiQueryRequest = customMultiQueryRequest;
+        }
+
+        /**
+         * Set newWorkOnly
+         * @param newWorkOnly Give only the parameters whose options have just become possible to work out (see the description) (optional, default to false)
+         * @return APIputCustomQueriesToExtractScalarParametersRequest
+         */
+        public APIputCustomQueriesToExtractScalarParametersRequest newWorkOnly(Boolean newWorkOnly) {
+            this.newWorkOnly = newWorkOnly;
+            return this;
         }
 
         /**
@@ -1242,7 +1263,7 @@ public class SqlDesignApi {
          </table>
          */
         public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
-            return putCustomQueriesToExtractScalarParametersCall(customMultiQueryRequest, _callback);
+            return putCustomQueriesToExtractScalarParametersCall(customMultiQueryRequest, newWorkOnly, _callback);
         }
 
         /**
@@ -1258,7 +1279,7 @@ public class SqlDesignApi {
          </table>
          */
         public List<ScalarParameter> execute() throws ApiException {
-            ApiResponse<List<ScalarParameter>> localVarResp = putCustomQueriesToExtractScalarParametersWithHttpInfo(customMultiQueryRequest);
+            ApiResponse<List<ScalarParameter>> localVarResp = putCustomQueriesToExtractScalarParametersWithHttpInfo(customMultiQueryRequest, newWorkOnly);
             return localVarResp.getData();
         }
 
@@ -1275,7 +1296,7 @@ public class SqlDesignApi {
          </table>
          */
         public List<ScalarParameter> execute(ConfigurationOptions opts) throws ApiException {
-            ApiResponse<List<ScalarParameter>> localVarResp = putCustomQueriesToExtractScalarParametersWithHttpInfo(customMultiQueryRequest, opts);
+            ApiResponse<List<ScalarParameter>> localVarResp = putCustomQueriesToExtractScalarParametersWithHttpInfo(customMultiQueryRequest, newWorkOnly, opts);
             return localVarResp.getData();
         }
 
@@ -1292,7 +1313,7 @@ public class SqlDesignApi {
          </table>
          */
         public ApiResponse<List<ScalarParameter>> executeWithHttpInfo() throws ApiException {
-            return putCustomQueriesToExtractScalarParametersWithHttpInfo(customMultiQueryRequest);
+            return putCustomQueriesToExtractScalarParametersWithHttpInfo(customMultiQueryRequest, newWorkOnly);
         }
 
         /**
@@ -1308,7 +1329,7 @@ public class SqlDesignApi {
          </table>
          */
         public ApiResponse<List<ScalarParameter>> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
-            return putCustomQueriesToExtractScalarParametersWithHttpInfo(customMultiQueryRequest, opts);
+            return putCustomQueriesToExtractScalarParametersWithHttpInfo(customMultiQueryRequest, newWorkOnly, opts);
         }
 
         /**
@@ -1324,7 +1345,7 @@ public class SqlDesignApi {
          </table>
          */
         public void executeAsync(final ApiCallback<List<ScalarParameter>> _callback) throws ApiException {
-            putCustomQueriesToExtractScalarParametersAsync(customMultiQueryRequest, _callback);
+            putCustomQueriesToExtractScalarParametersAsync(customMultiQueryRequest, newWorkOnly, _callback);
         }
 
         /**
@@ -1340,13 +1361,13 @@ public class SqlDesignApi {
          </table>
          */
         public void executeAsync(final ApiCallback<List<ScalarParameter>> _callback, ConfigurationOptions opts) throws ApiException {
-            putCustomQueriesToExtractScalarParametersAsync(customMultiQueryRequest, _callback, opts);
+            putCustomQueriesToExtractScalarParametersAsync(customMultiQueryRequest, newWorkOnly, _callback, opts);
         }
     }
 
     /**
      * PutCustomQueriesToExtractScalarParameters: Extract scalar parameter information from all the queries of a custom multi-query
-     *  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are ignored.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
+     *  Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request&#39;s own &#x60;scalarParameters&#x60; are the values chosen so far, see below.  Given &#x60;queriesFromWorkspace&#x60; rather than &#x60;queries&#x60;, the queries are those of the custom multi-query saved there, and the &#x60;value&#x60; of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named &#x60;Result&#x60;.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
      * @param customMultiQueryRequest The same set of queries as would be given to start them via &#x60;api/MultiQueryBackground/custom&#x60; (required)
      * @return APIputCustomQueriesToExtractScalarParametersRequest
      * @http.response.details
@@ -4463,6 +4484,8 @@ public class SqlDesignApi {
     /**
      * Build call for putSqlToExtractScalarParameters
      * @param body SQL query to generate the design object from (required)
+     * @param scalarParameters Values chosen so far for the scalar parameters, each its own query string value (as with &#x60;api/SqlBackground&#x60;) (optional)
+     * @param newWorkOnly Give only the parameters whose options have just become possible to work out (see the description) (optional, default to false)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -4474,13 +4497,15 @@ public class SqlDesignApi {
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
      </table>
      */
-    private HttpRequest putSqlToExtractScalarParametersCall(String body, final ApiCallback _callback) throws ApiException {
-        return putSqlToExtractScalarParametersCall(body,  _callback, new ConfigurationOptions());
+    private HttpRequest putSqlToExtractScalarParametersCall(String body, Map<String, String> scalarParameters, Boolean newWorkOnly, final ApiCallback _callback) throws ApiException {
+        return putSqlToExtractScalarParametersCall(body, scalarParameters, newWorkOnly,  _callback, new ConfigurationOptions());
     }
 
     /**
      * Build call for putSqlToExtractScalarParameters. Use any specified configuration options to override any other configuration for this request only.
-     * @param body SQL query to generate the design object from (required)
+     * @param body SQL query to generate the design object from (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param scalarParameters Values chosen so far for the scalar parameters, each its own query string value (as with &#x60;api/SqlBackground&#x60;) (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param newWorkOnly Give only the parameters whose options have just become possible to work out (see the description) (optional, default to false)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -4492,7 +4517,7 @@ public class SqlDesignApi {
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
      </table>
      */
-    private HttpRequest putSqlToExtractScalarParametersCall(String body, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private HttpRequest putSqlToExtractScalarParametersCall(String body, Map<String, String> scalarParameters, Boolean newWorkOnly, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -4517,6 +4542,16 @@ public class SqlDesignApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (scalarParameters != null) {
+            for (java.util.Map.Entry<String, String> _scalarEntry : scalarParameters.entrySet()) {
+                localVarQueryParams.addAll(localVarApiClient.parameterToPair(_scalarEntry.getKey(), _scalarEntry.getValue()));
+            }
+        }
+
+        if (newWorkOnly != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("newWorkOnly", newWorkOnly));
+        }
+
         final String[] localVarAccepts = {
             "text/plain",
             "application/json",
@@ -4540,20 +4575,22 @@ public class SqlDesignApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private HttpRequest putSqlToExtractScalarParametersValidateBeforeCall(String body, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private HttpRequest putSqlToExtractScalarParametersValidateBeforeCall(String body, Map<String, String> scalarParameters, Boolean newWorkOnly, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         // verify the required parameter 'body' is set
         if (body == null) {
             throw new ApiException("Missing the required parameter 'body' when calling putSqlToExtractScalarParameters(Async)");
         }
 
-        return putSqlToExtractScalarParametersCall(body, _callback, opts);
+        return putSqlToExtractScalarParametersCall(body, scalarParameters, newWorkOnly, _callback, opts);
 
     }
 
     /**
      * PutSqlToExtractScalarParameters: Extract scalar parameter information from SQL
-     * Extracts information about all the scalar parameters defined in the given SQL statement  &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
+     * Extracts information about all the scalar parameters defined in the given SQL statement.  The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
      * @param body SQL query to generate the design object from (required)
+     * @param scalarParameters Values chosen so far for the scalar parameters, each its own query string value (as with &#x60;api/SqlBackground&#x60;) (optional)
+     * @param newWorkOnly Give only the parameters whose options have just become possible to work out (see the description) (optional, default to false)
      * @return ApiResponse&lt;List&lt;ScalarParameter&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -4564,16 +4601,18 @@ public class SqlDesignApi {
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<List<ScalarParameter>> putSqlToExtractScalarParametersWithHttpInfo(String body) throws ApiException {
-        HttpRequest localVarCall = putSqlToExtractScalarParametersValidateBeforeCall(body, null, new ConfigurationOptions());
+    private ApiResponse<List<ScalarParameter>> putSqlToExtractScalarParametersWithHttpInfo(String body, Map<String, String> scalarParameters, Boolean newWorkOnly) throws ApiException {
+        HttpRequest localVarCall = putSqlToExtractScalarParametersValidateBeforeCall(body, scalarParameters, newWorkOnly, null, new ConfigurationOptions());
         Type localVarReturnType = new TypeReference<List<ScalarParameter>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * PutSqlToExtractScalarParameters: Extract scalar parameter information from SQL
-     * Extracts information about all the scalar parameters defined in the given SQL statement  &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. Use any specified configuration options to override any other configuration for this request only
+     * Extracts information about all the scalar parameters defined in the given SQL statement.  The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. Use any specified configuration options to override any other configuration for this request only
      * @param body SQL query to generate the design object from (required)
+     * @param scalarParameters Values chosen so far for the scalar parameters, each its own query string value (as with &#x60;api/SqlBackground&#x60;) (optional)
+     * @param newWorkOnly Give only the parameters whose options have just become possible to work out (see the description) (optional, default to false)
      * @return ApiResponse&lt;List&lt;ScalarParameter&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -4584,16 +4623,18 @@ public class SqlDesignApi {
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<List<ScalarParameter>> putSqlToExtractScalarParametersWithHttpInfo(String body, ConfigurationOptions opts) throws ApiException {
-        HttpRequest localVarCall = putSqlToExtractScalarParametersValidateBeforeCall(body, null, opts);
+    private ApiResponse<List<ScalarParameter>> putSqlToExtractScalarParametersWithHttpInfo(String body, Map<String, String> scalarParameters, Boolean newWorkOnly, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = putSqlToExtractScalarParametersValidateBeforeCall(body, scalarParameters, newWorkOnly, null, opts);
         Type localVarReturnType = new TypeReference<List<ScalarParameter>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * PutSqlToExtractScalarParameters: Extract scalar parameter information from SQL (asynchronously)
-     * Extracts information about all the scalar parameters defined in the given SQL statement  &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
+     * Extracts information about all the scalar parameters defined in the given SQL statement.  The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
      * @param body SQL query to generate the design object from (required)
+     * @param scalarParameters Values chosen so far for the scalar parameters, each its own query string value (as with &#x60;api/SqlBackground&#x60;) (optional)
+     * @param newWorkOnly Give only the parameters whose options have just become possible to work out (see the description) (optional, default to false)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -4604,17 +4645,19 @@ public class SqlDesignApi {
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
      </table>
      */
-    private void putSqlToExtractScalarParametersAsync(String body, final ApiCallback<List<ScalarParameter>> _callback) throws ApiException {
+    private void putSqlToExtractScalarParametersAsync(String body, Map<String, String> scalarParameters, Boolean newWorkOnly, final ApiCallback<List<ScalarParameter>> _callback) throws ApiException {
 
-        HttpRequest localVarCall = putSqlToExtractScalarParametersValidateBeforeCall(body, _callback, new ConfigurationOptions());
+        HttpRequest localVarCall = putSqlToExtractScalarParametersValidateBeforeCall(body, scalarParameters, newWorkOnly, _callback, new ConfigurationOptions());
         Type localVarReturnType = new TypeReference<List<ScalarParameter>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
 
     /**
      * PutSqlToExtractScalarParameters: Extract scalar parameter information from SQL (asynchronously)
-     * Extracts information about all the scalar parameters defined in the given SQL statement  &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. Use any specified configuration options to override any other configuration for this request only
+     * Extracts information about all the scalar parameters defined in the given SQL statement.  The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. Use any specified configuration options to override any other configuration for this request only
      * @param body SQL query to generate the design object from (required)
+     * @param scalarParameters Values chosen so far for the scalar parameters, each its own query string value (as with &#x60;api/SqlBackground&#x60;) (optional)
+     * @param newWorkOnly Give only the parameters whose options have just become possible to work out (see the description) (optional, default to false)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -4625,18 +4668,40 @@ public class SqlDesignApi {
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
      </table>
      */
-    private void putSqlToExtractScalarParametersAsync(String body, final ApiCallback<List<ScalarParameter>> _callback, ConfigurationOptions opts) throws ApiException {
+    private void putSqlToExtractScalarParametersAsync(String body, Map<String, String> scalarParameters, Boolean newWorkOnly, final ApiCallback<List<ScalarParameter>> _callback, ConfigurationOptions opts) throws ApiException {
 
-        HttpRequest localVarCall = putSqlToExtractScalarParametersValidateBeforeCall(body, _callback, opts);
+        HttpRequest localVarCall = putSqlToExtractScalarParametersValidateBeforeCall(body, scalarParameters, newWorkOnly, _callback, opts);
         Type localVarReturnType = new TypeReference<List<ScalarParameter>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
 
     public class APIputSqlToExtractScalarParametersRequest {
         private final String body;
+        private Map<String, String> scalarParameters;
+        private Boolean newWorkOnly;
 
         private APIputSqlToExtractScalarParametersRequest(String body) {
             this.body = body;
+        }
+
+        /**
+         * Set scalarParameters
+         * @param scalarParameters Values chosen so far for the scalar parameters, each its own query string value (as with &#x60;api/SqlBackground&#x60;) (optional)
+         * @return APIputSqlToExtractScalarParametersRequest
+         */
+        public APIputSqlToExtractScalarParametersRequest scalarParameters(Map<String, String> scalarParameters) {
+            this.scalarParameters = scalarParameters;
+            return this;
+        }
+
+        /**
+         * Set newWorkOnly
+         * @param newWorkOnly Give only the parameters whose options have just become possible to work out (see the description) (optional, default to false)
+         * @return APIputSqlToExtractScalarParametersRequest
+         */
+        public APIputSqlToExtractScalarParametersRequest newWorkOnly(Boolean newWorkOnly) {
+            this.newWorkOnly = newWorkOnly;
+            return this;
         }
 
         /**
@@ -4653,7 +4718,7 @@ public class SqlDesignApi {
          </table>
          */
         public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
-            return putSqlToExtractScalarParametersCall(body, _callback);
+            return putSqlToExtractScalarParametersCall(body, scalarParameters, newWorkOnly, _callback);
         }
 
         /**
@@ -4669,7 +4734,7 @@ public class SqlDesignApi {
          </table>
          */
         public List<ScalarParameter> execute() throws ApiException {
-            ApiResponse<List<ScalarParameter>> localVarResp = putSqlToExtractScalarParametersWithHttpInfo(body);
+            ApiResponse<List<ScalarParameter>> localVarResp = putSqlToExtractScalarParametersWithHttpInfo(body, scalarParameters, newWorkOnly);
             return localVarResp.getData();
         }
 
@@ -4686,7 +4751,7 @@ public class SqlDesignApi {
          </table>
          */
         public List<ScalarParameter> execute(ConfigurationOptions opts) throws ApiException {
-            ApiResponse<List<ScalarParameter>> localVarResp = putSqlToExtractScalarParametersWithHttpInfo(body, opts);
+            ApiResponse<List<ScalarParameter>> localVarResp = putSqlToExtractScalarParametersWithHttpInfo(body, scalarParameters, newWorkOnly, opts);
             return localVarResp.getData();
         }
 
@@ -4703,7 +4768,7 @@ public class SqlDesignApi {
          </table>
          */
         public ApiResponse<List<ScalarParameter>> executeWithHttpInfo() throws ApiException {
-            return putSqlToExtractScalarParametersWithHttpInfo(body);
+            return putSqlToExtractScalarParametersWithHttpInfo(body, scalarParameters, newWorkOnly);
         }
 
         /**
@@ -4719,7 +4784,7 @@ public class SqlDesignApi {
          </table>
          */
         public ApiResponse<List<ScalarParameter>> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
-            return putSqlToExtractScalarParametersWithHttpInfo(body, opts);
+            return putSqlToExtractScalarParametersWithHttpInfo(body, scalarParameters, newWorkOnly, opts);
         }
 
         /**
@@ -4735,7 +4800,7 @@ public class SqlDesignApi {
          </table>
          */
         public void executeAsync(final ApiCallback<List<ScalarParameter>> _callback) throws ApiException {
-            putSqlToExtractScalarParametersAsync(body, _callback);
+            putSqlToExtractScalarParametersAsync(body, scalarParameters, newWorkOnly, _callback);
         }
 
         /**
@@ -4751,13 +4816,13 @@ public class SqlDesignApi {
          </table>
          */
         public void executeAsync(final ApiCallback<List<ScalarParameter>> _callback, ConfigurationOptions opts) throws ApiException {
-            putSqlToExtractScalarParametersAsync(body, _callback, opts);
+            putSqlToExtractScalarParametersAsync(body, scalarParameters, newWorkOnly, _callback, opts);
         }
     }
 
     /**
      * PutSqlToExtractScalarParameters: Extract scalar parameter information from SQL
-     * Extracts information about all the scalar parameters defined in the given SQL statement  &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
+     * Extracts information about all the scalar parameters defined in the given SQL statement.  The options query of a parameter (e.g. &#x60;:p2:{(select x from Abc where y &#x3D; :p1:)}&#x60;) may refer to other parameters, which are listed in its &#x60;dependsOn&#x60;, and it is only run once values for all of those are given; until then its &#x60;valueOptions&#x60; are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as &#x60;:p1:&#x60; it is given as Text, so to be given as another type it is referred to with only that type, e.g. &#x60;:p1:int&#x60; or &#x60;:p1:date&#x60; (or cast).  Each given value is used as that parameter&#39;s &#x60;value&#x60; (where it is one of the options, if it must be).  One that will not convert to its parameter&#39;s type is not given at all: neither its &#x60;value&#x60;, nor given to the options queries of those depending on it. Given &#x60;newWorkOnly&#x60;, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   &gt; This method is generally only intended for IDE generation purposes.  &gt; It is largely internal to the Finbourne web user interfaces and subject to change without notice. 
      * @param body SQL query to generate the design object from (required)
      * @return APIputSqlToExtractScalarParametersRequest
      * @http.response.details

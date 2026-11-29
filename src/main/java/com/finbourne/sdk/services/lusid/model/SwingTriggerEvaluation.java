@@ -14,6 +14,7 @@ package com.finbourne.sdk.services.lusid.model;
 
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -35,7 +36,8 @@ import com.finbourne.sdk.JSON;
 @JsonPropertyOrder({
   SwingTriggerEvaluation.JSON_PROPERTY_FIRED,
   SwingTriggerEvaluation.JSON_PROPERTY_THRESHOLD,
-  SwingTriggerEvaluation.JSON_PROPERTY_METRIC
+  SwingTriggerEvaluation.JSON_PROPERTY_METRIC,
+  SwingTriggerEvaluation.JSON_PROPERTY_MEASURE
 })
 
 public class SwingTriggerEvaluation {
@@ -53,6 +55,11 @@ public class SwingTriggerEvaluation {
   @JsonProperty(JSON_PROPERTY_METRIC)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private String metric;
+
+  public static final String JSON_PROPERTY_MEASURE = "measure";
+  @JsonProperty(JSON_PROPERTY_MEASURE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal measure;
 
   public SwingTriggerEvaluation() {
   }
@@ -101,7 +108,7 @@ public class SwingTriggerEvaluation {
   }
 
   /**
-   * What the threshold measured: NetCashflowAbsolute or NetCashflowPctOfNav.
+   * What the threshold measured: NetCashflowAbsolute, NetCashflowPctOfNav or DilutionOfNav.
    * @return metric
    */
   @javax.annotation.Nonnull
@@ -111,6 +118,25 @@ public class SwingTriggerEvaluation {
 
   public void setMetric(String metric) {
     this.metric = metric;
+  }
+
+
+  public SwingTriggerEvaluation measure(java.math.BigDecimal measure) {
+    this.measure = measure;
+    return this;
+  }
+
+  /**
+   * For a DilutionOfNav trigger in the net cashflow&#39;s direction, the dilution of NAV measured, as a percentage of the previous valuation point&#39;s NAV. Absent when it could not be measured, for a trigger against the flow&#39;s direction, and for the other metrics, whose measure is the audit&#39;s netCashflow or netCashflowPctOfNav.
+   * @return measure
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getMeasure() {
+    return measure;
+  }
+
+  public void setMeasure(java.math.BigDecimal measure) {
+    this.measure = measure;
   }
 
 
@@ -125,12 +151,24 @@ public class SwingTriggerEvaluation {
     SwingTriggerEvaluation swingTriggerEvaluation = (SwingTriggerEvaluation) o;
     return Objects.equals(this.fired, swingTriggerEvaluation.fired) &&
         (this.threshold == null ? swingTriggerEvaluation.threshold == null : (swingTriggerEvaluation.threshold != null && this.threshold.compareTo(swingTriggerEvaluation.getThreshold()) == 0)) &&
-        Objects.equals(this.metric, swingTriggerEvaluation.metric);
+        Objects.equals(this.metric, swingTriggerEvaluation.metric) &&
+        (this.measure == null ? swingTriggerEvaluation.measure == null : (swingTriggerEvaluation.measure != null && this.measure.compareTo(swingTriggerEvaluation.getMeasure()) == 0));
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(fired, threshold, metric);
+    return Objects.hash(fired, threshold, metric, measure);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -140,6 +178,7 @@ public class SwingTriggerEvaluation {
     sb.append("    fired: ").append(toIndentedString(fired)).append("\n");
     sb.append("    threshold: ").append(toIndentedString(threshold)).append("\n");
     sb.append("    metric: ").append(toIndentedString(metric)).append("\n");
+    sb.append("    measure: ").append(toIndentedString(measure)).append("\n");
     sb.append("}");
     return sb.toString();
   }

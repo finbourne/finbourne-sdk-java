@@ -27,6 +27,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import java.io.IOException;
 
 
+import com.finbourne.sdk.services.lusid.model.ComplianceRuleGroupV3Response;
 import com.finbourne.sdk.services.lusid.model.ComplianceRuleResponse;
 import com.finbourne.sdk.services.lusid.model.ComplianceRuleResultV2;
 import com.finbourne.sdk.services.lusid.model.ComplianceRuleResultV2WithContributions;
@@ -51,6 +52,7 @@ import com.finbourne.sdk.services.lusid.model.PagedResourceListOfComplianceTempl
 import com.finbourne.sdk.services.lusid.model.PagedResourceListOfOrderBreachHistory;
 import com.finbourne.sdk.services.lusid.model.RunComplianceV3Request;
 import com.finbourne.sdk.services.lusid.model.UpdateComplianceTemplateRequest;
+import com.finbourne.sdk.services.lusid.model.UpsertComplianceRuleGroupV3Request;
 import com.finbourne.sdk.services.lusid.model.UpsertComplianceRuleRequest;
 import com.finbourne.sdk.services.lusid.model.UpsertComplianceRuleV3Request;
 import com.finbourne.sdk.services.lusid.model.UpsertComplianceRunSummaryRequest;
@@ -753,6 +755,332 @@ public class ComplianceApi {
      */
     public APIdeleteComplianceRuleRequest deleteComplianceRule(String scope, String code) {
         return new APIdeleteComplianceRuleRequest(scope, code);
+    }
+    /**
+     * Build call for deleteComplianceRuleGroupV3
+     * @param scope The rule group&#39;s scope. (required)
+     * @param code The rule group&#39;s code. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The response from deleting a V3 compliance rule group. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest deleteComplianceRuleGroupV3Call(String scope, String code, final ApiCallback _callback) throws ApiException {
+        return deleteComplianceRuleGroupV3Call(scope, code,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for deleteComplianceRuleGroupV3. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The rule group&#39;s scope. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The rule group&#39;s code. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The response from deleting a V3 compliance rule group. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest deleteComplianceRuleGroupV3Call(String scope, String code, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/api/compliance/v3/rulegroups/{scope}/{code}"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest deleteComplianceRuleGroupV3ValidateBeforeCall(String scope, String code, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling deleteComplianceRuleGroupV3(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling deleteComplianceRuleGroupV3(Async)");
+        }
+
+        return deleteComplianceRuleGroupV3Call(scope, code, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] DeleteComplianceRuleGroupV3: [EXPERIMENTAL] Delete a V3 compliance rule group.
+     * Use this endpoint to delete a V3 compliance rule group.
+     * @param scope The rule group&#39;s scope. (required)
+     * @param code The rule group&#39;s code. (required)
+     * @return ApiResponse&lt;DeletedEntityResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The response from deleting a V3 compliance rule group. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<DeletedEntityResponse> deleteComplianceRuleGroupV3WithHttpInfo(String scope, String code) throws ApiException {
+        HttpRequest localVarCall = deleteComplianceRuleGroupV3ValidateBeforeCall(scope, code, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<DeletedEntityResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] DeleteComplianceRuleGroupV3: [EXPERIMENTAL] Delete a V3 compliance rule group.
+     * Use this endpoint to delete a V3 compliance rule group.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The rule group&#39;s scope. (required)
+     * @param code The rule group&#39;s code. (required)
+     * @return ApiResponse&lt;DeletedEntityResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The response from deleting a V3 compliance rule group. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<DeletedEntityResponse> deleteComplianceRuleGroupV3WithHttpInfo(String scope, String code, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = deleteComplianceRuleGroupV3ValidateBeforeCall(scope, code, null, opts);
+        Type localVarReturnType = new TypeReference<DeletedEntityResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] DeleteComplianceRuleGroupV3: [EXPERIMENTAL] Delete a V3 compliance rule group. (asynchronously)
+     * Use this endpoint to delete a V3 compliance rule group.
+     * @param scope The rule group&#39;s scope. (required)
+     * @param code The rule group&#39;s code. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The response from deleting a V3 compliance rule group. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void deleteComplianceRuleGroupV3Async(String scope, String code, final ApiCallback<DeletedEntityResponse> _callback) throws ApiException {
+
+        HttpRequest localVarCall = deleteComplianceRuleGroupV3ValidateBeforeCall(scope, code, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<DeletedEntityResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] DeleteComplianceRuleGroupV3: [EXPERIMENTAL] Delete a V3 compliance rule group. (asynchronously)
+     * Use this endpoint to delete a V3 compliance rule group.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The rule group&#39;s scope. (required)
+     * @param code The rule group&#39;s code. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The response from deleting a V3 compliance rule group. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void deleteComplianceRuleGroupV3Async(String scope, String code, final ApiCallback<DeletedEntityResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = deleteComplianceRuleGroupV3ValidateBeforeCall(scope, code, _callback, opts);
+        Type localVarReturnType = new TypeReference<DeletedEntityResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIdeleteComplianceRuleGroupV3Request {
+        private final String scope;
+        private final String code;
+
+        private APIdeleteComplianceRuleGroupV3Request(String scope, String code) {
+            this.scope = scope;
+            this.code = code;
+        }
+
+        /**
+         * Build call for deleteComplianceRuleGroupV3
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The response from deleting a V3 compliance rule group. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteComplianceRuleGroupV3Call(scope, code, _callback);
+        }
+
+        /**
+         * Execute deleteComplianceRuleGroupV3 request
+         * @return DeletedEntityResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The response from deleting a V3 compliance rule group. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeletedEntityResponse execute() throws ApiException {
+            ApiResponse<DeletedEntityResponse> localVarResp = deleteComplianceRuleGroupV3WithHttpInfo(scope, code);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteComplianceRuleGroupV3 request. Use any specified configuration options to override any other configuration for this request only.
+         * @return DeletedEntityResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The response from deleting a V3 compliance rule group. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeletedEntityResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<DeletedEntityResponse> localVarResp = deleteComplianceRuleGroupV3WithHttpInfo(scope, code, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteComplianceRuleGroupV3 request with HTTP info returned
+         * @return ApiResponse&lt;DeletedEntityResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The response from deleting a V3 compliance rule group. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeletedEntityResponse> executeWithHttpInfo() throws ApiException {
+            return deleteComplianceRuleGroupV3WithHttpInfo(scope, code);
+        }
+
+        /**
+         * Execute deleteComplianceRuleGroupV3 request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;DeletedEntityResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The response from deleting a V3 compliance rule group. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeletedEntityResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return deleteComplianceRuleGroupV3WithHttpInfo(scope, code, opts);
+        }
+
+        /**
+         * Execute deleteComplianceRuleGroupV3 request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The response from deleting a V3 compliance rule group. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<DeletedEntityResponse> _callback) throws ApiException {
+            deleteComplianceRuleGroupV3Async(scope, code, _callback);
+        }
+
+        /**
+         * Execute deleteComplianceRuleGroupV3 request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The response from deleting a V3 compliance rule group. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<DeletedEntityResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            deleteComplianceRuleGroupV3Async(scope, code, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] DeleteComplianceRuleGroupV3: [EXPERIMENTAL] Delete a V3 compliance rule group.
+     * Use this endpoint to delete a V3 compliance rule group.
+     * @param scope The rule group&#39;s scope. (required)
+     * @param code The rule group&#39;s code. (required)
+     * @return APIdeleteComplianceRuleGroupV3Request
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The response from deleting a V3 compliance rule group. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIdeleteComplianceRuleGroupV3Request deleteComplianceRuleGroupV3(String scope, String code) {
+        return new APIdeleteComplianceRuleGroupV3Request(scope, code);
     }
     /**
      * Build call for deleteComplianceRuleV3
@@ -2478,6 +2806,353 @@ public class ComplianceApi {
         return new APIgetComplianceRuleBreakdownRequest(runScope, runCode, ruleScope, ruleCode);
     }
     /**
+     * Build call for getComplianceRuleGroupV3
+     * @param scope The rule group&#39;s scope. (required)
+     * @param code The rule group&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the rule group. Default: latest. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The requested V3 compliance rule group. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getComplianceRuleGroupV3Call(String scope, String code, OffsetDateTime asAt, final ApiCallback _callback) throws ApiException {
+        return getComplianceRuleGroupV3Call(scope, code, asAt,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for getComplianceRuleGroupV3. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The rule group&#39;s scope. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The rule group&#39;s code. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param asAt Optional. The asAt datetime at which to retrieve the rule group. Default: latest. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The requested V3 compliance rule group. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getComplianceRuleGroupV3Call(String scope, String code, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/api/compliance/v3/rulegroups/{scope}/{code}"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest getComplianceRuleGroupV3ValidateBeforeCall(String scope, String code, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling getComplianceRuleGroupV3(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling getComplianceRuleGroupV3(Async)");
+        }
+
+        return getComplianceRuleGroupV3Call(scope, code, asAt, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] GetComplianceRuleGroupV3: [EXPERIMENTAL] Get a V3 compliance rule group.
+     * Use this endpoint to retrieve a single V3 compliance rule group.
+     * @param scope The rule group&#39;s scope. (required)
+     * @param code The rule group&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the rule group. Default: latest. (optional)
+     * @return ApiResponse&lt;ComplianceRuleGroupV3Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The requested V3 compliance rule group. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ComplianceRuleGroupV3Response> getComplianceRuleGroupV3WithHttpInfo(String scope, String code, OffsetDateTime asAt) throws ApiException {
+        HttpRequest localVarCall = getComplianceRuleGroupV3ValidateBeforeCall(scope, code, asAt, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ComplianceRuleGroupV3Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] GetComplianceRuleGroupV3: [EXPERIMENTAL] Get a V3 compliance rule group.
+     * Use this endpoint to retrieve a single V3 compliance rule group.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The rule group&#39;s scope. (required)
+     * @param code The rule group&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the rule group. Default: latest. (optional)
+     * @return ApiResponse&lt;ComplianceRuleGroupV3Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The requested V3 compliance rule group. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ComplianceRuleGroupV3Response> getComplianceRuleGroupV3WithHttpInfo(String scope, String code, OffsetDateTime asAt, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = getComplianceRuleGroupV3ValidateBeforeCall(scope, code, asAt, null, opts);
+        Type localVarReturnType = new TypeReference<ComplianceRuleGroupV3Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] GetComplianceRuleGroupV3: [EXPERIMENTAL] Get a V3 compliance rule group. (asynchronously)
+     * Use this endpoint to retrieve a single V3 compliance rule group.
+     * @param scope The rule group&#39;s scope. (required)
+     * @param code The rule group&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the rule group. Default: latest. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The requested V3 compliance rule group. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getComplianceRuleGroupV3Async(String scope, String code, OffsetDateTime asAt, final ApiCallback<ComplianceRuleGroupV3Response> _callback) throws ApiException {
+
+        HttpRequest localVarCall = getComplianceRuleGroupV3ValidateBeforeCall(scope, code, asAt, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ComplianceRuleGroupV3Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] GetComplianceRuleGroupV3: [EXPERIMENTAL] Get a V3 compliance rule group. (asynchronously)
+     * Use this endpoint to retrieve a single V3 compliance rule group.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The rule group&#39;s scope. (required)
+     * @param code The rule group&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the rule group. Default: latest. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The requested V3 compliance rule group. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getComplianceRuleGroupV3Async(String scope, String code, OffsetDateTime asAt, final ApiCallback<ComplianceRuleGroupV3Response> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = getComplianceRuleGroupV3ValidateBeforeCall(scope, code, asAt, _callback, opts);
+        Type localVarReturnType = new TypeReference<ComplianceRuleGroupV3Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIgetComplianceRuleGroupV3Request {
+        private final String scope;
+        private final String code;
+        private OffsetDateTime asAt;
+
+        private APIgetComplianceRuleGroupV3Request(String scope, String code) {
+            this.scope = scope;
+            this.code = code;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt Optional. The asAt datetime at which to retrieve the rule group. Default: latest. (optional)
+         * @return APIgetComplianceRuleGroupV3Request
+         */
+        public APIgetComplianceRuleGroupV3Request asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Build call for getComplianceRuleGroupV3
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested V3 compliance rule group. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return getComplianceRuleGroupV3Call(scope, code, asAt, _callback);
+        }
+
+        /**
+         * Execute getComplianceRuleGroupV3 request
+         * @return ComplianceRuleGroupV3Response
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested V3 compliance rule group. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceRuleGroupV3Response execute() throws ApiException {
+            ApiResponse<ComplianceRuleGroupV3Response> localVarResp = getComplianceRuleGroupV3WithHttpInfo(scope, code, asAt);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getComplianceRuleGroupV3 request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ComplianceRuleGroupV3Response
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested V3 compliance rule group. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceRuleGroupV3Response execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ComplianceRuleGroupV3Response> localVarResp = getComplianceRuleGroupV3WithHttpInfo(scope, code, asAt, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getComplianceRuleGroupV3 request with HTTP info returned
+         * @return ApiResponse&lt;ComplianceRuleGroupV3Response&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested V3 compliance rule group. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceRuleGroupV3Response> executeWithHttpInfo() throws ApiException {
+            return getComplianceRuleGroupV3WithHttpInfo(scope, code, asAt);
+        }
+
+        /**
+         * Execute getComplianceRuleGroupV3 request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ComplianceRuleGroupV3Response&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested V3 compliance rule group. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceRuleGroupV3Response> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return getComplianceRuleGroupV3WithHttpInfo(scope, code, asAt, opts);
+        }
+
+        /**
+         * Execute getComplianceRuleGroupV3 request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested V3 compliance rule group. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ComplianceRuleGroupV3Response> _callback) throws ApiException {
+            getComplianceRuleGroupV3Async(scope, code, asAt, _callback);
+        }
+
+        /**
+         * Execute getComplianceRuleGroupV3 request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested V3 compliance rule group. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ComplianceRuleGroupV3Response> _callback, ConfigurationOptions opts) throws ApiException {
+            getComplianceRuleGroupV3Async(scope, code, asAt, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] GetComplianceRuleGroupV3: [EXPERIMENTAL] Get a V3 compliance rule group.
+     * Use this endpoint to retrieve a single V3 compliance rule group.
+     * @param scope The rule group&#39;s scope. (required)
+     * @param code The rule group&#39;s code. (required)
+     * @return APIgetComplianceRuleGroupV3Request
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The requested V3 compliance rule group. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetComplianceRuleGroupV3Request getComplianceRuleGroupV3(String scope, String code) {
+        return new APIgetComplianceRuleGroupV3Request(scope, code);
+    }
+    /**
      * Build call for getComplianceRuleResult
      * @param runScope Required: Run Scope. (required)
      * @param runCode Required: Run Code. (required)
@@ -3633,7 +4308,7 @@ public class ComplianceApi {
 
     /**
      * [EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run.
-     * Specify a run scope and code from a previously run compliance check to get an overview of result details.
+     * Specify a run scope and code from a previously run compliance check to get an overview of result details.  portfolioResultsAvailable says whether the run recorded per-portfolio results; to get them, use  GetFilteredDecoratedComplianceRunSummary with includePortfolioResults.
      * @param scope Required: Run Scope. (required)
      * @param code Required: Run Code. (required)
      * @param propertyKeys A list of property keys from the &#39;Compliance&#39; domain to decorate onto each rule result.              These must take the format {domain}/{scope}/{code}, for example &#39;Compliance/live/UCITS&#39;. (optional)
@@ -3655,7 +4330,7 @@ public class ComplianceApi {
 
     /**
      * [EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run.
-     * Specify a run scope and code from a previously run compliance check to get an overview of result details.Use any specified configuration options to override any other configuration for this request only
+     * Specify a run scope and code from a previously run compliance check to get an overview of result details.  portfolioResultsAvailable says whether the run recorded per-portfolio results; to get them, use  GetFilteredDecoratedComplianceRunSummary with includePortfolioResults.Use any specified configuration options to override any other configuration for this request only
      * @param scope Required: Run Scope. (required)
      * @param code Required: Run Code. (required)
      * @param propertyKeys A list of property keys from the &#39;Compliance&#39; domain to decorate onto each rule result.              These must take the format {domain}/{scope}/{code}, for example &#39;Compliance/live/UCITS&#39;. (optional)
@@ -3677,7 +4352,7 @@ public class ComplianceApi {
 
     /**
      * [EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run. (asynchronously)
-     * Specify a run scope and code from a previously run compliance check to get an overview of result details.
+     * Specify a run scope and code from a previously run compliance check to get an overview of result details.  portfolioResultsAvailable says whether the run recorded per-portfolio results; to get them, use  GetFilteredDecoratedComplianceRunSummary with includePortfolioResults.
      * @param scope Required: Run Scope. (required)
      * @param code Required: Run Code. (required)
      * @param propertyKeys A list of property keys from the &#39;Compliance&#39; domain to decorate onto each rule result.              These must take the format {domain}/{scope}/{code}, for example &#39;Compliance/live/UCITS&#39;. (optional)
@@ -3700,7 +4375,7 @@ public class ComplianceApi {
 
     /**
      * [EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run. (asynchronously)
-     * Specify a run scope and code from a previously run compliance check to get an overview of result details.Use any specified configuration options to override any other configuration for this request only
+     * Specify a run scope and code from a previously run compliance check to get an overview of result details.  portfolioResultsAvailable says whether the run recorded per-portfolio results; to get them, use  GetFilteredDecoratedComplianceRunSummary with includePortfolioResults.Use any specified configuration options to override any other configuration for this request only
      * @param scope Required: Run Scope. (required)
      * @param code Required: Run Code. (required)
      * @param propertyKeys A list of property keys from the &#39;Compliance&#39; domain to decorate onto each rule result.              These must take the format {domain}/{scope}/{code}, for example &#39;Compliance/live/UCITS&#39;. (optional)
@@ -3859,7 +4534,7 @@ public class ComplianceApi {
 
     /**
      * [EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run.
-     * Specify a run scope and code from a previously run compliance check to get an overview of result details.
+     * Specify a run scope and code from a previously run compliance check to get an overview of result details.  portfolioResultsAvailable says whether the run recorded per-portfolio results; to get them, use  GetFilteredDecoratedComplianceRunSummary with includePortfolioResults.
      * @param scope Required: Run Scope. (required)
      * @param code Required: Run Code. (required)
      * @return APIgetDecoratedComplianceRunSummaryRequest
@@ -3964,7 +4639,7 @@ public class ComplianceApi {
 
     /**
      * [EARLY ACCESS] GetFilteredDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run, optionally restricted to a set of portfolios or portfolio groups.
-     * Specify a run scope and code from a previously run compliance check to get an overview of result details.  Supply an optional list of portfolios and/or portfolio groups to return only the rule results affecting them;  portfolio groups are expanded to their member portfolios (including nested groups). An empty or omitted list  returns the full, unfiltered summary.
+     * Specify a run scope and code from a previously run compliance check to get an overview of result details.  Supply an optional list of portfolios and/or portfolio groups to return only the rule results for them;  portfolio groups are expanded to their member portfolios (including nested groups). An empty or omitted list  returns the full, unfiltered summary.  For a run that records per-portfolio results (portfolioResultsAvailable is true), a rule is kept when it was  assigned to or measured on a filtered portfolio, whatever its status. For an earlier run, a rule is kept when a  filtered portfolio is among its affected portfolios.  Set includePortfolioResults to return each rule&#39;s status for every portfolio it was assigned to in  portfolioResults, limited to the filtered portfolios when the request filters. It is left out otherwise, as it  grows with the number of rules and portfolios.
      * @param decoratedComplianceRunSummaryRequest The run to summarise, the optional portfolio/portfolio-group filter, and the property keys to decorate. (optional)
      * @return ApiResponse&lt;DecoratedComplianceRunSummary&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3984,7 +4659,7 @@ public class ComplianceApi {
 
     /**
      * [EARLY ACCESS] GetFilteredDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run, optionally restricted to a set of portfolios or portfolio groups.
-     * Specify a run scope and code from a previously run compliance check to get an overview of result details.  Supply an optional list of portfolios and/or portfolio groups to return only the rule results affecting them;  portfolio groups are expanded to their member portfolios (including nested groups). An empty or omitted list  returns the full, unfiltered summary.Use any specified configuration options to override any other configuration for this request only
+     * Specify a run scope and code from a previously run compliance check to get an overview of result details.  Supply an optional list of portfolios and/or portfolio groups to return only the rule results for them;  portfolio groups are expanded to their member portfolios (including nested groups). An empty or omitted list  returns the full, unfiltered summary.  For a run that records per-portfolio results (portfolioResultsAvailable is true), a rule is kept when it was  assigned to or measured on a filtered portfolio, whatever its status. For an earlier run, a rule is kept when a  filtered portfolio is among its affected portfolios.  Set includePortfolioResults to return each rule&#39;s status for every portfolio it was assigned to in  portfolioResults, limited to the filtered portfolios when the request filters. It is left out otherwise, as it  grows with the number of rules and portfolios.Use any specified configuration options to override any other configuration for this request only
      * @param decoratedComplianceRunSummaryRequest The run to summarise, the optional portfolio/portfolio-group filter, and the property keys to decorate. (optional)
      * @return ApiResponse&lt;DecoratedComplianceRunSummary&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4004,7 +4679,7 @@ public class ComplianceApi {
 
     /**
      * [EARLY ACCESS] GetFilteredDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run, optionally restricted to a set of portfolios or portfolio groups. (asynchronously)
-     * Specify a run scope and code from a previously run compliance check to get an overview of result details.  Supply an optional list of portfolios and/or portfolio groups to return only the rule results affecting them;  portfolio groups are expanded to their member portfolios (including nested groups). An empty or omitted list  returns the full, unfiltered summary.
+     * Specify a run scope and code from a previously run compliance check to get an overview of result details.  Supply an optional list of portfolios and/or portfolio groups to return only the rule results for them;  portfolio groups are expanded to their member portfolios (including nested groups). An empty or omitted list  returns the full, unfiltered summary.  For a run that records per-portfolio results (portfolioResultsAvailable is true), a rule is kept when it was  assigned to or measured on a filtered portfolio, whatever its status. For an earlier run, a rule is kept when a  filtered portfolio is among its affected portfolios.  Set includePortfolioResults to return each rule&#39;s status for every portfolio it was assigned to in  portfolioResults, limited to the filtered portfolios when the request filters. It is left out otherwise, as it  grows with the number of rules and portfolios.
      * @param decoratedComplianceRunSummaryRequest The run to summarise, the optional portfolio/portfolio-group filter, and the property keys to decorate. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -4025,7 +4700,7 @@ public class ComplianceApi {
 
     /**
      * [EARLY ACCESS] GetFilteredDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run, optionally restricted to a set of portfolios or portfolio groups. (asynchronously)
-     * Specify a run scope and code from a previously run compliance check to get an overview of result details.  Supply an optional list of portfolios and/or portfolio groups to return only the rule results affecting them;  portfolio groups are expanded to their member portfolios (including nested groups). An empty or omitted list  returns the full, unfiltered summary.Use any specified configuration options to override any other configuration for this request only
+     * Specify a run scope and code from a previously run compliance check to get an overview of result details.  Supply an optional list of portfolios and/or portfolio groups to return only the rule results for them;  portfolio groups are expanded to their member portfolios (including nested groups). An empty or omitted list  returns the full, unfiltered summary.  For a run that records per-portfolio results (portfolioResultsAvailable is true), a rule is kept when it was  assigned to or measured on a filtered portfolio, whatever its status. For an earlier run, a rule is kept when a  filtered portfolio is among its affected portfolios.  Set includePortfolioResults to return each rule&#39;s status for every portfolio it was assigned to in  portfolioResults, limited to the filtered portfolios when the request filters. It is left out otherwise, as it  grows with the number of rules and portfolios.Use any specified configuration options to override any other configuration for this request only
      * @param decoratedComplianceRunSummaryRequest The run to summarise, the optional portfolio/portfolio-group filter, and the property keys to decorate. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -4178,7 +4853,7 @@ public class ComplianceApi {
 
     /**
      * [EARLY ACCESS] GetFilteredDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run, optionally restricted to a set of portfolios or portfolio groups.
-     * Specify a run scope and code from a previously run compliance check to get an overview of result details.  Supply an optional list of portfolios and/or portfolio groups to return only the rule results affecting them;  portfolio groups are expanded to their member portfolios (including nested groups). An empty or omitted list  returns the full, unfiltered summary.
+     * Specify a run scope and code from a previously run compliance check to get an overview of result details.  Supply an optional list of portfolios and/or portfolio groups to return only the rule results for them;  portfolio groups are expanded to their member portfolios (including nested groups). An empty or omitted list  returns the full, unfiltered summary.  For a run that records per-portfolio results (portfolioResultsAvailable is true), a rule is kept when it was  assigned to or measured on a filtered portfolio, whatever its status. For an earlier run, a rule is kept when a  filtered portfolio is among its affected portfolios.  Set includePortfolioResults to return each rule&#39;s status for every portfolio it was assigned to in  portfolioResults, limited to the filtered portfolios when the request filters. It is left out otherwise, as it  grows with the number of rules and portfolios.
      * @return APIgetFilteredDecoratedComplianceRunSummaryRequest
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -8244,6 +8919,323 @@ public class ComplianceApi {
      */
     public APIupsertComplianceRuleRequest upsertComplianceRule() {
         return new APIupsertComplianceRuleRequest();
+    }
+    /**
+     * Build call for upsertComplianceRuleGroupV3
+     * @param upsertComplianceRuleGroupV3Request  (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The upserted V3 compliance rule group. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest upsertComplianceRuleGroupV3Call(UpsertComplianceRuleGroupV3Request upsertComplianceRuleGroupV3Request, final ApiCallback _callback) throws ApiException {
+        return upsertComplianceRuleGroupV3Call(upsertComplianceRuleGroupV3Request,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for upsertComplianceRuleGroupV3. Use any specified configuration options to override any other configuration for this request only.
+     * @param upsertComplianceRuleGroupV3Request  (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The upserted V3 compliance rule group. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest upsertComplianceRuleGroupV3Call(UpsertComplianceRuleGroupV3Request upsertComplianceRuleGroupV3Request, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = upsertComplianceRuleGroupV3Request;
+
+        // create path and map variables
+        String localVarPath = "/api/api/compliance/v3/rulegroups";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest upsertComplianceRuleGroupV3ValidateBeforeCall(UpsertComplianceRuleGroupV3Request upsertComplianceRuleGroupV3Request, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        return upsertComplianceRuleGroupV3Call(upsertComplianceRuleGroupV3Request, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] UpsertComplianceRuleGroupV3: [EXPERIMENTAL] Upsert a V3 compliance rule group.
+     * Use this endpoint to create or update a single V3 compliance rule group.
+     * @param upsertComplianceRuleGroupV3Request  (optional)
+     * @return ApiResponse&lt;ComplianceRuleGroupV3Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The upserted V3 compliance rule group. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ComplianceRuleGroupV3Response> upsertComplianceRuleGroupV3WithHttpInfo(UpsertComplianceRuleGroupV3Request upsertComplianceRuleGroupV3Request) throws ApiException {
+        HttpRequest localVarCall = upsertComplianceRuleGroupV3ValidateBeforeCall(upsertComplianceRuleGroupV3Request, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ComplianceRuleGroupV3Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] UpsertComplianceRuleGroupV3: [EXPERIMENTAL] Upsert a V3 compliance rule group.
+     * Use this endpoint to create or update a single V3 compliance rule group.Use any specified configuration options to override any other configuration for this request only
+     * @param upsertComplianceRuleGroupV3Request  (optional)
+     * @return ApiResponse&lt;ComplianceRuleGroupV3Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The upserted V3 compliance rule group. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ComplianceRuleGroupV3Response> upsertComplianceRuleGroupV3WithHttpInfo(UpsertComplianceRuleGroupV3Request upsertComplianceRuleGroupV3Request, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = upsertComplianceRuleGroupV3ValidateBeforeCall(upsertComplianceRuleGroupV3Request, null, opts);
+        Type localVarReturnType = new TypeReference<ComplianceRuleGroupV3Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] UpsertComplianceRuleGroupV3: [EXPERIMENTAL] Upsert a V3 compliance rule group. (asynchronously)
+     * Use this endpoint to create or update a single V3 compliance rule group.
+     * @param upsertComplianceRuleGroupV3Request  (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The upserted V3 compliance rule group. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void upsertComplianceRuleGroupV3Async(UpsertComplianceRuleGroupV3Request upsertComplianceRuleGroupV3Request, final ApiCallback<ComplianceRuleGroupV3Response> _callback) throws ApiException {
+
+        HttpRequest localVarCall = upsertComplianceRuleGroupV3ValidateBeforeCall(upsertComplianceRuleGroupV3Request, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ComplianceRuleGroupV3Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] UpsertComplianceRuleGroupV3: [EXPERIMENTAL] Upsert a V3 compliance rule group. (asynchronously)
+     * Use this endpoint to create or update a single V3 compliance rule group.Use any specified configuration options to override any other configuration for this request only
+     * @param upsertComplianceRuleGroupV3Request  (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The upserted V3 compliance rule group. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void upsertComplianceRuleGroupV3Async(UpsertComplianceRuleGroupV3Request upsertComplianceRuleGroupV3Request, final ApiCallback<ComplianceRuleGroupV3Response> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = upsertComplianceRuleGroupV3ValidateBeforeCall(upsertComplianceRuleGroupV3Request, _callback, opts);
+        Type localVarReturnType = new TypeReference<ComplianceRuleGroupV3Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIupsertComplianceRuleGroupV3Request {
+        private UpsertComplianceRuleGroupV3Request upsertComplianceRuleGroupV3Request;
+
+        private APIupsertComplianceRuleGroupV3Request() {
+        }
+
+        /**
+         * Set upsertComplianceRuleGroupV3Request
+         * @param upsertComplianceRuleGroupV3Request  (optional)
+         * @return APIupsertComplianceRuleGroupV3Request
+         */
+        public APIupsertComplianceRuleGroupV3Request upsertComplianceRuleGroupV3Request(UpsertComplianceRuleGroupV3Request upsertComplianceRuleGroupV3Request) {
+            this.upsertComplianceRuleGroupV3Request = upsertComplianceRuleGroupV3Request;
+            return this;
+        }
+
+        /**
+         * Build call for upsertComplianceRuleGroupV3
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The upserted V3 compliance rule group. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return upsertComplianceRuleGroupV3Call(upsertComplianceRuleGroupV3Request, _callback);
+        }
+
+        /**
+         * Execute upsertComplianceRuleGroupV3 request
+         * @return ComplianceRuleGroupV3Response
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The upserted V3 compliance rule group. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceRuleGroupV3Response execute() throws ApiException {
+            ApiResponse<ComplianceRuleGroupV3Response> localVarResp = upsertComplianceRuleGroupV3WithHttpInfo(upsertComplianceRuleGroupV3Request);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute upsertComplianceRuleGroupV3 request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ComplianceRuleGroupV3Response
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The upserted V3 compliance rule group. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceRuleGroupV3Response execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ComplianceRuleGroupV3Response> localVarResp = upsertComplianceRuleGroupV3WithHttpInfo(upsertComplianceRuleGroupV3Request, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute upsertComplianceRuleGroupV3 request with HTTP info returned
+         * @return ApiResponse&lt;ComplianceRuleGroupV3Response&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The upserted V3 compliance rule group. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceRuleGroupV3Response> executeWithHttpInfo() throws ApiException {
+            return upsertComplianceRuleGroupV3WithHttpInfo(upsertComplianceRuleGroupV3Request);
+        }
+
+        /**
+         * Execute upsertComplianceRuleGroupV3 request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ComplianceRuleGroupV3Response&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The upserted V3 compliance rule group. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceRuleGroupV3Response> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return upsertComplianceRuleGroupV3WithHttpInfo(upsertComplianceRuleGroupV3Request, opts);
+        }
+
+        /**
+         * Execute upsertComplianceRuleGroupV3 request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The upserted V3 compliance rule group. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ComplianceRuleGroupV3Response> _callback) throws ApiException {
+            upsertComplianceRuleGroupV3Async(upsertComplianceRuleGroupV3Request, _callback);
+        }
+
+        /**
+         * Execute upsertComplianceRuleGroupV3 request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The upserted V3 compliance rule group. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ComplianceRuleGroupV3Response> _callback, ConfigurationOptions opts) throws ApiException {
+            upsertComplianceRuleGroupV3Async(upsertComplianceRuleGroupV3Request, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] UpsertComplianceRuleGroupV3: [EXPERIMENTAL] Upsert a V3 compliance rule group.
+     * Use this endpoint to create or update a single V3 compliance rule group.
+     * @return APIupsertComplianceRuleGroupV3Request
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The upserted V3 compliance rule group. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupsertComplianceRuleGroupV3Request upsertComplianceRuleGroupV3() {
+        return new APIupsertComplianceRuleGroupV3Request();
     }
     /**
      * Build call for upsertComplianceRuleV3

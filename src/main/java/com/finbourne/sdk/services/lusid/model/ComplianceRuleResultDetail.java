@@ -12,6 +12,7 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.ComplianceRulePortfolioResult;
 import com.finbourne.sdk.services.lusid.model.ComplianceRuleResultPortfolioDetail;
 import com.finbourne.sdk.services.lusid.model.PerpetualProperty;
 import com.finbourne.sdk.services.lusid.model.ResourceId;
@@ -51,7 +52,9 @@ import com.finbourne.sdk.JSON;
   ComplianceRuleResultDetail.JSON_PROPERTY_RULE_NAME,
   ComplianceRuleResultDetail.JSON_PROPERTY_RULE_DESCRIPTION,
   ComplianceRuleResultDetail.JSON_PROPERTY_OUTCOME,
-  ComplianceRuleResultDetail.JSON_PROPERTY_PROPERTIES
+  ComplianceRuleResultDetail.JSON_PROPERTY_PROPERTIES,
+  ComplianceRuleResultDetail.JSON_PROPERTY_PORTFOLIO_RESULTS,
+  ComplianceRuleResultDetail.JSON_PROPERTY_PORTFOLIO_RESULTS_AVAILABLE
 })
 
 public class ComplianceRuleResultDetail {
@@ -109,6 +112,16 @@ public class ComplianceRuleResultDetail {
   @JsonProperty(JSON_PROPERTY_PROPERTIES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Map<String, PerpetualProperty> properties;
+
+  public static final String JSON_PROPERTY_PORTFOLIO_RESULTS = "portfolioResults";
+  @JsonProperty(JSON_PROPERTY_PORTFOLIO_RESULTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<ComplianceRulePortfolioResult> portfolioResults;
+
+  public static final String JSON_PROPERTY_PORTFOLIO_RESULTS_AVAILABLE = "portfolioResultsAvailable";
+  @JsonProperty(JSON_PROPERTY_PORTFOLIO_RESULTS_AVAILABLE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private Boolean portfolioResultsAvailable;
 
   public ComplianceRuleResultDetail() {
   }
@@ -346,6 +359,52 @@ public class ComplianceRuleResultDetail {
   }
 
 
+  public ComplianceRuleResultDetail portfolioResults(List<ComplianceRulePortfolioResult> portfolioResults) {
+    this.portfolioResults = portfolioResults;
+    return this;
+  }
+
+  public ComplianceRuleResultDetail addPortfolioResultsItem(ComplianceRulePortfolioResult portfolioResultsItem) {
+    if (this.portfolioResults == null) {
+      this.portfolioResults = new ArrayList<>();
+    }
+    this.portfolioResults.add(portfolioResultsItem);
+    return this;
+  }
+
+  /**
+   * Get portfolioResults
+   * @return portfolioResults
+   */
+  @javax.annotation.Nullable
+  public List<ComplianceRulePortfolioResult> getPortfolioResults() {
+    return portfolioResults;
+  }
+
+  public void setPortfolioResults(List<ComplianceRulePortfolioResult> portfolioResults) {
+    this.portfolioResults = portfolioResults;
+  }
+
+
+  public ComplianceRuleResultDetail portfolioResultsAvailable(Boolean portfolioResultsAvailable) {
+    this.portfolioResultsAvailable = portfolioResultsAvailable;
+    return this;
+  }
+
+  /**
+   * Get portfolioResultsAvailable
+   * @return portfolioResultsAvailable
+   */
+  @javax.annotation.Nonnull
+  public Boolean getPortfolioResultsAvailable() {
+    return portfolioResultsAvailable;
+  }
+
+  public void setPortfolioResultsAvailable(Boolean portfolioResultsAvailable) {
+    this.portfolioResultsAvailable = portfolioResultsAvailable;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -365,7 +424,9 @@ public class ComplianceRuleResultDetail {
         Objects.equals(this.ruleName, complianceRuleResultDetail.ruleName) &&
         Objects.equals(this.ruleDescription, complianceRuleResultDetail.ruleDescription) &&
         Objects.equals(this.outcome, complianceRuleResultDetail.outcome) &&
-        Objects.equals(this.properties, complianceRuleResultDetail.properties);
+        Objects.equals(this.properties, complianceRuleResultDetail.properties) &&
+        Objects.equals(this.portfolioResults, complianceRuleResultDetail.portfolioResults) &&
+        Objects.equals(this.portfolioResultsAvailable, complianceRuleResultDetail.portfolioResultsAvailable);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -374,7 +435,7 @@ public class ComplianceRuleResultDetail {
 
   @Override
  public int hashCode() {
-    return Objects.hash(ruleId, affectedPortfoliosDetails, affectedOrders, templateId, templateDescription, templateVariation, status, ruleName, ruleDescription, outcome, properties);
+    return Objects.hash(ruleId, affectedPortfoliosDetails, affectedOrders, templateId, templateDescription, templateVariation, status, ruleName, ruleDescription, outcome, properties, portfolioResults, portfolioResultsAvailable);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -399,6 +460,8 @@ public class ComplianceRuleResultDetail {
     sb.append("    ruleDescription: ").append(toIndentedString(ruleDescription)).append("\n");
     sb.append("    outcome: ").append(toIndentedString(outcome)).append("\n");
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
+    sb.append("    portfolioResults: ").append(toIndentedString(portfolioResults)).append("\n");
+    sb.append("    portfolioResultsAvailable: ").append(toIndentedString(portfolioResultsAvailable)).append("\n");
     sb.append("}");
     return sb.toString();
   }

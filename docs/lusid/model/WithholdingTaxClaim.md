@@ -1,0 +1,75 @@
+# com.finbourne.sdk.services.lusid.model.WithholdingTaxClaim
+classname WithholdingTaxClaim
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**claimId** | **String** | The id of the claim: the id of the dividend transaction that created it. A dividend with more than one reclaim leg has one claim for each sub-holding key. | [default to String]
+**portfolioId** | [**ResourceId**](ResourceId.md) |  | [default to ResourceId]
+**fundId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
+**lusidInstrumentId** | **String** | The LUSID instrument id of the instrument that paid the dividend. | [default to String]
+**subHoldingKeys** | [**Map&lt;String, PerpetualProperty&gt;**](PerpetualProperty.md) | The sub-holding keys of the claim. | [optional] [default to Map<String, PerpetualProperty>]
+**currency** | **String** | The currency of the claim. | [default to String]
+**claimAmount** | **java.math.BigDecimal** | The amount of tax to reclaim, in the claim currency. | [default to java.math.BigDecimal]
+**baseCurrency** | **String** | The base currency of the portfolio. | [default to String]
+**baseAmountAtCreation** | **java.math.BigDecimal** | The claim amount in the base currency, at the exchange rate of the dividend&#39;s trade date. Null when the dividend recorded no rate. | [optional] [default to java.math.BigDecimal]
+**baseOutstandingAtCreation** | **java.math.BigDecimal** | The amount still owed in the base currency, at the exchange rate of the dividend&#39;s trade date. Null when the dividend recorded no rate. | [optional] [default to java.math.BigDecimal]
+**tradeDate** | [**OffsetDateTime**](OffsetDateTime.md) | The trade date of the dividend that created the claim. | [default to OffsetDateTime]
+**payDate** | [**OffsetDateTime**](OffsetDateTime.md) | The datetime at which the claim falls due: the contractual settlement date of its reclaim leg. | [default to OffsetDateTime]
+**status** | **String** | The status of the claim. Available values: Open, PartiallyReceived, FullyReceived, WrittenOff. | [default to String]
+**received** | **java.math.BigDecimal** | The amount received in cash, in the claim currency. | [default to java.math.BigDecimal]
+**writtenOff** | **java.math.BigDecimal** | The amount written off, in the claim currency. | [default to java.math.BigDecimal]
+**outstanding** | **java.math.BigDecimal** | The amount still owed, in the claim currency. | [default to java.math.BigDecimal]
+**ageInDays** | **Integer** | The age of the claim in whole days, from its pay date to the effective datetime of the query. It is negative before the pay date. | [default to Integer]
+**instructionIds** | **List&lt;String&gt;** | The ids of the settlement instructions that settled or wrote off the claim, in settlement date order. | [default to List<String>]
+
+```java
+import com.finbourne.sdk.services.lusid.model.WithholdingTaxClaim;
+import java.util.*;
+import java.lang.System;
+import java.net.URI;
+
+String claimId = "example claimId";
+ResourceId portfolioId = new ResourceId();
+ResourceId fundId = new ResourceId();
+String lusidInstrumentId = "example lusidInstrumentId";
+@javax.annotation.Nullable Map<String, PerpetualProperty> subHoldingKeys = new Map<String, PerpetualProperty>();
+String currency = "example currency";
+java.math.BigDecimal claimAmount = new java.math.BigDecimal("100.00");
+String baseCurrency = "example baseCurrency";
+@javax.annotation.Nullable java.math.BigDecimal baseAmountAtCreation = new java.math.BigDecimal("100.00");
+@javax.annotation.Nullable java.math.BigDecimal baseOutstandingAtCreation = new java.math.BigDecimal("100.00");
+OffsetDateTime tradeDate = OffsetDateTime.now();
+OffsetDateTime payDate = OffsetDateTime.now();
+String status = "example status";
+java.math.BigDecimal received = new java.math.BigDecimal("100.00");
+java.math.BigDecimal writtenOff = new java.math.BigDecimal("100.00");
+java.math.BigDecimal outstanding = new java.math.BigDecimal("100.00");
+Integer ageInDays = new Integer("100.00");
+List<String> instructionIds = new List<String>();
+
+
+WithholdingTaxClaim withholdingTaxClaimInstance = new WithholdingTaxClaim()
+    .claimId(claimId)
+    .portfolioId(portfolioId)
+    .fundId(fundId)
+    .lusidInstrumentId(lusidInstrumentId)
+    .subHoldingKeys(subHoldingKeys)
+    .currency(currency)
+    .claimAmount(claimAmount)
+    .baseCurrency(baseCurrency)
+    .baseAmountAtCreation(baseAmountAtCreation)
+    .baseOutstandingAtCreation(baseOutstandingAtCreation)
+    .tradeDate(tradeDate)
+    .payDate(payDate)
+    .status(status)
+    .received(received)
+    .writtenOff(writtenOff)
+    .outstanding(outstanding)
+    .ageInDays(ageInDays)
+    .instructionIds(instructionIds);
+```
+
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

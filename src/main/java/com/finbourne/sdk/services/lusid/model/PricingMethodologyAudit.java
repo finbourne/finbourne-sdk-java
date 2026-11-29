@@ -15,6 +15,7 @@ package com.finbourne.sdk.services.lusid.model;
 import com.finbourne.sdk.services.lusid.model.DealingBookCompleteness;
 import com.finbourne.sdk.services.lusid.model.DealingFlowSummary;
 import com.finbourne.sdk.services.lusid.model.DealingLineNotValued;
+import com.finbourne.sdk.services.lusid.model.DilutionOfNavMeasurement;
 import com.finbourne.sdk.services.lusid.model.EstimateValuation;
 import com.finbourne.sdk.services.lusid.model.PricingMethodologyEngineProposal;
 import com.finbourne.sdk.services.lusid.model.PricingMethodologyOverride;
@@ -55,7 +56,8 @@ import com.finbourne.sdk.JSON;
   PricingMethodologyAudit.JSON_PROPERTY_ESTIMATE_VALUATION,
   PricingMethodologyAudit.JSON_PROPERTY_APPROVAL_STATUS,
   PricingMethodologyAudit.JSON_PROPERTY_DEALING_LINES_NOT_VALUED,
-  PricingMethodologyAudit.JSON_PROPERTY_COMPLETENESS
+  PricingMethodologyAudit.JSON_PROPERTY_COMPLETENESS,
+  PricingMethodologyAudit.JSON_PROPERTY_DILUTION_OF_NAV
 })
 
 public class PricingMethodologyAudit {
@@ -118,6 +120,11 @@ public class PricingMethodologyAudit {
   @JsonProperty(JSON_PROPERTY_COMPLETENESS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private DealingBookCompleteness completeness;
+
+  public static final String JSON_PROPERTY_DILUTION_OF_NAV = "dilutionOfNav";
+  @JsonProperty(JSON_PROPERTY_DILUTION_OF_NAV)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private DilutionOfNavMeasurement dilutionOfNav;
 
   public PricingMethodologyAudit() {
   }
@@ -358,6 +365,25 @@ public class PricingMethodologyAudit {
   }
 
 
+  public PricingMethodologyAudit dilutionOfNav(DilutionOfNavMeasurement dilutionOfNav) {
+    this.dilutionOfNav = dilutionOfNav;
+    return this;
+  }
+
+  /**
+   * Get dilutionOfNav
+   * @return dilutionOfNav
+   */
+  @javax.annotation.Nullable
+  public DilutionOfNavMeasurement getDilutionOfNav() {
+    return dilutionOfNav;
+  }
+
+  public void setDilutionOfNav(DilutionOfNavMeasurement dilutionOfNav) {
+    this.dilutionOfNav = dilutionOfNav;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -378,7 +404,8 @@ public class PricingMethodologyAudit {
         Objects.equals(this.estimateValuation, pricingMethodologyAudit.estimateValuation) &&
         Objects.equals(this.approvalStatus, pricingMethodologyAudit.approvalStatus) &&
         Objects.equals(this.dealingLinesNotValued, pricingMethodologyAudit.dealingLinesNotValued) &&
-        Objects.equals(this.completeness, pricingMethodologyAudit.completeness);
+        Objects.equals(this.completeness, pricingMethodologyAudit.completeness) &&
+        Objects.equals(this.dilutionOfNav, pricingMethodologyAudit.dilutionOfNav);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -387,7 +414,7 @@ public class PricingMethodologyAudit {
 
   @Override
  public int hashCode() {
-    return Objects.hash(netCashflow, netCashflowPctOfNav, spreadsApplied, engineProposal, override, inflowTrigger, outflowTrigger, dealingFlows, estimateValuation, approvalStatus, dealingLinesNotValued, completeness);
+    return Objects.hash(netCashflow, netCashflowPctOfNav, spreadsApplied, engineProposal, override, inflowTrigger, outflowTrigger, dealingFlows, estimateValuation, approvalStatus, dealingLinesNotValued, completeness, dilutionOfNav);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -413,6 +440,7 @@ public class PricingMethodologyAudit {
     sb.append("    approvalStatus: ").append(toIndentedString(approvalStatus)).append("\n");
     sb.append("    dealingLinesNotValued: ").append(toIndentedString(dealingLinesNotValued)).append("\n");
     sb.append("    completeness: ").append(toIndentedString(completeness)).append("\n");
+    sb.append("    dilutionOfNav: ").append(toIndentedString(dilutionOfNav)).append("\n");
     sb.append("}");
     return sb.toString();
   }

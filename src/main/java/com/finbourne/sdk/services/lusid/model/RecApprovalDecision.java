@@ -159,7 +159,7 @@ public class RecApprovalDecision {
   }
 
   /**
-   * The asAt datetime at which the decision was made.
+   * The asAt the decision used. This is the latest asAt when it was requested.
    * @return asAtDecided
    */
   @javax.annotation.Nonnull

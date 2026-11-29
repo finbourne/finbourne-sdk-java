@@ -18,6 +18,7 @@ import com.finbourne.sdk.services.lusid.model.CashOfferElection;
 import com.finbourne.sdk.services.lusid.model.ConsentAndTenderElection;
 import com.finbourne.sdk.services.lusid.model.ConsentDeniedElection;
 import com.finbourne.sdk.services.lusid.model.ConsentGrantedElection;
+import com.finbourne.sdk.services.lusid.model.ElectionProrationRate;
 import com.finbourne.sdk.services.lusid.model.InstrumentEvent;
 import com.finbourne.sdk.services.lusid.model.LapseElection;
 import com.finbourne.sdk.services.lusid.model.NewInstrument;
@@ -72,7 +73,9 @@ import com.finbourne.sdk.JSON;
   RepurchaseOfferEvent.JSON_PROPERTY_FRACTIONAL_UNITS_CASH_PRICE,
   RepurchaseOfferEvent.JSON_PROPERTY_FRACTIONAL_UNITS_CASH_CURRENCY,
   RepurchaseOfferEvent.JSON_PROPERTY_FRACTIONAL_UNITS_ROUNDING_CONVENTION,
-  RepurchaseOfferEvent.JSON_PROPERTY_FRACTIONAL_UNITS_DECIMAL_PLACES
+  RepurchaseOfferEvent.JSON_PROPERTY_FRACTIONAL_UNITS_DECIMAL_PLACES,
+  RepurchaseOfferEvent.JSON_PROPERTY_ELECTION_PRORATION_RATES,
+  RepurchaseOfferEvent.JSON_PROPERTY_ACCEPTED_QUANTITY_ROUNDING
 })
 
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(
@@ -94,7 +97,7 @@ public class RepurchaseOfferEvent extends InstrumentEvent {
 
   public static final String JSON_PROPERTY_REPURCHASE_QUANTITY = "repurchaseQuantity";
   @JsonProperty(JSON_PROPERTY_REPURCHASE_QUANTITY)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal repurchaseQuantity;
 
   public static final String JSON_PROPERTY_CASH_OFFER_ELECTIONS = "cashOfferElections";
@@ -202,6 +205,16 @@ public class RepurchaseOfferEvent extends InstrumentEvent {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Integer fractionalUnitsDecimalPlaces;
 
+  public static final String JSON_PROPERTY_ELECTION_PRORATION_RATES = "electionProrationRates";
+  @JsonProperty(JSON_PROPERTY_ELECTION_PRORATION_RATES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<ElectionProrationRate> electionProrationRates;
+
+  public static final String JSON_PROPERTY_ACCEPTED_QUANTITY_ROUNDING = "acceptedQuantityRounding";
+  @JsonProperty(JSON_PROPERTY_ACCEPTED_QUANTITY_ROUNDING)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String acceptedQuantityRounding;
+
   public RepurchaseOfferEvent() {
   }
 
@@ -249,10 +262,10 @@ public class RepurchaseOfferEvent extends InstrumentEvent {
   }
 
   /**
-   * Quantity of the security to be repurchased.
+   * Optional.  The quantity of the security that the offer announces across all holders.  It does not scale the booking of a holder, which follows the units that the holder instructed.  If not set, nothing is booked for a holding with no election instruction, under any election.
    * @return repurchaseQuantity
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public java.math.BigDecimal getRepurchaseQuantity() {
     return repurchaseQuantity;
   }
@@ -349,7 +362,7 @@ public class RepurchaseOfferEvent extends InstrumentEvent {
   }
 
   /**
-   * The fraction used to calculate a proportional adjustment for RepurchaseQuantity when a full period is not used.  Defaults to 1 if not set. Must be greater than 0 and less than or equal to 1.
+   * The share of the units each holder instructed that the offeror accepts.  Defaults to 1 if not set. Must be greater than 0 and less than or equal to 1.  An entry in ElectionProrationRates replaces it for that election.
    * @return prorationRate
    */
   @javax.annotation.Nullable
@@ -741,6 +754,52 @@ public class RepurchaseOfferEvent extends InstrumentEvent {
   }
 
 
+  public RepurchaseOfferEvent electionProrationRates(List<ElectionProrationRate> electionProrationRates) {
+    this.electionProrationRates = electionProrationRates;
+    return this;
+  }
+
+  public RepurchaseOfferEvent addElectionProrationRatesItem(ElectionProrationRate electionProrationRatesItem) {
+    if (this.electionProrationRates == null) {
+      this.electionProrationRates = new ArrayList<>();
+    }
+    this.electionProrationRates.add(electionProrationRatesItem);
+    return this;
+  }
+
+  /**
+   * Optional proration rates per election, keyed by election key. An entry replaces ProrationRate for that  election. An election without an entry uses ProrationRate. Each key must name a CashOffer, TenderOffer,  ConsentAndTender, SecurityOffer or CashAndSecurityOffer election of this event, one time, with a rate  that is greater than 0 and less than or equal to 1.
+   * @return electionProrationRates
+   */
+  @javax.annotation.Nullable
+  public List<ElectionProrationRate> getElectionProrationRates() {
+    return electionProrationRates;
+  }
+
+  public void setElectionProrationRates(List<ElectionProrationRate> electionProrationRates) {
+    this.electionProrationRates = electionProrationRates;
+  }
+
+
+  public RepurchaseOfferEvent acceptedQuantityRounding(String acceptedQuantityRounding) {
+    this.acceptedQuantityRounding = acceptedQuantityRounding;
+    return this;
+  }
+
+  /**
+   * How the accepted quantity is placed on the tradable lot that MinPieceSize and MinIncrement set. RoundDown  rounds it down to the lot, or to a whole unit when no lot size is given, and the remainder stays in the  holding. CashInLieu accepts the unrounded quantity. When omitted, a quantity that is off the lot, or below  MinPieceSize, accepts nothing. Available values: RoundDown, CashInLieu.
+   * @return acceptedQuantityRounding
+   */
+  @javax.annotation.Nullable
+  public String getAcceptedQuantityRounding() {
+    return acceptedQuantityRounding;
+  }
+
+  public void setAcceptedQuantityRounding(String acceptedQuantityRounding) {
+    this.acceptedQuantityRounding = acceptedQuantityRounding;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -774,6 +833,8 @@ public class RepurchaseOfferEvent extends InstrumentEvent {
         Objects.equals(this.fractionalUnitsCashCurrency, repurchaseOfferEvent.fractionalUnitsCashCurrency) &&
         Objects.equals(this.fractionalUnitsRoundingConvention, repurchaseOfferEvent.fractionalUnitsRoundingConvention) &&
         Objects.equals(this.fractionalUnitsDecimalPlaces, repurchaseOfferEvent.fractionalUnitsDecimalPlaces) &&
+        Objects.equals(this.electionProrationRates, repurchaseOfferEvent.electionProrationRates) &&
+        Objects.equals(this.acceptedQuantityRounding, repurchaseOfferEvent.acceptedQuantityRounding) &&
         super.equals(o);
   }
 
@@ -783,7 +844,7 @@ public class RepurchaseOfferEvent extends InstrumentEvent {
 
   @Override
  public int hashCode() {
-    return Objects.hash(paymentDate, marketDeadlineDate, repurchaseQuantity, cashOfferElections, lapseElections, tenderOfferElections, prorationRate, responseDeadlineDate, earlyResponseDeadline, minPieceSize, minIncrement, accruedInterestPerUnit, consentAndTenderElections, consentGrantedElections, consentDeniedElections, abstainElections, unknownProceedsElections, securityOfferElections, cashAndSecurityOfferElections, newInstrument, fractionalUnitsCashPrice, fractionalUnitsCashCurrency, fractionalUnitsRoundingConvention, fractionalUnitsDecimalPlaces, super.hashCode());
+    return Objects.hash(paymentDate, marketDeadlineDate, repurchaseQuantity, cashOfferElections, lapseElections, tenderOfferElections, prorationRate, responseDeadlineDate, earlyResponseDeadline, minPieceSize, minIncrement, accruedInterestPerUnit, consentAndTenderElections, consentGrantedElections, consentDeniedElections, abstainElections, unknownProceedsElections, securityOfferElections, cashAndSecurityOfferElections, newInstrument, fractionalUnitsCashPrice, fractionalUnitsCashCurrency, fractionalUnitsRoundingConvention, fractionalUnitsDecimalPlaces, electionProrationRates, acceptedQuantityRounding, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -822,6 +883,8 @@ public class RepurchaseOfferEvent extends InstrumentEvent {
     sb.append("    fractionalUnitsCashCurrency: ").append(toIndentedString(fractionalUnitsCashCurrency)).append("\n");
     sb.append("    fractionalUnitsRoundingConvention: ").append(toIndentedString(fractionalUnitsRoundingConvention)).append("\n");
     sb.append("    fractionalUnitsDecimalPlaces: ").append(toIndentedString(fractionalUnitsDecimalPlaces)).append("\n");
+    sb.append("    electionProrationRates: ").append(toIndentedString(electionProrationRates)).append("\n");
+    sb.append("    acceptedQuantityRounding: ").append(toIndentedString(acceptedQuantityRounding)).append("\n");
     sb.append("}");
     return sb.toString();
   }

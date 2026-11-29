@@ -40,7 +40,8 @@ import com.finbourne.sdk.JSON;
 @JsonPropertyOrder({
   DecoratedComplianceRunSummaryRequest.JSON_PROPERTY_RUN_ID,
   DecoratedComplianceRunSummaryRequest.JSON_PROPERTY_PORTFOLIO_ENTITY_IDS,
-  DecoratedComplianceRunSummaryRequest.JSON_PROPERTY_PROPERTY_KEYS
+  DecoratedComplianceRunSummaryRequest.JSON_PROPERTY_PROPERTY_KEYS,
+  DecoratedComplianceRunSummaryRequest.JSON_PROPERTY_INCLUDE_PORTFOLIO_RESULTS
 })
 
 public class DecoratedComplianceRunSummaryRequest {
@@ -58,6 +59,11 @@ public class DecoratedComplianceRunSummaryRequest {
   @JsonProperty(JSON_PROPERTY_PROPERTY_KEYS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<String> propertyKeys;
+
+  public static final String JSON_PROPERTY_INCLUDE_PORTFOLIO_RESULTS = "includePortfolioResults";
+  @JsonProperty(JSON_PROPERTY_INCLUDE_PORTFOLIO_RESULTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean includePortfolioResults;
 
   public DecoratedComplianceRunSummaryRequest() {
   }
@@ -135,6 +141,25 @@ public class DecoratedComplianceRunSummaryRequest {
   }
 
 
+  public DecoratedComplianceRunSummaryRequest includePortfolioResults(Boolean includePortfolioResults) {
+    this.includePortfolioResults = includePortfolioResults;
+    return this;
+  }
+
+  /**
+   * Get includePortfolioResults
+   * @return includePortfolioResults
+   */
+  @javax.annotation.Nullable
+  public Boolean getIncludePortfolioResults() {
+    return includePortfolioResults;
+  }
+
+  public void setIncludePortfolioResults(Boolean includePortfolioResults) {
+    this.includePortfolioResults = includePortfolioResults;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -146,7 +171,8 @@ public class DecoratedComplianceRunSummaryRequest {
     DecoratedComplianceRunSummaryRequest decoratedComplianceRunSummaryRequest = (DecoratedComplianceRunSummaryRequest) o;
     return Objects.equals(this.runId, decoratedComplianceRunSummaryRequest.runId) &&
         Objects.equals(this.portfolioEntityIds, decoratedComplianceRunSummaryRequest.portfolioEntityIds) &&
-        Objects.equals(this.propertyKeys, decoratedComplianceRunSummaryRequest.propertyKeys);
+        Objects.equals(this.propertyKeys, decoratedComplianceRunSummaryRequest.propertyKeys) &&
+        Objects.equals(this.includePortfolioResults, decoratedComplianceRunSummaryRequest.includePortfolioResults);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -155,7 +181,7 @@ public class DecoratedComplianceRunSummaryRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(runId, portfolioEntityIds, propertyKeys);
+    return Objects.hash(runId, portfolioEntityIds, propertyKeys, includePortfolioResults);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -172,6 +198,7 @@ public class DecoratedComplianceRunSummaryRequest {
     sb.append("    runId: ").append(toIndentedString(runId)).append("\n");
     sb.append("    portfolioEntityIds: ").append(toIndentedString(portfolioEntityIds)).append("\n");
     sb.append("    propertyKeys: ").append(toIndentedString(propertyKeys)).append("\n");
+    sb.append("    includePortfolioResults: ").append(toIndentedString(includePortfolioResults)).append("\n");
     sb.append("}");
     return sb.toString();
   }
