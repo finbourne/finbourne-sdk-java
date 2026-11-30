@@ -16,6 +16,7 @@ import com.finbourne.sdk.services.lusid.model.AmortisationHorizon;
 import com.finbourne.sdk.services.lusid.model.FractionalUnitsTrueUpConfiguration;
 import com.finbourne.sdk.services.lusid.model.InstrumentEventConfiguration;
 import com.finbourne.sdk.services.lusid.model.PortfolioSettlementConfiguration;
+import com.finbourne.sdk.services.lusid.model.PortfolioTimeZoneConventions;
 import com.finbourne.sdk.services.lusid.model.ResourceId;
 import java.io.IOException;
 import java.time.OffsetDateTime;
@@ -63,7 +64,8 @@ import com.finbourne.sdk.JSON;
   CreateDerivedTransactionPortfolioRequest.JSON_PROPERTY_FRACTIONAL_UNITS_TRUE_UP_CONFIGURATION,
   CreateDerivedTransactionPortfolioRequest.JSON_PROPERTY_HOLDINGS_FUNGIBILITY,
   CreateDerivedTransactionPortfolioRequest.JSON_PROPERTY_CHARGEABLE_GAINS_REGIME,
-  CreateDerivedTransactionPortfolioRequest.JSON_PROPERTY_AMORTISATION_HORIZON
+  CreateDerivedTransactionPortfolioRequest.JSON_PROPERTY_AMORTISATION_HORIZON,
+  CreateDerivedTransactionPortfolioRequest.JSON_PROPERTY_TIME_ZONE_CONVENTIONS
 })
 
 public class CreateDerivedTransactionPortfolioRequest {
@@ -238,6 +240,11 @@ public class CreateDerivedTransactionPortfolioRequest {
   @JsonProperty(JSON_PROPERTY_AMORTISATION_HORIZON)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private AmortisationHorizon amortisationHorizon;
+
+  public static final String JSON_PROPERTY_TIME_ZONE_CONVENTIONS = "timeZoneConventions";
+  @JsonProperty(JSON_PROPERTY_TIME_ZONE_CONVENTIONS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private PortfolioTimeZoneConventions timeZoneConventions;
 
   public CreateDerivedTransactionPortfolioRequest() {
   }
@@ -676,6 +683,25 @@ public class CreateDerivedTransactionPortfolioRequest {
   }
 
 
+  public CreateDerivedTransactionPortfolioRequest timeZoneConventions(PortfolioTimeZoneConventions timeZoneConventions) {
+    this.timeZoneConventions = timeZoneConventions;
+    return this;
+  }
+
+  /**
+   * Get timeZoneConventions
+   * @return timeZoneConventions
+   */
+  @javax.annotation.Nullable
+  public PortfolioTimeZoneConventions getTimeZoneConventions() {
+    return timeZoneConventions;
+  }
+
+  public void setTimeZoneConventions(PortfolioTimeZoneConventions timeZoneConventions) {
+    this.timeZoneConventions = timeZoneConventions;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -706,7 +732,8 @@ public class CreateDerivedTransactionPortfolioRequest {
         Objects.equals(this.fractionalUnitsTrueUpConfiguration, createDerivedTransactionPortfolioRequest.fractionalUnitsTrueUpConfiguration) &&
         Objects.equals(this.holdingsFungibility, createDerivedTransactionPortfolioRequest.holdingsFungibility) &&
         Objects.equals(this.chargeableGainsRegime, createDerivedTransactionPortfolioRequest.chargeableGainsRegime) &&
-        Objects.equals(this.amortisationHorizon, createDerivedTransactionPortfolioRequest.amortisationHorizon);
+        Objects.equals(this.amortisationHorizon, createDerivedTransactionPortfolioRequest.amortisationHorizon) &&
+        Objects.equals(this.timeZoneConventions, createDerivedTransactionPortfolioRequest.timeZoneConventions);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -715,7 +742,7 @@ public class CreateDerivedTransactionPortfolioRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(displayName, description, code, parentPortfolioId, created, enablementDate, corporateActionSourceId, accountingMethod, subHoldingKeys, instrumentScopes, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, amortisationRuleSetId, instrumentEventConfiguration, settlementConfiguration, transactionExclusionFilter, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, amortisationHorizon);
+    return Objects.hash(displayName, description, code, parentPortfolioId, created, enablementDate, corporateActionSourceId, accountingMethod, subHoldingKeys, instrumentScopes, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, amortisationRuleSetId, instrumentEventConfiguration, settlementConfiguration, transactionExclusionFilter, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, amortisationHorizon, timeZoneConventions);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -751,6 +778,7 @@ public class CreateDerivedTransactionPortfolioRequest {
     sb.append("    holdingsFungibility: ").append(toIndentedString(holdingsFungibility)).append("\n");
     sb.append("    chargeableGainsRegime: ").append(toIndentedString(chargeableGainsRegime)).append("\n");
     sb.append("    amortisationHorizon: ").append(toIndentedString(amortisationHorizon)).append("\n");
+    sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
     sb.append("}");
     return sb.toString();
   }

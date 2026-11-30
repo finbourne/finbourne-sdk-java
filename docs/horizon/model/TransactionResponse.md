@@ -13,8 +13,8 @@ Name | Type | Description | Notes
 **instrumentId** | **String** |  | [optional] [default to String]
 **instrumentType** | **String** |  | [optional] [default to String]
 **instrumentName** | **String** |  | [optional] [default to String]
-**tradeDate** | [**OffsetDateTime**](OffsetDateTime.md) |  | [optional] [default to OffsetDateTime]
-**settlementDate** | [**OffsetDateTime**](OffsetDateTime.md) |  | [optional] [default to OffsetDateTime]
+**tradeDate** | [**OffsetDateTime**](OffsetDateTime.md) | Trade date and time of the transaction, in UTC; for an instrument event, that of the transaction it belongs to. A generated term deposit leg (interest or principal) is a transaction of its own and carries the leg&#39;s own date, which for the principal leg is the maturity day. Null when the run read no transaction or the element was not built. Rows recorded before this release hold midnight UTC of the day the run then stored. | [optional] [default to OffsetDateTime]
+**settlementDate** | [**OffsetDateTime**](OffsetDateTime.md) | Settlement date and time of the transaction, in UTC; null when it has none, the run read no transaction or the element was not built. Rows recorded before this release hold midnight UTC of the day stored. | [optional] [default to OffsetDateTime]
 **status** | **String** | The batch element&#39;s processing state as the worker left it, not the outcome; read PublicationStatus for that. | [default to String]
 **skipReason** | **String** |  | [optional] [default to String]
 **failureReason** | **String** |  | [optional] [default to String]
@@ -25,6 +25,7 @@ Name | Type | Description | Notes
 **instrumentScope** | **String** | The scope the build resolved the instrument in; null for rows built before it was recorded. | [optional] [default to String]
 **outcome** | **String** | The same value as PublicationStatus under the name the screens use; PublicationStatus stays for existing clients. | [default to String]
 **eventType** | **String** | The TPF event type that triggered this publication (New, Amended, Cancelled, ...); Queued for an element not yet built; null otherwise. | [optional] [default to String]
+**latestEntryTime** | [**OffsetDateTime**](OffsetDateTime.md) | When LUSID recorded the version of the transaction the run read (its cancel time once cancelled), rounded up to the microsecond to use as an As At; a generated leg carries its own, or its placement&#39;s cancel time. Not to be compared for equality with LUSID&#39;s entryDateTime. Null when the run read no transaction, for an element not built yet, and for older rows. | [optional] [default to OffsetDateTime]
 
 ```java
 import com.finbourne.sdk.services.horizon.model.TransactionResponse;
@@ -51,6 +52,7 @@ List<DestinationResponse> destinations = new List<DestinationResponse>();
 @javax.annotation.Nullable String instrumentScope = "example instrumentScope";
 String outcome = "example outcome";
 @javax.annotation.Nullable String eventType = "example eventType";
+@javax.annotation.Nullable OffsetDateTime latestEntryTime = OffsetDateTime.now();
 
 
 TransactionResponse transactionResponseInstance = new TransactionResponse()
@@ -72,7 +74,8 @@ TransactionResponse transactionResponseInstance = new TransactionResponse()
     .failureStage(failureStage)
     .instrumentScope(instrumentScope)
     .outcome(outcome)
-    .eventType(eventType);
+    .eventType(eventType)
+    .latestEntryTime(latestEntryTime);
 ```
 
 

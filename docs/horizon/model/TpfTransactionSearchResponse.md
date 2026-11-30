@@ -17,8 +17,8 @@ Name | Type | Description | Notes
 **eventType** | **String** | The TPF event type that triggered this publication (New, Amended, Cancelled, NothingToDo, InstrumentMatured, InstrumentPartialClosure, InstrumentFullClosure, InstrumentInterestPayment, LastSentPropertyUpdated). Null for rows persisted before it was recorded, for transactions skipped as excluded, and for rows written before the build computed it (for example a transaction not found in LUSID). Never Queued: the search returns built rows only. Distinct from PublicationStatus, which says what happened to the row. | [optional] [default to String]
 **instrumentName** | **String** | Instrument name | [default to String]
 **instrumentType** | **String** | Instrument type | [default to String]
-**tradeDate** | [**OffsetDateTime**](OffsetDateTime.md) | Trade date of the transaction | [default to OffsetDateTime]
-**settlementDate** | [**OffsetDateTime**](OffsetDateTime.md) | Settlement date of the transaction | [optional] [default to OffsetDateTime]
+**tradeDate** | [**OffsetDateTime**](OffsetDateTime.md) | Trade date and time of the transaction, which From and To match on; for an instrument event, that of the transaction it belongs to. A generated term deposit leg (interest or principal) is a transaction of its own and carries the leg&#39;s own date, which for the principal leg is the maturity day. Null when the run read no transaction. Rows recorded before this release hold, as midnight UTC, the day the run then stored, which was mostly when LUSID recorded the transaction or, for a maturity, its maturity date | [optional] [default to OffsetDateTime]
+**settlementDate** | [**OffsetDateTime**](OffsetDateTime.md) | Settlement date and time of the transaction; null when it has none or the run read no transaction. Rows recorded before this release hold midnight UTC of the day stored | [optional] [default to OffsetDateTime]
 **skipReason** | **String** | Reason the transaction was skipped (if applicable) | [optional] [default to String]
 **fileName** | **String** | Output file associated with the publication run | [optional] [default to String]
 **destinations** | **List&lt;String&gt;** | Destinations to which the transaction was published | [optional] [default to List<String>]
@@ -29,6 +29,7 @@ Name | Type | Description | Notes
 **sentAt** | [**OffsetDateTime**](OffsetDateTime.md) | When the transaction was sent, which is when its file reached a destination. Empty for Skipped and Failed rows | [optional] [default to OffsetDateTime]
 **instrumentId** | **String** | InstrumentId showing instrument id of transaction | [optional] [default to String]
 **instrumentScope** | **String** | The scope the build resolved the instrument in; null for rows built before it was recorded | [optional] [default to String]
+**latestEntryTime** | [**OffsetDateTime**](OffsetDateTime.md) | When LUSID recorded the version of the transaction the run read (its cancel time once cancelled), rounded up to the microsecond to use as an As At; a generated leg carries its own, or its placement&#39;s cancel time. Not to be compared for equality with LUSID&#39;s entryDateTime. Null when the run read no transaction, and for older rows | [optional] [default to OffsetDateTime]
 
 ```java
 import com.finbourne.sdk.services.horizon.model.TpfTransactionSearchResponse;
@@ -47,7 +48,7 @@ String outcome = "example outcome";
 @javax.annotation.Nullable String eventType = "example eventType";
 String instrumentName = "example instrumentName";
 String instrumentType = "example instrumentType";
-OffsetDateTime tradeDate = OffsetDateTime.now();
+@javax.annotation.Nullable OffsetDateTime tradeDate = OffsetDateTime.now();
 @javax.annotation.Nullable OffsetDateTime settlementDate = OffsetDateTime.now();
 @javax.annotation.Nullable String skipReason = "example skipReason";
 @javax.annotation.Nullable String fileName = "example fileName";
@@ -59,6 +60,7 @@ OffsetDateTime tradeDate = OffsetDateTime.now();
 @javax.annotation.Nullable OffsetDateTime sentAt = OffsetDateTime.now();
 @javax.annotation.Nullable String instrumentId = "example instrumentId";
 @javax.annotation.Nullable String instrumentScope = "example instrumentScope";
+@javax.annotation.Nullable OffsetDateTime latestEntryTime = OffsetDateTime.now();
 
 
 TpfTransactionSearchResponse tpfTransactionSearchResponseInstance = new TpfTransactionSearchResponse()
@@ -84,7 +86,8 @@ TpfTransactionSearchResponse tpfTransactionSearchResponseInstance = new TpfTrans
     .failureStage(failureStage)
     .sentAt(sentAt)
     .instrumentId(instrumentId)
-    .instrumentScope(instrumentScope);
+    .instrumentScope(instrumentScope)
+    .latestEntryTime(latestEntryTime);
 ```
 
 

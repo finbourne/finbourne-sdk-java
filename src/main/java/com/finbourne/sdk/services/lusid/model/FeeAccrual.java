@@ -12,6 +12,7 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.FeeCalculationDetails;
 import com.finbourne.sdk.services.lusid.model.Link;
 import java.io.IOException;
 import java.time.OffsetDateTime;
@@ -54,6 +55,7 @@ import com.finbourne.sdk.JSON;
   FeeAccrual.JSON_PROPERTY_PAYABLE_AMOUNT,
   FeeAccrual.JSON_PROPERTY_ACCRUED_BALANCE,
   FeeAccrual.JSON_PROPERTY_PREVIOUS_ACCRUED_BALANCE,
+  FeeAccrual.JSON_PROPERTY_CALCULATION_DETAILS,
   FeeAccrual.JSON_PROPERTY_LINKS
 })
 
@@ -137,6 +139,11 @@ public class FeeAccrual {
   @JsonProperty(JSON_PROPERTY_PREVIOUS_ACCRUED_BALANCE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal previousAccruedBalance;
+
+  public static final String JSON_PROPERTY_CALCULATION_DETAILS = "calculationDetails";
+  @JsonProperty(JSON_PROPERTY_CALCULATION_DETAILS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private FeeCalculationDetails calculationDetails;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -450,6 +457,25 @@ public class FeeAccrual {
   }
 
 
+  public FeeAccrual calculationDetails(FeeCalculationDetails calculationDetails) {
+    this.calculationDetails = calculationDetails;
+    return this;
+  }
+
+  /**
+   * Get calculationDetails
+   * @return calculationDetails
+   */
+  @javax.annotation.Nullable
+  public FeeCalculationDetails getCalculationDetails() {
+    return calculationDetails;
+  }
+
+  public void setCalculationDetails(FeeCalculationDetails calculationDetails) {
+    this.calculationDetails = calculationDetails;
+  }
+
+
   public FeeAccrual links(List<Link> links) {
     this.links = links;
     return this;
@@ -502,6 +528,7 @@ public class FeeAccrual {
         (this.payableAmount == null ? feeAccrual.payableAmount == null : (feeAccrual.payableAmount != null && this.payableAmount.compareTo(feeAccrual.getPayableAmount()) == 0)) &&
         (this.accruedBalance == null ? feeAccrual.accruedBalance == null : (feeAccrual.accruedBalance != null && this.accruedBalance.compareTo(feeAccrual.getAccruedBalance()) == 0)) &&
         (this.previousAccruedBalance == null ? feeAccrual.previousAccruedBalance == null : (feeAccrual.previousAccruedBalance != null && this.previousAccruedBalance.compareTo(feeAccrual.getPreviousAccruedBalance()) == 0)) &&
+        Objects.equals(this.calculationDetails, feeAccrual.calculationDetails) &&
         Objects.equals(this.links, feeAccrual.links);
   }
 
@@ -511,7 +538,7 @@ public class FeeAccrual {
 
   @Override
  public int hashCode() {
-    return Objects.hash(effectiveAt, code, name, calculationBase, amount, previousAccrual, previousTotalAccrual, totalAccrual, capPeriodAccrual, feeCapApplied, feeFloorApplied, isPayableDate, payableDate, payableAmount, accruedBalance, previousAccruedBalance, links);
+    return Objects.hash(effectiveAt, code, name, calculationBase, amount, previousAccrual, previousTotalAccrual, totalAccrual, capPeriodAccrual, feeCapApplied, feeFloorApplied, isPayableDate, payableDate, payableAmount, accruedBalance, previousAccruedBalance, calculationDetails, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -541,6 +568,7 @@ public class FeeAccrual {
     sb.append("    payableAmount: ").append(toIndentedString(payableAmount)).append("\n");
     sb.append("    accruedBalance: ").append(toIndentedString(accruedBalance)).append("\n");
     sb.append("    previousAccruedBalance: ").append(toIndentedString(previousAccruedBalance)).append("\n");
+    sb.append("    calculationDetails: ").append(toIndentedString(calculationDetails)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

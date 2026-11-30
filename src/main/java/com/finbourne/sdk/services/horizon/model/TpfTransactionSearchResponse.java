@@ -60,7 +60,8 @@ import com.finbourne.sdk.JSON;
   TpfTransactionSearchResponse.JSON_PROPERTY_FAILURE_STAGE,
   TpfTransactionSearchResponse.JSON_PROPERTY_SENT_AT,
   TpfTransactionSearchResponse.JSON_PROPERTY_INSTRUMENT_ID,
-  TpfTransactionSearchResponse.JSON_PROPERTY_INSTRUMENT_SCOPE
+  TpfTransactionSearchResponse.JSON_PROPERTY_INSTRUMENT_SCOPE,
+  TpfTransactionSearchResponse.JSON_PROPERTY_LATEST_ENTRY_TIME
 })
 
 public class TpfTransactionSearchResponse {
@@ -121,7 +122,7 @@ public class TpfTransactionSearchResponse {
 
   public static final String JSON_PROPERTY_TRADE_DATE = "tradeDate";
   @JsonProperty(JSON_PROPERTY_TRADE_DATE)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private OffsetDateTime tradeDate;
 
   public static final String JSON_PROPERTY_SETTLEMENT_DATE = "settlementDate";
@@ -178,6 +179,11 @@ public class TpfTransactionSearchResponse {
   @JsonProperty(JSON_PROPERTY_INSTRUMENT_SCOPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String instrumentScope;
+
+  public static final String JSON_PROPERTY_LATEST_ENTRY_TIME = "latestEntryTime";
+  @JsonProperty(JSON_PROPERTY_LATEST_ENTRY_TIME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OffsetDateTime latestEntryTime;
 
   public TpfTransactionSearchResponse() {
   }
@@ -397,10 +403,10 @@ public class TpfTransactionSearchResponse {
   }
 
   /**
-   * Trade date of the transaction
+   * Trade date and time of the transaction, which From and To match on; for an instrument event, that of the transaction it belongs to. A generated term deposit leg (interest or principal) is a transaction of its own and carries the leg&#39;s own date, which for the principal leg is the maturity day. Null when the run read no transaction. Rows recorded before this release hold, as midnight UTC, the day the run then stored, which was mostly when LUSID recorded the transaction or, for a maturity, its maturity date
    * @return tradeDate
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public OffsetDateTime getTradeDate() {
     return tradeDate;
   }
@@ -416,7 +422,7 @@ public class TpfTransactionSearchResponse {
   }
 
   /**
-   * Settlement date of the transaction
+   * Settlement date and time of the transaction; null when it has none or the run read no transaction. Rows recorded before this release hold midnight UTC of the day stored
    * @return settlementDate
    */
   @javax.annotation.Nullable
@@ -627,6 +633,25 @@ public class TpfTransactionSearchResponse {
   }
 
 
+  public TpfTransactionSearchResponse latestEntryTime(OffsetDateTime latestEntryTime) {
+    this.latestEntryTime = latestEntryTime;
+    return this;
+  }
+
+  /**
+   * When LUSID recorded the version of the transaction the run read (its cancel time once cancelled), rounded up to the microsecond to use as an As At; a generated leg carries its own, or its placement&#39;s cancel time. Not to be compared for equality with LUSID&#39;s entryDateTime. Null when the run read no transaction, and for older rows
+   * @return latestEntryTime
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getLatestEntryTime() {
+    return latestEntryTime;
+  }
+
+  public void setLatestEntryTime(OffsetDateTime latestEntryTime) {
+    this.latestEntryTime = latestEntryTime;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -658,7 +683,8 @@ public class TpfTransactionSearchResponse {
         Objects.equals(this.failureStage, tpfTransactionSearchResponse.failureStage) &&
         Objects.equals(this.sentAt, tpfTransactionSearchResponse.sentAt) &&
         Objects.equals(this.instrumentId, tpfTransactionSearchResponse.instrumentId) &&
-        Objects.equals(this.instrumentScope, tpfTransactionSearchResponse.instrumentScope);
+        Objects.equals(this.instrumentScope, tpfTransactionSearchResponse.instrumentScope) &&
+        Objects.equals(this.latestEntryTime, tpfTransactionSearchResponse.latestEntryTime);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -667,7 +693,7 @@ public class TpfTransactionSearchResponse {
 
   @Override
  public int hashCode() {
-    return Objects.hash(transactionId, instanceId, instanceName, batchId, runId, runStartTime, publicationStatus, outcome, eventType, instrumentName, instrumentType, tradeDate, settlementDate, skipReason, fileName, destinations, portfolioCode, portfolioScope, failureReason, failureStage, sentAt, instrumentId, instrumentScope);
+    return Objects.hash(transactionId, instanceId, instanceName, batchId, runId, runStartTime, publicationStatus, outcome, eventType, instrumentName, instrumentType, tradeDate, settlementDate, skipReason, fileName, destinations, portfolioCode, portfolioScope, failureReason, failureStage, sentAt, instrumentId, instrumentScope, latestEntryTime);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -704,6 +730,7 @@ public class TpfTransactionSearchResponse {
     sb.append("    sentAt: ").append(toIndentedString(sentAt)).append("\n");
     sb.append("    instrumentId: ").append(toIndentedString(instrumentId)).append("\n");
     sb.append("    instrumentScope: ").append(toIndentedString(instrumentScope)).append("\n");
+    sb.append("    latestEntryTime: ").append(toIndentedString(latestEntryTime)).append("\n");
     sb.append("}");
     return sb.toString();
   }

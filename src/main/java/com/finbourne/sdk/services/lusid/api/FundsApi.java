@@ -22548,10 +22548,11 @@ public class FundsApi {
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param valuationPointDataQueryParameters The arguments to use for querying the quotes. (required)
-     * @param asAt The asAt datetime at which to retrieve quotes. Defaults to returning the latest version              of each quote if not specified. (optional)
+     * @param asAt The asAt datetime at which to retrieve quotes. Defaults to returning the latest version               of each quote if not specified. (optional)
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)
      * @param page The pagination token to use to continue listing quotes from a previous call to GetValuationPointQuotes. (optional)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param timeZone The IANA time zone identifier (e.g. \&quot;Asia/Hong_Kong\&quot;) the valuation runs in.               Defaults to UTC. The time zones of the portfolios of the Fund are not used. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -22563,8 +22564,8 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private HttpRequest getValuationPointQuotesCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, final ApiCallback _callback) throws ApiException {
-        return getValuationPointQuotesCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode,  _callback, new ConfigurationOptions());
+    private HttpRequest getValuationPointQuotesCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, final ApiCallback _callback) throws ApiException {
+        return getValuationPointQuotesCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone,  _callback, new ConfigurationOptions());
     }
 
     /**
@@ -22572,10 +22573,11 @@ public class FundsApi {
      * @param scope The scope of the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
      * @param valuationPointDataQueryParameters The arguments to use for querying the quotes. (required). Use any specified configuration options to override any other configuration for this request only.
-     * @param asAt The asAt datetime at which to retrieve quotes. Defaults to returning the latest version              of each quote if not specified. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param asAt The asAt datetime at which to retrieve quotes. Defaults to returning the latest version               of each quote if not specified. (optional). Use any specified configuration options to override any other configuration for this request only.
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional). Use any specified configuration options to override any other configuration for this request only.
      * @param page The pagination token to use to continue listing quotes from a previous call to GetValuationPointQuotes. (optional). Use any specified configuration options to override any other configuration for this request only.
-     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param timeZone The IANA time zone identifier (e.g. \&quot;Asia/Hong_Kong\&quot;) the valuation runs in.               Defaults to UTC. The time zones of the portfolios of the Fund are not used. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -22587,7 +22589,7 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private HttpRequest getValuationPointQuotesCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private HttpRequest getValuationPointQuotesCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -22630,6 +22632,10 @@ public class FundsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("navTypeCode", navTypeCode));
         }
 
+        if (timeZone != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("timeZone", timeZone));
+        }
+
         final String[] localVarAccepts = {
             "text/plain",
             "application/json",
@@ -22656,7 +22662,7 @@ public class FundsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private HttpRequest getValuationPointQuotesValidateBeforeCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private HttpRequest getValuationPointQuotesValidateBeforeCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         // verify the required parameter 'scope' is set
         if (scope == null) {
             throw new ApiException("Missing the required parameter 'scope' when calling getValuationPointQuotes(Async)");
@@ -22672,20 +22678,21 @@ public class FundsApi {
             throw new ApiException("Missing the required parameter 'valuationPointDataQueryParameters' when calling getValuationPointQuotes(Async)");
         }
 
-        return getValuationPointQuotesCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, _callback, opts);
+        return getValuationPointQuotesCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, _callback, opts);
 
     }
 
     /**
      * [EARLY ACCESS] GetValuationPointQuotes: Get the Quotes for the given Fund and Valuation Point.
-     * Gets all quotes within the effective date range of the specified Valuation Point for a Fund,  including any quotes added via a Complex Close (Post-Close Activity).
+     * Gets all quotes within the effective date range of the specified Valuation Point for a Fund,  including any quotes added via a Complex Close (Post-Close Activity).                Quotes are returned ordered by quote series (provider, price source, instrument identifier type, instrument identifier, quote type and field, comparing text ordinally) and then by effective date, so the order is stable across pages.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param valuationPointDataQueryParameters The arguments to use for querying the quotes. (required)
-     * @param asAt The asAt datetime at which to retrieve quotes. Defaults to returning the latest version              of each quote if not specified. (optional)
+     * @param asAt The asAt datetime at which to retrieve quotes. Defaults to returning the latest version               of each quote if not specified. (optional)
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)
      * @param page The pagination token to use to continue listing quotes from a previous call to GetValuationPointQuotes. (optional)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param timeZone The IANA time zone identifier (e.g. \&quot;Asia/Hong_Kong\&quot;) the valuation runs in.               Defaults to UTC. The time zones of the portfolios of the Fund are not used. (optional)
      * @return ApiResponse&lt;ValuationPointResourceListOfAccountedQuote&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -22696,22 +22703,23 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<ValuationPointResourceListOfAccountedQuote> getValuationPointQuotesWithHttpInfo(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode) throws ApiException {
-        HttpRequest localVarCall = getValuationPointQuotesValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, null, new ConfigurationOptions());
+    private ApiResponse<ValuationPointResourceListOfAccountedQuote> getValuationPointQuotesWithHttpInfo(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone) throws ApiException {
+        HttpRequest localVarCall = getValuationPointQuotesValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, null, new ConfigurationOptions());
         Type localVarReturnType = new TypeReference<ValuationPointResourceListOfAccountedQuote>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * [EARLY ACCESS] GetValuationPointQuotes: Get the Quotes for the given Fund and Valuation Point.
-     * Gets all quotes within the effective date range of the specified Valuation Point for a Fund,  including any quotes added via a Complex Close (Post-Close Activity).Use any specified configuration options to override any other configuration for this request only
+     * Gets all quotes within the effective date range of the specified Valuation Point for a Fund,  including any quotes added via a Complex Close (Post-Close Activity).                Quotes are returned ordered by quote series (provider, price source, instrument identifier type, instrument identifier, quote type and field, comparing text ordinally) and then by effective date, so the order is stable across pages.Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param valuationPointDataQueryParameters The arguments to use for querying the quotes. (required)
-     * @param asAt The asAt datetime at which to retrieve quotes. Defaults to returning the latest version              of each quote if not specified. (optional)
+     * @param asAt The asAt datetime at which to retrieve quotes. Defaults to returning the latest version               of each quote if not specified. (optional)
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)
      * @param page The pagination token to use to continue listing quotes from a previous call to GetValuationPointQuotes. (optional)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param timeZone The IANA time zone identifier (e.g. \&quot;Asia/Hong_Kong\&quot;) the valuation runs in.               Defaults to UTC. The time zones of the portfolios of the Fund are not used. (optional)
      * @return ApiResponse&lt;ValuationPointResourceListOfAccountedQuote&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -22722,22 +22730,23 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<ValuationPointResourceListOfAccountedQuote> getValuationPointQuotesWithHttpInfo(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, ConfigurationOptions opts) throws ApiException {
-        HttpRequest localVarCall = getValuationPointQuotesValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, null, opts);
+    private ApiResponse<ValuationPointResourceListOfAccountedQuote> getValuationPointQuotesWithHttpInfo(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = getValuationPointQuotesValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, null, opts);
         Type localVarReturnType = new TypeReference<ValuationPointResourceListOfAccountedQuote>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * [EARLY ACCESS] GetValuationPointQuotes: Get the Quotes for the given Fund and Valuation Point. (asynchronously)
-     * Gets all quotes within the effective date range of the specified Valuation Point for a Fund,  including any quotes added via a Complex Close (Post-Close Activity).
+     * Gets all quotes within the effective date range of the specified Valuation Point for a Fund,  including any quotes added via a Complex Close (Post-Close Activity).                Quotes are returned ordered by quote series (provider, price source, instrument identifier type, instrument identifier, quote type and field, comparing text ordinally) and then by effective date, so the order is stable across pages.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param valuationPointDataQueryParameters The arguments to use for querying the quotes. (required)
-     * @param asAt The asAt datetime at which to retrieve quotes. Defaults to returning the latest version              of each quote if not specified. (optional)
+     * @param asAt The asAt datetime at which to retrieve quotes. Defaults to returning the latest version               of each quote if not specified. (optional)
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)
      * @param page The pagination token to use to continue listing quotes from a previous call to GetValuationPointQuotes. (optional)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param timeZone The IANA time zone identifier (e.g. \&quot;Asia/Hong_Kong\&quot;) the valuation runs in.               Defaults to UTC. The time zones of the portfolios of the Fund are not used. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -22748,23 +22757,24 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private void getValuationPointQuotesAsync(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, final ApiCallback<ValuationPointResourceListOfAccountedQuote> _callback) throws ApiException {
+    private void getValuationPointQuotesAsync(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, final ApiCallback<ValuationPointResourceListOfAccountedQuote> _callback) throws ApiException {
 
-        HttpRequest localVarCall = getValuationPointQuotesValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, _callback, new ConfigurationOptions());
+        HttpRequest localVarCall = getValuationPointQuotesValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, _callback, new ConfigurationOptions());
         Type localVarReturnType = new TypeReference<ValuationPointResourceListOfAccountedQuote>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
 
     /**
      * [EARLY ACCESS] GetValuationPointQuotes: Get the Quotes for the given Fund and Valuation Point. (asynchronously)
-     * Gets all quotes within the effective date range of the specified Valuation Point for a Fund,  including any quotes added via a Complex Close (Post-Close Activity).Use any specified configuration options to override any other configuration for this request only
+     * Gets all quotes within the effective date range of the specified Valuation Point for a Fund,  including any quotes added via a Complex Close (Post-Close Activity).                Quotes are returned ordered by quote series (provider, price source, instrument identifier type, instrument identifier, quote type and field, comparing text ordinally) and then by effective date, so the order is stable across pages.Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param valuationPointDataQueryParameters The arguments to use for querying the quotes. (required)
-     * @param asAt The asAt datetime at which to retrieve quotes. Defaults to returning the latest version              of each quote if not specified. (optional)
+     * @param asAt The asAt datetime at which to retrieve quotes. Defaults to returning the latest version               of each quote if not specified. (optional)
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)
      * @param page The pagination token to use to continue listing quotes from a previous call to GetValuationPointQuotes. (optional)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param timeZone The IANA time zone identifier (e.g. \&quot;Asia/Hong_Kong\&quot;) the valuation runs in.               Defaults to UTC. The time zones of the portfolios of the Fund are not used. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -22775,9 +22785,9 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private void getValuationPointQuotesAsync(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, final ApiCallback<ValuationPointResourceListOfAccountedQuote> _callback, ConfigurationOptions opts) throws ApiException {
+    private void getValuationPointQuotesAsync(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, final ApiCallback<ValuationPointResourceListOfAccountedQuote> _callback, ConfigurationOptions opts) throws ApiException {
 
-        HttpRequest localVarCall = getValuationPointQuotesValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, _callback, opts);
+        HttpRequest localVarCall = getValuationPointQuotesValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, _callback, opts);
         Type localVarReturnType = new TypeReference<ValuationPointResourceListOfAccountedQuote>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
@@ -22790,6 +22800,7 @@ public class FundsApi {
         private Integer limit;
         private String page;
         private String navTypeCode;
+        private String timeZone;
 
         private APIgetValuationPointQuotesRequest(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters) {
             this.scope = scope;
@@ -22799,7 +22810,7 @@ public class FundsApi {
 
         /**
          * Set asAt
-         * @param asAt The asAt datetime at which to retrieve quotes. Defaults to returning the latest version              of each quote if not specified. (optional)
+         * @param asAt The asAt datetime at which to retrieve quotes. Defaults to returning the latest version               of each quote if not specified. (optional)
          * @return APIgetValuationPointQuotesRequest
          */
         public APIgetValuationPointQuotesRequest asAt(OffsetDateTime asAt) {
@@ -22838,6 +22849,16 @@ public class FundsApi {
         }
 
         /**
+         * Set timeZone
+         * @param timeZone The IANA time zone identifier (e.g. \&quot;Asia/Hong_Kong\&quot;) the valuation runs in.               Defaults to UTC. The time zones of the portfolios of the Fund are not used. (optional)
+         * @return APIgetValuationPointQuotesRequest
+         */
+        public APIgetValuationPointQuotesRequest timeZone(String timeZone) {
+            this.timeZone = timeZone;
+            return this;
+        }
+
+        /**
          * Build call for getValuationPointQuotes
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -22851,7 +22872,7 @@ public class FundsApi {
          </table>
          */
         public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
-            return getValuationPointQuotesCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, _callback);
+            return getValuationPointQuotesCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, _callback);
         }
 
         /**
@@ -22867,7 +22888,7 @@ public class FundsApi {
          </table>
          */
         public ValuationPointResourceListOfAccountedQuote execute() throws ApiException {
-            ApiResponse<ValuationPointResourceListOfAccountedQuote> localVarResp = getValuationPointQuotesWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode);
+            ApiResponse<ValuationPointResourceListOfAccountedQuote> localVarResp = getValuationPointQuotesWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone);
             return localVarResp.getData();
         }
 
@@ -22884,7 +22905,7 @@ public class FundsApi {
          </table>
          */
         public ValuationPointResourceListOfAccountedQuote execute(ConfigurationOptions opts) throws ApiException {
-            ApiResponse<ValuationPointResourceListOfAccountedQuote> localVarResp = getValuationPointQuotesWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, opts);
+            ApiResponse<ValuationPointResourceListOfAccountedQuote> localVarResp = getValuationPointQuotesWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, opts);
             return localVarResp.getData();
         }
 
@@ -22901,7 +22922,7 @@ public class FundsApi {
          </table>
          */
         public ApiResponse<ValuationPointResourceListOfAccountedQuote> executeWithHttpInfo() throws ApiException {
-            return getValuationPointQuotesWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode);
+            return getValuationPointQuotesWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone);
         }
 
         /**
@@ -22917,7 +22938,7 @@ public class FundsApi {
          </table>
          */
         public ApiResponse<ValuationPointResourceListOfAccountedQuote> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
-            return getValuationPointQuotesWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, opts);
+            return getValuationPointQuotesWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, opts);
         }
 
         /**
@@ -22933,7 +22954,7 @@ public class FundsApi {
          </table>
          */
         public void executeAsync(final ApiCallback<ValuationPointResourceListOfAccountedQuote> _callback) throws ApiException {
-            getValuationPointQuotesAsync(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, _callback);
+            getValuationPointQuotesAsync(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, _callback);
         }
 
         /**
@@ -22949,13 +22970,13 @@ public class FundsApi {
          </table>
          */
         public void executeAsync(final ApiCallback<ValuationPointResourceListOfAccountedQuote> _callback, ConfigurationOptions opts) throws ApiException {
-            getValuationPointQuotesAsync(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, _callback, opts);
+            getValuationPointQuotesAsync(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, _callback, opts);
         }
     }
 
     /**
      * [EARLY ACCESS] GetValuationPointQuotes: Get the Quotes for the given Fund and Valuation Point.
-     * Gets all quotes within the effective date range of the specified Valuation Point for a Fund,  including any quotes added via a Complex Close (Post-Close Activity).
+     * Gets all quotes within the effective date range of the specified Valuation Point for a Fund,  including any quotes added via a Complex Close (Post-Close Activity).                Quotes are returned ordered by quote series (provider, price source, instrument identifier type, instrument identifier, quote type and field, comparing text ordinally) and then by effective date, so the order is stable across pages.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param valuationPointDataQueryParameters The arguments to use for querying the quotes. (required)
@@ -24537,7 +24558,7 @@ public class FundsApi {
      * @param page The pagination token to use to continue listing facilities; this              value is returned from the previous call. If a pagination token is provided, the filter, effectiveAt              and asAt fields must not have changed since the original request. (optional)
      * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified. (optional)
      * @param filter Expression to filter the results.              For example, to filter on the lender, specify \&quot;lender eq &#39;Bank&#39;\&quot;. For more information about filtering              results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)
-     * @param sortBy A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (optional)
+     * @param sortBy A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;.              The fields that can be sorted on are FacilityCode, DisplayName, Description, Lender, Limit, Currency,              RateReference, Margin, CommitmentFeeRate and DayCountConvention.              Sorting on any other field of a Facility returns a 400 that names the field. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -24562,7 +24583,7 @@ public class FundsApi {
      * @param page The pagination token to use to continue listing facilities; this              value is returned from the previous call. If a pagination token is provided, the filter, effectiveAt              and asAt fields must not have changed since the original request. (optional). Use any specified configuration options to override any other configuration for this request only.
      * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified. (optional). Use any specified configuration options to override any other configuration for this request only.
      * @param filter Expression to filter the results.              For example, to filter on the lender, specify \&quot;lender eq &#39;Bank&#39;\&quot;. For more information about filtering              results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional). Use any specified configuration options to override any other configuration for this request only.
-     * @param sortBy A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (optional)
+     * @param sortBy A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;.              The fields that can be sorted on are FacilityCode, DisplayName, Description, Lender, Limit, Currency,              RateReference, Margin, CommitmentFeeRate and DayCountConvention.              Sorting on any other field of a Facility returns a 400 that names the field. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -24672,7 +24693,7 @@ public class FundsApi {
      * @param page The pagination token to use to continue listing facilities; this              value is returned from the previous call. If a pagination token is provided, the filter, effectiveAt              and asAt fields must not have changed since the original request. (optional)
      * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified. (optional)
      * @param filter Expression to filter the results.              For example, to filter on the lender, specify \&quot;lender eq &#39;Bank&#39;\&quot;. For more information about filtering              results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)
-     * @param sortBy A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (optional)
+     * @param sortBy A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;.              The fields that can be sorted on are FacilityCode, DisplayName, Description, Lender, Limit, Currency,              RateReference, Margin, CommitmentFeeRate and DayCountConvention.              Sorting on any other field of a Facility returns a 400 that names the field. (optional)
      * @return ApiResponse&lt;PagedResourceListOfFacility&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -24699,7 +24720,7 @@ public class FundsApi {
      * @param page The pagination token to use to continue listing facilities; this              value is returned from the previous call. If a pagination token is provided, the filter, effectiveAt              and asAt fields must not have changed since the original request. (optional)
      * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified. (optional)
      * @param filter Expression to filter the results.              For example, to filter on the lender, specify \&quot;lender eq &#39;Bank&#39;\&quot;. For more information about filtering              results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)
-     * @param sortBy A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (optional)
+     * @param sortBy A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;.              The fields that can be sorted on are FacilityCode, DisplayName, Description, Lender, Limit, Currency,              RateReference, Margin, CommitmentFeeRate and DayCountConvention.              Sorting on any other field of a Facility returns a 400 that names the field. (optional)
      * @return ApiResponse&lt;PagedResourceListOfFacility&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -24726,7 +24747,7 @@ public class FundsApi {
      * @param page The pagination token to use to continue listing facilities; this              value is returned from the previous call. If a pagination token is provided, the filter, effectiveAt              and asAt fields must not have changed since the original request. (optional)
      * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified. (optional)
      * @param filter Expression to filter the results.              For example, to filter on the lender, specify \&quot;lender eq &#39;Bank&#39;\&quot;. For more information about filtering              results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)
-     * @param sortBy A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (optional)
+     * @param sortBy A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;.              The fields that can be sorted on are FacilityCode, DisplayName, Description, Lender, Limit, Currency,              RateReference, Margin, CommitmentFeeRate and DayCountConvention.              Sorting on any other field of a Facility returns a 400 that names the field. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -24754,7 +24775,7 @@ public class FundsApi {
      * @param page The pagination token to use to continue listing facilities; this              value is returned from the previous call. If a pagination token is provided, the filter, effectiveAt              and asAt fields must not have changed since the original request. (optional)
      * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified. (optional)
      * @param filter Expression to filter the results.              For example, to filter on the lender, specify \&quot;lender eq &#39;Bank&#39;\&quot;. For more information about filtering              results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)
-     * @param sortBy A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (optional)
+     * @param sortBy A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;.              The fields that can be sorted on are FacilityCode, DisplayName, Description, Lender, Limit, Currency,              RateReference, Margin, CommitmentFeeRate and DayCountConvention.              Sorting on any other field of a Facility returns a 400 that names the field. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -24839,7 +24860,7 @@ public class FundsApi {
 
         /**
          * Set sortBy
-         * @param sortBy A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (optional)
+         * @param sortBy A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;.              The fields that can be sorted on are FacilityCode, DisplayName, Description, Lender, Limit, Currency,              RateReference, Margin, CommitmentFeeRate and DayCountConvention.              Sorting on any other field of a Facility returns a 400 that names the field. (optional)
          * @return APIlistFacilitiesRequest
          */
         public APIlistFacilitiesRequest sortBy(List<String> sortBy) {
@@ -29661,6 +29682,7 @@ public class FundsApi {
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)
      * @param page The pagination token to use to continue listing complex market data from a previous call to ListValuationPointComplexMarketData. (optional)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param timeZone The IANA time zone identifier (e.g. \&quot;Asia/Hong_Kong\&quot;) the valuation runs in.               Defaults to UTC. The time zones of the portfolios of the Fund are not used. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -29672,8 +29694,8 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private HttpRequest listValuationPointComplexMarketDataCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, final ApiCallback _callback) throws ApiException {
-        return listValuationPointComplexMarketDataCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode,  _callback, new ConfigurationOptions());
+    private HttpRequest listValuationPointComplexMarketDataCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, final ApiCallback _callback) throws ApiException {
+        return listValuationPointComplexMarketDataCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone,  _callback, new ConfigurationOptions());
     }
 
     /**
@@ -29684,7 +29706,8 @@ public class FundsApi {
      * @param asAt The asAt datetime at which to retrieve complex market data. Defaults to returning the latest version               of each item if not specified. (optional). Use any specified configuration options to override any other configuration for this request only.
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional). Use any specified configuration options to override any other configuration for this request only.
      * @param page The pagination token to use to continue listing complex market data from a previous call to ListValuationPointComplexMarketData. (optional). Use any specified configuration options to override any other configuration for this request only.
-     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param timeZone The IANA time zone identifier (e.g. \&quot;Asia/Hong_Kong\&quot;) the valuation runs in.               Defaults to UTC. The time zones of the portfolios of the Fund are not used. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -29696,7 +29719,7 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private HttpRequest listValuationPointComplexMarketDataCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private HttpRequest listValuationPointComplexMarketDataCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -29739,6 +29762,10 @@ public class FundsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("navTypeCode", navTypeCode));
         }
 
+        if (timeZone != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("timeZone", timeZone));
+        }
+
         final String[] localVarAccepts = {
             "text/plain",
             "application/json",
@@ -29765,7 +29792,7 @@ public class FundsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private HttpRequest listValuationPointComplexMarketDataValidateBeforeCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private HttpRequest listValuationPointComplexMarketDataValidateBeforeCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         // verify the required parameter 'scope' is set
         if (scope == null) {
             throw new ApiException("Missing the required parameter 'scope' when calling listValuationPointComplexMarketData(Async)");
@@ -29781,7 +29808,7 @@ public class FundsApi {
             throw new ApiException("Missing the required parameter 'valuationPointDataQueryParameters' when calling listValuationPointComplexMarketData(Async)");
         }
 
-        return listValuationPointComplexMarketDataCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, _callback, opts);
+        return listValuationPointComplexMarketDataCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, _callback, opts);
 
     }
 
@@ -29795,6 +29822,7 @@ public class FundsApi {
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)
      * @param page The pagination token to use to continue listing complex market data from a previous call to ListValuationPointComplexMarketData. (optional)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param timeZone The IANA time zone identifier (e.g. \&quot;Asia/Hong_Kong\&quot;) the valuation runs in.               Defaults to UTC. The time zones of the portfolios of the Fund are not used. (optional)
      * @return ApiResponse&lt;ValuationPointResourceListOfAccountedComplexMarketData&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -29805,8 +29833,8 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<ValuationPointResourceListOfAccountedComplexMarketData> listValuationPointComplexMarketDataWithHttpInfo(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode) throws ApiException {
-        HttpRequest localVarCall = listValuationPointComplexMarketDataValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, null, new ConfigurationOptions());
+    private ApiResponse<ValuationPointResourceListOfAccountedComplexMarketData> listValuationPointComplexMarketDataWithHttpInfo(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone) throws ApiException {
+        HttpRequest localVarCall = listValuationPointComplexMarketDataValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, null, new ConfigurationOptions());
         Type localVarReturnType = new TypeReference<ValuationPointResourceListOfAccountedComplexMarketData>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -29821,6 +29849,7 @@ public class FundsApi {
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)
      * @param page The pagination token to use to continue listing complex market data from a previous call to ListValuationPointComplexMarketData. (optional)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param timeZone The IANA time zone identifier (e.g. \&quot;Asia/Hong_Kong\&quot;) the valuation runs in.               Defaults to UTC. The time zones of the portfolios of the Fund are not used. (optional)
      * @return ApiResponse&lt;ValuationPointResourceListOfAccountedComplexMarketData&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -29831,8 +29860,8 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<ValuationPointResourceListOfAccountedComplexMarketData> listValuationPointComplexMarketDataWithHttpInfo(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, ConfigurationOptions opts) throws ApiException {
-        HttpRequest localVarCall = listValuationPointComplexMarketDataValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, null, opts);
+    private ApiResponse<ValuationPointResourceListOfAccountedComplexMarketData> listValuationPointComplexMarketDataWithHttpInfo(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = listValuationPointComplexMarketDataValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, null, opts);
         Type localVarReturnType = new TypeReference<ValuationPointResourceListOfAccountedComplexMarketData>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -29847,6 +29876,7 @@ public class FundsApi {
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)
      * @param page The pagination token to use to continue listing complex market data from a previous call to ListValuationPointComplexMarketData. (optional)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param timeZone The IANA time zone identifier (e.g. \&quot;Asia/Hong_Kong\&quot;) the valuation runs in.               Defaults to UTC. The time zones of the portfolios of the Fund are not used. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -29857,9 +29887,9 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private void listValuationPointComplexMarketDataAsync(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, final ApiCallback<ValuationPointResourceListOfAccountedComplexMarketData> _callback) throws ApiException {
+    private void listValuationPointComplexMarketDataAsync(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, final ApiCallback<ValuationPointResourceListOfAccountedComplexMarketData> _callback) throws ApiException {
 
-        HttpRequest localVarCall = listValuationPointComplexMarketDataValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, _callback, new ConfigurationOptions());
+        HttpRequest localVarCall = listValuationPointComplexMarketDataValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, _callback, new ConfigurationOptions());
         Type localVarReturnType = new TypeReference<ValuationPointResourceListOfAccountedComplexMarketData>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
@@ -29874,6 +29904,7 @@ public class FundsApi {
      * @param limit When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)
      * @param page The pagination token to use to continue listing complex market data from a previous call to ListValuationPointComplexMarketData. (optional)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param timeZone The IANA time zone identifier (e.g. \&quot;Asia/Hong_Kong\&quot;) the valuation runs in.               Defaults to UTC. The time zones of the portfolios of the Fund are not used. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -29884,9 +29915,9 @@ public class FundsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private void listValuationPointComplexMarketDataAsync(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, final ApiCallback<ValuationPointResourceListOfAccountedComplexMarketData> _callback, ConfigurationOptions opts) throws ApiException {
+    private void listValuationPointComplexMarketDataAsync(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, final ApiCallback<ValuationPointResourceListOfAccountedComplexMarketData> _callback, ConfigurationOptions opts) throws ApiException {
 
-        HttpRequest localVarCall = listValuationPointComplexMarketDataValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, _callback, opts);
+        HttpRequest localVarCall = listValuationPointComplexMarketDataValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, _callback, opts);
         Type localVarReturnType = new TypeReference<ValuationPointResourceListOfAccountedComplexMarketData>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
@@ -29899,6 +29930,7 @@ public class FundsApi {
         private Integer limit;
         private String page;
         private String navTypeCode;
+        private String timeZone;
 
         private APIlistValuationPointComplexMarketDataRequest(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters) {
             this.scope = scope;
@@ -29947,6 +29979,16 @@ public class FundsApi {
         }
 
         /**
+         * Set timeZone
+         * @param timeZone The IANA time zone identifier (e.g. \&quot;Asia/Hong_Kong\&quot;) the valuation runs in.               Defaults to UTC. The time zones of the portfolios of the Fund are not used. (optional)
+         * @return APIlistValuationPointComplexMarketDataRequest
+         */
+        public APIlistValuationPointComplexMarketDataRequest timeZone(String timeZone) {
+            this.timeZone = timeZone;
+            return this;
+        }
+
+        /**
          * Build call for listValuationPointComplexMarketData
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -29960,7 +30002,7 @@ public class FundsApi {
          </table>
          */
         public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
-            return listValuationPointComplexMarketDataCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, _callback);
+            return listValuationPointComplexMarketDataCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, _callback);
         }
 
         /**
@@ -29976,7 +30018,7 @@ public class FundsApi {
          </table>
          */
         public ValuationPointResourceListOfAccountedComplexMarketData execute() throws ApiException {
-            ApiResponse<ValuationPointResourceListOfAccountedComplexMarketData> localVarResp = listValuationPointComplexMarketDataWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode);
+            ApiResponse<ValuationPointResourceListOfAccountedComplexMarketData> localVarResp = listValuationPointComplexMarketDataWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone);
             return localVarResp.getData();
         }
 
@@ -29993,7 +30035,7 @@ public class FundsApi {
          </table>
          */
         public ValuationPointResourceListOfAccountedComplexMarketData execute(ConfigurationOptions opts) throws ApiException {
-            ApiResponse<ValuationPointResourceListOfAccountedComplexMarketData> localVarResp = listValuationPointComplexMarketDataWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, opts);
+            ApiResponse<ValuationPointResourceListOfAccountedComplexMarketData> localVarResp = listValuationPointComplexMarketDataWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, opts);
             return localVarResp.getData();
         }
 
@@ -30010,7 +30052,7 @@ public class FundsApi {
          </table>
          */
         public ApiResponse<ValuationPointResourceListOfAccountedComplexMarketData> executeWithHttpInfo() throws ApiException {
-            return listValuationPointComplexMarketDataWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode);
+            return listValuationPointComplexMarketDataWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone);
         }
 
         /**
@@ -30026,7 +30068,7 @@ public class FundsApi {
          </table>
          */
         public ApiResponse<ValuationPointResourceListOfAccountedComplexMarketData> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
-            return listValuationPointComplexMarketDataWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, opts);
+            return listValuationPointComplexMarketDataWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, opts);
         }
 
         /**
@@ -30042,7 +30084,7 @@ public class FundsApi {
          </table>
          */
         public void executeAsync(final ApiCallback<ValuationPointResourceListOfAccountedComplexMarketData> _callback) throws ApiException {
-            listValuationPointComplexMarketDataAsync(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, _callback);
+            listValuationPointComplexMarketDataAsync(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, _callback);
         }
 
         /**
@@ -30058,7 +30100,7 @@ public class FundsApi {
          </table>
          */
         public void executeAsync(final ApiCallback<ValuationPointResourceListOfAccountedComplexMarketData> _callback, ConfigurationOptions opts) throws ApiException {
-            listValuationPointComplexMarketDataAsync(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, _callback, opts);
+            listValuationPointComplexMarketDataAsync(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, _callback, opts);
         }
     }
 

@@ -17,6 +17,7 @@ import com.finbourne.sdk.services.lusid.model.FractionalUnitsTrueUpConfiguration
 import com.finbourne.sdk.services.lusid.model.InstrumentEventConfiguration;
 import com.finbourne.sdk.services.lusid.model.Link;
 import com.finbourne.sdk.services.lusid.model.PortfolioSettlementConfiguration;
+import com.finbourne.sdk.services.lusid.model.PortfolioTimeZoneConventions;
 import com.finbourne.sdk.services.lusid.model.Property;
 import com.finbourne.sdk.services.lusid.model.Relationship;
 import com.finbourne.sdk.services.lusid.model.ResourceId;
@@ -80,6 +81,7 @@ import com.finbourne.sdk.JSON;
   PortfolioWithoutHref.JSON_PROPERTY_CHARGEABLE_GAINS_REGIME,
   PortfolioWithoutHref.JSON_PROPERTY_AMORTISATION_HORIZON,
   PortfolioWithoutHref.JSON_PROPERTY_WHT_PARAMETERS,
+  PortfolioWithoutHref.JSON_PROPERTY_TIME_ZONE_CONVENTIONS,
   PortfolioWithoutHref.JSON_PROPERTY_LINKS
 })
 
@@ -335,6 +337,11 @@ public class PortfolioWithoutHref {
   @JsonProperty(JSON_PROPERTY_WHT_PARAMETERS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private WhtParameters whtParameters;
+
+  public static final String JSON_PROPERTY_TIME_ZONE_CONVENTIONS = "timeZoneConventions";
+  @JsonProperty(JSON_PROPERTY_TIME_ZONE_CONVENTIONS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private PortfolioTimeZoneConventions timeZoneConventions;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -946,6 +953,25 @@ public class PortfolioWithoutHref {
   }
 
 
+  public PortfolioWithoutHref timeZoneConventions(PortfolioTimeZoneConventions timeZoneConventions) {
+    this.timeZoneConventions = timeZoneConventions;
+    return this;
+  }
+
+  /**
+   * Get timeZoneConventions
+   * @return timeZoneConventions
+   */
+  @javax.annotation.Nullable
+  public PortfolioTimeZoneConventions getTimeZoneConventions() {
+    return timeZoneConventions;
+  }
+
+  public void setTimeZoneConventions(PortfolioTimeZoneConventions timeZoneConventions) {
+    this.timeZoneConventions = timeZoneConventions;
+  }
+
+
   public PortfolioWithoutHref links(List<Link> links) {
     this.links = links;
     return this;
@@ -1012,6 +1038,7 @@ public class PortfolioWithoutHref {
         Objects.equals(this.chargeableGainsRegime, portfolioWithoutHref.chargeableGainsRegime) &&
         Objects.equals(this.amortisationHorizon, portfolioWithoutHref.amortisationHorizon) &&
         Objects.equals(this.whtParameters, portfolioWithoutHref.whtParameters) &&
+        Objects.equals(this.timeZoneConventions, portfolioWithoutHref.timeZoneConventions) &&
         Objects.equals(this.links, portfolioWithoutHref.links);
   }
 
@@ -1021,7 +1048,7 @@ public class PortfolioWithoutHref {
 
   @Override
  public int hashCode() {
-    return Objects.hash(id, type, displayName, description, created, enablementDate, parentPortfolioId, parentPortfolioIds, version, stagedModifications, isDerived, baseCurrency, properties, relationships, instrumentScopes, accountingMethod, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, instrumentEventConfiguration, amortisationRuleSetId, taxRuleSetScope, settlementConfiguration, transactionExclusionFilter, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, amortisationHorizon, whtParameters, links);
+    return Objects.hash(id, type, displayName, description, created, enablementDate, parentPortfolioId, parentPortfolioIds, version, stagedModifications, isDerived, baseCurrency, properties, relationships, instrumentScopes, accountingMethod, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, instrumentEventConfiguration, amortisationRuleSetId, taxRuleSetScope, settlementConfiguration, transactionExclusionFilter, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, amortisationHorizon, whtParameters, timeZoneConventions, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1065,6 +1092,7 @@ public class PortfolioWithoutHref {
     sb.append("    chargeableGainsRegime: ").append(toIndentedString(chargeableGainsRegime)).append("\n");
     sb.append("    amortisationHorizon: ").append(toIndentedString(amortisationHorizon)).append("\n");
     sb.append("    whtParameters: ").append(toIndentedString(whtParameters)).append("\n");
+    sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

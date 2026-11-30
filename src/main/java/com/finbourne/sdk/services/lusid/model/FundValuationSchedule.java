@@ -44,7 +44,8 @@ import com.finbourne.sdk.JSON;
   FundValuationSchedule.JSON_PROPERTY_ROLL_CONVENTION,
   FundValuationSchedule.JSON_PROPERTY_HOLIDAY_CALENDARS,
   FundValuationSchedule.JSON_PROPERTY_VALUATION_DATE_TIMES,
-  FundValuationSchedule.JSON_PROPERTY_BUSINESS_DAY_CONVENTION
+  FundValuationSchedule.JSON_PROPERTY_BUSINESS_DAY_CONVENTION,
+  FundValuationSchedule.JSON_PROPERTY_TIME_ZONE
 })
 
 public class FundValuationSchedule {
@@ -92,6 +93,11 @@ public class FundValuationSchedule {
   @JsonProperty(JSON_PROPERTY_BUSINESS_DAY_CONVENTION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String businessDayConvention;
+
+  public static final String JSON_PROPERTY_TIME_ZONE = "timeZone";
+  @JsonProperty(JSON_PROPERTY_TIME_ZONE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String timeZone;
 
   public FundValuationSchedule() {
   }
@@ -283,6 +289,25 @@ public class FundValuationSchedule {
   }
 
 
+  public FundValuationSchedule timeZone(String timeZone) {
+    this.timeZone = timeZone;
+    return this;
+  }
+
+  /**
+   * The IANA timezone identifier (e.g. \&quot;America/New_York\&quot;, \&quot;Asia/Hong_Kong\&quot;) to use when flooring  day-based lookback windows to local midnight. When not set, day-boundary flooring uses UTC.
+   * @return timeZone
+   */
+  @javax.annotation.Nullable
+  public String getTimeZone() {
+    return timeZone;
+  }
+
+  public void setTimeZone(String timeZone) {
+    this.timeZone = timeZone;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -300,7 +325,8 @@ public class FundValuationSchedule {
         Objects.equals(this.rollConvention, fundValuationSchedule.rollConvention) &&
         Objects.equals(this.holidayCalendars, fundValuationSchedule.holidayCalendars) &&
         Objects.equals(this.valuationDateTimes, fundValuationSchedule.valuationDateTimes) &&
-        Objects.equals(this.businessDayConvention, fundValuationSchedule.businessDayConvention);
+        Objects.equals(this.businessDayConvention, fundValuationSchedule.businessDayConvention) &&
+        Objects.equals(this.timeZone, fundValuationSchedule.timeZone);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -309,7 +335,7 @@ public class FundValuationSchedule {
 
   @Override
  public int hashCode() {
-    return Objects.hash(effectiveFrom, effectiveAt, diaryEntry, variant, tenor, rollConvention, holidayCalendars, valuationDateTimes, businessDayConvention);
+    return Objects.hash(effectiveFrom, effectiveAt, diaryEntry, variant, tenor, rollConvention, holidayCalendars, valuationDateTimes, businessDayConvention, timeZone);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -332,6 +358,7 @@ public class FundValuationSchedule {
     sb.append("    holidayCalendars: ").append(toIndentedString(holidayCalendars)).append("\n");
     sb.append("    valuationDateTimes: ").append(toIndentedString(valuationDateTimes)).append("\n");
     sb.append("    businessDayConvention: ").append(toIndentedString(businessDayConvention)).append("\n");
+    sb.append("    timeZone: ").append(toIndentedString(timeZone)).append("\n");
     sb.append("}");
     return sb.toString();
   }

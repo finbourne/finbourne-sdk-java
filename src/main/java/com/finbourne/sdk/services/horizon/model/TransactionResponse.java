@@ -56,7 +56,8 @@ import com.finbourne.sdk.JSON;
   TransactionResponse.JSON_PROPERTY_FAILURE_STAGE,
   TransactionResponse.JSON_PROPERTY_INSTRUMENT_SCOPE,
   TransactionResponse.JSON_PROPERTY_OUTCOME,
-  TransactionResponse.JSON_PROPERTY_EVENT_TYPE
+  TransactionResponse.JSON_PROPERTY_EVENT_TYPE,
+  TransactionResponse.JSON_PROPERTY_LATEST_ENTRY_TIME
 })
 
 public class TransactionResponse {
@@ -154,6 +155,11 @@ public class TransactionResponse {
   @JsonProperty(JSON_PROPERTY_EVENT_TYPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String eventType;
+
+  public static final String JSON_PROPERTY_LATEST_ENTRY_TIME = "latestEntryTime";
+  @JsonProperty(JSON_PROPERTY_LATEST_ENTRY_TIME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OffsetDateTime latestEntryTime;
 
   public TransactionResponse() {
   }
@@ -297,7 +303,7 @@ public class TransactionResponse {
   }
 
   /**
-   * Get tradeDate
+   * Trade date and time of the transaction, in UTC; for an instrument event, that of the transaction it belongs to. A generated term deposit leg (interest or principal) is a transaction of its own and carries the leg&#39;s own date, which for the principal leg is the maturity day. Null when the run read no transaction or the element was not built. Rows recorded before this release hold midnight UTC of the day the run then stored.
    * @return tradeDate
    */
   @javax.annotation.Nullable
@@ -316,7 +322,7 @@ public class TransactionResponse {
   }
 
   /**
-   * Get settlementDate
+   * Settlement date and time of the transaction, in UTC; null when it has none, the run read no transaction or the element was not built. Rows recorded before this release hold midnight UTC of the day stored.
    * @return settlementDate
    */
   @javax.annotation.Nullable
@@ -527,6 +533,25 @@ public class TransactionResponse {
   }
 
 
+  public TransactionResponse latestEntryTime(OffsetDateTime latestEntryTime) {
+    this.latestEntryTime = latestEntryTime;
+    return this;
+  }
+
+  /**
+   * When LUSID recorded the version of the transaction the run read (its cancel time once cancelled), rounded up to the microsecond to use as an As At; a generated leg carries its own, or its placement&#39;s cancel time. Not to be compared for equality with LUSID&#39;s entryDateTime. Null when the run read no transaction, for an element not built yet, and for older rows.
+   * @return latestEntryTime
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getLatestEntryTime() {
+    return latestEntryTime;
+  }
+
+  public void setLatestEntryTime(OffsetDateTime latestEntryTime) {
+    this.latestEntryTime = latestEntryTime;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -554,7 +579,8 @@ public class TransactionResponse {
         Objects.equals(this.failureStage, transactionResponse.failureStage) &&
         Objects.equals(this.instrumentScope, transactionResponse.instrumentScope) &&
         Objects.equals(this.outcome, transactionResponse.outcome) &&
-        Objects.equals(this.eventType, transactionResponse.eventType);
+        Objects.equals(this.eventType, transactionResponse.eventType) &&
+        Objects.equals(this.latestEntryTime, transactionResponse.latestEntryTime);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -563,7 +589,7 @@ public class TransactionResponse {
 
   @Override
  public int hashCode() {
-    return Objects.hash(transactionId, publicationStatus, portfolioScope, portfolioCode, instrumentId, instrumentType, instrumentName, tradeDate, settlementDate, status, skipReason, failureReason, outputFileName, sentAt, destinations, failureStage, instrumentScope, outcome, eventType);
+    return Objects.hash(transactionId, publicationStatus, portfolioScope, portfolioCode, instrumentId, instrumentType, instrumentName, tradeDate, settlementDate, status, skipReason, failureReason, outputFileName, sentAt, destinations, failureStage, instrumentScope, outcome, eventType, latestEntryTime);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -596,6 +622,7 @@ public class TransactionResponse {
     sb.append("    instrumentScope: ").append(toIndentedString(instrumentScope)).append("\n");
     sb.append("    outcome: ").append(toIndentedString(outcome)).append("\n");
     sb.append("    eventType: ").append(toIndentedString(eventType)).append("\n");
+    sb.append("    latestEntryTime: ").append(toIndentedString(latestEntryTime)).append("\n");
     sb.append("}");
     return sb.toString();
   }

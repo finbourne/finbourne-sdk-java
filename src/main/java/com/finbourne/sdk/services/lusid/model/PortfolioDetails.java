@@ -17,6 +17,7 @@ import com.finbourne.sdk.services.lusid.model.FractionalUnitsTrueUpConfiguration
 import com.finbourne.sdk.services.lusid.model.InstrumentEventConfiguration;
 import com.finbourne.sdk.services.lusid.model.Link;
 import com.finbourne.sdk.services.lusid.model.PortfolioSettlementConfiguration;
+import com.finbourne.sdk.services.lusid.model.PortfolioTimeZoneConventions;
 import com.finbourne.sdk.services.lusid.model.ResourceId;
 import com.finbourne.sdk.services.lusid.model.StagedModificationsInfo;
 import com.finbourne.sdk.services.lusid.model.Version;
@@ -69,6 +70,7 @@ import com.finbourne.sdk.JSON;
   PortfolioDetails.JSON_PROPERTY_CHARGEABLE_GAINS_REGIME,
   PortfolioDetails.JSON_PROPERTY_AMORTISATION_HORIZON,
   PortfolioDetails.JSON_PROPERTY_WHT_PARAMETERS,
+  PortfolioDetails.JSON_PROPERTY_TIME_ZONE_CONVENTIONS,
   PortfolioDetails.JSON_PROPERTY_LINKS
 })
 
@@ -249,6 +251,11 @@ public class PortfolioDetails {
   @JsonProperty(JSON_PROPERTY_WHT_PARAMETERS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private WhtParameters whtParameters;
+
+  public static final String JSON_PROPERTY_TIME_ZONE_CONVENTIONS = "timeZoneConventions";
+  @JsonProperty(JSON_PROPERTY_TIME_ZONE_CONVENTIONS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private PortfolioTimeZoneConventions timeZoneConventions;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -711,6 +718,25 @@ public class PortfolioDetails {
   }
 
 
+  public PortfolioDetails timeZoneConventions(PortfolioTimeZoneConventions timeZoneConventions) {
+    this.timeZoneConventions = timeZoneConventions;
+    return this;
+  }
+
+  /**
+   * Get timeZoneConventions
+   * @return timeZoneConventions
+   */
+  @javax.annotation.Nullable
+  public PortfolioTimeZoneConventions getTimeZoneConventions() {
+    return timeZoneConventions;
+  }
+
+  public void setTimeZoneConventions(PortfolioTimeZoneConventions timeZoneConventions) {
+    this.timeZoneConventions = timeZoneConventions;
+  }
+
+
   public PortfolioDetails links(List<Link> links) {
     this.links = links;
     return this;
@@ -770,6 +796,7 @@ public class PortfolioDetails {
         Objects.equals(this.chargeableGainsRegime, portfolioDetails.chargeableGainsRegime) &&
         Objects.equals(this.amortisationHorizon, portfolioDetails.amortisationHorizon) &&
         Objects.equals(this.whtParameters, portfolioDetails.whtParameters) &&
+        Objects.equals(this.timeZoneConventions, portfolioDetails.timeZoneConventions) &&
         Objects.equals(this.links, portfolioDetails.links);
   }
 
@@ -779,7 +806,7 @@ public class PortfolioDetails {
 
   @Override
  public int hashCode() {
-    return Objects.hash(href, originPortfolioId, version, baseCurrency, corporateActionSourceId, subHoldingKeys, instrumentScopes, accountingMethod, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, instrumentEventConfiguration, amortisationRuleSetId, taxRuleSetScope, settlementConfiguration, stagedModifications, transactionExclusionFilter, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, amortisationHorizon, whtParameters, links);
+    return Objects.hash(href, originPortfolioId, version, baseCurrency, corporateActionSourceId, subHoldingKeys, instrumentScopes, accountingMethod, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, instrumentEventConfiguration, amortisationRuleSetId, taxRuleSetScope, settlementConfiguration, stagedModifications, transactionExclusionFilter, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, amortisationHorizon, whtParameters, timeZoneConventions, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -816,6 +843,7 @@ public class PortfolioDetails {
     sb.append("    chargeableGainsRegime: ").append(toIndentedString(chargeableGainsRegime)).append("\n");
     sb.append("    amortisationHorizon: ").append(toIndentedString(amortisationHorizon)).append("\n");
     sb.append("    whtParameters: ").append(toIndentedString(whtParameters)).append("\n");
+    sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

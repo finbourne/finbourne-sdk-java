@@ -40,7 +40,8 @@ import com.finbourne.sdk.JSON;
   DrawingEvent.JSON_PROPERTY_EFFECTIVE_DATE,
   DrawingEvent.JSON_PROPERTY_AFFECTED_AMOUNT,
   DrawingEvent.JSON_PROPERTY_PRICE_PER_UNIT,
-  DrawingEvent.JSON_PROPERTY_CURRENCY
+  DrawingEvent.JSON_PROPERTY_CURRENCY,
+  DrawingEvent.JSON_PROPERTY_ACCRUED_INTEREST_PER_UNIT
 })
 
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(
@@ -74,6 +75,11 @@ public class DrawingEvent extends InstrumentEvent {
   @JsonProperty(JSON_PROPERTY_CURRENCY)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private String currency;
+
+  public static final String JSON_PROPERTY_ACCRUED_INTEREST_PER_UNIT = "accruedInterestPerUnit";
+  @JsonProperty(JSON_PROPERTY_ACCRUED_INTEREST_PER_UNIT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal accruedInterestPerUnit;
 
   public DrawingEvent() {
   }
@@ -141,7 +147,7 @@ public class DrawingEvent extends InstrumentEvent {
   }
 
   /**
-   * Redemption price per unit (OFFR / 100). Clean price convention.  Optional: AFFB is typically known before the issuer publishes OFFR, so a null price is permitted on upsert.
+   * Redemption price per unit of face (OFFR / 100). A clean price: accrued interest is paid separately and is set by  AccruedInterestPerUnit, never folded into this price.  Optional: AFFB is typically known before the issuer publishes OFFR, so a null price is permitted on upsert.
    * @return pricePerUnit
    */
   @javax.annotation.Nullable
@@ -173,6 +179,25 @@ public class DrawingEvent extends InstrumentEvent {
   }
 
 
+  public DrawingEvent accruedInterestPerUnit(java.math.BigDecimal accruedInterestPerUnit) {
+    this.accruedInterestPerUnit = accruedInterestPerUnit;
+    return this;
+  }
+
+  /**
+   * Accrued interest paid on the drawn units, per unit held (not per unit of face), with the same meaning as on  EarlyRedemptionEvent and TenderEvent. Optional: if left empty on a Bond or ComplexBond, LUSID sets it to the  bond&#39;s accrued interest per unit on the PaymentDate, or to zero when that is negative. Must not be negative.
+   * @return accruedInterestPerUnit
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getAccruedInterestPerUnit() {
+    return accruedInterestPerUnit;
+  }
+
+  public void setAccruedInterestPerUnit(java.math.BigDecimal accruedInterestPerUnit) {
+    this.accruedInterestPerUnit = accruedInterestPerUnit;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -187,6 +212,7 @@ public class DrawingEvent extends InstrumentEvent {
         (this.affectedAmount == null ? drawingEvent.affectedAmount == null : (drawingEvent.affectedAmount != null && this.affectedAmount.compareTo(drawingEvent.getAffectedAmount()) == 0)) &&
         (this.pricePerUnit == null ? drawingEvent.pricePerUnit == null : (drawingEvent.pricePerUnit != null && this.pricePerUnit.compareTo(drawingEvent.getPricePerUnit()) == 0)) &&
         Objects.equals(this.currency, drawingEvent.currency) &&
+        (this.accruedInterestPerUnit == null ? drawingEvent.accruedInterestPerUnit == null : (drawingEvent.accruedInterestPerUnit != null && this.accruedInterestPerUnit.compareTo(drawingEvent.getAccruedInterestPerUnit()) == 0)) &&
         super.equals(o);
   }
 
@@ -196,7 +222,7 @@ public class DrawingEvent extends InstrumentEvent {
 
   @Override
  public int hashCode() {
-    return Objects.hash(paymentDate, effectiveDate, affectedAmount, pricePerUnit, currency, super.hashCode());
+    return Objects.hash(paymentDate, effectiveDate, affectedAmount, pricePerUnit, currency, accruedInterestPerUnit, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -216,6 +242,7 @@ public class DrawingEvent extends InstrumentEvent {
     sb.append("    affectedAmount: ").append(toIndentedString(affectedAmount)).append("\n");
     sb.append("    pricePerUnit: ").append(toIndentedString(pricePerUnit)).append("\n");
     sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
+    sb.append("    accruedInterestPerUnit: ").append(toIndentedString(accruedInterestPerUnit)).append("\n");
     sb.append("}");
     return sb.toString();
   }

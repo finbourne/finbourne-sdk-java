@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **chargeableGainsRegime** | **String** | The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains. | [optional] [default to String]
 **amortisationHorizon** | [**AmortisationHorizon**](AmortisationHorizon.md) |  | [optional] [default to AmortisationHorizon]
 **whtParameters** | [**WhtParameters**](WhtParameters.md) |  | [optional] [default to WhtParameters]
+**timeZoneConventions** | [**PortfolioTimeZoneConventions**](PortfolioTimeZoneConventions.md) |  | [optional] [default to PortfolioTimeZoneConventions]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.CreatePortfolioDetails;
@@ -26,6 +27,7 @@ FractionalUnitsTrueUpConfiguration fractionalUnitsTrueUpConfiguration = new Frac
 @javax.annotation.Nullable String chargeableGainsRegime = "example chargeableGainsRegime";
 AmortisationHorizon amortisationHorizon = new AmortisationHorizon();
 WhtParameters whtParameters = new WhtParameters();
+PortfolioTimeZoneConventions timeZoneConventions = new PortfolioTimeZoneConventions();
 
 
 CreatePortfolioDetails createPortfolioDetailsInstance = new CreatePortfolioDetails()
@@ -35,7 +37,8 @@ CreatePortfolioDetails createPortfolioDetailsInstance = new CreatePortfolioDetai
     .holdingsFungibility(holdingsFungibility)
     .chargeableGainsRegime(chargeableGainsRegime)
     .amortisationHorizon(amortisationHorizon)
-    .whtParameters(whtParameters);
+    .whtParameters(whtParameters)
+    .timeZoneConventions(timeZoneConventions);
 ```
 
 

@@ -30,6 +30,7 @@ Name | Type | Description | Notes
 **chargeableGainsRegime** | **String** | The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. Defaults to Default if not specified, which means no chargeable gains pooling is applied. Under UkChargeableGains, in-scope holdings (equities, preferred shares, fund share classes and simple instruments) are depleted under the UK chargeable gains rules regardless of the accounting method on the portfolio, transaction or custodian account; other holdings use the portfolio&#39;s accounting method. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains. | [optional] [default to String]
 **amortisationHorizon** | [**AmortisationHorizon**](AmortisationHorizon.md) |  | [optional] [default to AmortisationHorizon]
 **whtParameters** | [**WhtParameters**](WhtParameters.md) |  | [optional] [default to WhtParameters]
+**timeZoneConventions** | [**PortfolioTimeZoneConventions**](PortfolioTimeZoneConventions.md) |  | [optional] [default to PortfolioTimeZoneConventions]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.CreateTransactionPortfolioRequest;
@@ -62,6 +63,7 @@ FractionalUnitsTrueUpConfiguration fractionalUnitsTrueUpConfiguration = new Frac
 @javax.annotation.Nullable String chargeableGainsRegime = "example chargeableGainsRegime";
 AmortisationHorizon amortisationHorizon = new AmortisationHorizon();
 WhtParameters whtParameters = new WhtParameters();
+PortfolioTimeZoneConventions timeZoneConventions = new PortfolioTimeZoneConventions();
 
 
 CreateTransactionPortfolioRequest createTransactionPortfolioRequestInstance = new CreateTransactionPortfolioRequest()
@@ -89,7 +91,8 @@ CreateTransactionPortfolioRequest createTransactionPortfolioRequestInstance = ne
     .holdingsFungibility(holdingsFungibility)
     .chargeableGainsRegime(chargeableGainsRegime)
     .amortisationHorizon(amortisationHorizon)
-    .whtParameters(whtParameters);
+    .whtParameters(whtParameters)
+    .timeZoneConventions(timeZoneConventions);
 ```
 
 

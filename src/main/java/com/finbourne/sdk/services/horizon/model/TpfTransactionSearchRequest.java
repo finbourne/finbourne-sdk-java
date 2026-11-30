@@ -182,7 +182,7 @@ public class TpfTransactionSearchRequest {
   }
 
   /**
-   * Start of the date range (inclusive). Defaults to 30 days ago if neither From nor To is provided.
+   * First day of the range, inclusive. From and To are calendar days in the offset each is sent with, time of day ignored: send the user&#39;s offset (e.g. 2026-10-26T00:00:00-04:00) for their days, or Z for UTC days. A row is in range when its tradeDate is between From&#39;s 00:00 and the end of To&#39;s day, so a row with no tradeDate never is. A row recorded before tradeDate kept its time of day carries midnight UTC, so it can fall on the previous day west of UTC. A search by transactionIds or instrumentIdentifiers may omit either bound or both, and an omitted bound is open: only From returns rows from From onwards, only To rows up to To, and neither every matching row whatever its date. A search with no identifiers must send both.
    * @return from
    */
   @javax.annotation.Nullable
@@ -201,7 +201,7 @@ public class TpfTransactionSearchRequest {
   }
 
   /**
-   * End of the date range (inclusive). Defaults to now if not provided.
+   * Last day of the range, inclusive, in the offset it is sent with. Optional for a search by identifiers; see From.
    * @return to
    */
   @javax.annotation.Nullable

@@ -14,6 +14,7 @@ package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.AmortisationHorizon;
 import com.finbourne.sdk.services.lusid.model.FractionalUnitsTrueUpConfiguration;
+import com.finbourne.sdk.services.lusid.model.PortfolioTimeZoneConventions;
 import com.finbourne.sdk.services.lusid.model.ResourceId;
 import com.finbourne.sdk.services.lusid.model.WhtParameters;
 import java.io.IOException;
@@ -44,7 +45,8 @@ import com.finbourne.sdk.JSON;
   CreatePortfolioDetails.JSON_PROPERTY_HOLDINGS_FUNGIBILITY,
   CreatePortfolioDetails.JSON_PROPERTY_CHARGEABLE_GAINS_REGIME,
   CreatePortfolioDetails.JSON_PROPERTY_AMORTISATION_HORIZON,
-  CreatePortfolioDetails.JSON_PROPERTY_WHT_PARAMETERS
+  CreatePortfolioDetails.JSON_PROPERTY_WHT_PARAMETERS,
+  CreatePortfolioDetails.JSON_PROPERTY_TIME_ZONE_CONVENTIONS
 })
 
 public class CreatePortfolioDetails {
@@ -82,6 +84,11 @@ public class CreatePortfolioDetails {
   @JsonProperty(JSON_PROPERTY_WHT_PARAMETERS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private WhtParameters whtParameters;
+
+  public static final String JSON_PROPERTY_TIME_ZONE_CONVENTIONS = "timeZoneConventions";
+  @JsonProperty(JSON_PROPERTY_TIME_ZONE_CONVENTIONS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private PortfolioTimeZoneConventions timeZoneConventions;
 
   public CreatePortfolioDetails() {
   }
@@ -219,6 +226,25 @@ public class CreatePortfolioDetails {
   }
 
 
+  public CreatePortfolioDetails timeZoneConventions(PortfolioTimeZoneConventions timeZoneConventions) {
+    this.timeZoneConventions = timeZoneConventions;
+    return this;
+  }
+
+  /**
+   * Get timeZoneConventions
+   * @return timeZoneConventions
+   */
+  @javax.annotation.Nullable
+  public PortfolioTimeZoneConventions getTimeZoneConventions() {
+    return timeZoneConventions;
+  }
+
+  public void setTimeZoneConventions(PortfolioTimeZoneConventions timeZoneConventions) {
+    this.timeZoneConventions = timeZoneConventions;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -234,7 +260,8 @@ public class CreatePortfolioDetails {
         Objects.equals(this.holdingsFungibility, createPortfolioDetails.holdingsFungibility) &&
         Objects.equals(this.chargeableGainsRegime, createPortfolioDetails.chargeableGainsRegime) &&
         Objects.equals(this.amortisationHorizon, createPortfolioDetails.amortisationHorizon) &&
-        Objects.equals(this.whtParameters, createPortfolioDetails.whtParameters);
+        Objects.equals(this.whtParameters, createPortfolioDetails.whtParameters) &&
+        Objects.equals(this.timeZoneConventions, createPortfolioDetails.timeZoneConventions);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -243,7 +270,7 @@ public class CreatePortfolioDetails {
 
   @Override
  public int hashCode() {
-    return Objects.hash(corporateActionSourceId, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, amortisationHorizon, whtParameters);
+    return Objects.hash(corporateActionSourceId, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, amortisationHorizon, whtParameters, timeZoneConventions);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -264,6 +291,7 @@ public class CreatePortfolioDetails {
     sb.append("    chargeableGainsRegime: ").append(toIndentedString(chargeableGainsRegime)).append("\n");
     sb.append("    amortisationHorizon: ").append(toIndentedString(amortisationHorizon)).append("\n");
     sb.append("    whtParameters: ").append(toIndentedString(whtParameters)).append("\n");
+    sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
     sb.append("}");
     return sb.toString();
   }

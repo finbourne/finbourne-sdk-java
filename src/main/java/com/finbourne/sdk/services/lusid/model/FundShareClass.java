@@ -137,7 +137,7 @@ public class FundShareClass extends LusidInstrument {
   }
 
   /**
-   * The type of distribution that the ShareClass will calculate. Can be either &#39;Income&#39; or &#39;Accumulation&#39; - Income classes will pay out and Accumulation classes will retain their ShareClass attributable income. Available values: Income, Accumulation.
+   * Deprecated - use DistributionType instead. The type of distribution that the ShareClass will calculate. Can be either &#39;Income&#39; or &#39;Accumulation&#39; - Income classes will pay out and Accumulation classes will retain their ShareClass attributable income. Available values: Income, Accumulation.
    * @return fundShareClassType
    */
   @javax.annotation.Nullable
@@ -175,7 +175,7 @@ public class FundShareClass extends LusidInstrument {
   }
 
   /**
-   * The type of distribution calculated for the ShareClass. Can be either &#39;Income&#39; or &#39;Accumulation&#39;. Available values: Income, Accumulation.
+   * The type of distribution calculated for the ShareClass. Can be either &#39;Income&#39; or &#39;Accumulation&#39;. This is the field LUSID uses; it replaces the deprecated FundShareClassType. Available values: Income, Accumulation.
    * @return distributionType
    */
   @javax.annotation.Nullable
