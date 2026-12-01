@@ -72,7 +72,7 @@ public class AmendCommitmentEvent extends InstrumentEvent {
   }
 
   /**
-   * The date the commitment amendment takes effect.
+   * The date the commitment amendment takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return date
    */
   @javax.annotation.Nullable

@@ -66,8 +66,8 @@ public class LoanPrincipalRepaymentEvent extends InstrumentEvent {
 
   public static final String JSON_PROPERTY_LAPSE_ELECTIONS = "lapseElections";
   @JsonProperty(JSON_PROPERTY_LAPSE_ELECTIONS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private List<LapseElection> lapseElections;
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private List<LapseElection> lapseElections = new ArrayList<>();
 
   public static final String JSON_PROPERTY_FRACTION = "fraction";
   @JsonProperty(JSON_PROPERTY_FRACTION)
@@ -93,7 +93,7 @@ public class LoanPrincipalRepaymentEvent extends InstrumentEvent {
   }
 
   /**
-   * Date that the Principal is due to be paid.
+   * Date that the Principal is due to be paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
    */
   @javax.annotation.Nullable
@@ -142,7 +142,7 @@ public class LoanPrincipalRepaymentEvent extends InstrumentEvent {
    * Election for controlling whether the Principal is paid automatically or not.  Exactly one election must be provided.
    * @return lapseElections
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public List<LapseElection> getLapseElections() {
     return lapseElections;
   }

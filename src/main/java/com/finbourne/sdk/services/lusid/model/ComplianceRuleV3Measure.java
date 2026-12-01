@@ -127,7 +127,7 @@ public class ComplianceRuleV3Measure {
   }
 
   /**
-   * Available values: None, PortfolioValue, GrossValue, NetValue, FilteredSubsetTotal, GroupNav, GroupGrossExposure, GroupFilteredSubsetTotal.
+   * Available values: None, PortfolioValue, GrossValue, NetValue, FilteredSubsetTotal.
    * @return denominator
    */
   @javax.annotation.Nullable

@@ -669,7 +669,7 @@ public class OrderGraphApi {
     }
 
     /**
-     * [EARLY ACCESS] ListOrderGraphPlacementChildren: Lists all placements for the parent placement specified by the scope and code, and builds a summary picture of the state of their associated order entities.
+     * ListOrderGraphPlacementChildren: Lists all placements for the parent placement specified by the scope and code, and builds a summary picture of the state of their associated order entities.
      * Lists all child order placements, for the specified parent placement, along with the IDs of the block and order that the  placement is for, each placement&#39;s quantity, the IDs of all allocations and executions in the placement  and the total quantities of those, and a simple text field describing the overall state of the placement.
      * @param scope The parent placement&#39;s scope (required)
      * @param code The parent placement&#39;s code (required)
@@ -695,7 +695,7 @@ public class OrderGraphApi {
     }
 
     /**
-     * [EARLY ACCESS] ListOrderGraphPlacementChildren: Lists all placements for the parent placement specified by the scope and code, and builds a summary picture of the state of their associated order entities.
+     * ListOrderGraphPlacementChildren: Lists all placements for the parent placement specified by the scope and code, and builds a summary picture of the state of their associated order entities.
      * Lists all child order placements, for the specified parent placement, along with the IDs of the block and order that the  placement is for, each placement&#39;s quantity, the IDs of all allocations and executions in the placement  and the total quantities of those, and a simple text field describing the overall state of the placement.Use any specified configuration options to override any other configuration for this request only
      * @param scope The parent placement&#39;s scope (required)
      * @param code The parent placement&#39;s code (required)
@@ -721,7 +721,7 @@ public class OrderGraphApi {
     }
 
     /**
-     * [EARLY ACCESS] ListOrderGraphPlacementChildren: Lists all placements for the parent placement specified by the scope and code, and builds a summary picture of the state of their associated order entities. (asynchronously)
+     * ListOrderGraphPlacementChildren: Lists all placements for the parent placement specified by the scope and code, and builds a summary picture of the state of their associated order entities. (asynchronously)
      * Lists all child order placements, for the specified parent placement, along with the IDs of the block and order that the  placement is for, each placement&#39;s quantity, the IDs of all allocations and executions in the placement  and the total quantities of those, and a simple text field describing the overall state of the placement.
      * @param scope The parent placement&#39;s scope (required)
      * @param code The parent placement&#39;s code (required)
@@ -748,7 +748,7 @@ public class OrderGraphApi {
     }
 
     /**
-     * [EARLY ACCESS] ListOrderGraphPlacementChildren: Lists all placements for the parent placement specified by the scope and code, and builds a summary picture of the state of their associated order entities. (asynchronously)
+     * ListOrderGraphPlacementChildren: Lists all placements for the parent placement specified by the scope and code, and builds a summary picture of the state of their associated order entities. (asynchronously)
      * Lists all child order placements, for the specified parent placement, along with the IDs of the block and order that the  placement is for, each placement&#39;s quantity, the IDs of all allocations and executions in the placement  and the total quantities of those, and a simple text field describing the overall state of the placement.Use any specified configuration options to override any other configuration for this request only
      * @param scope The parent placement&#39;s scope (required)
      * @param code The parent placement&#39;s code (required)
@@ -955,7 +955,7 @@ public class OrderGraphApi {
     }
 
     /**
-     * [EARLY ACCESS] ListOrderGraphPlacementChildren: Lists all placements for the parent placement specified by the scope and code, and builds a summary picture of the state of their associated order entities.
+     * ListOrderGraphPlacementChildren: Lists all placements for the parent placement specified by the scope and code, and builds a summary picture of the state of their associated order entities.
      * Lists all child order placements, for the specified parent placement, along with the IDs of the block and order that the  placement is for, each placement&#39;s quantity, the IDs of all allocations and executions in the placement  and the total quantities of those, and a simple text field describing the overall state of the placement.
      * @param scope The parent placement&#39;s scope (required)
      * @param code The parent placement&#39;s code (required)

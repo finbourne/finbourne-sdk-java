@@ -90,7 +90,7 @@ public class DrawingEvent extends InstrumentEvent {
   }
 
   /**
-   * Date the cash actually flows for the drawn portion of the holding.
+   * Date the cash actually flows for the drawn portion of the holding.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
    */
   @javax.annotation.Nullable
@@ -109,7 +109,7 @@ public class DrawingEvent extends InstrumentEvent {
   }
 
   /**
-   * Lottery Date (&#x3D; Record Date). Holdings are snapshotted at the close of this date to determine the affected balance.
+   * Lottery Date (&#x3D; Record Date). Holdings are snapshotted at the close of this date to determine the affected balance.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return effectiveDate
    */
   @javax.annotation.Nullable

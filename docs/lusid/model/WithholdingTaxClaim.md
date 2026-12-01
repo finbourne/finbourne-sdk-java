@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **outstanding** | **java.math.BigDecimal** | The amount still owed, in the claim currency. | [default to java.math.BigDecimal]
 **ageInDays** | **Integer** | The age of the claim in whole days, from its pay date to the effective datetime of the query. It is negative before the pay date. | [default to Integer]
 **instructionIds** | **List&lt;String&gt;** | The ids of the settlement instructions that settled or wrote off the claim, in settlement date order. | [default to List<String>]
+**correctedUpBy** | **java.math.BigDecimal** | The amount by which a correction raised the claim after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the claim still owes. | [optional] [default to java.math.BigDecimal]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.WithholdingTaxClaim;
@@ -48,6 +49,7 @@ java.math.BigDecimal writtenOff = new java.math.BigDecimal("100.00");
 java.math.BigDecimal outstanding = new java.math.BigDecimal("100.00");
 Integer ageInDays = new Integer("100.00");
 List<String> instructionIds = new List<String>();
+@javax.annotation.Nullable java.math.BigDecimal correctedUpBy = new java.math.BigDecimal("100.00");
 
 
 WithholdingTaxClaim withholdingTaxClaimInstance = new WithholdingTaxClaim()
@@ -68,7 +70,8 @@ WithholdingTaxClaim withholdingTaxClaimInstance = new WithholdingTaxClaim()
     .writtenOff(writtenOff)
     .outstanding(outstanding)
     .ageInDays(ageInDays)
-    .instructionIds(instructionIds);
+    .instructionIds(instructionIds)
+    .correctedUpBy(correctedUpBy);
 ```
 
 

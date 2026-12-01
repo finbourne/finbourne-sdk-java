@@ -66,17 +66,17 @@ public class BondForwardTerminationEvent extends InstrumentEvent {
 
   public static final String JSON_PROPERTY_REDEMPTION_ACCRUED = "redemptionAccrued";
   @JsonProperty(JSON_PROPERTY_REDEMPTION_ACCRUED)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private java.math.BigDecimal redemptionAccrued;
 
   public static final String JSON_PROPERTY_REDEMPTION_PRICE = "redemptionPrice";
   @JsonProperty(JSON_PROPERTY_REDEMPTION_PRICE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private java.math.BigDecimal redemptionPrice;
 
   public static final String JSON_PROPERTY_SETTLEMENT_ACCRUED = "settlementAccrued";
   @JsonProperty(JSON_PROPERTY_SETTLEMENT_ACCRUED)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private java.math.BigDecimal settlementAccrued;
 
   public static final String JSON_PROPERTY_SETTLEMENT_AMOUNT_PER_UNIT = "settlementAmountPerUnit";
@@ -149,7 +149,7 @@ public class BondForwardTerminationEvent extends InstrumentEvent {
    * Accrued paid on the underlying&#39;s redemption, percent of par, at full precision. Required, not  resolved: the forward cannot read the underlying&#39;s accrual. Nullable so that absence is detectable,  zero staying a legitimate supplied value (a bond trading flat); null is rejected.
    * @return redemptionAccrued
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public java.math.BigDecimal getRedemptionAccrued() {
     return redemptionAccrued;
   }
@@ -168,7 +168,7 @@ public class BondForwardTerminationEvent extends InstrumentEvent {
    * The price the underlying was redeemed at, percent of par. Must be supplied: it comes from the  underlying&#39;s own redemption. Nullable so that absence is detectable; null is rejected, and zero is  legal (a write-off or liquidation may recover nothing).
    * @return redemptionPrice
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public java.math.BigDecimal getRedemptionPrice() {
     return redemptionPrice;
   }
@@ -187,7 +187,7 @@ public class BondForwardTerminationEvent extends InstrumentEvent {
    * Accrued the buyer would have paid at the forward&#39;s own maturity date - the invoice date it escaped,  not this event&#39;s settlement date. Nullable so that absence is detectable; null is rejected.
    * @return settlementAccrued
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public java.math.BigDecimal getSettlementAccrued() {
     return settlementAccrued;
   }
@@ -241,7 +241,7 @@ public class BondForwardTerminationEvent extends InstrumentEvent {
   }
 
   /**
-   * The date the net termination amount settles.
+   * The date the net termination amount settles.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return settlementDate
    */
   @javax.annotation.Nullable
@@ -260,7 +260,7 @@ public class BondForwardTerminationEvent extends InstrumentEvent {
   }
 
   /**
-   * The date the termination takes effect, being the effective date of the underlying&#39;s redemption.  Required, not defaulted: the forward cannot read the underlying&#39;s redemption.
+   * The date the termination takes effect, being the effective date of the underlying&#39;s redemption.  Required, not defaulted: the forward cannot read the underlying&#39;s redemption.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return terminationDate
    */
   @javax.annotation.Nullable

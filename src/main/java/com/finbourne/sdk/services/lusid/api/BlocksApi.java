@@ -178,7 +178,7 @@ public class BlocksApi {
     }
 
     /**
-     * [EARLY ACCESS] DeleteBlock: Delete block
+     * DeleteBlock: Delete block
      * Delete an block. Deletion will be valid from the block&#39;s creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.
      * @param scope The block scope. (required)
      * @param code The block&#39;s code. This, together with the scope uniquely identifies the block to delete. (required)
@@ -199,7 +199,7 @@ public class BlocksApi {
     }
 
     /**
-     * [EARLY ACCESS] DeleteBlock: Delete block
+     * DeleteBlock: Delete block
      * Delete an block. Deletion will be valid from the block&#39;s creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.Use any specified configuration options to override any other configuration for this request only
      * @param scope The block scope. (required)
      * @param code The block&#39;s code. This, together with the scope uniquely identifies the block to delete. (required)
@@ -220,7 +220,7 @@ public class BlocksApi {
     }
 
     /**
-     * [EARLY ACCESS] DeleteBlock: Delete block (asynchronously)
+     * DeleteBlock: Delete block (asynchronously)
      * Delete an block. Deletion will be valid from the block&#39;s creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.
      * @param scope The block scope. (required)
      * @param code The block&#39;s code. This, together with the scope uniquely identifies the block to delete. (required)
@@ -242,7 +242,7 @@ public class BlocksApi {
     }
 
     /**
-     * [EARLY ACCESS] DeleteBlock: Delete block (asynchronously)
+     * DeleteBlock: Delete block (asynchronously)
      * Delete an block. Deletion will be valid from the block&#39;s creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.Use any specified configuration options to override any other configuration for this request only
      * @param scope The block scope. (required)
      * @param code The block&#39;s code. This, together with the scope uniquely identifies the block to delete. (required)
@@ -389,7 +389,7 @@ public class BlocksApi {
     }
 
     /**
-     * [EARLY ACCESS] DeleteBlock: Delete block
+     * DeleteBlock: Delete block
      * Delete an block. Deletion will be valid from the block&#39;s creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.
      * @param scope The block scope. (required)
      * @param code The block&#39;s code. This, together with the scope uniquely identifies the block to delete. (required)
@@ -516,7 +516,7 @@ public class BlocksApi {
     }
 
     /**
-     * [EARLY ACCESS] GetBlock: Get Block
+     * GetBlock: Get Block
      * Fetch a Block that matches the specified identifier
      * @param scope The scope to which the block belongs. (required)
      * @param code The block&#39;s unique identifier. (required)
@@ -539,7 +539,7 @@ public class BlocksApi {
     }
 
     /**
-     * [EARLY ACCESS] GetBlock: Get Block
+     * GetBlock: Get Block
      * Fetch a Block that matches the specified identifierUse any specified configuration options to override any other configuration for this request only
      * @param scope The scope to which the block belongs. (required)
      * @param code The block&#39;s unique identifier. (required)
@@ -562,7 +562,7 @@ public class BlocksApi {
     }
 
     /**
-     * [EARLY ACCESS] GetBlock: Get Block (asynchronously)
+     * GetBlock: Get Block (asynchronously)
      * Fetch a Block that matches the specified identifier
      * @param scope The scope to which the block belongs. (required)
      * @param code The block&#39;s unique identifier. (required)
@@ -586,7 +586,7 @@ public class BlocksApi {
     }
 
     /**
-     * [EARLY ACCESS] GetBlock: Get Block (asynchronously)
+     * GetBlock: Get Block (asynchronously)
      * Fetch a Block that matches the specified identifierUse any specified configuration options to override any other configuration for this request only
      * @param scope The scope to which the block belongs. (required)
      * @param code The block&#39;s unique identifier. (required)
@@ -757,7 +757,7 @@ public class BlocksApi {
     }
 
     /**
-     * [EARLY ACCESS] GetBlock: Get Block
+     * GetBlock: Get Block
      * Fetch a Block that matches the specified identifier
      * @param scope The scope to which the block belongs. (required)
      * @param code The block&#39;s unique identifier. (required)
@@ -892,7 +892,7 @@ public class BlocksApi {
     }
 
     /**
-     * [EARLY ACCESS] ListBlocks: List Blocks
+     * ListBlocks: List Blocks
      * Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).
      * @param asAt The asAt datetime at which to retrieve the block. Defaults to return the latest version of the block if not specified. (optional)
      * @param page The pagination token to use to continue listing blocks from a previous call to list blocks.              This value is returned from the previous call. If a pagination token is provided the sortBy, filter, effectiveAt, and asAt fields              must not have changed since the original request. (optional)
@@ -917,7 +917,7 @@ public class BlocksApi {
     }
 
     /**
-     * [EARLY ACCESS] ListBlocks: List Blocks
+     * ListBlocks: List Blocks
      * Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).Use any specified configuration options to override any other configuration for this request only
      * @param asAt The asAt datetime at which to retrieve the block. Defaults to return the latest version of the block if not specified. (optional)
      * @param page The pagination token to use to continue listing blocks from a previous call to list blocks.              This value is returned from the previous call. If a pagination token is provided the sortBy, filter, effectiveAt, and asAt fields              must not have changed since the original request. (optional)
@@ -942,7 +942,7 @@ public class BlocksApi {
     }
 
     /**
-     * [EARLY ACCESS] ListBlocks: List Blocks (asynchronously)
+     * ListBlocks: List Blocks (asynchronously)
      * Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).
      * @param asAt The asAt datetime at which to retrieve the block. Defaults to return the latest version of the block if not specified. (optional)
      * @param page The pagination token to use to continue listing blocks from a previous call to list blocks.              This value is returned from the previous call. If a pagination token is provided the sortBy, filter, effectiveAt, and asAt fields              must not have changed since the original request. (optional)
@@ -968,7 +968,7 @@ public class BlocksApi {
     }
 
     /**
-     * [EARLY ACCESS] ListBlocks: List Blocks (asynchronously)
+     * ListBlocks: List Blocks (asynchronously)
      * Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).Use any specified configuration options to override any other configuration for this request only
      * @param asAt The asAt datetime at which to retrieve the block. Defaults to return the latest version of the block if not specified. (optional)
      * @param page The pagination token to use to continue listing blocks from a previous call to list blocks.              This value is returned from the previous call. If a pagination token is provided the sortBy, filter, effectiveAt, and asAt fields              must not have changed since the original request. (optional)
@@ -1181,7 +1181,7 @@ public class BlocksApi {
     }
 
     /**
-     * [EARLY ACCESS] ListBlocks: List Blocks
+     * ListBlocks: List Blocks
      * Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).
      * @return APIlistBlocksRequest
      * @http.response.details
@@ -1284,7 +1284,7 @@ public class BlocksApi {
     }
 
     /**
-     * [EARLY ACCESS] UpsertBlocks: Upsert Block
+     * UpsertBlocks: Upsert Block
      * Upsert; update existing blocks with given ids, or create new blocks otherwise.
      * @param blockSetRequest The collection of block requests. (optional)
      * @return ApiResponse&lt;ResourceListOfBlock&gt;
@@ -1304,7 +1304,7 @@ public class BlocksApi {
     }
 
     /**
-     * [EARLY ACCESS] UpsertBlocks: Upsert Block
+     * UpsertBlocks: Upsert Block
      * Upsert; update existing blocks with given ids, or create new blocks otherwise.Use any specified configuration options to override any other configuration for this request only
      * @param blockSetRequest The collection of block requests. (optional)
      * @return ApiResponse&lt;ResourceListOfBlock&gt;
@@ -1324,7 +1324,7 @@ public class BlocksApi {
     }
 
     /**
-     * [EARLY ACCESS] UpsertBlocks: Upsert Block (asynchronously)
+     * UpsertBlocks: Upsert Block (asynchronously)
      * Upsert; update existing blocks with given ids, or create new blocks otherwise.
      * @param blockSetRequest The collection of block requests. (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -1345,7 +1345,7 @@ public class BlocksApi {
     }
 
     /**
-     * [EARLY ACCESS] UpsertBlocks: Upsert Block (asynchronously)
+     * UpsertBlocks: Upsert Block (asynchronously)
      * Upsert; update existing blocks with given ids, or create new blocks otherwise.Use any specified configuration options to override any other configuration for this request only
      * @param blockSetRequest The collection of block requests. (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -1498,7 +1498,7 @@ public class BlocksApi {
     }
 
     /**
-     * [EARLY ACCESS] UpsertBlocks: Upsert Block
+     * UpsertBlocks: Upsert Block
      * Upsert; update existing blocks with given ids, or create new blocks otherwise.
      * @return APIupsertBlocksRequest
      * @http.response.details

@@ -133,7 +133,7 @@ public class FxForwardSettlementEvent extends InstrumentEvent {
   }
 
   /**
-   * Maturity date of the forward
+   * Maturity date of the forward  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return maturityDate
    */
   @javax.annotation.Nullable
@@ -247,7 +247,7 @@ public class FxForwardSettlementEvent extends InstrumentEvent {
   }
 
   /**
-   * Optional.  Required if the event is an NDF (i.e. if IsNdf &#x3D; true).  Date of the FxRate fixings.
+   * Optional. Required if the event is an NDF (i.e. if IsNdf &#x3D; true). For an NDF it must be strictly earlier  than MaturityDate; a FixingDate equal to MaturityDate is rejected.  Date of the FxRate fixings.
    * @return fixingDate
    */
   @javax.annotation.Nullable

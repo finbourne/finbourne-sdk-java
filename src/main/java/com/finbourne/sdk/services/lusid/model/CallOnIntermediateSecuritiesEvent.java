@@ -55,7 +55,8 @@ import com.finbourne.sdk.JSON;
   CallOnIntermediateSecuritiesEvent.JSON_PROPERTY_LAPSE_ELECTIONS,
   CallOnIntermediateSecuritiesEvent.JSON_PROPERTY_OVERSUBSCRIBE_ELECTIONS,
   CallOnIntermediateSecuritiesEvent.JSON_PROPERTY_SELL_ENTITLEMENT_ELECTIONS,
-  CallOnIntermediateSecuritiesEvent.JSON_PROPERTY_UNKNOWN_PROCEEDS_ELECTIONS
+  CallOnIntermediateSecuritiesEvent.JSON_PROPERTY_UNKNOWN_PROCEEDS_ELECTIONS,
+  CallOnIntermediateSecuritiesEvent.JSON_PROPERTY_PRORATION_RATE
 })
 
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(
@@ -97,13 +98,13 @@ public class CallOnIntermediateSecuritiesEvent extends InstrumentEvent {
 
   public static final String JSON_PROPERTY_OPTION_EXERCISE_ELECTIONS = "optionExerciseElections";
   @JsonProperty(JSON_PROPERTY_OPTION_EXERCISE_ELECTIONS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private List<OptionExerciseElection> optionExerciseElections;
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private List<OptionExerciseElection> optionExerciseElections = new ArrayList<>();
 
   public static final String JSON_PROPERTY_LAPSE_ELECTIONS = "lapseElections";
   @JsonProperty(JSON_PROPERTY_LAPSE_ELECTIONS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private List<LapseElection> lapseElections;
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private List<LapseElection> lapseElections = new ArrayList<>();
 
   public static final String JSON_PROPERTY_OVERSUBSCRIBE_ELECTIONS = "oversubscribeElections";
   @JsonProperty(JSON_PROPERTY_OVERSUBSCRIBE_ELECTIONS)
@@ -120,6 +121,11 @@ public class CallOnIntermediateSecuritiesEvent extends InstrumentEvent {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<UnknownProceedsElection> unknownProceedsElections;
 
+  public static final String JSON_PROPERTY_PRORATION_RATE = "prorationRate";
+  @JsonProperty(JSON_PROPERTY_PRORATION_RATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal prorationRate;
+
   public CallOnIntermediateSecuritiesEvent() {
   }
 
@@ -129,7 +135,7 @@ public class CallOnIntermediateSecuritiesEvent extends InstrumentEvent {
   }
 
   /**
-   * The date on which the issue ends.
+   * The date on which the issue ends.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return expiryDate
    */
   @javax.annotation.Nullable
@@ -148,7 +154,7 @@ public class CallOnIntermediateSecuritiesEvent extends InstrumentEvent {
   }
 
   /**
-   * The payment date of the event.
+   * The payment date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
    */
   @javax.annotation.Nullable
@@ -254,7 +260,7 @@ public class CallOnIntermediateSecuritiesEvent extends InstrumentEvent {
    * Option exercise election for this event.
    * @return optionExerciseElections
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public List<OptionExerciseElection> getOptionExerciseElections() {
     return optionExerciseElections;
   }
@@ -281,7 +287,7 @@ public class CallOnIntermediateSecuritiesEvent extends InstrumentEvent {
    * Lapse election for this event.
    * @return lapseElections
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public List<LapseElection> getLapseElections() {
     return lapseElections;
   }
@@ -372,6 +378,25 @@ public class CallOnIntermediateSecuritiesEvent extends InstrumentEvent {
   }
 
 
+  public CallOnIntermediateSecuritiesEvent prorationRate(java.math.BigDecimal prorationRate) {
+    this.prorationRate = prorationRate;
+    return this;
+  }
+
+  /**
+   * The proportion of the oversubscription (OVER) that the issuer accepted, from 0 to 1. Leave it empty until  the issuer announces it. While it is empty, only the exercise books. When it is supplied, the  oversubscription books the units instructed on the oversubscribe election multiplied by the units ratio and  this rate, rounded down. Only valid when the event has an oversubscribe election.
+   * @return prorationRate
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getProrationRate() {
+    return prorationRate;
+  }
+
+  public void setProrationRate(java.math.BigDecimal prorationRate) {
+    this.prorationRate = prorationRate;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -392,6 +417,7 @@ public class CallOnIntermediateSecuritiesEvent extends InstrumentEvent {
         Objects.equals(this.oversubscribeElections, callOnIntermediateSecuritiesEvent.oversubscribeElections) &&
         Objects.equals(this.sellEntitlementElections, callOnIntermediateSecuritiesEvent.sellEntitlementElections) &&
         Objects.equals(this.unknownProceedsElections, callOnIntermediateSecuritiesEvent.unknownProceedsElections) &&
+        (this.prorationRate == null ? callOnIntermediateSecuritiesEvent.prorationRate == null : (callOnIntermediateSecuritiesEvent.prorationRate != null && this.prorationRate.compareTo(callOnIntermediateSecuritiesEvent.getProrationRate()) == 0)) &&
         super.equals(o);
   }
 
@@ -401,7 +427,7 @@ public class CallOnIntermediateSecuritiesEvent extends InstrumentEvent {
 
   @Override
  public int hashCode() {
-    return Objects.hash(expiryDate, paymentDate, newInstrument, unitsRatio, price, exerciseCurrency, optionExerciseElections, lapseElections, oversubscribeElections, sellEntitlementElections, unknownProceedsElections, super.hashCode());
+    return Objects.hash(expiryDate, paymentDate, newInstrument, unitsRatio, price, exerciseCurrency, optionExerciseElections, lapseElections, oversubscribeElections, sellEntitlementElections, unknownProceedsElections, prorationRate, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -427,6 +453,7 @@ public class CallOnIntermediateSecuritiesEvent extends InstrumentEvent {
     sb.append("    oversubscribeElections: ").append(toIndentedString(oversubscribeElections)).append("\n");
     sb.append("    sellEntitlementElections: ").append(toIndentedString(sellEntitlementElections)).append("\n");
     sb.append("    unknownProceedsElections: ").append(toIndentedString(unknownProceedsElections)).append("\n");
+    sb.append("    prorationRate: ").append(toIndentedString(prorationRate)).append("\n");
     sb.append("}");
     return sb.toString();
   }

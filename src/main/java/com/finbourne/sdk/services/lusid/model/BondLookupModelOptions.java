@@ -39,7 +39,8 @@ import com.finbourne.sdk.JSON;
   BondLookupModelOptions.JSON_PROPERTY_CS01_BUMP_WIDTH,
   BondLookupModelOptions.JSON_PROPERTY_SPREAD_ANCHOR_SOURCE,
   BondLookupModelOptions.JSON_PROPERTY_SPREAD_TERM_STRUCTURE,
-  BondLookupModelOptions.JSON_PROPERTY_WORKOUT
+  BondLookupModelOptions.JSON_PROPERTY_WORKOUT,
+  BondLookupModelOptions.JSON_PROPERTY_SET_ACCRUED_ZERO_IF_PRICED_DIRTY
 })
 
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(
@@ -73,6 +74,11 @@ public class BondLookupModelOptions extends ModelOptions {
   @JsonProperty(JSON_PROPERTY_WORKOUT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String workout;
+
+  public static final String JSON_PROPERTY_SET_ACCRUED_ZERO_IF_PRICED_DIRTY = "setAccruedZeroIfPricedDirty";
+  @JsonProperty(JSON_PROPERTY_SET_ACCRUED_ZERO_IF_PRICED_DIRTY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean setAccruedZeroIfPricedDirty;
 
   public BondLookupModelOptions() {
   }
@@ -172,6 +178,25 @@ public class BondLookupModelOptions extends ModelOptions {
   }
 
 
+  public BondLookupModelOptions setAccruedZeroIfPricedDirty(Boolean setAccruedZeroIfPricedDirty) {
+    this.setAccruedZeroIfPricedDirty = setAccruedZeroIfPricedDirty;
+    return this;
+  }
+
+  /**
+   * When true, and the instrument&#39;s TradingConventions.PriceQuotationType is Dirty, the instrument&#39;s price  quote is read as a dirty price and accrued interest is reported as 0. Accrued interest is not calculated,  and rate fixings needed only for the accrual are not requested. Transactions calculated with this recipe  also see accrued as 0. Cashflows and instrument events are not affected. Applies to Bond, ComplexBond  and InflationLinkedBond. Defaults to false.  Cannot be combined with SpreadAnchoredRisk.
+   * @return setAccruedZeroIfPricedDirty
+   */
+  @javax.annotation.Nullable
+  public Boolean getSetAccruedZeroIfPricedDirty() {
+    return setAccruedZeroIfPricedDirty;
+  }
+
+  public void setSetAccruedZeroIfPricedDirty(Boolean setAccruedZeroIfPricedDirty) {
+    this.setAccruedZeroIfPricedDirty = setAccruedZeroIfPricedDirty;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -186,6 +211,7 @@ public class BondLookupModelOptions extends ModelOptions {
         Objects.equals(this.spreadAnchorSource, bondLookupModelOptions.spreadAnchorSource) &&
         Objects.equals(this.spreadTermStructure, bondLookupModelOptions.spreadTermStructure) &&
         Objects.equals(this.workout, bondLookupModelOptions.workout) &&
+        Objects.equals(this.setAccruedZeroIfPricedDirty, bondLookupModelOptions.setAccruedZeroIfPricedDirty) &&
         super.equals(o);
   }
 
@@ -195,7 +221,7 @@ public class BondLookupModelOptions extends ModelOptions {
 
   @Override
  public int hashCode() {
-    return Objects.hash(spreadAnchoredRisk, cs01BumpWidth, spreadAnchorSource, spreadTermStructure, workout, super.hashCode());
+    return Objects.hash(spreadAnchoredRisk, cs01BumpWidth, spreadAnchorSource, spreadTermStructure, workout, setAccruedZeroIfPricedDirty, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -215,6 +241,7 @@ public class BondLookupModelOptions extends ModelOptions {
     sb.append("    spreadAnchorSource: ").append(toIndentedString(spreadAnchorSource)).append("\n");
     sb.append("    spreadTermStructure: ").append(toIndentedString(spreadTermStructure)).append("\n");
     sb.append("    workout: ").append(toIndentedString(workout)).append("\n");
+    sb.append("    setAccruedZeroIfPricedDirty: ").append(toIndentedString(setAccruedZeroIfPricedDirty)).append("\n");
     sb.append("}");
     return sb.toString();
   }

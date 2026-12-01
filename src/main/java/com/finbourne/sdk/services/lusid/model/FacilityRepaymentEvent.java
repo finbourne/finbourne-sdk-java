@@ -96,7 +96,7 @@ public class FacilityRepaymentEvent extends InstrumentEvent {
   }
 
   /**
-   * The date the repayment is made.
+   * The date the repayment is made.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return date
    */
   @javax.annotation.Nullable

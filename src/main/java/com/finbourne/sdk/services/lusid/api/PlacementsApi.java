@@ -178,7 +178,7 @@ public class PlacementsApi {
     }
 
     /**
-     * [EARLY ACCESS] DeletePlacement: Delete placement
+     * DeletePlacement: Delete placement
      * Delete an placement. Deletion will be valid from the placement&#39;s creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.
      * @param scope The placement scope. (required)
      * @param code The placement&#39;s code. This, together with the scope uniquely identifies the placement to delete. (required)
@@ -199,7 +199,7 @@ public class PlacementsApi {
     }
 
     /**
-     * [EARLY ACCESS] DeletePlacement: Delete placement
+     * DeletePlacement: Delete placement
      * Delete an placement. Deletion will be valid from the placement&#39;s creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.Use any specified configuration options to override any other configuration for this request only
      * @param scope The placement scope. (required)
      * @param code The placement&#39;s code. This, together with the scope uniquely identifies the placement to delete. (required)
@@ -220,7 +220,7 @@ public class PlacementsApi {
     }
 
     /**
-     * [EARLY ACCESS] DeletePlacement: Delete placement (asynchronously)
+     * DeletePlacement: Delete placement (asynchronously)
      * Delete an placement. Deletion will be valid from the placement&#39;s creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.
      * @param scope The placement scope. (required)
      * @param code The placement&#39;s code. This, together with the scope uniquely identifies the placement to delete. (required)
@@ -242,7 +242,7 @@ public class PlacementsApi {
     }
 
     /**
-     * [EARLY ACCESS] DeletePlacement: Delete placement (asynchronously)
+     * DeletePlacement: Delete placement (asynchronously)
      * Delete an placement. Deletion will be valid from the placement&#39;s creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.Use any specified configuration options to override any other configuration for this request only
      * @param scope The placement scope. (required)
      * @param code The placement&#39;s code. This, together with the scope uniquely identifies the placement to delete. (required)
@@ -389,7 +389,7 @@ public class PlacementsApi {
     }
 
     /**
-     * [EARLY ACCESS] DeletePlacement: Delete placement
+     * DeletePlacement: Delete placement
      * Delete an placement. Deletion will be valid from the placement&#39;s creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.
      * @param scope The placement scope. (required)
      * @param code The placement&#39;s code. This, together with the scope uniquely identifies the placement to delete. (required)
@@ -516,7 +516,7 @@ public class PlacementsApi {
     }
 
     /**
-     * [EARLY ACCESS] GetPlacement: Get Placement
+     * GetPlacement: Get Placement
      * Fetch a Placement that matches the specified identifier
      * @param scope The scope to which the placement belongs. (required)
      * @param code The placement&#39;s unique identifier. (required)
@@ -539,7 +539,7 @@ public class PlacementsApi {
     }
 
     /**
-     * [EARLY ACCESS] GetPlacement: Get Placement
+     * GetPlacement: Get Placement
      * Fetch a Placement that matches the specified identifierUse any specified configuration options to override any other configuration for this request only
      * @param scope The scope to which the placement belongs. (required)
      * @param code The placement&#39;s unique identifier. (required)
@@ -562,7 +562,7 @@ public class PlacementsApi {
     }
 
     /**
-     * [EARLY ACCESS] GetPlacement: Get Placement (asynchronously)
+     * GetPlacement: Get Placement (asynchronously)
      * Fetch a Placement that matches the specified identifier
      * @param scope The scope to which the placement belongs. (required)
      * @param code The placement&#39;s unique identifier. (required)
@@ -586,7 +586,7 @@ public class PlacementsApi {
     }
 
     /**
-     * [EARLY ACCESS] GetPlacement: Get Placement (asynchronously)
+     * GetPlacement: Get Placement (asynchronously)
      * Fetch a Placement that matches the specified identifierUse any specified configuration options to override any other configuration for this request only
      * @param scope The scope to which the placement belongs. (required)
      * @param code The placement&#39;s unique identifier. (required)
@@ -757,7 +757,7 @@ public class PlacementsApi {
     }
 
     /**
-     * [EARLY ACCESS] GetPlacement: Get Placement
+     * GetPlacement: Get Placement
      * Fetch a Placement that matches the specified identifier
      * @param scope The scope to which the placement belongs. (required)
      * @param code The placement&#39;s unique identifier. (required)
@@ -892,7 +892,7 @@ public class PlacementsApi {
     }
 
     /**
-     * [EARLY ACCESS] ListPlacements: List Placements
+     * ListPlacements: List Placements
      * Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).
      * @param asAt The asAt datetime at which to retrieve the placement. Defaults to return the latest version of the placement if not specified. (optional)
      * @param page The pagination token to use to continue listing placements from a previous call to list placements.              This value is returned from the previous call. If a pagination token is provided the sortBy, filter, effectiveAt, and asAt fields              must not have changed since the original request. (optional)
@@ -917,7 +917,7 @@ public class PlacementsApi {
     }
 
     /**
-     * [EARLY ACCESS] ListPlacements: List Placements
+     * ListPlacements: List Placements
      * Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).Use any specified configuration options to override any other configuration for this request only
      * @param asAt The asAt datetime at which to retrieve the placement. Defaults to return the latest version of the placement if not specified. (optional)
      * @param page The pagination token to use to continue listing placements from a previous call to list placements.              This value is returned from the previous call. If a pagination token is provided the sortBy, filter, effectiveAt, and asAt fields              must not have changed since the original request. (optional)
@@ -942,7 +942,7 @@ public class PlacementsApi {
     }
 
     /**
-     * [EARLY ACCESS] ListPlacements: List Placements (asynchronously)
+     * ListPlacements: List Placements (asynchronously)
      * Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).
      * @param asAt The asAt datetime at which to retrieve the placement. Defaults to return the latest version of the placement if not specified. (optional)
      * @param page The pagination token to use to continue listing placements from a previous call to list placements.              This value is returned from the previous call. If a pagination token is provided the sortBy, filter, effectiveAt, and asAt fields              must not have changed since the original request. (optional)
@@ -968,7 +968,7 @@ public class PlacementsApi {
     }
 
     /**
-     * [EARLY ACCESS] ListPlacements: List Placements (asynchronously)
+     * ListPlacements: List Placements (asynchronously)
      * Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).Use any specified configuration options to override any other configuration for this request only
      * @param asAt The asAt datetime at which to retrieve the placement. Defaults to return the latest version of the placement if not specified. (optional)
      * @param page The pagination token to use to continue listing placements from a previous call to list placements.              This value is returned from the previous call. If a pagination token is provided the sortBy, filter, effectiveAt, and asAt fields              must not have changed since the original request. (optional)
@@ -1181,7 +1181,7 @@ public class PlacementsApi {
     }
 
     /**
-     * [EARLY ACCESS] ListPlacements: List Placements
+     * ListPlacements: List Placements
      * Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).
      * @return APIlistPlacementsRequest
      * @http.response.details
@@ -1284,7 +1284,7 @@ public class PlacementsApi {
     }
 
     /**
-     * [EARLY ACCESS] UpsertPlacements: Upsert Placement
+     * UpsertPlacements: Upsert Placement
      * Upsert; update existing placements with given ids, or create new placements otherwise.
      * @param placementSetRequest The collection of placement requests. (optional)
      * @return ApiResponse&lt;ResourceListOfPlacement&gt;
@@ -1304,7 +1304,7 @@ public class PlacementsApi {
     }
 
     /**
-     * [EARLY ACCESS] UpsertPlacements: Upsert Placement
+     * UpsertPlacements: Upsert Placement
      * Upsert; update existing placements with given ids, or create new placements otherwise.Use any specified configuration options to override any other configuration for this request only
      * @param placementSetRequest The collection of placement requests. (optional)
      * @return ApiResponse&lt;ResourceListOfPlacement&gt;
@@ -1324,7 +1324,7 @@ public class PlacementsApi {
     }
 
     /**
-     * [EARLY ACCESS] UpsertPlacements: Upsert Placement (asynchronously)
+     * UpsertPlacements: Upsert Placement (asynchronously)
      * Upsert; update existing placements with given ids, or create new placements otherwise.
      * @param placementSetRequest The collection of placement requests. (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -1345,7 +1345,7 @@ public class PlacementsApi {
     }
 
     /**
-     * [EARLY ACCESS] UpsertPlacements: Upsert Placement (asynchronously)
+     * UpsertPlacements: Upsert Placement (asynchronously)
      * Upsert; update existing placements with given ids, or create new placements otherwise.Use any specified configuration options to override any other configuration for this request only
      * @param placementSetRequest The collection of placement requests. (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -1498,7 +1498,7 @@ public class PlacementsApi {
     }
 
     /**
-     * [EARLY ACCESS] UpsertPlacements: Upsert Placement
+     * UpsertPlacements: Upsert Placement
      * Upsert; update existing placements with given ids, or create new placements otherwise.
      * @return APIupsertPlacementsRequest
      * @http.response.details

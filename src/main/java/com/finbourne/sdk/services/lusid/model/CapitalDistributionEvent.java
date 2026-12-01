@@ -133,7 +133,7 @@ public class CapitalDistributionEvent extends InstrumentEvent {
   }
 
   /**
-   * The first business day on which the dividend is not owed to the buying party.
+   * The first business day on which the dividend is not owed to the buying party. This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in the instrument event upsert request.
    * @return exDate
    */
   @javax.annotation.Nullable
@@ -152,7 +152,7 @@ public class CapitalDistributionEvent extends InstrumentEvent {
   }
 
   /**
-   * The date the company begins distributing the dividend.
+   * The date the company begins distributing the dividend. This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in the instrument event upsert request.
    * @return paymentDate
    */
   @javax.annotation.Nullable

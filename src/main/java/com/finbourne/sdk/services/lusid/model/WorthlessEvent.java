@@ -72,7 +72,7 @@ public class WorthlessEvent extends InstrumentEvent {
   }
 
   /**
-   * Positions are struck at close of business on this date to determine eligible holdings.
+   * Positions are struck at close of business on this date to determine eligible holdings.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return recordDate
    */
   @javax.annotation.Nullable
@@ -91,7 +91,7 @@ public class WorthlessEvent extends InstrumentEvent {
   }
 
   /**
-   * The date the security debit is processed in LUSID; no cash payment is associated. Must be &gt;&#x3D; RecordDate.
+   * The date the security debit is processed in LUSID; no cash payment is associated. Must be &gt;&#x3D; RecordDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
    */
   @javax.annotation.Nullable

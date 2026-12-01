@@ -99,7 +99,7 @@ public class InterestPaymentEvent extends InstrumentEvent {
   }
 
   /**
-   * The record-date cut-off determining entitlement. Required. Map from the vendor RecordDate (NOT the  ExDate sentinel).
+   * The record-date cut-off determining entitlement. Required. Map from the vendor RecordDate (NOT the  ExDate sentinel).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return recordDate
    */
   @javax.annotation.Nullable
@@ -118,7 +118,7 @@ public class InterestPaymentEvent extends InstrumentEvent {
   }
 
   /**
-   * The date the interest is paid to noteholders. Required. Also the effective date of the event.
+   * The date the interest is paid to noteholders. Required. Also the effective date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
    */
   @javax.annotation.Nullable

@@ -40,7 +40,8 @@ import com.finbourne.sdk.JSON;
   TransactionTypeCalculation.JSON_PROPERTY_SIDE,
   TransactionTypeCalculation.JSON_PROPERTY_FORMULA,
   TransactionTypeCalculation.JSON_PROPERTY_TRANSACTION_FEE_ID,
-  TransactionTypeCalculation.JSON_PROPERTY_TRANSACTION_FEE_CAPITALISATION
+  TransactionTypeCalculation.JSON_PROPERTY_TRANSACTION_FEE_CAPITALISATION,
+  TransactionTypeCalculation.JSON_PROPERTY_UNITS
 })
 
 public class TransactionTypeCalculation {
@@ -68,6 +69,11 @@ public class TransactionTypeCalculation {
   @JsonProperty(JSON_PROPERTY_TRANSACTION_FEE_CAPITALISATION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private TransactionFeeCapitalisation transactionFeeCapitalisation;
+
+  public static final String JSON_PROPERTY_UNITS = "units";
+  @JsonProperty(JSON_PROPERTY_UNITS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String units;
 
   public TransactionTypeCalculation() {
   }
@@ -97,7 +103,7 @@ public class TransactionTypeCalculation {
   }
 
   /**
-   * The side to which the calculation is applied
+   * The side to which the calculation is applied. For a PriceComponents calculation, the optional gross side: the residual is that side&#39;s amount less the total of the price components. Omit it when the type has no residual, such as a distribution.
    * @return side
    */
   @javax.annotation.Nullable
@@ -167,6 +173,25 @@ public class TransactionTypeCalculation {
   }
 
 
+  public TransactionTypeCalculation units(String units) {
+    this.units = units;
+    return this;
+  }
+
+  /**
+   * The units the per-unit price component rates are multiplied by. Only valid on PriceComponents calculations. Available values: Transaction (the transaction&#39;s units, the default) or UnitsInIssue (the share class&#39;s units in issue at the valuation point). Available values: Transaction, UnitsInIssue.
+   * @return units
+   */
+  @javax.annotation.Nullable
+  public String getUnits() {
+    return units;
+  }
+
+  public void setUnits(String units) {
+    this.units = units;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -180,7 +205,8 @@ public class TransactionTypeCalculation {
         Objects.equals(this.side, transactionTypeCalculation.side) &&
         Objects.equals(this.formula, transactionTypeCalculation.formula) &&
         Objects.equals(this.transactionFeeId, transactionTypeCalculation.transactionFeeId) &&
-        Objects.equals(this.transactionFeeCapitalisation, transactionTypeCalculation.transactionFeeCapitalisation);
+        Objects.equals(this.transactionFeeCapitalisation, transactionTypeCalculation.transactionFeeCapitalisation) &&
+        Objects.equals(this.units, transactionTypeCalculation.units);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -189,7 +215,7 @@ public class TransactionTypeCalculation {
 
   @Override
  public int hashCode() {
-    return Objects.hash(type, side, formula, transactionFeeId, transactionFeeCapitalisation);
+    return Objects.hash(type, side, formula, transactionFeeId, transactionFeeCapitalisation, units);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -208,6 +234,7 @@ public class TransactionTypeCalculation {
     sb.append("    formula: ").append(toIndentedString(formula)).append("\n");
     sb.append("    transactionFeeId: ").append(toIndentedString(transactionFeeId)).append("\n");
     sb.append("    transactionFeeCapitalisation: ").append(toIndentedString(transactionFeeCapitalisation)).append("\n");
+    sb.append("    units: ").append(toIndentedString(units)).append("\n");
     sb.append("}");
     return sb.toString();
   }

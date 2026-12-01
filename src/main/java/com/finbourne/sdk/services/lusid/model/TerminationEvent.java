@@ -114,7 +114,7 @@ public class TerminationEvent extends InstrumentEvent {
   }
 
   /**
-   * The date the termination takes effect: the triggering event&#39;s own effective/exchange date, or the  instrument&#39;s own maturity date for a maturity-triggered termination. Required.
+   * The date the termination takes effect: the triggering event&#39;s own effective/exchange date, or the  instrument&#39;s own maturity date for a maturity-triggered termination.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return effectiveDate
    */
   @javax.annotation.Nullable
@@ -133,7 +133,7 @@ public class TerminationEvent extends InstrumentEvent {
   }
 
   /**
-   * The date the net termination amount settles. Required.
+   * The date the net termination amount settles.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return settlementDate
    */
   @javax.annotation.Nullable

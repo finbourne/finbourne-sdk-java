@@ -86,7 +86,7 @@ public class DepositRollEvent extends InstrumentEvent {
   }
 
   /**
-   * The entitlement date of the roll event.
+   * The entitlement date of the roll event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return entitlementDate
    */
   @javax.annotation.Nullable
@@ -105,7 +105,7 @@ public class DepositRollEvent extends InstrumentEvent {
   }
 
   /**
-   * The settlement date of the roll event.
+   * The settlement date of the roll event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return settlementDate
    */
   @javax.annotation.Nullable

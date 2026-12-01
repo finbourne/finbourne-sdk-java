@@ -79,7 +79,7 @@ public class CommodityForwardPhysicalSettlementEvent extends InstrumentEvent {
   }
 
   /**
-   * The single settlement / maturity date of the forward, on which delivery takes place. Required.
+   * The single settlement / maturity date of the forward, on which delivery takes place.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return maturityDate
    */
   @javax.annotation.Nullable
@@ -98,7 +98,7 @@ public class CommodityForwardPhysicalSettlementEvent extends InstrumentEvent {
   }
 
   /**
-   * Agreed forward price at trade inception, used as the cost basis of the delivered commodity  position. Required. Unconstrained in sign — commodity prices can settle negative.
+   * Agreed forward price at trade inception, used as the cost basis of the delivered commodity  position. If omitted, it is read as 0. Unconstrained in sign — commodity prices can settle negative.
    * @return strike
    */
   @javax.annotation.Nullable

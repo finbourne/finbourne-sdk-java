@@ -78,7 +78,7 @@ public class MbsInterestShortfallEvent extends InstrumentEvent {
   }
 
   /**
-   * The ex date (entitlement date) of the interest payment, usually several weeks prior to the payment date
+   * The ex date (entitlement date) of the interest payment, usually several weeks prior to the payment date  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return exDate
    */
   @javax.annotation.Nullable
@@ -97,7 +97,7 @@ public class MbsInterestShortfallEvent extends InstrumentEvent {
   }
 
   /**
-   * The payment date of the interest
+   * The payment date of the interest  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
    */
   @javax.annotation.Nullable

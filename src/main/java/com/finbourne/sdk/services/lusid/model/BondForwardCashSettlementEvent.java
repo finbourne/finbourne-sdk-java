@@ -134,7 +134,7 @@ public class BondForwardCashSettlementEvent extends InstrumentEvent {
   }
 
   /**
-   * The forward&#39;s contractual settlement date, on which the price difference fixes.
+   * The forward&#39;s contractual settlement date, on which the price difference fixes.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return maturityDate
    */
   @javax.annotation.Nullable

@@ -118,7 +118,7 @@ public class ClassActionEvent extends InstrumentEvent {
   }
 
   /**
-   * Date on which the settlement distribution is paid to the holder.
+   * Date on which the settlement distribution is paid to the holder.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
    */
   @javax.annotation.Nullable
@@ -137,7 +137,7 @@ public class ClassActionEvent extends InstrumentEvent {
   }
 
   /**
-   * Court-set deadline for submitting a proof of claim.
+   * Court-set deadline for submitting a proof of claim.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return filingDeadline
    */
   @javax.annotation.Nullable
@@ -156,7 +156,7 @@ public class ClassActionEvent extends InstrumentEvent {
   }
 
   /**
-   * Lower bound of the eligibility window (inclusive).
+   * Lower bound of the eligibility window (inclusive).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return classPeriodStart
    */
   @javax.annotation.Nullable
@@ -175,7 +175,7 @@ public class ClassActionEvent extends InstrumentEvent {
   }
 
   /**
-   * Upper bound of the eligibility window (inclusive).
+   * Upper bound of the eligibility window (inclusive).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return classPeriodEnd
    */
   @javax.annotation.Nullable

@@ -174,7 +174,7 @@ public class FundDistributionEvent extends InstrumentEvent {
   }
 
   /**
-   * The date the distribution takes effect.
+   * The date the distribution takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return date
    */
   @javax.annotation.Nullable

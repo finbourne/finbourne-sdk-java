@@ -102,7 +102,7 @@ public class TotalReturnSwapCashFlowEvent extends InstrumentEvent {
   }
 
   /**
-   * The date the holding must be held on to be entitled to the flow. Required.
+   * The date the holding must be held on to be entitled to the flow.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return exDate
    */
   @javax.annotation.Nullable
@@ -121,7 +121,7 @@ public class TotalReturnSwapCashFlowEvent extends InstrumentEvent {
   }
 
   /**
-   * The date the flow pays. Required.
+   * The date the flow pays.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
    */
   @javax.annotation.Nullable

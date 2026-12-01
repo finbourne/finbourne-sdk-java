@@ -111,8 +111,8 @@ public class DutchAuctionEvent extends InstrumentEvent {
 
   public static final String JSON_PROPERTY_LAPSE_ELECTIONS = "lapseElections";
   @JsonProperty(JSON_PROPERTY_LAPSE_ELECTIONS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private List<LapseElection> lapseElections;
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private List<LapseElection> lapseElections = new ArrayList<>();
 
   public static final String JSON_PROPERTY_MIXED_LOT_CONSTITUENTS_ELECTIONS = "mixedLotConstituentsElections";
   @JsonProperty(JSON_PROPERTY_MIXED_LOT_CONSTITUENTS_ELECTIONS)
@@ -156,7 +156,7 @@ public class DutchAuctionEvent extends InstrumentEvent {
 
   public static final String JSON_PROPERTY_PRORATION_RATE = "prorationRate";
   @JsonProperty(JSON_PROPERTY_PRORATION_RATE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private java.math.BigDecimal prorationRate;
 
   public static final String JSON_PROPERTY_NEW_INSTRUMENT = "newInstrument";
@@ -208,7 +208,7 @@ public class DutchAuctionEvent extends InstrumentEvent {
   }
 
   /**
-   * Settlement date for both the security and cash legs of the auction.
+   * Settlement date for both the security and cash legs of the auction.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
    */
   @javax.annotation.Nullable
@@ -227,7 +227,7 @@ public class DutchAuctionEvent extends InstrumentEvent {
   }
 
   /**
-   * Issuer or acquirer instruction deadline.
+   * Issuer or acquirer instruction deadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return marketDeadlineDate
    */
   @javax.annotation.Nullable
@@ -357,7 +357,7 @@ public class DutchAuctionEvent extends InstrumentEvent {
    * List of possible LapseElections for this event. Required on all three paths (Count &#x3D;&#x3D; 1).  Allows the holder to opt out of the offer (NOAC).
    * @return lapseElections
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public List<LapseElection> getLapseElections() {
     return lapseElections;
   }
@@ -544,7 +544,7 @@ public class DutchAuctionEvent extends InstrumentEvent {
    * Proportional adjustment applied to the security and cash legs on all paths.  Must be in (0, 1].
    * @return prorationRate
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public java.math.BigDecimal getProrationRate() {
     return prorationRate;
   }

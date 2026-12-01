@@ -51,6 +51,7 @@ import com.finbourne.sdk.JSON;
   AllocationMapRequest.JSON_PROPERTY_ROUNDING_PARTNER_LINE,
   AllocationMapRequest.JSON_PROPERTY_ILPA_TRANSACTION_TYPES,
   AllocationMapRequest.JSON_PROPERTY_EXCUSE_CAP_MULTIPLE,
+  AllocationMapRequest.JSON_PROPERTY_DEFAULT_OVERCALL_CAP_PCT,
   AllocationMapRequest.JSON_PROPERTY_EFFECTIVE_AT
 })
 
@@ -104,6 +105,11 @@ public class AllocationMapRequest {
   @JsonProperty(JSON_PROPERTY_EXCUSE_CAP_MULTIPLE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal excuseCapMultiple;
+
+  public static final String JSON_PROPERTY_DEFAULT_OVERCALL_CAP_PCT = "defaultOvercallCapPct";
+  @JsonProperty(JSON_PROPERTY_DEFAULT_OVERCALL_CAP_PCT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal defaultOvercallCapPct;
 
   public static final String JSON_PROPERTY_EFFECTIVE_AT = "effectiveAt";
   @JsonProperty(JSON_PROPERTY_EFFECTIVE_AT)
@@ -306,7 +312,7 @@ public class AllocationMapRequest {
   }
 
   /**
-   * How far above its pro-rata share of a call a line may be taken when other participants are excused, as a multiple of that share: the LPA&#39;s over-call cap. At least 1. Absent means the platform default of 1.25.
+   * How far above its pro-rata share of a call a line may be taken when other participants are excused, as a multiple of that share: the LPA&#39;s over-call cap. At least 1. Absent means the platform default of 1.25. Not applied to Default events, whose overcall is capped by defaultOvercallCapPct.
    * @return excuseCapMultiple
    */
   @javax.annotation.Nullable
@@ -316,6 +322,25 @@ public class AllocationMapRequest {
 
   public void setExcuseCapMultiple(java.math.BigDecimal excuseCapMultiple) {
     this.excuseCapMultiple = excuseCapMultiple;
+  }
+
+
+  public AllocationMapRequest defaultOvercallCapPct(java.math.BigDecimal defaultOvercallCapPct) {
+    this.defaultOvercallCapPct = defaultOvercallCapPct;
+    return this;
+  }
+
+  /**
+   * The most a line may be overcalled for a Default, as a percentage of its own share of the defaulted call: 50 means a line called 400,000 on the defaulted call takes at most 200,000 of the shortfall. Above 0 and at most 100. Absent means no cap beyond the line&#39;s uncalled commitment. What no line can take stays with the defaulter as the Default&#39;s uncoveredShortfall.
+   * @return defaultOvercallCapPct
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getDefaultOvercallCapPct() {
+    return defaultOvercallCapPct;
+  }
+
+  public void setDefaultOvercallCapPct(java.math.BigDecimal defaultOvercallCapPct) {
+    this.defaultOvercallCapPct = defaultOvercallCapPct;
   }
 
 
@@ -357,6 +382,7 @@ public class AllocationMapRequest {
         Objects.equals(this.roundingPartnerLine, allocationMapRequest.roundingPartnerLine) &&
         Objects.equals(this.ilpaTransactionTypes, allocationMapRequest.ilpaTransactionTypes) &&
         (this.excuseCapMultiple == null ? allocationMapRequest.excuseCapMultiple == null : (allocationMapRequest.excuseCapMultiple != null && this.excuseCapMultiple.compareTo(allocationMapRequest.getExcuseCapMultiple()) == 0)) &&
+        (this.defaultOvercallCapPct == null ? allocationMapRequest.defaultOvercallCapPct == null : (allocationMapRequest.defaultOvercallCapPct != null && this.defaultOvercallCapPct.compareTo(allocationMapRequest.getDefaultOvercallCapPct()) == 0)) &&
         Objects.equals(this.effectiveAt, allocationMapRequest.effectiveAt);
   }
 
@@ -366,7 +392,7 @@ public class AllocationMapRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(code, name, description, structureMemberId, inheritsFrom, participants, basisByEventType, roundingPartnerLine, ilpaTransactionTypes, excuseCapMultiple, effectiveAt);
+    return Objects.hash(code, name, description, structureMemberId, inheritsFrom, participants, basisByEventType, roundingPartnerLine, ilpaTransactionTypes, excuseCapMultiple, defaultOvercallCapPct, effectiveAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -390,6 +416,7 @@ public class AllocationMapRequest {
     sb.append("    roundingPartnerLine: ").append(toIndentedString(roundingPartnerLine)).append("\n");
     sb.append("    ilpaTransactionTypes: ").append(toIndentedString(ilpaTransactionTypes)).append("\n");
     sb.append("    excuseCapMultiple: ").append(toIndentedString(excuseCapMultiple)).append("\n");
+    sb.append("    defaultOvercallCapPct: ").append(toIndentedString(defaultOvercallCapPct)).append("\n");
     sb.append("    effectiveAt: ").append(toIndentedString(effectiveAt)).append("\n");
     sb.append("}");
     return sb.toString();

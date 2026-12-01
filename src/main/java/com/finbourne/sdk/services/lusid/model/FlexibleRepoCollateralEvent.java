@@ -78,7 +78,7 @@ public class FlexibleRepoCollateralEvent extends InstrumentEvent {
   }
 
   /**
-   * Date at which the transfer of units settles. This is a required field.
+   * Date at which the transfer of units settles.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return settlementDate
    */
   @javax.annotation.Nullable
@@ -97,7 +97,7 @@ public class FlexibleRepoCollateralEvent extends InstrumentEvent {
   }
 
   /**
-   * Date at which the recipient of the collateral is entitled to the units being transferred. This is a required field.
+   * Date at which the recipient of the collateral is entitled to the units being transferred.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return entitlementDate
    */
   @javax.annotation.Nullable

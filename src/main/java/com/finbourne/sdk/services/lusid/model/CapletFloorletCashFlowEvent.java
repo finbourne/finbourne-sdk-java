@@ -77,7 +77,7 @@ public class CapletFloorletCashFlowEvent extends InstrumentEvent {
   }
 
   /**
-   * Ex-Dividend / entitlement date of the cashflow payment.  Required field.
+   * Ex-Dividend / entitlement date of the cashflow payment.  Required field.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return entitlementDate
    */
   @javax.annotation.Nullable
@@ -96,7 +96,7 @@ public class CapletFloorletCashFlowEvent extends InstrumentEvent {
   }
 
   /**
-   * Payment date of the cashflow payment  Required field.
+   * Payment date of the cashflow payment  Required field.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
    */
   @javax.annotation.Nullable

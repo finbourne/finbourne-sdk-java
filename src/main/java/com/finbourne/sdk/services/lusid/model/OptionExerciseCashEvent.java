@@ -92,8 +92,8 @@ public class OptionExerciseCashEvent extends InstrumentEvent {
 
   public static final String JSON_PROPERTY_OPTION_EXERCISE_ELECTIONS = "optionExerciseElections";
   @JsonProperty(JSON_PROPERTY_OPTION_EXERCISE_ELECTIONS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private List<OptionExerciseElection> optionExerciseElections;
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private List<OptionExerciseElection> optionExerciseElections = new ArrayList<>();
 
   public static final String JSON_PROPERTY_OPTION_TYPE = "optionType";
   @JsonProperty(JSON_PROPERTY_OPTION_TYPE)
@@ -205,7 +205,7 @@ public class OptionExerciseCashEvent extends InstrumentEvent {
   }
 
   /**
-   * The maturity date of the option.
+   * The maturity date of the option.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return maturityDate
    */
   @javax.annotation.Nullable
@@ -254,7 +254,7 @@ public class OptionExerciseCashEvent extends InstrumentEvent {
    * Option exercise election for this OptionExercisePhysicalEvent.
    * @return optionExerciseElections
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public List<OptionExerciseElection> getOptionExerciseElections() {
     return optionExerciseElections;
   }
@@ -289,7 +289,7 @@ public class OptionExerciseCashEvent extends InstrumentEvent {
   }
 
   /**
-   * The start date of the option.
+   * The start date of the option.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return startDate
    */
   @javax.annotation.Nullable

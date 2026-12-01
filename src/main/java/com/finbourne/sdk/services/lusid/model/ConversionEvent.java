@@ -172,7 +172,7 @@ public class ConversionEvent extends InstrumentEvent {
   }
 
   /**
-   * Required.  Date at which positions are struck at the end of the day to  note which parties will receive the relevant amount of  entitlement, due to be distributed on the PaymentDate.
+   * Required.  Date at which positions are struck at the end of the day to  note which parties will receive the relevant amount of  entitlement, due to be distributed on the PaymentDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return recordDate
    */
   @javax.annotation.Nullable
@@ -191,7 +191,7 @@ public class ConversionEvent extends InstrumentEvent {
   }
 
   /**
-   * Required. Date on which the movement is due to take place (cash and/or securities).
+   * Required. Date on which the movement is due to take place (cash and/or securities).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
    */
   @javax.annotation.Nullable

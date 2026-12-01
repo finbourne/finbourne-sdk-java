@@ -109,7 +109,7 @@ public class ReverseStockSplitEvent extends InstrumentEvent {
   }
 
   /**
-   * Date on which the stock split takes effect.
+   * Date on which the stock split takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
    */
   @javax.annotation.Nullable
@@ -128,7 +128,7 @@ public class ReverseStockSplitEvent extends InstrumentEvent {
   }
 
   /**
-   * The first date on which the shares will trade at the post-split price.
+   * The first date on which the shares will trade at the post-split price.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return exDate
    */
   @javax.annotation.Nullable

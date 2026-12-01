@@ -19,7 +19,6 @@ import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -75,8 +74,8 @@ public class DepositInterestCapitalisationEvent extends InstrumentEvent {
 
   public static final String JSON_PROPERTY_LAPSE_ELECTIONS = "lapseElections";
   @JsonProperty(JSON_PROPERTY_LAPSE_ELECTIONS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private List<LapseElection> lapseElections;
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private List<LapseElection> lapseElections = new ArrayList<>();
 
   public DepositInterestCapitalisationEvent() {
   }
@@ -87,7 +86,7 @@ public class DepositInterestCapitalisationEvent extends InstrumentEvent {
   }
 
   /**
-   * Date that the capitalisation is effective. Capitalisation has no cash to settle, so nothing can lag  the accrual it capitalises and this is the ex-date.
+   * Date that the capitalisation is effective. Capitalisation has no cash to settle, so nothing can lag  the accrual it capitalises and this is the ex-date.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
    */
   @javax.annotation.Nullable
@@ -106,7 +105,7 @@ public class DepositInterestCapitalisationEvent extends InstrumentEvent {
   }
 
   /**
-   * Date that the in-kind accrued interest is calculated up until.
+   * Date that the in-kind accrued interest is calculated up until.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return exDate
    */
   @javax.annotation.Nullable
@@ -174,7 +173,7 @@ public class DepositInterestCapitalisationEvent extends InstrumentEvent {
    * Election for controlling whether the interest is capitalised automatically or not.  Exactly one election must be provided.
    * @return lapseElections
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public List<LapseElection> getLapseElections() {
     return lapseElections;
   }
@@ -201,20 +200,9 @@ public class DepositInterestCapitalisationEvent extends InstrumentEvent {
         super.equals(o);
   }
 
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
-  }
-
   @Override
  public int hashCode() {
     return Objects.hash(paymentDate, exDate, currency, fraction, lapseElections, super.hashCode());
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override

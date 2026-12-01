@@ -70,12 +70,12 @@ public class InterestPaymentWithPrincipalEvent extends InstrumentEvent {
 
   public static final String JSON_PROPERTY_COUPON_PER_UNIT = "couponPerUnit";
   @JsonProperty(JSON_PROPERTY_COUPON_PER_UNIT)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private java.math.BigDecimal couponPerUnit;
 
   public static final String JSON_PROPERTY_PRINCIPAL_PER_UNIT = "principalPerUnit";
   @JsonProperty(JSON_PROPERTY_PRINCIPAL_PER_UNIT)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private java.math.BigDecimal principalPerUnit;
 
   public static final String JSON_PROPERTY_PREVIOUS_FACTOR = "previousFactor";
@@ -102,7 +102,7 @@ public class InterestPaymentWithPrincipalEvent extends InstrumentEvent {
   }
 
   /**
-   * The entitlement date of both the interest and the principal (:98A::RDTE). Units settled on this date are  eligible. Required.
+   * The entitlement date of both the interest and the principal (:98A::RDTE). Units settled on this date are  eligible.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return exDate
    */
   @javax.annotation.Nullable
@@ -121,7 +121,7 @@ public class InterestPaymentWithPrincipalEvent extends InstrumentEvent {
   }
 
   /**
-   * The date the interest and the principal are paid, and the date the next factor takes effect (:98A::PAYD).  Required; on or after exDate. It must equal the scheduled payment date for the event to replace the  schedule&#39;s coupon and paydown.
+   * The date the interest and the principal are paid, and the date the next factor takes effect (:98A::PAYD).  Required; on or after exDate. It must equal the scheduled payment date for the event to replace the  schedule&#39;s coupon and paydown.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
    */
   @javax.annotation.Nullable
@@ -162,7 +162,7 @@ public class InterestPaymentWithPrincipalEvent extends InstrumentEvent {
    * The gross interest paid for each unit of original face held on the ex date, before any shortfall or  deferral. Required and strictly positive.
    * @return couponPerUnit
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public java.math.BigDecimal getCouponPerUnit() {
     return couponPerUnit;
   }
@@ -181,7 +181,7 @@ public class InterestPaymentWithPrincipalEvent extends InstrumentEvent {
    * The principal repaid for each unit of original face held on the ex date: previous minus next factor, minus  any same-date write-off factor, plus any same-date deferral factor. Required and strictly positive. It is not  checked against the two factors, because a same-date write-off or deferral legitimately moves the factor  difference away from the principal paid.
    * @return principalPerUnit
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public java.math.BigDecimal getPrincipalPerUnit() {
     return principalPerUnit;
   }

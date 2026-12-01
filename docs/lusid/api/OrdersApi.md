@@ -4,8 +4,8 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
-| [**deleteOrder**](OrdersApi.md#deleteOrder) | **DELETE** /api/api/orders/{scope}/{code} | [EARLY ACCESS] DeleteOrder: Delete order |
-| [**getOrder**](OrdersApi.md#getOrder) | **GET** /api/api/orders/{scope}/{code} | [EARLY ACCESS] GetOrder: Get Order |
+| [**deleteOrder**](OrdersApi.md#deleteOrder) | **DELETE** /api/api/orders/{scope}/{code} | DeleteOrder: Delete order |
+| [**getOrder**](OrdersApi.md#getOrder) | **GET** /api/api/orders/{scope}/{code} | GetOrder: Get Order |
 | [**listOrders**](OrdersApi.md#listOrders) | **GET** /api/api/orders | ListOrders: List Orders |
 | [**upsertOrders**](OrdersApi.md#upsertOrders) | **POST** /api/api/orders | UpsertOrders: Upsert Order |
 
@@ -15,7 +15,7 @@ All URIs are relative to *http://localhost*
 
 > DeletedEntityResponse deleteOrder(scope, code)
 
-[EARLY ACCESS] DeleteOrder: Delete order
+DeleteOrder: Delete order
 
 Delete an order. Deletion will be valid from the order&#39;s creation datetime.  This means that the order will no longer exist at any effective datetime from the asAt datetime of deletion.
 
@@ -94,7 +94,7 @@ public class OrdersApiExample {
 
 > Order getOrder(scope, code, asAt, propertyKeys)
 
-[EARLY ACCESS] GetOrder: Get Order
+GetOrder: Get Order
 
 Fetch an Order that matches the specified identifier.
 

@@ -52,7 +52,7 @@ public class PricingMethodologyOverride {
 
   public static final String JSON_PROPERTY_REASON = "reason";
   @JsonProperty(JSON_PROPERTY_REASON)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String reason;
 
   public static final String JSON_PROPERTY_USER = "user";
@@ -103,10 +103,10 @@ public class PricingMethodologyOverride {
   }
 
   /**
-   * Why the fund manager overrode the methodology&#39;s decision.
+   * Why the fund manager overrode the methodology&#39;s decision. Null when the fund manager approved the engine&#39;s proposal without giving a reason.
    * @return reason
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getReason() {
     return reason;
   }

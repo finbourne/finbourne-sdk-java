@@ -84,7 +84,7 @@ public class CommodityForwardCashSettlementEvent extends InstrumentEvent {
   }
 
   /**
-   * The single settlement / maturity date of the forward. Required.
+   * The single settlement / maturity date of the forward.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return maturityDate
    */
   @javax.annotation.Nullable

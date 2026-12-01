@@ -177,7 +177,7 @@ public class LiquidationPaymentEvent extends InstrumentEvent {
   }
 
   /**
-   * The date the cash distribution is settled.
+   * The date the cash distribution is settled.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
    */
   @javax.annotation.Nullable
@@ -196,7 +196,7 @@ public class LiquidationPaymentEvent extends InstrumentEvent {
   }
 
   /**
-   * The record date used to determine eligible holdings via settled units.
+   * The record date used to determine eligible holdings via settled units.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return recordDate
    */
   @javax.annotation.Nullable

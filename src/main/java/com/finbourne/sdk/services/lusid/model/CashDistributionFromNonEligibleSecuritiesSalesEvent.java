@@ -133,7 +133,7 @@ public class CashDistributionFromNonEligibleSecuritiesSalesEvent extends Instrum
   }
 
   /**
-   * The first business day on which the distribution is not owed to the buying party. The entitlement date and the transaction date.
+   * The first business day on which the distribution is not owed to the buying party. The entitlement date and the transaction date. This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in the instrument event upsert request.
    * @return exDate
    */
   @javax.annotation.Nullable
@@ -152,7 +152,7 @@ public class CashDistributionFromNonEligibleSecuritiesSalesEvent extends Instrum
   }
 
   /**
-   * The date the cash proceeds are paid to the holder. The settlement date of the generated transaction.
+   * The date the cash proceeds are paid to the holder. The settlement date of the generated transaction. This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in the instrument event upsert request.
    * @return paymentDate
    */
   @javax.annotation.Nullable
@@ -171,7 +171,7 @@ public class CashDistributionFromNonEligibleSecuritiesSalesEvent extends Instrum
   }
 
   /**
-   * The date positions are struck for entitlement. Required: AMI-SeCo Annex 2 requires a record date for DRCA.
+   * The date positions are struck for entitlement. AMI-SeCo Annex 2 requires a record date for DRCA. This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in the instrument event upsert request.
    * @return recordDate
    */
   @javax.annotation.Nullable

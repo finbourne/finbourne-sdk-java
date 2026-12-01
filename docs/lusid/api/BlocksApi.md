@@ -4,10 +4,10 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
-| [**deleteBlock**](BlocksApi.md#deleteBlock) | **DELETE** /api/api/blocks/{scope}/{code} | [EARLY ACCESS] DeleteBlock: Delete block |
-| [**getBlock**](BlocksApi.md#getBlock) | **GET** /api/api/blocks/{scope}/{code} | [EARLY ACCESS] GetBlock: Get Block |
-| [**listBlocks**](BlocksApi.md#listBlocks) | **GET** /api/api/blocks | [EARLY ACCESS] ListBlocks: List Blocks |
-| [**upsertBlocks**](BlocksApi.md#upsertBlocks) | **POST** /api/api/blocks | [EARLY ACCESS] UpsertBlocks: Upsert Block |
+| [**deleteBlock**](BlocksApi.md#deleteBlock) | **DELETE** /api/api/blocks/{scope}/{code} | DeleteBlock: Delete block |
+| [**getBlock**](BlocksApi.md#getBlock) | **GET** /api/api/blocks/{scope}/{code} | GetBlock: Get Block |
+| [**listBlocks**](BlocksApi.md#listBlocks) | **GET** /api/api/blocks | ListBlocks: List Blocks |
+| [**upsertBlocks**](BlocksApi.md#upsertBlocks) | **POST** /api/api/blocks | UpsertBlocks: Upsert Block |
 
 
 
@@ -15,7 +15,7 @@ All URIs are relative to *http://localhost*
 
 > DeletedEntityResponse deleteBlock(scope, code)
 
-[EARLY ACCESS] DeleteBlock: Delete block
+DeleteBlock: Delete block
 
 Delete an block. Deletion will be valid from the block&#39;s creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.
 
@@ -94,7 +94,7 @@ public class BlocksApiExample {
 
 > Block getBlock(scope, code, asAt, propertyKeys)
 
-[EARLY ACCESS] GetBlock: Get Block
+GetBlock: Get Block
 
 Fetch a Block that matches the specified identifier
 
@@ -177,7 +177,7 @@ public class BlocksApiExample {
 
 > PagedResourceListOfBlock listBlocks(asAt, page, sortBy, limit, filter, propertyKeys)
 
-[EARLY ACCESS] ListBlocks: List Blocks
+ListBlocks: List Blocks
 
 Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).
 
@@ -264,7 +264,7 @@ public class BlocksApiExample {
 
 > ResourceListOfBlock upsertBlocks(blockSetRequest)
 
-[EARLY ACCESS] UpsertBlocks: Upsert Block
+UpsertBlocks: Upsert Block
 
 Upsert; update existing blocks with given ids, or create new blocks otherwise.
 

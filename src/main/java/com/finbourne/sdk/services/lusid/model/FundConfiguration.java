@@ -22,6 +22,7 @@ import com.finbourne.sdk.services.lusid.model.Link;
 import com.finbourne.sdk.services.lusid.model.PartnershipAccountingConfiguration;
 import com.finbourne.sdk.services.lusid.model.Property;
 import com.finbourne.sdk.services.lusid.model.ResourceId;
+import com.finbourne.sdk.services.lusid.model.SplitMapping;
 import com.finbourne.sdk.services.lusid.model.Version;
 import java.io.IOException;
 import java.net.URI;
@@ -66,6 +67,7 @@ import com.finbourne.sdk.JSON;
   FundConfiguration.JSON_PROPERTY_PARTNERSHIP_ACCOUNTING,
   FundConfiguration.JSON_PROPERTY_FUND_TERMS,
   FundConfiguration.JSON_PROPERTY_CLOSINGS,
+  FundConfiguration.JSON_PROPERTY_SPLIT_MAPPINGS,
   FundConfiguration.JSON_PROPERTY_LINKS
 })
 
@@ -149,6 +151,11 @@ public class FundConfiguration {
   @JsonProperty(JSON_PROPERTY_CLOSINGS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<FundClosing> closings;
+
+  public static final String JSON_PROPERTY_SPLIT_MAPPINGS = "splitMappings";
+  @JsonProperty(JSON_PROPERTY_SPLIT_MAPPINGS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<SplitMapping> splitMappings;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -518,6 +525,33 @@ public class FundConfiguration {
   }
 
 
+  public FundConfiguration splitMappings(List<SplitMapping> splitMappings) {
+    this.splitMappings = splitMappings;
+    return this;
+  }
+
+  public FundConfiguration addSplitMappingsItem(SplitMapping splitMappingsItem) {
+    if (this.splitMappings == null) {
+      this.splitMappings = new ArrayList<>();
+    }
+    this.splitMappings.add(splitMappingsItem);
+    return this;
+  }
+
+  /**
+   * How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split.
+   * @return splitMappings
+   */
+  @javax.annotation.Nullable
+  public List<SplitMapping> getSplitMappings() {
+    return splitMappings;
+  }
+
+  public void setSplitMappings(List<SplitMapping> splitMappings) {
+    this.splitMappings = splitMappings;
+  }
+
+
   public FundConfiguration links(List<Link> links) {
     this.links = links;
     return this;
@@ -570,6 +604,7 @@ public class FundConfiguration {
         Objects.equals(this.partnershipAccounting, fundConfiguration.partnershipAccounting) &&
         Objects.equals(this.fundTerms, fundConfiguration.fundTerms) &&
         Objects.equals(this.closings, fundConfiguration.closings) &&
+        Objects.equals(this.splitMappings, fundConfiguration.splitMappings) &&
         Objects.equals(this.links, fundConfiguration.links);
   }
 
@@ -579,7 +614,7 @@ public class FundConfiguration {
 
   @Override
  public int hashCode() {
-    return Objects.hash(href, id, displayName, description, dealingFilters, pnlFilters, backOutFilters, externalFeeFilters, properties, version, bucketSets, apportionmentBucketSet, apportionmentMethodProperty, partnershipAccounting, fundTerms, closings, links);
+    return Objects.hash(href, id, displayName, description, dealingFilters, pnlFilters, backOutFilters, externalFeeFilters, properties, version, bucketSets, apportionmentBucketSet, apportionmentMethodProperty, partnershipAccounting, fundTerms, closings, splitMappings, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -609,6 +644,7 @@ public class FundConfiguration {
     sb.append("    partnershipAccounting: ").append(toIndentedString(partnershipAccounting)).append("\n");
     sb.append("    fundTerms: ").append(toIndentedString(fundTerms)).append("\n");
     sb.append("    closings: ").append(toIndentedString(closings)).append("\n");
+    sb.append("    splitMappings: ").append(toIndentedString(splitMappings)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

@@ -75,8 +75,8 @@ public class CapitalGainsDistributionEvent extends InstrumentEvent {
 
   public static final String JSON_PROPERTY_CASH_ELECTIONS = "cashElections";
   @JsonProperty(JSON_PROPERTY_CASH_ELECTIONS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private List<CashElection> cashElections;
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private List<CashElection> cashElections = new ArrayList<>();
 
   public CapitalGainsDistributionEvent() {
   }
@@ -87,7 +87,7 @@ public class CapitalGainsDistributionEvent extends InstrumentEvent {
   }
 
   /**
-   * The date the cash distribution is paid to shareholders. Required.
+   * The date the cash distribution is paid to shareholders.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
    */
   @javax.annotation.Nullable
@@ -106,7 +106,7 @@ public class CapitalGainsDistributionEvent extends InstrumentEvent {
   }
 
   /**
-   * The first business day on which the distribution is not owed to the buying party. Required.
+   * The first business day on which the distribution is not owed to the buying party.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return exDate
    */
   @javax.annotation.Nullable
@@ -174,7 +174,7 @@ public class CapitalGainsDistributionEvent extends InstrumentEvent {
    * The cash elections for this event. For Mandatory participation supply a single declared election;  for MandatoryWithChoices supply one per available currency, with IsDeclared set on the declared  option and IsChosen on the elected option.
    * @return cashElections
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public List<CashElection> getCashElections() {
     return cashElections;
   }

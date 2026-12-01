@@ -78,7 +78,7 @@ public class MbsCouponEvent extends InstrumentEvent {
   }
 
   /**
-   * The ex date (entitlement date) of the coupon
+   * The ex date (entitlement date) of the coupon  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return exDate
    */
   @javax.annotation.Nullable
@@ -97,7 +97,7 @@ public class MbsCouponEvent extends InstrumentEvent {
   }
 
   /**
-   * The payment date of the coupon
+   * The payment date of the coupon  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
    */
   @javax.annotation.Nullable

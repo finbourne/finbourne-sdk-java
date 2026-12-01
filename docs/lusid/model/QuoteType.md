@@ -36,6 +36,9 @@ QuoteType method = QuoteType.FORWARD_PRICE;
 QuoteType method = QuoteType.DISCOUNT_FACTOR;
 QuoteType method = QuoteType.PRINCIPAL_DISTRIBUTED;
 QuoteType method = QuoteType.EFFECTIVE_YIELD;
+QuoteType method = QuoteType.WEIGHTED_AVERAGE_COUPON;
+QuoteType method = QuoteType.WEIGHTED_AVERAGE_MATURITY;
+QuoteType method = QuoteType.CONSTANT_PREPAYMENT_RATE;
 ```
 
 

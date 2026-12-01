@@ -16,6 +16,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -45,7 +46,7 @@ import com.finbourne.sdk.JSON;
 public class CorporateActionTransitionComponent {
   public static final String JSON_PROPERTY_INSTRUMENT_SCOPE = "instrumentScope";
   @JsonProperty(JSON_PROPERTY_INSTRUMENT_SCOPE)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String instrumentScope;
 
   public static final String JSON_PROPERTY_INSTRUMENT_IDENTIFIERS = "instrumentIdentifiers";
@@ -77,10 +78,10 @@ public class CorporateActionTransitionComponent {
   }
 
   /**
-   * The scope in which the instrument lies.
+   * The scope in which the instrument lies. Not set when the instrument identifiers did not resolve to an instrument.
    * @return instrumentScope
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getInstrumentScope() {
     return instrumentScope;
   }
@@ -190,9 +191,20 @@ public class CorporateActionTransitionComponent {
         (this.costFactor == null ? corporateActionTransitionComponent.costFactor == null : (corporateActionTransitionComponent.costFactor != null && this.costFactor.compareTo(corporateActionTransitionComponent.getCostFactor()) == 0));
   }
 
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+  }
+
   @Override
  public int hashCode() {
     return Objects.hash(instrumentScope, instrumentIdentifiers, instrumentUid, unitsFactor, costFactor);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override

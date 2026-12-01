@@ -261,7 +261,7 @@ public class MergerEvent extends InstrumentEvent {
   }
 
   /**
-   * List of possible lapse elections for this merger event (NOAC).
+   * List of possible lapse elections for this merger event (NOAC). Accepted only when ParticipationType is  MandatoryWithChoices; the event is rejected if any are supplied when ParticipationType is Mandatory.
    * @return lapseElections
    */
   @javax.annotation.Nullable
@@ -288,7 +288,7 @@ public class MergerEvent extends InstrumentEvent {
   }
 
   /**
-   * List of possible unknown-proceeds elections for this merger event (UNKNOWN) — the outturn is not yet known.
+   * List of possible unknown-proceeds elections for this merger event (UNKNOWN). The outturn is not yet known. Accepted only when ParticipationType is  MandatoryWithChoices; the event is rejected if any are supplied when ParticipationType is Mandatory.
    * @return unknownProceedsElections
    */
   @javax.annotation.Nullable
@@ -307,7 +307,7 @@ public class MergerEvent extends InstrumentEvent {
   }
 
   /**
-   * The first date on which the holder of record of the original shares has entitled ownership of the new shares.
+   * The first date on which the holder of record of the original shares has entitled ownership of the new shares.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return exDate
    */
   @javax.annotation.Nullable
@@ -421,7 +421,7 @@ public class MergerEvent extends InstrumentEvent {
   }
 
   /**
-   * Date on which the merger takes place.
+   * Date on which the merger takes place.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
    */
   @javax.annotation.Nullable

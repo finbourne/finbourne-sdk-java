@@ -20,6 +20,7 @@ import com.finbourne.sdk.services.lusid.model.FundClosing;
 import com.finbourne.sdk.services.lusid.model.FundTerms;
 import com.finbourne.sdk.services.lusid.model.PartnershipAccountingConfiguration;
 import com.finbourne.sdk.services.lusid.model.Property;
+import com.finbourne.sdk.services.lusid.model.SplitMapping;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -59,7 +60,8 @@ import com.finbourne.sdk.JSON;
   FundConfigurationRequest.JSON_PROPERTY_APPORTIONMENT_METHOD_PROPERTY,
   FundConfigurationRequest.JSON_PROPERTY_PARTNERSHIP_ACCOUNTING,
   FundConfigurationRequest.JSON_PROPERTY_FUND_TERMS,
-  FundConfigurationRequest.JSON_PROPERTY_CLOSINGS
+  FundConfigurationRequest.JSON_PROPERTY_CLOSINGS,
+  FundConfigurationRequest.JSON_PROPERTY_SPLIT_MAPPINGS
 })
 
 public class FundConfigurationRequest {
@@ -132,6 +134,11 @@ public class FundConfigurationRequest {
   @JsonProperty(JSON_PROPERTY_CLOSINGS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<FundClosing> closings;
+
+  public static final String JSON_PROPERTY_SPLIT_MAPPINGS = "splitMappings";
+  @JsonProperty(JSON_PROPERTY_SPLIT_MAPPINGS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<SplitMapping> splitMappings;
 
   public FundConfigurationRequest() {
   }
@@ -458,6 +465,33 @@ public class FundConfigurationRequest {
   }
 
 
+  public FundConfigurationRequest splitMappings(List<SplitMapping> splitMappings) {
+    this.splitMappings = splitMappings;
+    return this;
+  }
+
+  public FundConfigurationRequest addSplitMappingsItem(SplitMapping splitMappingsItem) {
+    if (this.splitMappings == null) {
+      this.splitMappings = new ArrayList<>();
+    }
+    this.splitMappings.add(splitMappingsItem);
+    return this;
+  }
+
+  /**
+   * How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split.
+   * @return splitMappings
+   */
+  @javax.annotation.Nullable
+  public List<SplitMapping> getSplitMappings() {
+    return splitMappings;
+  }
+
+  public void setSplitMappings(List<SplitMapping> splitMappings) {
+    this.splitMappings = splitMappings;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -480,7 +514,8 @@ public class FundConfigurationRequest {
         Objects.equals(this.apportionmentMethodProperty, fundConfigurationRequest.apportionmentMethodProperty) &&
         Objects.equals(this.partnershipAccounting, fundConfigurationRequest.partnershipAccounting) &&
         Objects.equals(this.fundTerms, fundConfigurationRequest.fundTerms) &&
-        Objects.equals(this.closings, fundConfigurationRequest.closings);
+        Objects.equals(this.closings, fundConfigurationRequest.closings) &&
+        Objects.equals(this.splitMappings, fundConfigurationRequest.splitMappings);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -489,7 +524,7 @@ public class FundConfigurationRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(code, displayName, description, dealingFilters, pnlFilters, backOutFilters, externalFeeFilters, bucketSets, properties, apportionmentBucketSet, apportionmentMethodProperty, partnershipAccounting, fundTerms, closings);
+    return Objects.hash(code, displayName, description, dealingFilters, pnlFilters, backOutFilters, externalFeeFilters, bucketSets, properties, apportionmentBucketSet, apportionmentMethodProperty, partnershipAccounting, fundTerms, closings, splitMappings);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -517,6 +552,7 @@ public class FundConfigurationRequest {
     sb.append("    partnershipAccounting: ").append(toIndentedString(partnershipAccounting)).append("\n");
     sb.append("    fundTerms: ").append(toIndentedString(fundTerms)).append("\n");
     sb.append("    closings: ").append(toIndentedString(closings)).append("\n");
+    sb.append("    splitMappings: ").append(toIndentedString(splitMappings)).append("\n");
     sb.append("}");
     return sb.toString();
   }

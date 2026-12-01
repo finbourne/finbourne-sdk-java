@@ -110,7 +110,7 @@ public class ChangeEvent extends InstrumentEvent {
   }
 
   /**
-   * The record date — the eligibility cutoff. Holders of record on this date enter the  change.
+   * The record date — the eligibility cutoff. Holders of record on this date enter the  change.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return recordDate
    */
   @javax.annotation.Nullable
@@ -129,7 +129,7 @@ public class ChangeEvent extends InstrumentEvent {
   }
 
   /**
-   * The payment date — the date the change fires and the paired StockMovement  transactions land.
+   * The payment date — the date the change fires and the paired StockMovement  transactions land.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
    */
   @javax.annotation.Nullable

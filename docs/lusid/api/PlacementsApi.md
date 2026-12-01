@@ -4,10 +4,10 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
-| [**deletePlacement**](PlacementsApi.md#deletePlacement) | **DELETE** /api/api/placements/{scope}/{code} | [EARLY ACCESS] DeletePlacement: Delete placement |
-| [**getPlacement**](PlacementsApi.md#getPlacement) | **GET** /api/api/placements/{scope}/{code} | [EARLY ACCESS] GetPlacement: Get Placement |
-| [**listPlacements**](PlacementsApi.md#listPlacements) | **GET** /api/api/placements | [EARLY ACCESS] ListPlacements: List Placements |
-| [**upsertPlacements**](PlacementsApi.md#upsertPlacements) | **POST** /api/api/placements | [EARLY ACCESS] UpsertPlacements: Upsert Placement |
+| [**deletePlacement**](PlacementsApi.md#deletePlacement) | **DELETE** /api/api/placements/{scope}/{code} | DeletePlacement: Delete placement |
+| [**getPlacement**](PlacementsApi.md#getPlacement) | **GET** /api/api/placements/{scope}/{code} | GetPlacement: Get Placement |
+| [**listPlacements**](PlacementsApi.md#listPlacements) | **GET** /api/api/placements | ListPlacements: List Placements |
+| [**upsertPlacements**](PlacementsApi.md#upsertPlacements) | **POST** /api/api/placements | UpsertPlacements: Upsert Placement |
 
 
 
@@ -15,7 +15,7 @@ All URIs are relative to *http://localhost*
 
 > DeletedEntityResponse deletePlacement(scope, code)
 
-[EARLY ACCESS] DeletePlacement: Delete placement
+DeletePlacement: Delete placement
 
 Delete an placement. Deletion will be valid from the placement&#39;s creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.
 
@@ -94,7 +94,7 @@ public class PlacementsApiExample {
 
 > Placement getPlacement(scope, code, asAt, propertyKeys)
 
-[EARLY ACCESS] GetPlacement: Get Placement
+GetPlacement: Get Placement
 
 Fetch a Placement that matches the specified identifier
 
@@ -177,7 +177,7 @@ public class PlacementsApiExample {
 
 > PagedResourceListOfPlacement listPlacements(asAt, page, sortBy, limit, filter, propertyKeys)
 
-[EARLY ACCESS] ListPlacements: List Placements
+ListPlacements: List Placements
 
 Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).
 
@@ -264,7 +264,7 @@ public class PlacementsApiExample {
 
 > ResourceListOfPlacement upsertPlacements(placementSetRequest)
 
-[EARLY ACCESS] UpsertPlacements: Upsert Placement
+UpsertPlacements: Upsert Placement
 
 Upsert; update existing placements with given ids, or create new placements otherwise.
 

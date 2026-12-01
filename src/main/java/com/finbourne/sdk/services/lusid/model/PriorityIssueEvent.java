@@ -104,17 +104,17 @@ public class PriorityIssueEvent extends InstrumentEvent {
 
   public static final String JSON_PROPERTY_SUBSCRIPTION_PRICE = "subscriptionPrice";
   @JsonProperty(JSON_PROPERTY_SUBSCRIPTION_PRICE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private java.math.BigDecimal subscriptionPrice;
 
   public static final String JSON_PROPERTY_SUBSCRIPTION_CURRENCY = "subscriptionCurrency";
   @JsonProperty(JSON_PROPERTY_SUBSCRIPTION_CURRENCY)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private String subscriptionCurrency;
 
   public static final String JSON_PROPERTY_NEW_INSTRUMENT = "newInstrument";
   @JsonProperty(JSON_PROPERTY_NEW_INSTRUMENT)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private NewInstrument newInstrument;
 
   public static final String JSON_PROPERTY_PRORATION_RATE = "prorationRate";
@@ -199,7 +199,7 @@ public class PriorityIssueEvent extends InstrumentEvent {
   }
 
   /**
-   * The entitlement determination date — holders of record on this date are eligible to subscribe.
+   * The entitlement determination date — holders of record on this date are eligible to subscribe.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return recordDate
    */
   @javax.annotation.Nullable
@@ -218,7 +218,7 @@ public class PriorityIssueEvent extends InstrumentEvent {
   }
 
   /**
-   * The account-servicer instruction deadline. Must be less than or equal to MarketDeadline.
+   * The account-servicer instruction deadline. Must be less than or equal to MarketDeadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return responseDeadline
    */
   @javax.annotation.Nullable
@@ -237,7 +237,7 @@ public class PriorityIssueEvent extends InstrumentEvent {
   }
 
   /**
-   * The issuer-agent deadline.
+   * The issuer-agent deadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return marketDeadline
    */
   @javax.annotation.Nullable
@@ -256,7 +256,7 @@ public class PriorityIssueEvent extends InstrumentEvent {
   }
 
   /**
-   * Date on which cash is debited and the new securities are credited.
+   * Date on which cash is debited and the new securities are credited.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
    */
   @javax.annotation.Nullable
@@ -297,7 +297,7 @@ public class PriorityIssueEvent extends InstrumentEvent {
    * The subscription price per new unit. Applies to both SECU and OVER subscriptions.  Must be greater than zero. For Bond and ComplexBond it is per unit of face, e.g. 0.97 for 97% of par.
    * @return subscriptionPrice
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public java.math.BigDecimal getSubscriptionPrice() {
     return subscriptionPrice;
   }
@@ -316,7 +316,7 @@ public class PriorityIssueEvent extends InstrumentEvent {
    * Currency of the SubscriptionPrice.
    * @return subscriptionCurrency
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public String getSubscriptionCurrency() {
     return subscriptionCurrency;
   }
@@ -335,7 +335,7 @@ public class PriorityIssueEvent extends InstrumentEvent {
    * Get newInstrument
    * @return newInstrument
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public NewInstrument getNewInstrument() {
     return newInstrument;
   }

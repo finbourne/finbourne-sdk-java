@@ -141,7 +141,7 @@ public class IntermediateSecuritiesDistributionEvent extends InstrumentEvent {
   }
 
   /**
-   * The first date on which the holder of record has entitled ownership of the new shares.
+   * The first date on which the holder of record has entitled ownership of the new shares.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return exDate
    */
   @javax.annotation.Nullable
@@ -179,7 +179,7 @@ public class IntermediateSecuritiesDistributionEvent extends InstrumentEvent {
   }
 
   /**
-   * Date on which the distribution of shares takes place.
+   * Date on which the distribution of shares takes place.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
    */
   @javax.annotation.Nullable

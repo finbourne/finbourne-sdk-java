@@ -58,7 +58,8 @@ import com.finbourne.sdk.JSON;
   WithholdingTaxClaim.JSON_PROPERTY_WRITTEN_OFF,
   WithholdingTaxClaim.JSON_PROPERTY_OUTSTANDING,
   WithholdingTaxClaim.JSON_PROPERTY_AGE_IN_DAYS,
-  WithholdingTaxClaim.JSON_PROPERTY_INSTRUCTION_IDS
+  WithholdingTaxClaim.JSON_PROPERTY_INSTRUCTION_IDS,
+  WithholdingTaxClaim.JSON_PROPERTY_CORRECTED_UP_BY
 })
 
 public class WithholdingTaxClaim {
@@ -151,6 +152,11 @@ public class WithholdingTaxClaim {
   @JsonProperty(JSON_PROPERTY_INSTRUCTION_IDS)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private List<String> instructionIds = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_CORRECTED_UP_BY = "correctedUpBy";
+  @JsonProperty(JSON_PROPERTY_CORRECTED_UP_BY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal correctedUpBy;
 
   public WithholdingTaxClaim() {
   }
@@ -513,6 +519,25 @@ public class WithholdingTaxClaim {
   }
 
 
+  public WithholdingTaxClaim correctedUpBy(java.math.BigDecimal correctedUpBy) {
+    this.correctedUpBy = correctedUpBy;
+    return this;
+  }
+
+  /**
+   * The amount by which a correction raised the claim after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the claim still owes.
+   * @return correctedUpBy
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getCorrectedUpBy() {
+    return correctedUpBy;
+  }
+
+  public void setCorrectedUpBy(java.math.BigDecimal correctedUpBy) {
+    this.correctedUpBy = correctedUpBy;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -539,7 +564,8 @@ public class WithholdingTaxClaim {
         (this.writtenOff == null ? withholdingTaxClaim.writtenOff == null : (withholdingTaxClaim.writtenOff != null && this.writtenOff.compareTo(withholdingTaxClaim.getWrittenOff()) == 0)) &&
         (this.outstanding == null ? withholdingTaxClaim.outstanding == null : (withholdingTaxClaim.outstanding != null && this.outstanding.compareTo(withholdingTaxClaim.getOutstanding()) == 0)) &&
         Objects.equals(this.ageInDays, withholdingTaxClaim.ageInDays) &&
-        Objects.equals(this.instructionIds, withholdingTaxClaim.instructionIds);
+        Objects.equals(this.instructionIds, withholdingTaxClaim.instructionIds) &&
+        (this.correctedUpBy == null ? withholdingTaxClaim.correctedUpBy == null : (withholdingTaxClaim.correctedUpBy != null && this.correctedUpBy.compareTo(withholdingTaxClaim.getCorrectedUpBy()) == 0));
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -548,7 +574,7 @@ public class WithholdingTaxClaim {
 
   @Override
  public int hashCode() {
-    return Objects.hash(claimId, portfolioId, fundId, lusidInstrumentId, subHoldingKeys, currency, claimAmount, baseCurrency, baseAmountAtCreation, baseOutstandingAtCreation, tradeDate, payDate, status, received, writtenOff, outstanding, ageInDays, instructionIds);
+    return Objects.hash(claimId, portfolioId, fundId, lusidInstrumentId, subHoldingKeys, currency, claimAmount, baseCurrency, baseAmountAtCreation, baseOutstandingAtCreation, tradeDate, payDate, status, received, writtenOff, outstanding, ageInDays, instructionIds, correctedUpBy);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -580,6 +606,7 @@ public class WithholdingTaxClaim {
     sb.append("    outstanding: ").append(toIndentedString(outstanding)).append("\n");
     sb.append("    ageInDays: ").append(toIndentedString(ageInDays)).append("\n");
     sb.append("    instructionIds: ").append(toIndentedString(instructionIds)).append("\n");
+    sb.append("    correctedUpBy: ").append(toIndentedString(correctedUpBy)).append("\n");
     sb.append("}");
     return sb.toString();
   }

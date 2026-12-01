@@ -1,0 +1,33 @@
+# com.finbourne.sdk.services.lusid.model.SplitMapping
+classname SplitMapping
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**transactionClasses** | **List&lt;String&gt;** |  | [default to List<String>]
+**bucketSet** | **String** |  | [default to String]
+**components** | **Map&lt;String, String&gt;** |  | [default to Map<String, String>]
+**totalRateRounding** | [**SplitRateRounding**](SplitRateRounding.md) |  | [optional] [default to SplitRateRounding]
+
+```java
+import com.finbourne.sdk.services.lusid.model.SplitMapping;
+import java.util.*;
+import java.lang.System;
+import java.net.URI;
+
+List<String> transactionClasses = new List<String>();
+String bucketSet = "example bucketSet";
+Map<String, String> components = new Map<String, String>();
+SplitRateRounding totalRateRounding = new SplitRateRounding();
+
+
+SplitMapping splitMappingInstance = new SplitMapping()
+    .transactionClasses(transactionClasses)
+    .bucketSet(bucketSet)
+    .components(components)
+    .totalRateRounding(totalRateRounding);
+```
+
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

@@ -59,7 +59,7 @@ public class ExpiryEvent extends InstrumentEvent {
   }
 
   /**
-   * Expiry date of the instrument
+   * Expiry date of the instrument  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return expiryDate
    */
   @javax.annotation.Nullable

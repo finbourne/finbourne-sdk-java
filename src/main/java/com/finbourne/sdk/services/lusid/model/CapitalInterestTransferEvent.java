@@ -234,7 +234,7 @@ public class CapitalInterestTransferEvent extends InstrumentEvent {
   }
 
   /**
-   * The date the transfer takes effect.
+   * The date the transfer takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return date
    */
   @javax.annotation.Nullable

@@ -47,7 +47,7 @@ public class PricingMethodologyOverrideRequest {
 
   public static final String JSON_PROPERTY_REASON = "reason";
   @JsonProperty(JSON_PROPERTY_REASON)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String reason;
 
   public static final String JSON_PROPERTY_TIER_INDEX = "tierIndex";
@@ -83,10 +83,10 @@ public class PricingMethodologyOverrideRequest {
   }
 
   /**
-   * Why the fund manager overrode the methodology&#39;s decision.
+   * Defaults to null. Why the fund manager overrode the methodology&#39;s decision. Required unless the swing policy approves manually and the decision approves the engine&#39;s proposal, which needs no reason; one given with an approval is kept.
    * @return reason
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getReason() {
     return reason;
   }

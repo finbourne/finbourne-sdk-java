@@ -178,7 +178,7 @@ public class OrdersApi {
     }
 
     /**
-     * [EARLY ACCESS] DeleteOrder: Delete order
+     * DeleteOrder: Delete order
      * Delete an order. Deletion will be valid from the order&#39;s creation datetime.  This means that the order will no longer exist at any effective datetime from the asAt datetime of deletion.
      * @param scope The order scope. (required)
      * @param code The order&#39;s code. This, together with the scope uniquely identifies the order to delete. (required)
@@ -199,7 +199,7 @@ public class OrdersApi {
     }
 
     /**
-     * [EARLY ACCESS] DeleteOrder: Delete order
+     * DeleteOrder: Delete order
      * Delete an order. Deletion will be valid from the order&#39;s creation datetime.  This means that the order will no longer exist at any effective datetime from the asAt datetime of deletion.Use any specified configuration options to override any other configuration for this request only
      * @param scope The order scope. (required)
      * @param code The order&#39;s code. This, together with the scope uniquely identifies the order to delete. (required)
@@ -220,7 +220,7 @@ public class OrdersApi {
     }
 
     /**
-     * [EARLY ACCESS] DeleteOrder: Delete order (asynchronously)
+     * DeleteOrder: Delete order (asynchronously)
      * Delete an order. Deletion will be valid from the order&#39;s creation datetime.  This means that the order will no longer exist at any effective datetime from the asAt datetime of deletion.
      * @param scope The order scope. (required)
      * @param code The order&#39;s code. This, together with the scope uniquely identifies the order to delete. (required)
@@ -242,7 +242,7 @@ public class OrdersApi {
     }
 
     /**
-     * [EARLY ACCESS] DeleteOrder: Delete order (asynchronously)
+     * DeleteOrder: Delete order (asynchronously)
      * Delete an order. Deletion will be valid from the order&#39;s creation datetime.  This means that the order will no longer exist at any effective datetime from the asAt datetime of deletion.Use any specified configuration options to override any other configuration for this request only
      * @param scope The order scope. (required)
      * @param code The order&#39;s code. This, together with the scope uniquely identifies the order to delete. (required)
@@ -389,7 +389,7 @@ public class OrdersApi {
     }
 
     /**
-     * [EARLY ACCESS] DeleteOrder: Delete order
+     * DeleteOrder: Delete order
      * Delete an order. Deletion will be valid from the order&#39;s creation datetime.  This means that the order will no longer exist at any effective datetime from the asAt datetime of deletion.
      * @param scope The order scope. (required)
      * @param code The order&#39;s code. This, together with the scope uniquely identifies the order to delete. (required)
@@ -516,7 +516,7 @@ public class OrdersApi {
     }
 
     /**
-     * [EARLY ACCESS] GetOrder: Get Order
+     * GetOrder: Get Order
      * Fetch an Order that matches the specified identifier.
      * @param scope The scope to which the order belongs. (required)
      * @param code The order&#39;s unique identifier. (required)
@@ -539,7 +539,7 @@ public class OrdersApi {
     }
 
     /**
-     * [EARLY ACCESS] GetOrder: Get Order
+     * GetOrder: Get Order
      * Fetch an Order that matches the specified identifier.Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope to which the order belongs. (required)
      * @param code The order&#39;s unique identifier. (required)
@@ -562,7 +562,7 @@ public class OrdersApi {
     }
 
     /**
-     * [EARLY ACCESS] GetOrder: Get Order (asynchronously)
+     * GetOrder: Get Order (asynchronously)
      * Fetch an Order that matches the specified identifier.
      * @param scope The scope to which the order belongs. (required)
      * @param code The order&#39;s unique identifier. (required)
@@ -586,7 +586,7 @@ public class OrdersApi {
     }
 
     /**
-     * [EARLY ACCESS] GetOrder: Get Order (asynchronously)
+     * GetOrder: Get Order (asynchronously)
      * Fetch an Order that matches the specified identifier.Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope to which the order belongs. (required)
      * @param code The order&#39;s unique identifier. (required)
@@ -757,7 +757,7 @@ public class OrdersApi {
     }
 
     /**
-     * [EARLY ACCESS] GetOrder: Get Order
+     * GetOrder: Get Order
      * Fetch an Order that matches the specified identifier.
      * @param scope The scope to which the order belongs. (required)
      * @param code The order&#39;s unique identifier. (required)
