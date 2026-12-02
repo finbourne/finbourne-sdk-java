@@ -44,6 +44,7 @@ import com.finbourne.sdk.JSON;
   ScalarParameter.JSON_PROPERTY_VALUE_OPTIONS_COLUMNS,
   ScalarParameter.JSON_PROPERTY_VALUE_OPTIONS_DETAILS,
   ScalarParameter.JSON_PROPERTY_VALUE_MUST_BE_FROM_OPTIONS,
+  ScalarParameter.JSON_PROPERTY_ALLOWS_MULTIPLE_VALUES,
   ScalarParameter.JSON_PROPERTY_PARAMETER_VALUE_OPTIONS_QUERY,
   ScalarParameter.JSON_PROPERTY_PARAMETER_VALUE_OPTIONS_QUERY_ERROR,
   ScalarParameter.JSON_PROPERTY_DEPENDS_ON
@@ -84,6 +85,11 @@ public class ScalarParameter {
   @JsonProperty(JSON_PROPERTY_VALUE_MUST_BE_FROM_OPTIONS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean valueMustBeFromOptions;
+
+  public static final String JSON_PROPERTY_ALLOWS_MULTIPLE_VALUES = "allowsMultipleValues";
+  @JsonProperty(JSON_PROPERTY_ALLOWS_MULTIPLE_VALUES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean allowsMultipleValues;
 
   public static final String JSON_PROPERTY_PARAMETER_VALUE_OPTIONS_QUERY = "parameterValueOptionsQuery";
   @JsonProperty(JSON_PROPERTY_PARAMETER_VALUE_OPTIONS_QUERY)
@@ -260,6 +266,25 @@ public class ScalarParameter {
   }
 
 
+  public ScalarParameter allowsMultipleValues(Boolean allowsMultipleValues) {
+    this.allowsMultipleValues = allowsMultipleValues;
+    return this;
+  }
+
+  /**
+   * May the parameter be given several values (chosen from ValueOptions, if ValueMustBeFromOptions): set only when it may, as &#x60;true&#x60;. They are given as a JSON array, e.g. &#x60;[2, 3, 7]&#x60; or &#x60;[\&quot;a\&quot;, \&quot;b\&quot;]&#x60;; any other value is just the one, and &#x60;[]&#x60; is none.
+   * @return allowsMultipleValues
+   */
+  @javax.annotation.Nullable
+  public Boolean getAllowsMultipleValues() {
+    return allowsMultipleValues;
+  }
+
+  public void setAllowsMultipleValues(Boolean allowsMultipleValues) {
+    this.allowsMultipleValues = allowsMultipleValues;
+  }
+
+
   public ScalarParameter parameterValueOptionsQuery(String parameterValueOptionsQuery) {
     this.parameterValueOptionsQuery = parameterValueOptionsQuery;
     return this;
@@ -341,6 +366,7 @@ public class ScalarParameter {
         Objects.equals(this.valueOptionsColumns, scalarParameter.valueOptionsColumns) &&
         Objects.equals(this.valueOptionsDetails, scalarParameter.valueOptionsDetails) &&
         Objects.equals(this.valueMustBeFromOptions, scalarParameter.valueMustBeFromOptions) &&
+        Objects.equals(this.allowsMultipleValues, scalarParameter.allowsMultipleValues) &&
         Objects.equals(this.parameterValueOptionsQuery, scalarParameter.parameterValueOptionsQuery) &&
         Objects.equals(this.parameterValueOptionsQueryError, scalarParameter.parameterValueOptionsQueryError) &&
         Objects.equals(this.dependsOn, scalarParameter.dependsOn);
@@ -352,7 +378,7 @@ public class ScalarParameter {
 
   @Override
  public int hashCode() {
-    return Objects.hash(name, type, value, valueOptions, valueOptionsColumns, valueOptionsDetails, valueMustBeFromOptions, parameterValueOptionsQuery, parameterValueOptionsQueryError, dependsOn);
+    return Objects.hash(name, type, value, valueOptions, valueOptionsColumns, valueOptionsDetails, valueMustBeFromOptions, allowsMultipleValues, parameterValueOptionsQuery, parameterValueOptionsQueryError, dependsOn);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -373,6 +399,7 @@ public class ScalarParameter {
     sb.append("    valueOptionsColumns: ").append(toIndentedString(valueOptionsColumns)).append("\n");
     sb.append("    valueOptionsDetails: ").append(toIndentedString(valueOptionsDetails)).append("\n");
     sb.append("    valueMustBeFromOptions: ").append(toIndentedString(valueMustBeFromOptions)).append("\n");
+    sb.append("    allowsMultipleValues: ").append(toIndentedString(allowsMultipleValues)).append("\n");
     sb.append("    parameterValueOptionsQuery: ").append(toIndentedString(parameterValueOptionsQuery)).append("\n");
     sb.append("    parameterValueOptionsQueryError: ").append(toIndentedString(parameterValueOptionsQueryError)).append("\n");
     sb.append("    dependsOn: ").append(toIndentedString(dependsOn)).append("\n");
