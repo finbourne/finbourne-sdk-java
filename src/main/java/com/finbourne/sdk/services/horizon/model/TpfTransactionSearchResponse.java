@@ -61,7 +61,8 @@ import com.finbourne.sdk.JSON;
   TpfTransactionSearchResponse.JSON_PROPERTY_SENT_AT,
   TpfTransactionSearchResponse.JSON_PROPERTY_INSTRUMENT_ID,
   TpfTransactionSearchResponse.JSON_PROPERTY_INSTRUMENT_SCOPE,
-  TpfTransactionSearchResponse.JSON_PROPERTY_LATEST_ENTRY_TIME
+  TpfTransactionSearchResponse.JSON_PROPERTY_LATEST_ENTRY_TIME,
+  TpfTransactionSearchResponse.JSON_PROPERTY_IS_LATEST_FOR_REPLAY
 })
 
 public class TpfTransactionSearchResponse {
@@ -184,6 +185,11 @@ public class TpfTransactionSearchResponse {
   @JsonProperty(JSON_PROPERTY_LATEST_ENTRY_TIME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private OffsetDateTime latestEntryTime;
+
+  public static final String JSON_PROPERTY_IS_LATEST_FOR_REPLAY = "isLatestForReplay";
+  @JsonProperty(JSON_PROPERTY_IS_LATEST_FOR_REPLAY)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private Boolean isLatestForReplay;
 
   public TpfTransactionSearchResponse() {
   }
@@ -652,6 +658,25 @@ public class TpfTransactionSearchResponse {
   }
 
 
+  public TpfTransactionSearchResponse isLatestForReplay(Boolean isLatestForReplay) {
+    this.isLatestForReplay = isLatestForReplay;
+    return this;
+  }
+
+  /**
+   * True for the one row the replay endpoint judges this transaction on: the newest row for the transaction ID in the row&#39;s own portfolio scope and code on this instance, passing over a Skipped row written because a replay could not replay the transaction. The row&#39;s own portfolio is the one recorded on the row, not the portfolio shown from the batched transaction, so a row with no portfolio of its own is never marked. It is worked out over all of the instance&#39;s rows, whatever the date range, status, filter, sort or page, so at most one row per transaction, portfolio and instance is marked, and none when every row is such a Skipped row. Not filterable or sortable. Unrelated to latestEntryTime
+   * @return isLatestForReplay
+   */
+  @javax.annotation.Nonnull
+  public Boolean getIsLatestForReplay() {
+    return isLatestForReplay;
+  }
+
+  public void setIsLatestForReplay(Boolean isLatestForReplay) {
+    this.isLatestForReplay = isLatestForReplay;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -684,7 +709,8 @@ public class TpfTransactionSearchResponse {
         Objects.equals(this.sentAt, tpfTransactionSearchResponse.sentAt) &&
         Objects.equals(this.instrumentId, tpfTransactionSearchResponse.instrumentId) &&
         Objects.equals(this.instrumentScope, tpfTransactionSearchResponse.instrumentScope) &&
-        Objects.equals(this.latestEntryTime, tpfTransactionSearchResponse.latestEntryTime);
+        Objects.equals(this.latestEntryTime, tpfTransactionSearchResponse.latestEntryTime) &&
+        Objects.equals(this.isLatestForReplay, tpfTransactionSearchResponse.isLatestForReplay);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -693,7 +719,7 @@ public class TpfTransactionSearchResponse {
 
   @Override
  public int hashCode() {
-    return Objects.hash(transactionId, instanceId, instanceName, batchId, runId, runStartTime, publicationStatus, outcome, eventType, instrumentName, instrumentType, tradeDate, settlementDate, skipReason, fileName, destinations, portfolioCode, portfolioScope, failureReason, failureStage, sentAt, instrumentId, instrumentScope, latestEntryTime);
+    return Objects.hash(transactionId, instanceId, instanceName, batchId, runId, runStartTime, publicationStatus, outcome, eventType, instrumentName, instrumentType, tradeDate, settlementDate, skipReason, fileName, destinations, portfolioCode, portfolioScope, failureReason, failureStage, sentAt, instrumentId, instrumentScope, latestEntryTime, isLatestForReplay);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -731,6 +757,7 @@ public class TpfTransactionSearchResponse {
     sb.append("    instrumentId: ").append(toIndentedString(instrumentId)).append("\n");
     sb.append("    instrumentScope: ").append(toIndentedString(instrumentScope)).append("\n");
     sb.append("    latestEntryTime: ").append(toIndentedString(latestEntryTime)).append("\n");
+    sb.append("    isLatestForReplay: ").append(toIndentedString(isLatestForReplay)).append("\n");
     sb.append("}");
     return sb.toString();
   }
