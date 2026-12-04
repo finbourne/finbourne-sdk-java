@@ -37,7 +37,9 @@ import com.finbourne.sdk.JSON;
 @JsonPropertyOrder({
   AllocationEventReverseRequest.JSON_PROPERTY_REASON,
   AllocationEventReverseRequest.JSON_PROPERTY_EFFECTIVE_AT,
-  AllocationEventReverseRequest.JSON_PROPERTY_BACKDATED
+  AllocationEventReverseRequest.JSON_PROPERTY_BACKDATED,
+  AllocationEventReverseRequest.JSON_PROPERTY_RECEIPT_REFERENCE,
+  AllocationEventReverseRequest.JSON_PROPERTY_REFUND_PAYMENT_REFERENCE
 })
 
 public class AllocationEventReverseRequest {
@@ -55,6 +57,16 @@ public class AllocationEventReverseRequest {
   @JsonProperty(JSON_PROPERTY_BACKDATED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean backdated;
+
+  public static final String JSON_PROPERTY_RECEIPT_REFERENCE = "receiptReference";
+  @JsonProperty(JSON_PROPERTY_RECEIPT_REFERENCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String receiptReference;
+
+  public static final String JSON_PROPERTY_REFUND_PAYMENT_REFERENCE = "refundPaymentReference";
+  @JsonProperty(JSON_PROPERTY_REFUND_PAYMENT_REFERENCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String refundPaymentReference;
 
   public AllocationEventReverseRequest() {
   }
@@ -116,6 +128,44 @@ public class AllocationEventReverseRequest {
   }
 
 
+  public AllocationEventReverseRequest receiptReference(String receiptReference) {
+    this.receiptReference = receiptReference;
+    return this;
+  }
+
+  /**
+   * The reference, or posting id, of a cure receipt on the event to reverse instead of the event: the defaulter&#39;s receipt against its defaulted receivable. Its cash becomes a refund payable to the defaulter and the Default&#39;s defaulted receivable and overcall are restored. Refused while a refund payment the cure gave rise to stands.
+   * @return receiptReference
+   */
+  @javax.annotation.Nullable
+  public String getReceiptReference() {
+    return receiptReference;
+  }
+
+  public void setReceiptReference(String receiptReference) {
+    this.receiptReference = receiptReference;
+  }
+
+
+  public AllocationEventReverseRequest refundPaymentReference(String refundPaymentReference) {
+    this.refundPaymentReference = refundPaymentReference;
+    return this;
+  }
+
+  /**
+   * The reference of a refund payment on the event to reverse instead of the event: the refund becomes payable again and its cash comes back into the books.
+   * @return refundPaymentReference
+   */
+  @javax.annotation.Nullable
+  public String getRefundPaymentReference() {
+    return refundPaymentReference;
+  }
+
+  public void setRefundPaymentReference(String refundPaymentReference) {
+    this.refundPaymentReference = refundPaymentReference;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -127,7 +177,9 @@ public class AllocationEventReverseRequest {
     AllocationEventReverseRequest allocationEventReverseRequest = (AllocationEventReverseRequest) o;
     return Objects.equals(this.reason, allocationEventReverseRequest.reason) &&
         Objects.equals(this.effectiveAt, allocationEventReverseRequest.effectiveAt) &&
-        Objects.equals(this.backdated, allocationEventReverseRequest.backdated);
+        Objects.equals(this.backdated, allocationEventReverseRequest.backdated) &&
+        Objects.equals(this.receiptReference, allocationEventReverseRequest.receiptReference) &&
+        Objects.equals(this.refundPaymentReference, allocationEventReverseRequest.refundPaymentReference);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -136,7 +188,7 @@ public class AllocationEventReverseRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(reason, effectiveAt, backdated);
+    return Objects.hash(reason, effectiveAt, backdated, receiptReference, refundPaymentReference);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -153,6 +205,8 @@ public class AllocationEventReverseRequest {
     sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     sb.append("    effectiveAt: ").append(toIndentedString(effectiveAt)).append("\n");
     sb.append("    backdated: ").append(toIndentedString(backdated)).append("\n");
+    sb.append("    receiptReference: ").append(toIndentedString(receiptReference)).append("\n");
+    sb.append("    refundPaymentReference: ").append(toIndentedString(refundPaymentReference)).append("\n");
     sb.append("}");
     return sb.toString();
   }

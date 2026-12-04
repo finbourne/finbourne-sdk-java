@@ -149,6 +149,9 @@ InstrumentEventType method = InstrumentEventType.INCREASE_IN_VALUE_EVENT;
 InstrumentEventType method = InstrumentEventType.FLEXIBLE_REPO_COLLATERAL_SUBSTITUTION_EVENT;
 InstrumentEventType method = InstrumentEventType.DECREASE_IN_VALUE_EVENT;
 InstrumentEventType method = InstrumentEventType.ODD_LOT_SALE_PURCHASE_EVENT;
+InstrumentEventType method = InstrumentEventType.FULL_CALL_EVENT;
+InstrumentEventType method = InstrumentEventType.PARTIAL_CALL_EVENT;
+InstrumentEventType method = InstrumentEventType.CASH_ON_ACCOUNT_EVENT;
 ```
 
 

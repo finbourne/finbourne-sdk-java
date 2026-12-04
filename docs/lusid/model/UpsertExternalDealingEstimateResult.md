@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **late** | **Boolean** |  | [optional] [default to Boolean]
 **upsertedEstimates** | [**List&lt;ResourceId&gt;**](ResourceId.md) |  | [optional] [default to List<ResourceId>]
 **deletedEstimates** | [**List&lt;ResourceId&gt;**](ResourceId.md) |  | [optional] [default to List<ResourceId>]
+**mode** | **String** |  | [optional] [default to String]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.UpsertExternalDealingEstimateResult;
@@ -22,6 +23,7 @@ OffsetDateTime dealingPoint = OffsetDateTime.now();
 Boolean late = true;
 @javax.annotation.Nullable List<ResourceId> upsertedEstimates = new List<ResourceId>();
 @javax.annotation.Nullable List<ResourceId> deletedEstimates = new List<ResourceId>();
+@javax.annotation.Nullable String mode = "example mode";
 
 
 UpsertExternalDealingEstimateResult upsertExternalDealingEstimateResultInstance = new UpsertExternalDealingEstimateResult()
@@ -29,7 +31,8 @@ UpsertExternalDealingEstimateResult upsertExternalDealingEstimateResultInstance 
     .dealingPoint(dealingPoint)
     .late(late)
     .upsertedEstimates(upsertedEstimates)
-    .deletedEstimates(deletedEstimates);
+    .deletedEstimates(deletedEstimates)
+    .mode(mode);
 ```
 
 

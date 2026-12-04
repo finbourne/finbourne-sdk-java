@@ -38,7 +38,8 @@ import com.finbourne.sdk.JSON;
   FlexibleLoanPricerOptions.JSON_PROPERTY_SET_CLEAN_P_V_TO_ZERO,
   FlexibleLoanPricerOptions.JSON_PROPERTY_USE_PRICE_QUOTE_FOR_CLEAN_P_V,
   FlexibleLoanPricerOptions.JSON_PROPERTY_EXCLUDE_INCOME_FROM_P_V,
-  FlexibleLoanPricerOptions.JSON_PROPERTY_FUNDING_LEG_ACCRUED_ONLY
+  FlexibleLoanPricerOptions.JSON_PROPERTY_FUNDING_LEG_ACCRUED_ONLY,
+  FlexibleLoanPricerOptions.JSON_PROPERTY_APPLY_UNDERLYING_PRICE_SCALE_FACTOR
 })
 
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(
@@ -67,6 +68,11 @@ public class FlexibleLoanPricerOptions extends ModelOptions {
   @JsonProperty(JSON_PROPERTY_FUNDING_LEG_ACCRUED_ONLY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean fundingLegAccruedOnly;
+
+  public static final String JSON_PROPERTY_APPLY_UNDERLYING_PRICE_SCALE_FACTOR = "applyUnderlyingPriceScaleFactor";
+  @JsonProperty(JSON_PROPERTY_APPLY_UNDERLYING_PRICE_SCALE_FACTOR)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean applyUnderlyingPriceScaleFactor;
 
   public FlexibleLoanPricerOptions() {
   }
@@ -147,6 +153,25 @@ public class FlexibleLoanPricerOptions extends ModelOptions {
   }
 
 
+  public FlexibleLoanPricerOptions applyUnderlyingPriceScaleFactor(Boolean applyUnderlyingPriceScaleFactor) {
+    this.applyUnderlyingPriceScaleFactor = applyUnderlyingPriceScaleFactor;
+    return this;
+  }
+
+  /**
+   * Read by a TotalReturnSwap whose asset leg has a ResetSchedule and whose asset is a FlexibleLoan. If set to true every price the swap reads for the loan (the spot, the stored resets, the cash flows and the events) that has no scale factor of its own on the quote is divided by the loan&#39;s TradingConventions PriceScaleFactor, whatever the UseInstrumentScaleFactorAsDefault pricing option. The swap&#39;s InitialPrice is then in the scaled units.
+   * @return applyUnderlyingPriceScaleFactor
+   */
+  @javax.annotation.Nullable
+  public Boolean getApplyUnderlyingPriceScaleFactor() {
+    return applyUnderlyingPriceScaleFactor;
+  }
+
+  public void setApplyUnderlyingPriceScaleFactor(Boolean applyUnderlyingPriceScaleFactor) {
+    this.applyUnderlyingPriceScaleFactor = applyUnderlyingPriceScaleFactor;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -160,6 +185,7 @@ public class FlexibleLoanPricerOptions extends ModelOptions {
         Objects.equals(this.usePriceQuoteForCleanPV, flexibleLoanPricerOptions.usePriceQuoteForCleanPV) &&
         Objects.equals(this.excludeIncomeFromPV, flexibleLoanPricerOptions.excludeIncomeFromPV) &&
         Objects.equals(this.fundingLegAccruedOnly, flexibleLoanPricerOptions.fundingLegAccruedOnly) &&
+        Objects.equals(this.applyUnderlyingPriceScaleFactor, flexibleLoanPricerOptions.applyUnderlyingPriceScaleFactor) &&
         super.equals(o);
   }
 
@@ -169,7 +195,7 @@ public class FlexibleLoanPricerOptions extends ModelOptions {
 
   @Override
  public int hashCode() {
-    return Objects.hash(setCleanPVToZero, usePriceQuoteForCleanPV, excludeIncomeFromPV, fundingLegAccruedOnly, super.hashCode());
+    return Objects.hash(setCleanPVToZero, usePriceQuoteForCleanPV, excludeIncomeFromPV, fundingLegAccruedOnly, applyUnderlyingPriceScaleFactor, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -188,6 +214,7 @@ public class FlexibleLoanPricerOptions extends ModelOptions {
     sb.append("    usePriceQuoteForCleanPV: ").append(toIndentedString(usePriceQuoteForCleanPV)).append("\n");
     sb.append("    excludeIncomeFromPV: ").append(toIndentedString(excludeIncomeFromPV)).append("\n");
     sb.append("    fundingLegAccruedOnly: ").append(toIndentedString(fundingLegAccruedOnly)).append("\n");
+    sb.append("    applyUnderlyingPriceScaleFactor: ").append(toIndentedString(applyUnderlyingPriceScaleFactor)).append("\n");
     sb.append("}");
     return sb.toString();
   }

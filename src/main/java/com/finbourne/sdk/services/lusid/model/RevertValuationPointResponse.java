@@ -15,6 +15,7 @@ package com.finbourne.sdk.services.lusid.model;
 import com.finbourne.sdk.services.lusid.model.EstimateVariant;
 import com.finbourne.sdk.services.lusid.model.Link;
 import com.finbourne.sdk.services.lusid.model.PreviousValuationPoint;
+import com.finbourne.sdk.services.lusid.model.ResourceId;
 import com.finbourne.sdk.services.lusid.model.StagedModificationsInfo;
 import java.io.IOException;
 import java.net.URI;
@@ -47,6 +48,7 @@ import com.finbourne.sdk.JSON;
   RevertValuationPointResponse.JSON_PROPERTY_NAV_TYPE_CODE,
   RevertValuationPointResponse.JSON_PROPERTY_STATUS,
   RevertValuationPointResponse.JSON_PROPERTY_APPLY_CLEAR_DOWN,
+  RevertValuationPointResponse.JSON_PROPERTY_APPLY_DEEMED_DISPOSALS,
   RevertValuationPointResponse.JSON_PROPERTY_EFFECTIVE_AT,
   RevertValuationPointResponse.JSON_PROPERTY_PREVIOUS,
   RevertValuationPointResponse.JSON_PROPERTY_VARIANTS,
@@ -79,6 +81,11 @@ public class RevertValuationPointResponse {
   @JsonProperty(JSON_PROPERTY_APPLY_CLEAR_DOWN)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean applyClearDown;
+
+  public static final String JSON_PROPERTY_APPLY_DEEMED_DISPOSALS = "applyDeemedDisposals";
+  @JsonProperty(JSON_PROPERTY_APPLY_DEEMED_DISPOSALS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<ResourceId> applyDeemedDisposals;
 
   public static final String JSON_PROPERTY_EFFECTIVE_AT = "effectiveAt";
   @JsonProperty(JSON_PROPERTY_EFFECTIVE_AT)
@@ -200,6 +207,33 @@ public class RevertValuationPointResponse {
 
   public void setApplyClearDown(Boolean applyClearDown) {
     this.applyClearDown = applyClearDown;
+  }
+
+
+  public RevertValuationPointResponse applyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    this.applyDeemedDisposals = applyDeemedDisposals;
+    return this;
+  }
+
+  public RevertValuationPointResponse addApplyDeemedDisposalsItem(ResourceId applyDeemedDisposalsItem) {
+    if (this.applyDeemedDisposals == null) {
+      this.applyDeemedDisposals = new ArrayList<>();
+    }
+    this.applyDeemedDisposals.add(applyDeemedDisposalsItem);
+    return this;
+  }
+
+  /**
+   * The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.
+   * @return applyDeemedDisposals
+   */
+  @javax.annotation.Nullable
+  public List<ResourceId> getApplyDeemedDisposals() {
+    return applyDeemedDisposals;
+  }
+
+  public void setApplyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    this.applyDeemedDisposals = applyDeemedDisposals;
   }
 
 
@@ -328,6 +362,7 @@ public class RevertValuationPointResponse {
         Objects.equals(this.navTypeCode, revertValuationPointResponse.navTypeCode) &&
         Objects.equals(this.status, revertValuationPointResponse.status) &&
         Objects.equals(this.applyClearDown, revertValuationPointResponse.applyClearDown) &&
+        Objects.equals(this.applyDeemedDisposals, revertValuationPointResponse.applyDeemedDisposals) &&
         Objects.equals(this.effectiveAt, revertValuationPointResponse.effectiveAt) &&
         Objects.equals(this.previous, revertValuationPointResponse.previous) &&
         Objects.equals(this.variants, revertValuationPointResponse.variants) &&
@@ -341,7 +376,7 @@ public class RevertValuationPointResponse {
 
   @Override
  public int hashCode() {
-    return Objects.hash(href, valuationPointCode, navTypeCode, status, applyClearDown, effectiveAt, previous, variants, stagedModifications, links);
+    return Objects.hash(href, valuationPointCode, navTypeCode, status, applyClearDown, applyDeemedDisposals, effectiveAt, previous, variants, stagedModifications, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -360,6 +395,7 @@ public class RevertValuationPointResponse {
     sb.append("    navTypeCode: ").append(toIndentedString(navTypeCode)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    applyClearDown: ").append(toIndentedString(applyClearDown)).append("\n");
+    sb.append("    applyDeemedDisposals: ").append(toIndentedString(applyDeemedDisposals)).append("\n");
     sb.append("    effectiveAt: ").append(toIndentedString(effectiveAt)).append("\n");
     sb.append("    previous: ").append(toIndentedString(previous)).append("\n");
     sb.append("    variants: ").append(toIndentedString(variants)).append("\n");

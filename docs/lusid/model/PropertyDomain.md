@@ -117,6 +117,7 @@ PropertyDomain method = PropertyDomain.COLLATERAL_AGREEMENT;
 PropertyDomain method = PropertyDomain.ELIGIBLE_COLLATERAL_SCHEDULE;
 PropertyDomain method = PropertyDomain.RELATIONAL_DATASET_DEFINITION;
 PropertyDomain method = PropertyDomain.COMPLIANCE_RULE_V3;
+PropertyDomain method = PropertyDomain.COMPLIANCE_BREACH_V3;
 ```
 
 

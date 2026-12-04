@@ -20,8 +20,10 @@ import com.finbourne.sdk.services.lusid.model.Version;
 import java.io.IOException;
 import java.net.URI;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
@@ -57,6 +59,7 @@ import com.finbourne.sdk.JSON;
   FundCalendarEntry.JSON_PROPERTY_APPLY_CLEAR_DOWN,
   FundCalendarEntry.JSON_PROPERTY_HOLDINGS_AS_AT_OVERRIDE,
   FundCalendarEntry.JSON_PROPERTY_VALUATIONS_AS_AT_OVERRIDE,
+  FundCalendarEntry.JSON_PROPERTY_APPLY_DEEMED_DISPOSALS,
   FundCalendarEntry.JSON_PROPERTY_PROPERTIES,
   FundCalendarEntry.JSON_PROPERTY_VERSION,
   FundCalendarEntry.JSON_PROPERTY_HREF,
@@ -168,6 +171,11 @@ public class FundCalendarEntry {
   @JsonProperty(JSON_PROPERTY_VALUATIONS_AS_AT_OVERRIDE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private OffsetDateTime valuationsAsAtOverride;
+
+  public static final String JSON_PROPERTY_APPLY_DEEMED_DISPOSALS = "applyDeemedDisposals";
+  @JsonProperty(JSON_PROPERTY_APPLY_DEEMED_DISPOSALS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<ResourceId> applyDeemedDisposals;
 
   public static final String JSON_PROPERTY_PROPERTIES = "properties";
   @JsonProperty(JSON_PROPERTY_PROPERTIES)
@@ -463,6 +471,33 @@ public class FundCalendarEntry {
   }
 
 
+  public FundCalendarEntry applyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    this.applyDeemedDisposals = applyDeemedDisposals;
+    return this;
+  }
+
+  public FundCalendarEntry addApplyDeemedDisposalsItem(ResourceId applyDeemedDisposalsItem) {
+    if (this.applyDeemedDisposals == null) {
+      this.applyDeemedDisposals = new ArrayList<>();
+    }
+    this.applyDeemedDisposals.add(applyDeemedDisposalsItem);
+    return this;
+  }
+
+  /**
+   * The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none.
+   * @return applyDeemedDisposals
+   */
+  @javax.annotation.Nullable
+  public List<ResourceId> getApplyDeemedDisposals() {
+    return applyDeemedDisposals;
+  }
+
+  public void setApplyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    this.applyDeemedDisposals = applyDeemedDisposals;
+  }
+
+
   public FundCalendarEntry properties(Map<String, Property> properties) {
     this.properties = properties;
     return this;
@@ -589,6 +624,7 @@ public class FundCalendarEntry {
         Objects.equals(this.applyClearDown, fundCalendarEntry.applyClearDown) &&
         Objects.equals(this.holdingsAsAtOverride, fundCalendarEntry.holdingsAsAtOverride) &&
         Objects.equals(this.valuationsAsAtOverride, fundCalendarEntry.valuationsAsAtOverride) &&
+        Objects.equals(this.applyDeemedDisposals, fundCalendarEntry.applyDeemedDisposals) &&
         Objects.equals(this.properties, fundCalendarEntry.properties) &&
         Objects.equals(this.version, fundCalendarEntry.version) &&
         Objects.equals(this.href, fundCalendarEntry.href) &&
@@ -602,7 +638,7 @@ public class FundCalendarEntry {
 
   @Override
  public int hashCode() {
-    return Objects.hash(code, variant, displayName, description, navTypeCode, timelineId, previousEntry, effectiveAt, asAt, entryType, status, applyClearDown, holdingsAsAtOverride, valuationsAsAtOverride, properties, version, href, leaderNavTypeCode, stagedModifications);
+    return Objects.hash(code, variant, displayName, description, navTypeCode, timelineId, previousEntry, effectiveAt, asAt, entryType, status, applyClearDown, holdingsAsAtOverride, valuationsAsAtOverride, applyDeemedDisposals, properties, version, href, leaderNavTypeCode, stagedModifications);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -630,6 +666,7 @@ public class FundCalendarEntry {
     sb.append("    applyClearDown: ").append(toIndentedString(applyClearDown)).append("\n");
     sb.append("    holdingsAsAtOverride: ").append(toIndentedString(holdingsAsAtOverride)).append("\n");
     sb.append("    valuationsAsAtOverride: ").append(toIndentedString(valuationsAsAtOverride)).append("\n");
+    sb.append("    applyDeemedDisposals: ").append(toIndentedString(applyDeemedDisposals)).append("\n");
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    href: ").append(toIndentedString(href)).append("\n");

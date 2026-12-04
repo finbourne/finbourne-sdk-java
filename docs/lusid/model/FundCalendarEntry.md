@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **applyClearDown** | **Boolean** | Set to true if that closed period should have the clear down applied. | [default to Boolean]
 **holdingsAsAtOverride** | [**OffsetDateTime**](OffsetDateTime.md) | The optional AsAt Override to use for building holdings in the Valuation Point. Defaults to QueryAsAt. | [optional] [default to OffsetDateTime]
 **valuationsAsAtOverride** | [**OffsetDateTime**](OffsetDateTime.md) | The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt. | [optional] [default to OffsetDateTime]
+**applyDeemedDisposals** | [**List&lt;ResourceId&gt;**](ResourceId.md) | The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none. | [optional] [default to List<ResourceId>]
 **properties** | [**Map&lt;String, Property&gt;**](Property.md) | The properties for the Calendar Entry. These will be from the &#39;ClosedPeriod&#39; domain. | [optional] [default to Map<String, Property>]
 **version** | [**Version**](Version.md) |  | [default to Version]
 **href** | [**URI**](URI.md) | The specific Uniform Resource Identifier (URI) for this resource at the requested asAt datetime. | [optional] [default to URI]
@@ -45,6 +46,7 @@ String entryType = "example entryType";
 Boolean applyClearDown = true;
 @javax.annotation.Nullable OffsetDateTime holdingsAsAtOverride = OffsetDateTime.now();
 @javax.annotation.Nullable OffsetDateTime valuationsAsAtOverride = OffsetDateTime.now();
+@javax.annotation.Nullable List<ResourceId> applyDeemedDisposals = new List<ResourceId>();
 @javax.annotation.Nullable Map<String, Property> properties = new Map<String, Property>();
 Version version = new Version();
 @javax.annotation.Nullable URI href = URI.create("http://example.com/href");
@@ -67,6 +69,7 @@ FundCalendarEntry fundCalendarEntryInstance = new FundCalendarEntry()
     .applyClearDown(applyClearDown)
     .holdingsAsAtOverride(holdingsAsAtOverride)
     .valuationsAsAtOverride(valuationsAsAtOverride)
+    .applyDeemedDisposals(applyDeemedDisposals)
     .properties(properties)
     .version(version)
     .href(href)

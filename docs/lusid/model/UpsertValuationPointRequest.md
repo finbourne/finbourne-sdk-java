@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **holdingsAsAtOverride** | [**OffsetDateTime**](OffsetDateTime.md) | The optional AsAt Override to use for building holdings in the Valuation Point. Defaults to QueryAsAt. | [optional] [default to OffsetDateTime]
 **valuationsAsAtOverride** | [**OffsetDateTime**](OffsetDateTime.md) | The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt. | [optional] [default to OffsetDateTime]
 **updateInclusionDateNavAdjustments** | **Boolean** | Defaults to false. Set to true if you have the required licence and want the InclusionDate property values to be used to determine whether items should be automatically included in the post close activities. | [optional] [default to Boolean]
+**applyDeemedDisposals** | [**List&lt;ResourceId&gt;**](ResourceId.md) | Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once. | [optional] [default to List<ResourceId>]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.UpsertValuationPointRequest;
@@ -33,6 +34,7 @@ Boolean applyClearDown = true;
 @javax.annotation.Nullable OffsetDateTime holdingsAsAtOverride = OffsetDateTime.now();
 @javax.annotation.Nullable OffsetDateTime valuationsAsAtOverride = OffsetDateTime.now();
 Boolean updateInclusionDateNavAdjustments = true;
+@javax.annotation.Nullable List<ResourceId> applyDeemedDisposals = new List<ResourceId>();
 
 
 UpsertValuationPointRequest upsertValuationPointRequestInstance = new UpsertValuationPointRequest()
@@ -45,7 +47,8 @@ UpsertValuationPointRequest upsertValuationPointRequestInstance = new UpsertValu
     .applyClearDown(applyClearDown)
     .holdingsAsAtOverride(holdingsAsAtOverride)
     .valuationsAsAtOverride(valuationsAsAtOverride)
-    .updateInclusionDateNavAdjustments(updateInclusionDateNavAdjustments);
+    .updateInclusionDateNavAdjustments(updateInclusionDateNavAdjustments)
+    .applyDeemedDisposals(applyDeemedDisposals);
 ```
 
 

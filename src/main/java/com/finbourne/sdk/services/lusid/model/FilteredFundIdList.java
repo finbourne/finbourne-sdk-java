@@ -43,6 +43,7 @@ import com.finbourne.sdk.JSON;
   FilteredFundIdList.JSON_PROPERTY_VALUES,
   FilteredFundIdList.JSON_PROPERTY_NAV_TYPE_CODES_HINT,
   FilteredFundIdList.JSON_PROPERTY_NAV_TYPE_SELECTION,
+  FilteredFundIdList.JSON_PROPERTY_NAV_TYPE_FALLBACK,
   FilteredFundIdList.JSON_PROPERTY_RESOLVED_FUND_NAV_TYPE_CODES
 })
 
@@ -106,6 +107,45 @@ public class FilteredFundIdList extends ReferenceList {
   @JsonProperty(JSON_PROPERTY_NAV_TYPE_SELECTION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private NavTypeSelectionEnum navTypeSelection;
+
+  /**
+   * Available values: Primary, Exclude.
+   */
+  public enum NavTypeFallbackEnum {
+    PRIMARY("Primary"),
+    
+    EXCLUDE("Exclude");
+
+    private String value;
+
+    NavTypeFallbackEnum(String value) {
+      this.value = value;
+    }
+
+    @com.fasterxml.jackson.annotation.JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @com.fasterxml.jackson.annotation.JsonCreator
+    public static NavTypeFallbackEnum fromValue(String value) {
+      for (NavTypeFallbackEnum b : NavTypeFallbackEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+  }
+  public static final String JSON_PROPERTY_NAV_TYPE_FALLBACK = "navTypeFallback";
+  @JsonProperty(JSON_PROPERTY_NAV_TYPE_FALLBACK)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private NavTypeFallbackEnum navTypeFallback;
 
   public static final String JSON_PROPERTY_RESOLVED_FUND_NAV_TYPE_CODES = "resolvedFundNavTypeCodes";
   @JsonProperty(JSON_PROPERTY_RESOLVED_FUND_NAV_TYPE_CODES)
@@ -200,6 +240,25 @@ public class FilteredFundIdList extends ReferenceList {
   }
 
 
+  public FilteredFundIdList navTypeFallback(NavTypeFallbackEnum navTypeFallback) {
+    this.navTypeFallback = navTypeFallback;
+    return this;
+  }
+
+  /**
+   * Available values: Primary, Exclude.
+   * @return navTypeFallback
+   */
+  @javax.annotation.Nullable
+  public NavTypeFallbackEnum getNavTypeFallback() {
+    return navTypeFallback;
+  }
+
+  public void setNavTypeFallback(NavTypeFallbackEnum navTypeFallback) {
+    this.navTypeFallback = navTypeFallback;
+  }
+
+
   /**
    * 
    * @return resolvedFundNavTypeCodes
@@ -224,6 +283,7 @@ public class FilteredFundIdList extends ReferenceList {
         Objects.equals(this.values, filteredFundIdList.values) &&
         Objects.equals(this.navTypeCodesHint, filteredFundIdList.navTypeCodesHint) &&
         Objects.equals(this.navTypeSelection, filteredFundIdList.navTypeSelection) &&
+        Objects.equals(this.navTypeFallback, filteredFundIdList.navTypeFallback) &&
         Objects.equals(this.resolvedFundNavTypeCodes, filteredFundIdList.resolvedFundNavTypeCodes) &&
         super.equals(o);
   }
@@ -234,7 +294,7 @@ public class FilteredFundIdList extends ReferenceList {
 
   @Override
  public int hashCode() {
-    return Objects.hash(filter, values, navTypeCodesHint, navTypeSelection, resolvedFundNavTypeCodes, super.hashCode());
+    return Objects.hash(filter, values, navTypeCodesHint, navTypeSelection, navTypeFallback, resolvedFundNavTypeCodes, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -253,6 +313,7 @@ public class FilteredFundIdList extends ReferenceList {
     sb.append("    values: ").append(toIndentedString(values)).append("\n");
     sb.append("    navTypeCodesHint: ").append(toIndentedString(navTypeCodesHint)).append("\n");
     sb.append("    navTypeSelection: ").append(toIndentedString(navTypeSelection)).append("\n");
+    sb.append("    navTypeFallback: ").append(toIndentedString(navTypeFallback)).append("\n");
     sb.append("    resolvedFundNavTypeCodes: ").append(toIndentedString(resolvedFundNavTypeCodes)).append("\n");
     sb.append("}");
     return sb.toString();

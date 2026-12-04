@@ -15,6 +15,7 @@ package com.finbourne.sdk.services.lusid.model;
 import com.finbourne.sdk.services.lusid.model.BucketSetSeedRequest;
 import com.finbourne.sdk.services.lusid.model.PricingMethodologyOverrideRequest;
 import com.finbourne.sdk.services.lusid.model.Property;
+import com.finbourne.sdk.services.lusid.model.ResourceId;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -48,7 +49,8 @@ import com.finbourne.sdk.JSON;
   UpdateValuationPointRequest.JSON_PROPERTY_APPLY_CLEAR_DOWN,
   UpdateValuationPointRequest.JSON_PROPERTY_UPDATE_INCLUSION_DATE_NAV_ADJUSTMENTS,
   UpdateValuationPointRequest.JSON_PROPERTY_PRICING_METHODOLOGY_OVERRIDE,
-  UpdateValuationPointRequest.JSON_PROPERTY_BUCKET_SET_SEEDS
+  UpdateValuationPointRequest.JSON_PROPERTY_BUCKET_SET_SEEDS,
+  UpdateValuationPointRequest.JSON_PROPERTY_APPLY_DEEMED_DISPOSALS
 })
 
 public class UpdateValuationPointRequest {
@@ -91,6 +93,11 @@ public class UpdateValuationPointRequest {
   @JsonProperty(JSON_PROPERTY_BUCKET_SET_SEEDS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<BucketSetSeedRequest> bucketSetSeeds;
+
+  public static final String JSON_PROPERTY_APPLY_DEEMED_DISPOSALS = "applyDeemedDisposals";
+  @JsonProperty(JSON_PROPERTY_APPLY_DEEMED_DISPOSALS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<ResourceId> applyDeemedDisposals;
 
   public UpdateValuationPointRequest() {
   }
@@ -263,6 +270,33 @@ public class UpdateValuationPointRequest {
   }
 
 
+  public UpdateValuationPointRequest applyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    this.applyDeemedDisposals = applyDeemedDisposals;
+    return this;
+  }
+
+  public UpdateValuationPointRequest addApplyDeemedDisposalsItem(ResourceId applyDeemedDisposalsItem) {
+    if (this.applyDeemedDisposals == null) {
+      this.applyDeemedDisposals = new ArrayList<>();
+    }
+    this.applyDeemedDisposals.add(applyDeemedDisposalsItem);
+    return this;
+  }
+
+  /**
+   * Defaults to null. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. They replace the definitions this variant of the valuation point applied, and none removes them. Null leaves them as they are. Each definition must exist and may be named once. The selection cannot be changed once the valuation point is finalised.
+   * @return applyDeemedDisposals
+   */
+  @javax.annotation.Nullable
+  public List<ResourceId> getApplyDeemedDisposals() {
+    return applyDeemedDisposals;
+  }
+
+  public void setApplyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    this.applyDeemedDisposals = applyDeemedDisposals;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -279,7 +313,8 @@ public class UpdateValuationPointRequest {
         Objects.equals(this.applyClearDown, updateValuationPointRequest.applyClearDown) &&
         Objects.equals(this.updateInclusionDateNavAdjustments, updateValuationPointRequest.updateInclusionDateNavAdjustments) &&
         Objects.equals(this.pricingMethodologyOverride, updateValuationPointRequest.pricingMethodologyOverride) &&
-        Objects.equals(this.bucketSetSeeds, updateValuationPointRequest.bucketSetSeeds);
+        Objects.equals(this.bucketSetSeeds, updateValuationPointRequest.bucketSetSeeds) &&
+        Objects.equals(this.applyDeemedDisposals, updateValuationPointRequest.applyDeemedDisposals);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -288,7 +323,7 @@ public class UpdateValuationPointRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(valuationPointCode, variant, name, properties, applyClearDown, updateInclusionDateNavAdjustments, pricingMethodologyOverride, bucketSetSeeds);
+    return Objects.hash(valuationPointCode, variant, name, properties, applyClearDown, updateInclusionDateNavAdjustments, pricingMethodologyOverride, bucketSetSeeds, applyDeemedDisposals);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -310,6 +345,7 @@ public class UpdateValuationPointRequest {
     sb.append("    updateInclusionDateNavAdjustments: ").append(toIndentedString(updateInclusionDateNavAdjustments)).append("\n");
     sb.append("    pricingMethodologyOverride: ").append(toIndentedString(pricingMethodologyOverride)).append("\n");
     sb.append("    bucketSetSeeds: ").append(toIndentedString(bucketSetSeeds)).append("\n");
+    sb.append("    applyDeemedDisposals: ").append(toIndentedString(applyDeemedDisposals)).append("\n");
     sb.append("}");
     return sb.toString();
   }

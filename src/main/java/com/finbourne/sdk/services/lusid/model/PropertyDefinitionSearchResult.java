@@ -445,7 +445,9 @@ public class PropertyDefinitionSearchResult {
     
     RELATIONAL_DATASET_DEFINITION("RelationalDatasetDefinition"),
     
-    COMPLIANCE_RULE_V3("ComplianceRuleV3");
+    COMPLIANCE_RULE_V3("ComplianceRuleV3"),
+    
+    COMPLIANCE_BREACH_V3("ComplianceBreachV3");
 
     private String value;
 

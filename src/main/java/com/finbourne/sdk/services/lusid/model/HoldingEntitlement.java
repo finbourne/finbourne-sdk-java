@@ -183,7 +183,7 @@ public class HoldingEntitlement {
   }
 
   /**
-   * The unique identifier of the entitlement within the portfolio
+   * The unique identifier of the entitlement within the portfolio. It is included in the identifiers of the transactions the entitlement produces and must not contain &#39;-&#39;
    * @return holdingEntitlementId
    */
   @javax.annotation.Nullable
@@ -430,7 +430,7 @@ public class HoldingEntitlement {
   }
 
   /**
-   * How the parent&#39;s units leave its tax lots when they are realised. ProRata takes units from every lot in proportion to its units. PortfolioSalesRule takes them by the portfolio&#39;s accounting method. A departure at book value is always pro rata. The default is ProRata
+   * How the parent&#39;s units leave its tax lots when they are realised. ProRata takes units from every lot in proportion to its units. PortfolioSalesRule takes them by the portfolio&#39;s accounting method. A departure at book value is always pro rata. Where PortfolioSalesRule is given with a leg that realises at an amount and a relief of the parent&#39;s cost, through a carried cost fraction or a parent cost adjustment, no transactions are booked for a holding whose lots carry their cost at different rates to the portfolio currency. The default is ProRata
    * @return parentLotSelection
    */
   @javax.annotation.Nullable

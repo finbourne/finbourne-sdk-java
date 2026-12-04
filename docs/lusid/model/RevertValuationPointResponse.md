@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **navTypeCode** | **String** | The navTypeCode of the Fund Calendar Entry. This is the code of the NAV type that this Calendar Entry is associated with. | [optional] [default to String]
 **status** | **String** | The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Initialising, Unofficial. | [default to String]
 **applyClearDown** | **Boolean** | Indicates whether a clear down was applied when the Valuation Point was created. | [optional] [default to Boolean]
+**applyDeemedDisposals** | [**List&lt;ResourceId&gt;**](ResourceId.md) | The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none. | [optional] [default to List<ResourceId>]
 **effectiveAt** | [**OffsetDateTime**](OffsetDateTime.md) | The effective time of the Valuation Point. | [default to OffsetDateTime]
 **previous** | [**PreviousValuationPoint**](PreviousValuationPoint.md) |  | [optional] [default to PreviousValuationPoint]
 **variants** | [**List&lt;EstimateVariant&gt;**](EstimateVariant.md) | The variants of the Estimate Valuation Point.  | [optional] [default to List<EstimateVariant>]
@@ -28,6 +29,7 @@ import java.net.URI;
 @javax.annotation.Nullable String navTypeCode = "example navTypeCode";
 String status = "example status";
 Boolean applyClearDown = true;
+@javax.annotation.Nullable List<ResourceId> applyDeemedDisposals = new List<ResourceId>();
 OffsetDateTime effectiveAt = OffsetDateTime.now();
 PreviousValuationPoint previous = new PreviousValuationPoint();
 @javax.annotation.Nullable List<EstimateVariant> variants = new List<EstimateVariant>();
@@ -41,6 +43,7 @@ RevertValuationPointResponse revertValuationPointResponseInstance = new RevertVa
     .navTypeCode(navTypeCode)
     .status(status)
     .applyClearDown(applyClearDown)
+    .applyDeemedDisposals(applyDeemedDisposals)
     .effectiveAt(effectiveAt)
     .previous(previous)
     .variants(variants)

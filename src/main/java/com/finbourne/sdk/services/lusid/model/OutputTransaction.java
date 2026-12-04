@@ -80,6 +80,7 @@ import com.finbourne.sdk.JSON;
   OutputTransaction.JSON_PROPERTY_HOLDING_IDS,
   OutputTransaction.JSON_PROPERTY_SOURCE_TYPE,
   OutputTransaction.JSON_PROPERTY_SOURCE_INSTRUMENT_EVENT_ID,
+  OutputTransaction.JSON_PROPERTY_SOURCE_HOLDING_ENTITLEMENT_ID,
   OutputTransaction.JSON_PROPERTY_CUSTODIAN_ACCOUNT,
   OutputTransaction.JSON_PROPERTY_TRANSACTION_GROUP_ID,
   OutputTransaction.JSON_PROPERTY_RESOLVED_TRANSACTION_TYPE_DETAILS,
@@ -274,6 +275,11 @@ public class OutputTransaction {
   @JsonProperty(JSON_PROPERTY_SOURCE_INSTRUMENT_EVENT_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String sourceInstrumentEventId;
+
+  public static final String JSON_PROPERTY_SOURCE_HOLDING_ENTITLEMENT_ID = "sourceHoldingEntitlementId";
+  @JsonProperty(JSON_PROPERTY_SOURCE_HOLDING_ENTITLEMENT_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String sourceHoldingEntitlementId;
 
   public static final String JSON_PROPERTY_CUSTODIAN_ACCOUNT = "custodianAccount";
   @JsonProperty(JSON_PROPERTY_CUSTODIAN_ACCOUNT)
@@ -858,7 +864,7 @@ public class OutputTransaction {
   }
 
   /**
-   * The type of source that the transaction originated from. Available values: Unknown, InputTransaction, InstrumentEvent, HoldingAdjustment, OverriddenVirtualTransaction, Reversal.
+   * The type of source that the transaction originated from. Available values: Unknown, InputTransaction, InstrumentEvent, HoldingAdjustment, OverriddenVirtualTransaction, Reversal, HoldingEntitlement.
    * @return sourceType
    */
   @javax.annotation.Nullable
@@ -887,6 +893,25 @@ public class OutputTransaction {
 
   public void setSourceInstrumentEventId(String sourceInstrumentEventId) {
     this.sourceInstrumentEventId = sourceInstrumentEventId;
+  }
+
+
+  public OutputTransaction sourceHoldingEntitlementId(String sourceHoldingEntitlementId) {
+    this.sourceHoldingEntitlementId = sourceHoldingEntitlementId;
+    return this;
+  }
+
+  /**
+   * The unique ID of the holding entitlement that the transaction is from.
+   * @return sourceHoldingEntitlementId
+   */
+  @javax.annotation.Nullable
+  public String getSourceHoldingEntitlementId() {
+    return sourceHoldingEntitlementId;
+  }
+
+  public void setSourceHoldingEntitlementId(String sourceHoldingEntitlementId) {
+    this.sourceHoldingEntitlementId = sourceHoldingEntitlementId;
   }
 
 
@@ -1363,6 +1388,7 @@ public class OutputTransaction {
         Objects.equals(this.holdingIds, outputTransaction.holdingIds) &&
         Objects.equals(this.sourceType, outputTransaction.sourceType) &&
         Objects.equals(this.sourceInstrumentEventId, outputTransaction.sourceInstrumentEventId) &&
+        Objects.equals(this.sourceHoldingEntitlementId, outputTransaction.sourceHoldingEntitlementId) &&
         Objects.equals(this.custodianAccount, outputTransaction.custodianAccount) &&
         Objects.equals(this.transactionGroupId, outputTransaction.transactionGroupId) &&
         Objects.equals(this.resolvedTransactionTypeDetails, outputTransaction.resolvedTransactionTypeDetails) &&
@@ -1392,7 +1418,7 @@ public class OutputTransaction {
 
   @Override
  public int hashCode() {
-    return Objects.hash(transactionId, type, description, instrumentIdentifiers, instrumentScope, instrumentUid, transactionDate, settlementDate, units, transactionAmount, transactionPrice, totalConsideration, exchangeRate, transactionToPortfolioRate, transactionCurrency, properties, counterpartyId, source, transactionStatus, entryDateTime, cancelDateTime, realisedGainLoss, holdingIds, sourceType, sourceInstrumentEventId, custodianAccount, transactionGroupId, resolvedTransactionTypeDetails, grossTransactionAmount, otcConfirmation, orderId, allocationId, accountingDate, economics, dataModelMembership, sequence, sequencePriority, settlementSummary, version, stagedModifications, custodianEntries, resolvedCustodianAccounts, unresolvedCustodianAccounts, isExcluded, entityLinks, sourcePortfolioId);
+    return Objects.hash(transactionId, type, description, instrumentIdentifiers, instrumentScope, instrumentUid, transactionDate, settlementDate, units, transactionAmount, transactionPrice, totalConsideration, exchangeRate, transactionToPortfolioRate, transactionCurrency, properties, counterpartyId, source, transactionStatus, entryDateTime, cancelDateTime, realisedGainLoss, holdingIds, sourceType, sourceInstrumentEventId, sourceHoldingEntitlementId, custodianAccount, transactionGroupId, resolvedTransactionTypeDetails, grossTransactionAmount, otcConfirmation, orderId, allocationId, accountingDate, economics, dataModelMembership, sequence, sequencePriority, settlementSummary, version, stagedModifications, custodianEntries, resolvedCustodianAccounts, unresolvedCustodianAccounts, isExcluded, entityLinks, sourcePortfolioId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1431,6 +1457,7 @@ public class OutputTransaction {
     sb.append("    holdingIds: ").append(toIndentedString(holdingIds)).append("\n");
     sb.append("    sourceType: ").append(toIndentedString(sourceType)).append("\n");
     sb.append("    sourceInstrumentEventId: ").append(toIndentedString(sourceInstrumentEventId)).append("\n");
+    sb.append("    sourceHoldingEntitlementId: ").append(toIndentedString(sourceHoldingEntitlementId)).append("\n");
     sb.append("    custodianAccount: ").append(toIndentedString(custodianAccount)).append("\n");
     sb.append("    transactionGroupId: ").append(toIndentedString(transactionGroupId)).append("\n");
     sb.append("    resolvedTransactionTypeDetails: ").append(toIndentedString(resolvedTransactionTypeDetails)).append("\n");

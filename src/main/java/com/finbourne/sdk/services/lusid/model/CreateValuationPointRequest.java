@@ -14,6 +14,7 @@ package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.BucketSetSeedRequest;
 import com.finbourne.sdk.services.lusid.model.Property;
+import com.finbourne.sdk.services.lusid.model.ResourceId;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -51,7 +52,8 @@ import com.finbourne.sdk.JSON;
   CreateValuationPointRequest.JSON_PROPERTY_HOLDINGS_AS_AT_OVERRIDE,
   CreateValuationPointRequest.JSON_PROPERTY_VALUATIONS_AS_AT_OVERRIDE,
   CreateValuationPointRequest.JSON_PROPERTY_UPDATE_INCLUSION_DATE_NAV_ADJUSTMENTS,
-  CreateValuationPointRequest.JSON_PROPERTY_BUCKET_SET_SEEDS
+  CreateValuationPointRequest.JSON_PROPERTY_BUCKET_SET_SEEDS,
+  CreateValuationPointRequest.JSON_PROPERTY_APPLY_DEEMED_DISPOSALS
 })
 
 public class CreateValuationPointRequest {
@@ -109,6 +111,11 @@ public class CreateValuationPointRequest {
   @JsonProperty(JSON_PROPERTY_BUCKET_SET_SEEDS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<BucketSetSeedRequest> bucketSetSeeds;
+
+  public static final String JSON_PROPERTY_APPLY_DEEMED_DISPOSALS = "applyDeemedDisposals";
+  @JsonProperty(JSON_PROPERTY_APPLY_DEEMED_DISPOSALS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<ResourceId> applyDeemedDisposals;
 
   public CreateValuationPointRequest() {
   }
@@ -338,6 +345,33 @@ public class CreateValuationPointRequest {
   }
 
 
+  public CreateValuationPointRequest applyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    this.applyDeemedDisposals = applyDeemedDisposals;
+    return this;
+  }
+
+  public CreateValuationPointRequest addApplyDeemedDisposalsItem(ResourceId applyDeemedDisposalsItem) {
+    if (this.applyDeemedDisposals == null) {
+      this.applyDeemedDisposals = new ArrayList<>();
+    }
+    this.applyDeemedDisposals.add(applyDeemedDisposalsItem);
+    return this;
+  }
+
+  /**
+   * Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once. Each estimate variant carries its own selection.
+   * @return applyDeemedDisposals
+   */
+  @javax.annotation.Nullable
+  public List<ResourceId> getApplyDeemedDisposals() {
+    return applyDeemedDisposals;
+  }
+
+  public void setApplyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    this.applyDeemedDisposals = applyDeemedDisposals;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -357,7 +391,8 @@ public class CreateValuationPointRequest {
         Objects.equals(this.holdingsAsAtOverride, createValuationPointRequest.holdingsAsAtOverride) &&
         Objects.equals(this.valuationsAsAtOverride, createValuationPointRequest.valuationsAsAtOverride) &&
         Objects.equals(this.updateInclusionDateNavAdjustments, createValuationPointRequest.updateInclusionDateNavAdjustments) &&
-        Objects.equals(this.bucketSetSeeds, createValuationPointRequest.bucketSetSeeds);
+        Objects.equals(this.bucketSetSeeds, createValuationPointRequest.bucketSetSeeds) &&
+        Objects.equals(this.applyDeemedDisposals, createValuationPointRequest.applyDeemedDisposals);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -366,7 +401,7 @@ public class CreateValuationPointRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(valuationPointCode, variant, name, effectiveAt, queryAsAt, properties, applyClearDown, holdingsAsAtOverride, valuationsAsAtOverride, updateInclusionDateNavAdjustments, bucketSetSeeds);
+    return Objects.hash(valuationPointCode, variant, name, effectiveAt, queryAsAt, properties, applyClearDown, holdingsAsAtOverride, valuationsAsAtOverride, updateInclusionDateNavAdjustments, bucketSetSeeds, applyDeemedDisposals);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -391,6 +426,7 @@ public class CreateValuationPointRequest {
     sb.append("    valuationsAsAtOverride: ").append(toIndentedString(valuationsAsAtOverride)).append("\n");
     sb.append("    updateInclusionDateNavAdjustments: ").append(toIndentedString(updateInclusionDateNavAdjustments)).append("\n");
     sb.append("    bucketSetSeeds: ").append(toIndentedString(bucketSetSeeds)).append("\n");
+    sb.append("    applyDeemedDisposals: ").append(toIndentedString(applyDeemedDisposals)).append("\n");
     sb.append("}");
     return sb.toString();
   }

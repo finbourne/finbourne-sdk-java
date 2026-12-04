@@ -289,7 +289,13 @@ public enum InstrumentEventType {
   
   DECREASE_IN_VALUE_EVENT("DecreaseInValueEvent"),
   
-  ODD_LOT_SALE_PURCHASE_EVENT("OddLotSalePurchaseEvent");
+  ODD_LOT_SALE_PURCHASE_EVENT("OddLotSalePurchaseEvent"),
+  
+  FULL_CALL_EVENT("FullCallEvent"),
+  
+  PARTIAL_CALL_EVENT("PartialCallEvent"),
+  
+  CASH_ON_ACCOUNT_EVENT("CashOnAccountEvent");
 
   private String value;
 

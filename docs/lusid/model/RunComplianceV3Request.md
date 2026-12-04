@@ -9,8 +9,8 @@ Name | Type | Description | Notes
 **ruleIds** | [**List&lt;ResourceId&gt;**](ResourceId.md) |  | [default to List<ResourceId>]
 **portfolioIds** | [**List&lt;ResourceId&gt;**](ResourceId.md) |  | [default to List<ResourceId>]
 **recipeId** | [**ResourceId**](ResourceId.md) |  | [default to ResourceId]
-**effectiveAt** | [**OffsetDateTime**](OffsetDateTime.md) |  | [optional] [default to OffsetDateTime]
-**asAt** | [**OffsetDateTime**](OffsetDateTime.md) |  | [optional] [default to OffsetDateTime]
+**evaluationEffectiveAt** | [**OffsetDateTime**](OffsetDateTime.md) |  | [optional] [default to OffsetDateTime]
+**evaluationAsAt** | [**OffsetDateTime**](OffsetDateTime.md) |  | [optional] [default to OffsetDateTime]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.RunComplianceV3Request;
@@ -21,16 +21,16 @@ import java.net.URI;
 List<ResourceId> ruleIds = new List<ResourceId>();
 List<ResourceId> portfolioIds = new List<ResourceId>();
 ResourceId recipeId = new ResourceId();
-@javax.annotation.Nullable OffsetDateTime effectiveAt = OffsetDateTime.now();
-@javax.annotation.Nullable OffsetDateTime asAt = OffsetDateTime.now();
+@javax.annotation.Nullable OffsetDateTime evaluationEffectiveAt = OffsetDateTime.now();
+@javax.annotation.Nullable OffsetDateTime evaluationAsAt = OffsetDateTime.now();
 
 
 RunComplianceV3Request runComplianceV3RequestInstance = new RunComplianceV3Request()
     .ruleIds(ruleIds)
     .portfolioIds(portfolioIds)
     .recipeId(recipeId)
-    .effectiveAt(effectiveAt)
-    .asAt(asAt);
+    .evaluationEffectiveAt(evaluationEffectiveAt)
+    .evaluationAsAt(evaluationAsAt);
 ```
 
 

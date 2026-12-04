@@ -19,6 +19,7 @@ import com.finbourne.sdk.services.lusid.model.FundDetails;
 import com.finbourne.sdk.services.lusid.model.FundValuationPointData;
 import com.finbourne.sdk.services.lusid.model.Link;
 import com.finbourne.sdk.services.lusid.model.PartnerInterestShare;
+import com.finbourne.sdk.services.lusid.model.ResourceId;
 import com.finbourne.sdk.services.lusid.model.ShareClassData;
 import com.finbourne.sdk.services.lusid.model.StagedModificationsInfo;
 import com.finbourne.sdk.services.lusid.model.ValuationPointDiagnostic;
@@ -63,6 +64,7 @@ import com.finbourne.sdk.JSON;
   ValuationPointDataResponse.JSON_PROPERTY_DIAGNOSTICS,
   ValuationPointDataResponse.JSON_PROPERTY_BUCKET_SET_SEEDS,
   ValuationPointDataResponse.JSON_PROPERTY_PARTNER_INTEREST_SHARES,
+  ValuationPointDataResponse.JSON_PROPERTY_APPLY_DEEMED_DISPOSALS,
   ValuationPointDataResponse.JSON_PROPERTY_LINKS
 })
 
@@ -146,6 +148,11 @@ public class ValuationPointDataResponse {
   @JsonProperty(JSON_PROPERTY_PARTNER_INTEREST_SHARES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<PartnerInterestShare> partnerInterestShares;
+
+  public static final String JSON_PROPERTY_APPLY_DEEMED_DISPOSALS = "applyDeemedDisposals";
+  @JsonProperty(JSON_PROPERTY_APPLY_DEEMED_DISPOSALS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<ResourceId> applyDeemedDisposals;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -507,6 +514,33 @@ public class ValuationPointDataResponse {
   }
 
 
+  public ValuationPointDataResponse applyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    this.applyDeemedDisposals = applyDeemedDisposals;
+    return this;
+  }
+
+  public ValuationPointDataResponse addApplyDeemedDisposalsItem(ResourceId applyDeemedDisposalsItem) {
+    if (this.applyDeemedDisposals == null) {
+      this.applyDeemedDisposals = new ArrayList<>();
+    }
+    this.applyDeemedDisposals.add(applyDeemedDisposalsItem);
+    return this;
+  }
+
+  /**
+   * The deemed disposal definitions the Valuation Point applies, in the order they run, when the request resolved to the Valuation Point itself. Empty when it applies none.
+   * @return applyDeemedDisposals
+   */
+  @javax.annotation.Nullable
+  public List<ResourceId> getApplyDeemedDisposals() {
+    return applyDeemedDisposals;
+  }
+
+  public void setApplyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    this.applyDeemedDisposals = applyDeemedDisposals;
+  }
+
+
   public ValuationPointDataResponse links(List<Link> links) {
     this.links = links;
     return this;
@@ -559,6 +593,7 @@ public class ValuationPointDataResponse {
         Objects.equals(this.diagnostics, valuationPointDataResponse.diagnostics) &&
         Objects.equals(this.bucketSetSeeds, valuationPointDataResponse.bucketSetSeeds) &&
         Objects.equals(this.partnerInterestShares, valuationPointDataResponse.partnerInterestShares) &&
+        Objects.equals(this.applyDeemedDisposals, valuationPointDataResponse.applyDeemedDisposals) &&
         Objects.equals(this.links, valuationPointDataResponse.links);
   }
 
@@ -568,7 +603,7 @@ public class ValuationPointDataResponse {
 
   @Override
  public int hashCode() {
-    return Objects.hash(href, type, status, fundDetails, fundValuationPointData, shareClassData, valuationPointCode, previousValuationPointCode, apportionmentResults, bucketSetResults, stagedModifications, isBackfilled, applyClearDown, diagnostics, bucketSetSeeds, partnerInterestShares, links);
+    return Objects.hash(href, type, status, fundDetails, fundValuationPointData, shareClassData, valuationPointCode, previousValuationPointCode, apportionmentResults, bucketSetResults, stagedModifications, isBackfilled, applyClearDown, diagnostics, bucketSetSeeds, partnerInterestShares, applyDeemedDisposals, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -598,6 +633,7 @@ public class ValuationPointDataResponse {
     sb.append("    diagnostics: ").append(toIndentedString(diagnostics)).append("\n");
     sb.append("    bucketSetSeeds: ").append(toIndentedString(bucketSetSeeds)).append("\n");
     sb.append("    partnerInterestShares: ").append(toIndentedString(partnerInterestShares)).append("\n");
+    sb.append("    applyDeemedDisposals: ").append(toIndentedString(applyDeemedDisposals)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

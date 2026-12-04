@@ -43,7 +43,8 @@ import com.finbourne.sdk.JSON;
   AllocationReceivable.JSON_PROPERTY_BUCKET,
   AllocationReceivable.JSON_PROPERTY_PORTFOLIO,
   AllocationReceivable.JSON_PROPERTY_SIDE,
-  AllocationReceivable.JSON_PROPERTY_REFUND_PAYABLE
+  AllocationReceivable.JSON_PROPERTY_REFUND_PAYABLE,
+  AllocationReceivable.JSON_PROPERTY_DEFAULTED
 })
 
 public class AllocationReceivable {
@@ -91,6 +92,11 @@ public class AllocationReceivable {
   @JsonProperty(JSON_PROPERTY_REFUND_PAYABLE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal refundPayable;
+
+  public static final String JSON_PROPERTY_DEFAULTED = "defaulted";
+  @JsonProperty(JSON_PROPERTY_DEFAULTED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal defaulted;
 
   public AllocationReceivable() {
   }
@@ -266,6 +272,25 @@ public class AllocationReceivable {
   }
 
 
+  public AllocationReceivable defaulted(java.math.BigDecimal defaulted) {
+    this.defaulted = defaulted;
+    return this;
+  }
+
+  /**
+   * What a booked Default on the call moved to the defaulted state: still owed by the investor record, but no longer counted in outstanding as capital the fund expects. The general ledger does not move.
+   * @return defaulted
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getDefaulted() {
+    return defaulted;
+  }
+
+  public void setDefaulted(java.math.BigDecimal defaulted) {
+    this.defaulted = defaulted;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -283,7 +308,8 @@ public class AllocationReceivable {
         Objects.equals(this.bucket, allocationReceivable.bucket) &&
         Objects.equals(this.portfolio, allocationReceivable.portfolio) &&
         Objects.equals(this.side, allocationReceivable.side) &&
-        (this.refundPayable == null ? allocationReceivable.refundPayable == null : (allocationReceivable.refundPayable != null && this.refundPayable.compareTo(allocationReceivable.getRefundPayable()) == 0));
+        (this.refundPayable == null ? allocationReceivable.refundPayable == null : (allocationReceivable.refundPayable != null && this.refundPayable.compareTo(allocationReceivable.getRefundPayable()) == 0)) &&
+        (this.defaulted == null ? allocationReceivable.defaulted == null : (allocationReceivable.defaulted != null && this.defaulted.compareTo(allocationReceivable.getDefaulted()) == 0));
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -292,7 +318,7 @@ public class AllocationReceivable {
 
   @Override
  public int hashCode() {
-    return Objects.hash(investorRecordId, called, received, outstanding, daysPastDue, bucket, portfolio, side, refundPayable);
+    return Objects.hash(investorRecordId, called, received, outstanding, daysPastDue, bucket, portfolio, side, refundPayable, defaulted);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -315,6 +341,7 @@ public class AllocationReceivable {
     sb.append("    portfolio: ").append(toIndentedString(portfolio)).append("\n");
     sb.append("    side: ").append(toIndentedString(side)).append("\n");
     sb.append("    refundPayable: ").append(toIndentedString(refundPayable)).append("\n");
+    sb.append("    defaulted: ").append(toIndentedString(defaulted)).append("\n");
     sb.append("}");
     return sb.toString();
   }

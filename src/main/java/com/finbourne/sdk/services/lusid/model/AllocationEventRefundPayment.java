@@ -39,7 +39,10 @@ import com.finbourne.sdk.JSON;
   AllocationEventRefundPayment.JSON_PROPERTY_AMOUNT,
   AllocationEventRefundPayment.JSON_PROPERTY_PAID_DATE,
   AllocationEventRefundPayment.JSON_PROPERTY_REFERENCE,
-  AllocationEventRefundPayment.JSON_PROPERTY_POSTING_ID
+  AllocationEventRefundPayment.JSON_PROPERTY_POSTING_ID,
+  AllocationEventRefundPayment.JSON_PROPERTY_STANDS,
+  AllocationEventRefundPayment.JSON_PROPERTY_COMMITMENT_LINE_ID,
+  AllocationEventRefundPayment.JSON_PROPERTY_REVERSED_ON
 })
 
 public class AllocationEventRefundPayment {
@@ -67,6 +70,21 @@ public class AllocationEventRefundPayment {
   @JsonProperty(JSON_PROPERTY_POSTING_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String postingId;
+
+  public static final String JSON_PROPERTY_STANDS = "stands";
+  @JsonProperty(JSON_PROPERTY_STANDS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean stands;
+
+  public static final String JSON_PROPERTY_COMMITMENT_LINE_ID = "commitmentLineId";
+  @JsonProperty(JSON_PROPERTY_COMMITMENT_LINE_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String commitmentLineId;
+
+  public static final String JSON_PROPERTY_REVERSED_ON = "reversedOn";
+  @JsonProperty(JSON_PROPERTY_REVERSED_ON)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OffsetDateTime reversedOn;
 
   public AllocationEventRefundPayment() {
   }
@@ -115,7 +133,7 @@ public class AllocationEventRefundPayment {
   }
 
   /**
-   * The date the cash was paid out. Not before the receipt that created the refund payable.
+   * The date the cash was paid out. Not before the receipt that created the refund payable, and not in a closed period (a Final or Candidate valuation point ending on or after it).
    * @return paidDate
    */
   @javax.annotation.Nullable
@@ -166,6 +184,63 @@ public class AllocationEventRefundPayment {
   }
 
 
+  public AllocationEventRefundPayment stands(Boolean stands) {
+    this.stands = stands;
+    return this;
+  }
+
+  /**
+   * Whether the payment still stands. False once it has been reversed: the refund is then owed again.
+   * @return stands
+   */
+  @javax.annotation.Nullable
+  public Boolean getStands() {
+    return stands;
+  }
+
+  public void setStands(Boolean stands) {
+    this.stands = stands;
+  }
+
+
+  public AllocationEventRefundPayment commitmentLineId(String commitmentLineId) {
+    this.commitmentLineId = commitmentLineId;
+    return this;
+  }
+
+  /**
+   * The commitment line whose refund the payment paid.
+   * @return commitmentLineId
+   */
+  @javax.annotation.Nullable
+  public String getCommitmentLineId() {
+    return commitmentLineId;
+  }
+
+  public void setCommitmentLineId(String commitmentLineId) {
+    this.commitmentLineId = commitmentLineId;
+  }
+
+
+  public AllocationEventRefundPayment reversedOn(OffsetDateTime reversedOn) {
+    this.reversedOn = reversedOn;
+    return this;
+  }
+
+  /**
+   * The date the payment&#39;s reversal was posted at, when it has been reversed.
+   * @return reversedOn
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getReversedOn() {
+    return reversedOn;
+  }
+
+  public void setReversedOn(OffsetDateTime reversedOn) {
+    this.reversedOn = reversedOn;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -179,7 +254,10 @@ public class AllocationEventRefundPayment {
         (this.amount == null ? allocationEventRefundPayment.amount == null : (allocationEventRefundPayment.amount != null && this.amount.compareTo(allocationEventRefundPayment.getAmount()) == 0)) &&
         Objects.equals(this.paidDate, allocationEventRefundPayment.paidDate) &&
         Objects.equals(this.reference, allocationEventRefundPayment.reference) &&
-        Objects.equals(this.postingId, allocationEventRefundPayment.postingId);
+        Objects.equals(this.postingId, allocationEventRefundPayment.postingId) &&
+        Objects.equals(this.stands, allocationEventRefundPayment.stands) &&
+        Objects.equals(this.commitmentLineId, allocationEventRefundPayment.commitmentLineId) &&
+        Objects.equals(this.reversedOn, allocationEventRefundPayment.reversedOn);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -188,7 +266,7 @@ public class AllocationEventRefundPayment {
 
   @Override
  public int hashCode() {
-    return Objects.hash(investorRecordId, amount, paidDate, reference, postingId);
+    return Objects.hash(investorRecordId, amount, paidDate, reference, postingId, stands, commitmentLineId, reversedOn);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -207,6 +285,9 @@ public class AllocationEventRefundPayment {
     sb.append("    paidDate: ").append(toIndentedString(paidDate)).append("\n");
     sb.append("    reference: ").append(toIndentedString(reference)).append("\n");
     sb.append("    postingId: ").append(toIndentedString(postingId)).append("\n");
+    sb.append("    stands: ").append(toIndentedString(stands)).append("\n");
+    sb.append("    commitmentLineId: ").append(toIndentedString(commitmentLineId)).append("\n");
+    sb.append("    reversedOn: ").append(toIndentedString(reversedOn)).append("\n");
     sb.append("}");
     return sb.toString();
   }

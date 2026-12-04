@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **accountingMethod** | **String** | Determines the accounting treatment given to the simple position portfolio&#39;s tax lots. A non-default value is required. Available values: AverageCost, FirstInFirstOut, LastInFirstOut, HighestCostFirst, LowestCostFirst, ProRateByUnits, ProRateByCost, ProRateByCostPortfolioCurrency, IntraDayThenFirstInFirstOut, LongTermHighestCostFirst, LongTermHighestCostFirstPortfolioCurrency, HighestCostFirstPortfolioCurrency, LowestCostFirstPortfolioCurrency, MaximumLossMinimumGain, MaximumLossMinimumGainPortfolioCurrency. | [default to String]
 **subHoldingKeys** | **List&lt;String&gt;** | A set of unique transaction properties to group the derived transaction portfolio&#39;s holdings by, perhaps for strategy tagging. Each property must be from the &#39;Transaction&#39; domain and identified by a key in the format {domain}/{scope}/{code}, for example &#39;Transaction/strategies/quantsignal&#39;. See https://support.lusid.com/docs/how-do-i-register-sub-holding-keys-shks-with-a-portfolio for more information. | [optional] [default to List<String>]
 **amortisationMethod** | **String** | The amortisation method used by the portfolio for the calculation. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate. | [default to String]
+**amortisationHorizon** | [**AmortisationHorizon**](AmortisationHorizon.md) |  | [optional] [default to AmortisationHorizon]
 **transactionTypeScope** | **String** | The scope of the transaction types. | [default to String]
 **cashGainLossCalculationDate** | **String** | The option when the Cash Gain Loss to be calulated, TransactionDate/SettlementDate. A non-default value is required. Available values: SettlementDate, TransactionDate. | [default to String]
 **amortisationRuleSetId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
@@ -48,6 +49,7 @@ ResourceId holdingRecipeId = new ResourceId();
 String accountingMethod = "example accountingMethod";
 @javax.annotation.Nullable List<String> subHoldingKeys = new List<String>();
 String amortisationMethod = "example amortisationMethod";
+AmortisationHorizon amortisationHorizon = new AmortisationHorizon();
 String transactionTypeScope = "example transactionTypeScope";
 String cashGainLossCalculationDate = "example cashGainLossCalculationDate";
 ResourceId amortisationRuleSetId = new ResourceId();
@@ -75,6 +77,7 @@ NavTypeDefinition navTypeDefinitionInstance = new NavTypeDefinition()
     .accountingMethod(accountingMethod)
     .subHoldingKeys(subHoldingKeys)
     .amortisationMethod(amortisationMethod)
+    .amortisationHorizon(amortisationHorizon)
     .transactionTypeScope(transactionTypeScope)
     .cashGainLossCalculationDate(cashGainLossCalculationDate)
     .amortisationRuleSetId(amortisationRuleSetId)

@@ -42,7 +42,8 @@ import com.finbourne.sdk.JSON;
   UpsertExternalDealingEstimateResult.JSON_PROPERTY_DEALING_POINT,
   UpsertExternalDealingEstimateResult.JSON_PROPERTY_LATE,
   UpsertExternalDealingEstimateResult.JSON_PROPERTY_UPSERTED_ESTIMATES,
-  UpsertExternalDealingEstimateResult.JSON_PROPERTY_DELETED_ESTIMATES
+  UpsertExternalDealingEstimateResult.JSON_PROPERTY_DELETED_ESTIMATES,
+  UpsertExternalDealingEstimateResult.JSON_PROPERTY_MODE
 })
 
 public class UpsertExternalDealingEstimateResult {
@@ -70,6 +71,11 @@ public class UpsertExternalDealingEstimateResult {
   @JsonProperty(JSON_PROPERTY_DELETED_ESTIMATES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<ResourceId> deletedEstimates;
+
+  public static final String JSON_PROPERTY_MODE = "mode";
+  @JsonProperty(JSON_PROPERTY_MODE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String mode;
 
   public UpsertExternalDealingEstimateResult() {
   }
@@ -185,6 +191,25 @@ public class UpsertExternalDealingEstimateResult {
   }
 
 
+  public UpsertExternalDealingEstimateResult mode(String mode) {
+    this.mode = mode;
+    return this;
+  }
+
+  /**
+   * Get mode
+   * @return mode
+   */
+  @javax.annotation.Nullable
+  public String getMode() {
+    return mode;
+  }
+
+  public void setMode(String mode) {
+    this.mode = mode;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -198,7 +223,8 @@ public class UpsertExternalDealingEstimateResult {
         Objects.equals(this.dealingPoint, upsertExternalDealingEstimateResult.dealingPoint) &&
         Objects.equals(this.late, upsertExternalDealingEstimateResult.late) &&
         Objects.equals(this.upsertedEstimates, upsertExternalDealingEstimateResult.upsertedEstimates) &&
-        Objects.equals(this.deletedEstimates, upsertExternalDealingEstimateResult.deletedEstimates);
+        Objects.equals(this.deletedEstimates, upsertExternalDealingEstimateResult.deletedEstimates) &&
+        Objects.equals(this.mode, upsertExternalDealingEstimateResult.mode);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -207,7 +233,7 @@ public class UpsertExternalDealingEstimateResult {
 
   @Override
  public int hashCode() {
-    return Objects.hash(fundId, dealingPoint, late, upsertedEstimates, deletedEstimates);
+    return Objects.hash(fundId, dealingPoint, late, upsertedEstimates, deletedEstimates, mode);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -226,6 +252,7 @@ public class UpsertExternalDealingEstimateResult {
     sb.append("    late: ").append(toIndentedString(late)).append("\n");
     sb.append("    upsertedEstimates: ").append(toIndentedString(upsertedEstimates)).append("\n");
     sb.append("    deletedEstimates: ").append(toIndentedString(deletedEstimates)).append("\n");
+    sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
     sb.append("}");
     return sb.toString();
   }

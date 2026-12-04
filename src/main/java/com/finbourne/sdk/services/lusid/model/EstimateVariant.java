@@ -13,11 +13,14 @@
 package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.Property;
+import com.finbourne.sdk.services.lusid.model.ResourceId;
 import com.finbourne.sdk.services.lusid.model.Version;
 import java.io.IOException;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
@@ -46,6 +49,7 @@ import com.finbourne.sdk.JSON;
   EstimateVariant.JSON_PROPERTY_HOLDINGS_AS_AT_OVERRIDE,
   EstimateVariant.JSON_PROPERTY_VALUATIONS_AS_AT_OVERRIDE,
   EstimateVariant.JSON_PROPERTY_DATE_OF_LAST_PCA_SCAN,
+  EstimateVariant.JSON_PROPERTY_APPLY_DEEMED_DISPOSALS,
   EstimateVariant.JSON_PROPERTY_PROPERTIES,
   EstimateVariant.JSON_PROPERTY_VERSION
 })
@@ -85,6 +89,11 @@ public class EstimateVariant {
   @JsonProperty(JSON_PROPERTY_DATE_OF_LAST_PCA_SCAN)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private OffsetDateTime dateOfLastPcaScan;
+
+  public static final String JSON_PROPERTY_APPLY_DEEMED_DISPOSALS = "applyDeemedDisposals";
+  @JsonProperty(JSON_PROPERTY_APPLY_DEEMED_DISPOSALS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<ResourceId> applyDeemedDisposals;
 
   public static final String JSON_PROPERTY_PROPERTIES = "properties";
   @JsonProperty(JSON_PROPERTY_PROPERTIES)
@@ -232,6 +241,33 @@ public class EstimateVariant {
   }
 
 
+  public EstimateVariant applyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    this.applyDeemedDisposals = applyDeemedDisposals;
+    return this;
+  }
+
+  public EstimateVariant addApplyDeemedDisposalsItem(ResourceId applyDeemedDisposalsItem) {
+    if (this.applyDeemedDisposals == null) {
+      this.applyDeemedDisposals = new ArrayList<>();
+    }
+    this.applyDeemedDisposals.add(applyDeemedDisposalsItem);
+    return this;
+  }
+
+  /**
+   * The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none.
+   * @return applyDeemedDisposals
+   */
+  @javax.annotation.Nullable
+  public List<ResourceId> getApplyDeemedDisposals() {
+    return applyDeemedDisposals;
+  }
+
+  public void setApplyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    this.applyDeemedDisposals = applyDeemedDisposals;
+  }
+
+
   public EstimateVariant properties(Map<String, Property> properties) {
     this.properties = properties;
     return this;
@@ -294,6 +330,7 @@ public class EstimateVariant {
         Objects.equals(this.holdingsAsAtOverride, estimateVariant.holdingsAsAtOverride) &&
         Objects.equals(this.valuationsAsAtOverride, estimateVariant.valuationsAsAtOverride) &&
         Objects.equals(this.dateOfLastPcaScan, estimateVariant.dateOfLastPcaScan) &&
+        Objects.equals(this.applyDeemedDisposals, estimateVariant.applyDeemedDisposals) &&
         Objects.equals(this.properties, estimateVariant.properties) &&
         Objects.equals(this.version, estimateVariant.version);
   }
@@ -304,7 +341,7 @@ public class EstimateVariant {
 
   @Override
  public int hashCode() {
-    return Objects.hash(variant, displayName, description, asAt, holdingsAsAtOverride, valuationsAsAtOverride, dateOfLastPcaScan, properties, version);
+    return Objects.hash(variant, displayName, description, asAt, holdingsAsAtOverride, valuationsAsAtOverride, dateOfLastPcaScan, applyDeemedDisposals, properties, version);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -325,6 +362,7 @@ public class EstimateVariant {
     sb.append("    holdingsAsAtOverride: ").append(toIndentedString(holdingsAsAtOverride)).append("\n");
     sb.append("    valuationsAsAtOverride: ").append(toIndentedString(valuationsAsAtOverride)).append("\n");
     sb.append("    dateOfLastPcaScan: ").append(toIndentedString(dateOfLastPcaScan)).append("\n");
+    sb.append("    applyDeemedDisposals: ").append(toIndentedString(applyDeemedDisposals)).append("\n");
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("}");

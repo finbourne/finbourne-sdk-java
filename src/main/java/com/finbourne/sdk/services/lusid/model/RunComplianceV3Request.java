@@ -41,8 +41,8 @@ import com.finbourne.sdk.JSON;
   RunComplianceV3Request.JSON_PROPERTY_RULE_IDS,
   RunComplianceV3Request.JSON_PROPERTY_PORTFOLIO_IDS,
   RunComplianceV3Request.JSON_PROPERTY_RECIPE_ID,
-  RunComplianceV3Request.JSON_PROPERTY_EFFECTIVE_AT,
-  RunComplianceV3Request.JSON_PROPERTY_AS_AT
+  RunComplianceV3Request.JSON_PROPERTY_EVALUATION_EFFECTIVE_AT,
+  RunComplianceV3Request.JSON_PROPERTY_EVALUATION_AS_AT
 })
 
 public class RunComplianceV3Request {
@@ -61,15 +61,15 @@ public class RunComplianceV3Request {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private ResourceId recipeId;
 
-  public static final String JSON_PROPERTY_EFFECTIVE_AT = "effectiveAt";
-  @JsonProperty(JSON_PROPERTY_EFFECTIVE_AT)
+  public static final String JSON_PROPERTY_EVALUATION_EFFECTIVE_AT = "evaluationEffectiveAt";
+  @JsonProperty(JSON_PROPERTY_EVALUATION_EFFECTIVE_AT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private OffsetDateTime effectiveAt;
+  private OffsetDateTime evaluationEffectiveAt;
 
-  public static final String JSON_PROPERTY_AS_AT = "asAt";
-  @JsonProperty(JSON_PROPERTY_AS_AT)
+  public static final String JSON_PROPERTY_EVALUATION_AS_AT = "evaluationAsAt";
+  @JsonProperty(JSON_PROPERTY_EVALUATION_AS_AT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private OffsetDateTime asAt;
+  private OffsetDateTime evaluationAsAt;
 
   public RunComplianceV3Request() {
   }
@@ -147,41 +147,41 @@ public class RunComplianceV3Request {
   }
 
 
-  public RunComplianceV3Request effectiveAt(OffsetDateTime effectiveAt) {
-    this.effectiveAt = effectiveAt;
+  public RunComplianceV3Request evaluationEffectiveAt(OffsetDateTime evaluationEffectiveAt) {
+    this.evaluationEffectiveAt = evaluationEffectiveAt;
     return this;
   }
 
   /**
-   * Get effectiveAt
-   * @return effectiveAt
+   * Get evaluationEffectiveAt
+   * @return evaluationEffectiveAt
    */
   @javax.annotation.Nullable
-  public OffsetDateTime getEffectiveAt() {
-    return effectiveAt;
+  public OffsetDateTime getEvaluationEffectiveAt() {
+    return evaluationEffectiveAt;
   }
 
-  public void setEffectiveAt(OffsetDateTime effectiveAt) {
-    this.effectiveAt = effectiveAt;
+  public void setEvaluationEffectiveAt(OffsetDateTime evaluationEffectiveAt) {
+    this.evaluationEffectiveAt = evaluationEffectiveAt;
   }
 
 
-  public RunComplianceV3Request asAt(OffsetDateTime asAt) {
-    this.asAt = asAt;
+  public RunComplianceV3Request evaluationAsAt(OffsetDateTime evaluationAsAt) {
+    this.evaluationAsAt = evaluationAsAt;
     return this;
   }
 
   /**
-   * Get asAt
-   * @return asAt
+   * Get evaluationAsAt
+   * @return evaluationAsAt
    */
   @javax.annotation.Nullable
-  public OffsetDateTime getAsAt() {
-    return asAt;
+  public OffsetDateTime getEvaluationAsAt() {
+    return evaluationAsAt;
   }
 
-  public void setAsAt(OffsetDateTime asAt) {
-    this.asAt = asAt;
+  public void setEvaluationAsAt(OffsetDateTime evaluationAsAt) {
+    this.evaluationAsAt = evaluationAsAt;
   }
 
 
@@ -197,8 +197,8 @@ public class RunComplianceV3Request {
     return Objects.equals(this.ruleIds, runComplianceV3Request.ruleIds) &&
         Objects.equals(this.portfolioIds, runComplianceV3Request.portfolioIds) &&
         Objects.equals(this.recipeId, runComplianceV3Request.recipeId) &&
-        Objects.equals(this.effectiveAt, runComplianceV3Request.effectiveAt) &&
-        Objects.equals(this.asAt, runComplianceV3Request.asAt);
+        Objects.equals(this.evaluationEffectiveAt, runComplianceV3Request.evaluationEffectiveAt) &&
+        Objects.equals(this.evaluationAsAt, runComplianceV3Request.evaluationAsAt);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -207,7 +207,7 @@ public class RunComplianceV3Request {
 
   @Override
  public int hashCode() {
-    return Objects.hash(ruleIds, portfolioIds, recipeId, effectiveAt, asAt);
+    return Objects.hash(ruleIds, portfolioIds, recipeId, evaluationEffectiveAt, evaluationAsAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -224,8 +224,8 @@ public class RunComplianceV3Request {
     sb.append("    ruleIds: ").append(toIndentedString(ruleIds)).append("\n");
     sb.append("    portfolioIds: ").append(toIndentedString(portfolioIds)).append("\n");
     sb.append("    recipeId: ").append(toIndentedString(recipeId)).append("\n");
-    sb.append("    effectiveAt: ").append(toIndentedString(effectiveAt)).append("\n");
-    sb.append("    asAt: ").append(toIndentedString(asAt)).append("\n");
+    sb.append("    evaluationEffectiveAt: ").append(toIndentedString(evaluationEffectiveAt)).append("\n");
+    sb.append("    evaluationAsAt: ").append(toIndentedString(evaluationAsAt)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **description** | **String** | A description of the rule. | [optional] [default to String]
 **filter** | **String** | The filter for this rule. | [default to String]
 **amortisationMethod** | **String** | The filter for this rule. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate. | [default to String]
+**horizon** | [**AmortisationHorizon**](AmortisationHorizon.md) |  | [optional] [default to AmortisationHorizon]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.AmortisationRule;
@@ -20,13 +21,15 @@ String name = "example name";
 @javax.annotation.Nullable String description = "example description";
 String filter = "example filter";
 String amortisationMethod = "example amortisationMethod";
+AmortisationHorizon horizon = new AmortisationHorizon();
 
 
 AmortisationRule amortisationRuleInstance = new AmortisationRule()
     .name(name)
     .description(description)
     .filter(filter)
-    .amortisationMethod(amortisationMethod);
+    .amortisationMethod(amortisationMethod)
+    .horizon(horizon);
 ```
 
 

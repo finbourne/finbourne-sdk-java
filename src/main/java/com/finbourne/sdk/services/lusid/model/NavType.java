@@ -12,6 +12,7 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.AmortisationHorizon;
 import com.finbourne.sdk.services.lusid.model.NavSettlementConfiguration;
 import com.finbourne.sdk.services.lusid.model.ResourceId;
 import com.finbourne.sdk.services.lusid.model.SwingPricingRule;
@@ -53,6 +54,7 @@ import com.finbourne.sdk.JSON;
   NavType.JSON_PROPERTY_ACCOUNTING_METHOD,
   NavType.JSON_PROPERTY_SUB_HOLDING_KEYS,
   NavType.JSON_PROPERTY_AMORTISATION_METHOD,
+  NavType.JSON_PROPERTY_AMORTISATION_HORIZON,
   NavType.JSON_PROPERTY_TRANSACTION_TYPE_SCOPE,
   NavType.JSON_PROPERTY_CASH_GAIN_LOSS_CALCULATION_DATE,
   NavType.JSON_PROPERTY_AMORTISATION_RULE_SET_ID,
@@ -137,6 +139,11 @@ public class NavType {
   @JsonProperty(JSON_PROPERTY_AMORTISATION_METHOD)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private String amortisationMethod;
+
+  public static final String JSON_PROPERTY_AMORTISATION_HORIZON = "amortisationHorizon";
+  @JsonProperty(JSON_PROPERTY_AMORTISATION_HORIZON)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private AmortisationHorizon amortisationHorizon;
 
   public static final String JSON_PROPERTY_TRANSACTION_TYPE_SCOPE = "transactionTypeScope";
   @JsonProperty(JSON_PROPERTY_TRANSACTION_TYPE_SCOPE)
@@ -491,6 +498,25 @@ public class NavType {
   }
 
 
+  public NavType amortisationHorizon(AmortisationHorizon amortisationHorizon) {
+    this.amortisationHorizon = amortisationHorizon;
+    return this;
+  }
+
+  /**
+   * Get amortisationHorizon
+   * @return amortisationHorizon
+   */
+  @javax.annotation.Nullable
+  public AmortisationHorizon getAmortisationHorizon() {
+    return amortisationHorizon;
+  }
+
+  public void setAmortisationHorizon(AmortisationHorizon amortisationHorizon) {
+    this.amortisationHorizon = amortisationHorizon;
+  }
+
+
   public NavType transactionTypeScope(String transactionTypeScope) {
     this.transactionTypeScope = transactionTypeScope;
     return this;
@@ -742,6 +768,7 @@ public class NavType {
         Objects.equals(this.accountingMethod, navType.accountingMethod) &&
         Objects.equals(this.subHoldingKeys, navType.subHoldingKeys) &&
         Objects.equals(this.amortisationMethod, navType.amortisationMethod) &&
+        Objects.equals(this.amortisationHorizon, navType.amortisationHorizon) &&
         Objects.equals(this.transactionTypeScope, navType.transactionTypeScope) &&
         Objects.equals(this.cashGainLossCalculationDate, navType.cashGainLossCalculationDate) &&
         Objects.equals(this.amortisationRuleSetId, navType.amortisationRuleSetId) &&
@@ -762,7 +789,7 @@ public class NavType {
 
   @Override
  public int hashCode() {
-    return Objects.hash(status, reportingFromValuationPointCode, code, displayName, description, chartOfAccountsId, postingModuleCodes, cleardownModuleCodes, settlementConfiguration, valuationRecipeId, holdingRecipeId, accountingMethod, subHoldingKeys, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, amortisationRuleSetId, leaderNavTypeCode, transactionTemplateScope, transactionExclusionFilter, pricingBasis, swingPricing, notionalDealingCostTableId, valuationTemplateId, chargeableGainsRegime, cashCostReliefMethod);
+    return Objects.hash(status, reportingFromValuationPointCode, code, displayName, description, chartOfAccountsId, postingModuleCodes, cleardownModuleCodes, settlementConfiguration, valuationRecipeId, holdingRecipeId, accountingMethod, subHoldingKeys, amortisationMethod, amortisationHorizon, transactionTypeScope, cashGainLossCalculationDate, amortisationRuleSetId, leaderNavTypeCode, transactionTemplateScope, transactionExclusionFilter, pricingBasis, swingPricing, notionalDealingCostTableId, valuationTemplateId, chargeableGainsRegime, cashCostReliefMethod);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -790,6 +817,7 @@ public class NavType {
     sb.append("    accountingMethod: ").append(toIndentedString(accountingMethod)).append("\n");
     sb.append("    subHoldingKeys: ").append(toIndentedString(subHoldingKeys)).append("\n");
     sb.append("    amortisationMethod: ").append(toIndentedString(amortisationMethod)).append("\n");
+    sb.append("    amortisationHorizon: ").append(toIndentedString(amortisationHorizon)).append("\n");
     sb.append("    transactionTypeScope: ").append(toIndentedString(transactionTypeScope)).append("\n");
     sb.append("    cashGainLossCalculationDate: ").append(toIndentedString(cashGainLossCalculationDate)).append("\n");
     sb.append("    amortisationRuleSetId: ").append(toIndentedString(amortisationRuleSetId)).append("\n");

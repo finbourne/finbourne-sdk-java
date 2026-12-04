@@ -12,6 +12,7 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.AmortisationHorizon;
 import java.io.IOException;
 import java.util.Arrays;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -37,7 +38,8 @@ import com.finbourne.sdk.JSON;
   AmortisationRule.JSON_PROPERTY_NAME,
   AmortisationRule.JSON_PROPERTY_DESCRIPTION,
   AmortisationRule.JSON_PROPERTY_FILTER,
-  AmortisationRule.JSON_PROPERTY_AMORTISATION_METHOD
+  AmortisationRule.JSON_PROPERTY_AMORTISATION_METHOD,
+  AmortisationRule.JSON_PROPERTY_HORIZON
 })
 
 public class AmortisationRule {
@@ -60,6 +62,11 @@ public class AmortisationRule {
   @JsonProperty(JSON_PROPERTY_AMORTISATION_METHOD)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private String amortisationMethod;
+
+  public static final String JSON_PROPERTY_HORIZON = "horizon";
+  @JsonProperty(JSON_PROPERTY_HORIZON)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private AmortisationHorizon horizon;
 
   public AmortisationRule() {
   }
@@ -140,6 +147,25 @@ public class AmortisationRule {
   }
 
 
+  public AmortisationRule horizon(AmortisationHorizon horizon) {
+    this.horizon = horizon;
+    return this;
+  }
+
+  /**
+   * Get horizon
+   * @return horizon
+   */
+  @javax.annotation.Nullable
+  public AmortisationHorizon getHorizon() {
+    return horizon;
+  }
+
+  public void setHorizon(AmortisationHorizon horizon) {
+    this.horizon = horizon;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -152,7 +178,8 @@ public class AmortisationRule {
     return Objects.equals(this.name, amortisationRule.name) &&
         Objects.equals(this.description, amortisationRule.description) &&
         Objects.equals(this.filter, amortisationRule.filter) &&
-        Objects.equals(this.amortisationMethod, amortisationRule.amortisationMethod);
+        Objects.equals(this.amortisationMethod, amortisationRule.amortisationMethod) &&
+        Objects.equals(this.horizon, amortisationRule.horizon);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -161,7 +188,7 @@ public class AmortisationRule {
 
   @Override
  public int hashCode() {
-    return Objects.hash(name, description, filter, amortisationMethod);
+    return Objects.hash(name, description, filter, amortisationMethod, horizon);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -179,6 +206,7 @@ public class AmortisationRule {
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    filter: ").append(toIndentedString(filter)).append("\n");
     sb.append("    amortisationMethod: ").append(toIndentedString(amortisationMethod)).append("\n");
+    sb.append("    horizon: ").append(toIndentedString(horizon)).append("\n");
     sb.append("}");
     return sb.toString();
   }

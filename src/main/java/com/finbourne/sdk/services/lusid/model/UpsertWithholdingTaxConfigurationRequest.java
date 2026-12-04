@@ -41,7 +41,8 @@ import com.finbourne.sdk.JSON;
   UpsertWithholdingTaxConfigurationRequest.JSON_PROPERTY_ANOMALY_DATASET,
   UpsertWithholdingTaxConfigurationRequest.JSON_PROPERTY_MAIN_DATASET,
   UpsertWithholdingTaxConfigurationRequest.JSON_PROPERTY_SOURCE_PRIORITY,
-  UpsertWithholdingTaxConfigurationRequest.JSON_PROPERTY_VALUE_SOURCES
+  UpsertWithholdingTaxConfigurationRequest.JSON_PROPERTY_VALUE_SOURCES,
+  UpsertWithholdingTaxConfigurationRequest.JSON_PROPERTY_CLAIM_DEADLINE_DATASET
 })
 
 public class UpsertWithholdingTaxConfigurationRequest {
@@ -64,6 +65,11 @@ public class UpsertWithholdingTaxConfigurationRequest {
   @JsonProperty(JSON_PROPERTY_VALUE_SOURCES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<WithholdingTaxValueSource> valueSources;
+
+  public static final String JSON_PROPERTY_CLAIM_DEADLINE_DATASET = "claimDeadlineDataset";
+  @JsonProperty(JSON_PROPERTY_CLAIM_DEADLINE_DATASET)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private ResourceId claimDeadlineDataset;
 
   public UpsertWithholdingTaxConfigurationRequest() {
   }
@@ -160,6 +166,25 @@ public class UpsertWithholdingTaxConfigurationRequest {
   }
 
 
+  public UpsertWithholdingTaxConfigurationRequest claimDeadlineDataset(ResourceId claimDeadlineDataset) {
+    this.claimDeadlineDataset = claimDeadlineDataset;
+    return this;
+  }
+
+  /**
+   * Get claimDeadlineDataset
+   * @return claimDeadlineDataset
+   */
+  @javax.annotation.Nullable
+  public ResourceId getClaimDeadlineDataset() {
+    return claimDeadlineDataset;
+  }
+
+  public void setClaimDeadlineDataset(ResourceId claimDeadlineDataset) {
+    this.claimDeadlineDataset = claimDeadlineDataset;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -172,7 +197,8 @@ public class UpsertWithholdingTaxConfigurationRequest {
     return Objects.equals(this.anomalyDataset, upsertWithholdingTaxConfigurationRequest.anomalyDataset) &&
         Objects.equals(this.mainDataset, upsertWithholdingTaxConfigurationRequest.mainDataset) &&
         Objects.equals(this.sourcePriority, upsertWithholdingTaxConfigurationRequest.sourcePriority) &&
-        Objects.equals(this.valueSources, upsertWithholdingTaxConfigurationRequest.valueSources);
+        Objects.equals(this.valueSources, upsertWithholdingTaxConfigurationRequest.valueSources) &&
+        Objects.equals(this.claimDeadlineDataset, upsertWithholdingTaxConfigurationRequest.claimDeadlineDataset);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -181,7 +207,7 @@ public class UpsertWithholdingTaxConfigurationRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(anomalyDataset, mainDataset, sourcePriority, valueSources);
+    return Objects.hash(anomalyDataset, mainDataset, sourcePriority, valueSources, claimDeadlineDataset);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -199,6 +225,7 @@ public class UpsertWithholdingTaxConfigurationRequest {
     sb.append("    mainDataset: ").append(toIndentedString(mainDataset)).append("\n");
     sb.append("    sourcePriority: ").append(toIndentedString(sourcePriority)).append("\n");
     sb.append("    valueSources: ").append(toIndentedString(valueSources)).append("\n");
+    sb.append("    claimDeadlineDataset: ").append(toIndentedString(claimDeadlineDataset)).append("\n");
     sb.append("}");
     return sb.toString();
   }

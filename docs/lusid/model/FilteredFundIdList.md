@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **values** | [**List&lt;ResourceId&gt;**](ResourceId.md) |  | [optional] [readonly] [default to List<ResourceId>]
 **navTypeCodesHint** | **List&lt;String&gt;** |  | [optional] [default to List<String>]
 **navTypeSelection** | **String** | Available values: First, All. | [optional] [default to String]
+**navTypeFallback** | **String** | Available values: Primary, Exclude. | [optional] [default to String]
 **resolvedFundNavTypeCodes** | [**List&lt;FundNavTypeCodes&gt;**](FundNavTypeCodes.md) |  | [optional] [readonly] [default to List<FundNavTypeCodes>]
 
 ```java
@@ -22,6 +23,7 @@ String filter = "example filter";
 @javax.annotation.Nullable List<ResourceId> values = new List<ResourceId>();
 @javax.annotation.Nullable List<String> navTypeCodesHint = new List<String>();
 String navTypeSelection = "example navTypeSelection";
+String navTypeFallback = "example navTypeFallback";
 @javax.annotation.Nullable List<FundNavTypeCodes> resolvedFundNavTypeCodes = new List<FundNavTypeCodes>();
 
 
@@ -30,6 +32,7 @@ FilteredFundIdList filteredFundIdListInstance = new FilteredFundIdList()
     .values(values)
     .navTypeCodesHint(navTypeCodesHint)
     .navTypeSelection(navTypeSelection)
+    .navTypeFallback(navTypeFallback)
     .resolvedFundNavTypeCodes(resolvedFundNavTypeCodes);
 ```
 

@@ -48,6 +48,7 @@ import com.finbourne.sdk.JSON;
   WithholdingTaxConfiguration.JSON_PROPERTY_SOURCE_PRIORITY,
   WithholdingTaxConfiguration.JSON_PROPERTY_VALUE_SOURCES,
   WithholdingTaxConfiguration.JSON_PROPERTY_VERSION,
+  WithholdingTaxConfiguration.JSON_PROPERTY_CLAIM_DEADLINE_DATASET,
   WithholdingTaxConfiguration.JSON_PROPERTY_LINKS
 })
 
@@ -86,6 +87,11 @@ public class WithholdingTaxConfiguration {
   @JsonProperty(JSON_PROPERTY_VERSION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Version version;
+
+  public static final String JSON_PROPERTY_CLAIM_DEADLINE_DATASET = "claimDeadlineDataset";
+  @JsonProperty(JSON_PROPERTY_CLAIM_DEADLINE_DATASET)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private ResourceId claimDeadlineDataset;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -244,6 +250,25 @@ public class WithholdingTaxConfiguration {
   }
 
 
+  public WithholdingTaxConfiguration claimDeadlineDataset(ResourceId claimDeadlineDataset) {
+    this.claimDeadlineDataset = claimDeadlineDataset;
+    return this;
+  }
+
+  /**
+   * Get claimDeadlineDataset
+   * @return claimDeadlineDataset
+   */
+  @javax.annotation.Nullable
+  public ResourceId getClaimDeadlineDataset() {
+    return claimDeadlineDataset;
+  }
+
+  public void setClaimDeadlineDataset(ResourceId claimDeadlineDataset) {
+    this.claimDeadlineDataset = claimDeadlineDataset;
+  }
+
+
   public WithholdingTaxConfiguration links(List<Link> links) {
     this.links = links;
     return this;
@@ -287,6 +312,7 @@ public class WithholdingTaxConfiguration {
         Objects.equals(this.sourcePriority, withholdingTaxConfiguration.sourcePriority) &&
         Objects.equals(this.valueSources, withholdingTaxConfiguration.valueSources) &&
         Objects.equals(this.version, withholdingTaxConfiguration.version) &&
+        Objects.equals(this.claimDeadlineDataset, withholdingTaxConfiguration.claimDeadlineDataset) &&
         Objects.equals(this.links, withholdingTaxConfiguration.links);
   }
 
@@ -296,7 +322,7 @@ public class WithholdingTaxConfiguration {
 
   @Override
  public int hashCode() {
-    return Objects.hash(href, id, anomalyDataset, mainDataset, sourcePriority, valueSources, version, links);
+    return Objects.hash(href, id, anomalyDataset, mainDataset, sourcePriority, valueSources, version, claimDeadlineDataset, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -317,6 +343,7 @@ public class WithholdingTaxConfiguration {
     sb.append("    sourcePriority: ").append(toIndentedString(sourcePriority)).append("\n");
     sb.append("    valueSources: ").append(toIndentedString(valueSources)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
+    sb.append("    claimDeadlineDataset: ").append(toIndentedString(claimDeadlineDataset)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

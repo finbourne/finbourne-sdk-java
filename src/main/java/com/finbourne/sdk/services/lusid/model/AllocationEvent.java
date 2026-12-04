@@ -17,6 +17,7 @@ import com.finbourne.sdk.services.lusid.model.AllocationEventBookingError;
 import com.finbourne.sdk.services.lusid.model.AllocationEventBookingWarning;
 import com.finbourne.sdk.services.lusid.model.AllocationEventComponent;
 import com.finbourne.sdk.services.lusid.model.AllocationEventDealFunding;
+import com.finbourne.sdk.services.lusid.model.AllocationEventDefaulter;
 import com.finbourne.sdk.services.lusid.model.AllocationEventEqualisation;
 import com.finbourne.sdk.services.lusid.model.AllocationEventReceipt;
 import com.finbourne.sdk.services.lusid.model.AllocationEventRefundPayment;
@@ -89,6 +90,9 @@ import com.finbourne.sdk.JSON;
   AllocationEvent.JSON_PROPERTY_RECEIPTS,
   AllocationEvent.JSON_PROPERTY_REFUND_PAYMENTS,
   AllocationEvent.JSON_PROPERTY_TRANSFEREES,
+  AllocationEvent.JSON_PROPERTY_DEFAULTED_EVENT_ID,
+  AllocationEvent.JSON_PROPERTY_DEFAULTERS,
+  AllocationEvent.JSON_PROPERTY_UNCOVERED_SHORTFALL,
   AllocationEvent.JSON_PROPERTY_LINKS
 })
 
@@ -262,6 +266,21 @@ public class AllocationEvent {
   @JsonProperty(JSON_PROPERTY_TRANSFEREES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<AllocationEventTransferee> transferees;
+
+  public static final String JSON_PROPERTY_DEFAULTED_EVENT_ID = "defaultedEventId";
+  @JsonProperty(JSON_PROPERTY_DEFAULTED_EVENT_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private ResourceId defaultedEventId;
+
+  public static final String JSON_PROPERTY_DEFAULTERS = "defaulters";
+  @JsonProperty(JSON_PROPERTY_DEFAULTERS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<AllocationEventDefaulter> defaulters;
+
+  public static final String JSON_PROPERTY_UNCOVERED_SHORTFALL = "uncoveredShortfall";
+  @JsonProperty(JSON_PROPERTY_UNCOVERED_SHORTFALL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal uncoveredShortfall;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -1005,6 +1024,71 @@ public class AllocationEvent {
   }
 
 
+  public AllocationEvent defaultedEventId(ResourceId defaultedEventId) {
+    this.defaultedEventId = defaultedEventId;
+    return this;
+  }
+
+  /**
+   * Get defaultedEventId
+   * @return defaultedEventId
+   */
+  @javax.annotation.Nullable
+  public ResourceId getDefaultedEventId() {
+    return defaultedEventId;
+  }
+
+  public void setDefaultedEventId(ResourceId defaultedEventId) {
+    this.defaultedEventId = defaultedEventId;
+  }
+
+
+  public AllocationEvent defaulters(List<AllocationEventDefaulter> defaulters) {
+    this.defaulters = defaulters;
+    return this;
+  }
+
+  public AllocationEvent addDefaultersItem(AllocationEventDefaulter defaultersItem) {
+    if (this.defaulters == null) {
+      this.defaulters = new ArrayList<>();
+    }
+    this.defaulters.add(defaultersItem);
+    return this;
+  }
+
+  /**
+   * For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none.
+   * @return defaulters
+   */
+  @javax.annotation.Nullable
+  public List<AllocationEventDefaulter> getDefaulters() {
+    return defaulters;
+  }
+
+  public void setDefaulters(List<AllocationEventDefaulter> defaulters) {
+    this.defaulters = defaulters;
+  }
+
+
+  public AllocationEvent uncoveredShortfall(java.math.BigDecimal uncoveredShortfall) {
+    this.uncoveredShortfall = uncoveredShortfall;
+    return this;
+  }
+
+  /**
+   * For a Default event, the part of the shortfall that no line could be overcalled for, which stays with the defaulters. Zero when the overcall covers the shortfall; the whole shortfall when every line on the call defaults.
+   * @return uncoveredShortfall
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getUncoveredShortfall() {
+    return uncoveredShortfall;
+  }
+
+  public void setUncoveredShortfall(java.math.BigDecimal uncoveredShortfall) {
+    this.uncoveredShortfall = uncoveredShortfall;
+  }
+
+
   public AllocationEvent links(List<Link> links) {
     this.links = links;
     return this;
@@ -1075,6 +1159,9 @@ public class AllocationEvent {
         Objects.equals(this.receipts, allocationEvent.receipts) &&
         Objects.equals(this.refundPayments, allocationEvent.refundPayments) &&
         Objects.equals(this.transferees, allocationEvent.transferees) &&
+        Objects.equals(this.defaultedEventId, allocationEvent.defaultedEventId) &&
+        Objects.equals(this.defaulters, allocationEvent.defaulters) &&
+        (this.uncoveredShortfall == null ? allocationEvent.uncoveredShortfall == null : (allocationEvent.uncoveredShortfall != null && this.uncoveredShortfall.compareTo(allocationEvent.getUncoveredShortfall()) == 0)) &&
         Objects.equals(this.links, allocationEvent.links);
   }
 
@@ -1084,7 +1171,7 @@ public class AllocationEvent {
 
   @Override
  public int hashCode() {
-    return Objects.hash(href, id, description, allocationMapId, eventType, amount, currency, eventDate, status, basisSource, allocations, bookingReference, bookedAt, reallocationReason, components, residuals, basisDiagnostics, writtenIds, bookingErrors, warnings, transfers, equalisation, useOfProceeds, dealFunding, version, parentAllocationEventId, replaces, reversal, noticeDate, dueDate, settlementDate, receipts, refundPayments, transferees, links);
+    return Objects.hash(href, id, description, allocationMapId, eventType, amount, currency, eventDate, status, basisSource, allocations, bookingReference, bookedAt, reallocationReason, components, residuals, basisDiagnostics, writtenIds, bookingErrors, warnings, transfers, equalisation, useOfProceeds, dealFunding, version, parentAllocationEventId, replaces, reversal, noticeDate, dueDate, settlementDate, receipts, refundPayments, transferees, defaultedEventId, defaulters, uncoveredShortfall, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1132,6 +1219,9 @@ public class AllocationEvent {
     sb.append("    receipts: ").append(toIndentedString(receipts)).append("\n");
     sb.append("    refundPayments: ").append(toIndentedString(refundPayments)).append("\n");
     sb.append("    transferees: ").append(toIndentedString(transferees)).append("\n");
+    sb.append("    defaultedEventId: ").append(toIndentedString(defaultedEventId)).append("\n");
+    sb.append("    defaulters: ").append(toIndentedString(defaulters)).append("\n");
+    sb.append("    uncoveredShortfall: ").append(toIndentedString(uncoveredShortfall)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

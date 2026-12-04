@@ -12,10 +12,14 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.ProcessingGroupExtraNavPoint;
+import com.finbourne.sdk.services.lusid.model.ProcessingGroupMemberOverride;
 import com.finbourne.sdk.services.lusid.model.ProcessingGroupSchedule;
 import com.finbourne.sdk.services.lusid.model.ResourceId;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
@@ -40,8 +44,14 @@ import com.finbourne.sdk.JSON;
   ProcessingGroupRequest.JSON_PROPERTY_DISPLAY_NAME,
   ProcessingGroupRequest.JSON_PROPERTY_DESCRIPTION,
   ProcessingGroupRequest.JSON_PROPERTY_SCHEDULE,
+  ProcessingGroupRequest.JSON_PROPERTY_SCHEDULE_LINES,
+  ProcessingGroupRequest.JSON_PROPERTY_TIME_ZONE,
+  ProcessingGroupRequest.JSON_PROPERTY_DATE_EXCEPTIONS,
+  ProcessingGroupRequest.JSON_PROPERTY_EXTRA_NAV_POINTS,
+  ProcessingGroupRequest.JSON_PROPERTY_MEMBER_OVERRIDES,
   ProcessingGroupRequest.JSON_PROPERTY_REFERENCE_LIST_ID,
   ProcessingGroupRequest.JSON_PROPERTY_WORKFLOW_ID,
+  ProcessingGroupRequest.JSON_PROPERTY_RUN_AS_USER_ID,
   ProcessingGroupRequest.JSON_PROPERTY_LIST_EXCEPTION_FILTER
 })
 
@@ -63,8 +73,33 @@ public class ProcessingGroupRequest {
 
   public static final String JSON_PROPERTY_SCHEDULE = "schedule";
   @JsonProperty(JSON_PROPERTY_SCHEDULE)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ProcessingGroupSchedule schedule;
+
+  public static final String JSON_PROPERTY_SCHEDULE_LINES = "scheduleLines";
+  @JsonProperty(JSON_PROPERTY_SCHEDULE_LINES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<ProcessingGroupSchedule> scheduleLines;
+
+  public static final String JSON_PROPERTY_TIME_ZONE = "timeZone";
+  @JsonProperty(JSON_PROPERTY_TIME_ZONE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String timeZone;
+
+  public static final String JSON_PROPERTY_DATE_EXCEPTIONS = "dateExceptions";
+  @JsonProperty(JSON_PROPERTY_DATE_EXCEPTIONS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<String> dateExceptions;
+
+  public static final String JSON_PROPERTY_EXTRA_NAV_POINTS = "extraNavPoints";
+  @JsonProperty(JSON_PROPERTY_EXTRA_NAV_POINTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<ProcessingGroupExtraNavPoint> extraNavPoints;
+
+  public static final String JSON_PROPERTY_MEMBER_OVERRIDES = "memberOverrides";
+  @JsonProperty(JSON_PROPERTY_MEMBER_OVERRIDES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<ProcessingGroupMemberOverride> memberOverrides;
 
   public static final String JSON_PROPERTY_REFERENCE_LIST_ID = "referenceListId";
   @JsonProperty(JSON_PROPERTY_REFERENCE_LIST_ID)
@@ -75,6 +110,11 @@ public class ProcessingGroupRequest {
   @JsonProperty(JSON_PROPERTY_WORKFLOW_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ResourceId workflowId;
+
+  public static final String JSON_PROPERTY_RUN_AS_USER_ID = "runAsUserId";
+  @JsonProperty(JSON_PROPERTY_RUN_AS_USER_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String runAsUserId;
 
   public static final String JSON_PROPERTY_LIST_EXCEPTION_FILTER = "listExceptionFilter";
   @JsonProperty(JSON_PROPERTY_LIST_EXCEPTION_FILTER)
@@ -150,13 +190,140 @@ public class ProcessingGroupRequest {
    * Get schedule
    * @return schedule
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public ProcessingGroupSchedule getSchedule() {
     return schedule;
   }
 
   public void setSchedule(ProcessingGroupSchedule schedule) {
     this.schedule = schedule;
+  }
+
+
+  public ProcessingGroupRequest scheduleLines(List<ProcessingGroupSchedule> scheduleLines) {
+    this.scheduleLines = scheduleLines;
+    return this;
+  }
+
+  public ProcessingGroupRequest addScheduleLinesItem(ProcessingGroupSchedule scheduleLinesItem) {
+    if (this.scheduleLines == null) {
+      this.scheduleLines = new ArrayList<>();
+    }
+    this.scheduleLines.add(scheduleLinesItem);
+    return this;
+  }
+
+  /**
+   * The schedule lines of the Processing Group, each with its own effectiveFrom / effectiveAt, dates rule, times of day and NAV production stage. Their NAV points are unioned, and the same instant from two lines counts once, at the more advanced NAV production stage. Give either this or schedule, not both.
+   * @return scheduleLines
+   */
+  @javax.annotation.Nullable
+  public List<ProcessingGroupSchedule> getScheduleLines() {
+    return scheduleLines;
+  }
+
+  public void setScheduleLines(List<ProcessingGroupSchedule> scheduleLines) {
+    this.scheduleLines = scheduleLines;
+  }
+
+
+  public ProcessingGroupRequest timeZone(String timeZone) {
+    this.timeZone = timeZone;
+    return this;
+  }
+
+  /**
+   * The IANA time zone (tzdb id, e.g. Europe/London) the times of day of every schedule line are local to. Required when the schedule lines have times of day; without them each date runs at UTC midnight. Defaults to the time zone of schedule when that is given.
+   * @return timeZone
+   */
+  @javax.annotation.Nullable
+  public String getTimeZone() {
+    return timeZone;
+  }
+
+  public void setTimeZone(String timeZone) {
+    this.timeZone = timeZone;
+  }
+
+
+  public ProcessingGroupRequest dateExceptions(List<String> dateExceptions) {
+    this.dateExceptions = dateExceptions;
+    return this;
+  }
+
+  public ProcessingGroupRequest addDateExceptionsItem(String dateExceptionsItem) {
+    if (this.dateExceptions == null) {
+      this.dateExceptions = new ArrayList<>();
+    }
+    this.dateExceptions.add(dateExceptionsItem);
+    return this;
+  }
+
+  /**
+   * Local dates (yyyy-MM-dd) in the time zone on which the Processing Group does not run, and, on a group with times of day, local date-times (yyyy-MM-ddTHH:mm) of single NAV points it skips. A date-time must match a scheduled NAV point. Defaults to the date exceptions of schedule when that is given.
+   * @return dateExceptions
+   */
+  @javax.annotation.Nullable
+  public List<String> getDateExceptions() {
+    return dateExceptions;
+  }
+
+  public void setDateExceptions(List<String> dateExceptions) {
+    this.dateExceptions = dateExceptions;
+  }
+
+
+  public ProcessingGroupRequest extraNavPoints(List<ProcessingGroupExtraNavPoint> extraNavPoints) {
+    this.extraNavPoints = extraNavPoints;
+    return this;
+  }
+
+  public ProcessingGroupRequest addExtraNavPointsItem(ProcessingGroupExtraNavPoint extraNavPointsItem) {
+    if (this.extraNavPoints == null) {
+      this.extraNavPoints = new ArrayList<>();
+    }
+    this.extraNavPoints.add(extraNavPointsItem);
+    return this;
+  }
+
+  /**
+   * One-off NAV points the Processing Group runs at in addition to its schedule lines, e.g. 24 December also at 16:00. Each must not already be scheduled.
+   * @return extraNavPoints
+   */
+  @javax.annotation.Nullable
+  public List<ProcessingGroupExtraNavPoint> getExtraNavPoints() {
+    return extraNavPoints;
+  }
+
+  public void setExtraNavPoints(List<ProcessingGroupExtraNavPoint> extraNavPoints) {
+    this.extraNavPoints = extraNavPoints;
+  }
+
+
+  public ProcessingGroupRequest memberOverrides(List<ProcessingGroupMemberOverride> memberOverrides) {
+    this.memberOverrides = memberOverrides;
+    return this;
+  }
+
+  public ProcessingGroupRequest addMemberOverridesItem(ProcessingGroupMemberOverride memberOverridesItem) {
+    if (this.memberOverrides == null) {
+      this.memberOverrides = new ArrayList<>();
+    }
+    this.memberOverrides.add(memberOverridesItem);
+    return this;
+  }
+
+  /**
+   * Member-level changes to the NAV points, each for one fund and NAV type at a local date and optional time in the time zone. An Add gives the member an extra NAV point, at which only the members added there are due, and still adds it where a date exception removes the point for everyone. A Remove leaves the member out at that point, or at every point on the local date when no time is given. The fund and NAV type must be a member of the group on the date, a Remove must remove a scheduled NAV point, and one member and point can have only one override.
+   * @return memberOverrides
+   */
+  @javax.annotation.Nullable
+  public List<ProcessingGroupMemberOverride> getMemberOverrides() {
+    return memberOverrides;
+  }
+
+  public void setMemberOverrides(List<ProcessingGroupMemberOverride> memberOverrides) {
+    this.memberOverrides = memberOverrides;
   }
 
 
@@ -198,6 +365,25 @@ public class ProcessingGroupRequest {
   }
 
 
+  public ProcessingGroupRequest runAsUserId(String runAsUserId) {
+    this.runAsUserId = runAsUserId;
+    return this;
+  }
+
+  /**
+   * The id of the user every run the Processing Group starts executes as, typically a service user. Required while a workflow is linked, and cannot be removed while one is.
+   * @return runAsUserId
+   */
+  @javax.annotation.Nullable
+  public String getRunAsUserId() {
+    return runAsUserId;
+  }
+
+  public void setRunAsUserId(String runAsUserId) {
+    this.runAsUserId = runAsUserId;
+  }
+
+
   public ProcessingGroupRequest listExceptionFilter(String listExceptionFilter) {
     this.listExceptionFilter = listExceptionFilter;
     return this;
@@ -230,8 +416,14 @@ public class ProcessingGroupRequest {
         Objects.equals(this.displayName, processingGroupRequest.displayName) &&
         Objects.equals(this.description, processingGroupRequest.description) &&
         Objects.equals(this.schedule, processingGroupRequest.schedule) &&
+        Objects.equals(this.scheduleLines, processingGroupRequest.scheduleLines) &&
+        Objects.equals(this.timeZone, processingGroupRequest.timeZone) &&
+        Objects.equals(this.dateExceptions, processingGroupRequest.dateExceptions) &&
+        Objects.equals(this.extraNavPoints, processingGroupRequest.extraNavPoints) &&
+        Objects.equals(this.memberOverrides, processingGroupRequest.memberOverrides) &&
         Objects.equals(this.referenceListId, processingGroupRequest.referenceListId) &&
         Objects.equals(this.workflowId, processingGroupRequest.workflowId) &&
+        Objects.equals(this.runAsUserId, processingGroupRequest.runAsUserId) &&
         Objects.equals(this.listExceptionFilter, processingGroupRequest.listExceptionFilter);
   }
 
@@ -241,7 +433,7 @@ public class ProcessingGroupRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(code, displayName, description, schedule, referenceListId, workflowId, listExceptionFilter);
+    return Objects.hash(code, displayName, description, schedule, scheduleLines, timeZone, dateExceptions, extraNavPoints, memberOverrides, referenceListId, workflowId, runAsUserId, listExceptionFilter);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -259,8 +451,14 @@ public class ProcessingGroupRequest {
     sb.append("    displayName: ").append(toIndentedString(displayName)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    schedule: ").append(toIndentedString(schedule)).append("\n");
+    sb.append("    scheduleLines: ").append(toIndentedString(scheduleLines)).append("\n");
+    sb.append("    timeZone: ").append(toIndentedString(timeZone)).append("\n");
+    sb.append("    dateExceptions: ").append(toIndentedString(dateExceptions)).append("\n");
+    sb.append("    extraNavPoints: ").append(toIndentedString(extraNavPoints)).append("\n");
+    sb.append("    memberOverrides: ").append(toIndentedString(memberOverrides)).append("\n");
     sb.append("    referenceListId: ").append(toIndentedString(referenceListId)).append("\n");
     sb.append("    workflowId: ").append(toIndentedString(workflowId)).append("\n");
+    sb.append("    runAsUserId: ").append(toIndentedString(runAsUserId)).append("\n");
     sb.append("    listExceptionFilter: ").append(toIndentedString(listExceptionFilter)).append("\n");
     sb.append("}");
     return sb.toString();

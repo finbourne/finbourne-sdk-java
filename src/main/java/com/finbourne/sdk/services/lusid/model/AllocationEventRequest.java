@@ -14,6 +14,7 @@ package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.AllocationEventComponent;
 import com.finbourne.sdk.services.lusid.model.AllocationEventDealFunding;
+import com.finbourne.sdk.services.lusid.model.AllocationEventDefaulterRequest;
 import com.finbourne.sdk.services.lusid.model.AllocationEventEqualisation;
 import com.finbourne.sdk.services.lusid.model.AllocationEventTransfer;
 import com.finbourne.sdk.services.lusid.model.AllocationEventUseOfProceeds;
@@ -61,7 +62,9 @@ import com.finbourne.sdk.JSON;
   AllocationEventRequest.JSON_PROPERTY_REPLACES,
   AllocationEventRequest.JSON_PROPERTY_NOTICE_DATE,
   AllocationEventRequest.JSON_PROPERTY_DUE_DATE,
-  AllocationEventRequest.JSON_PROPERTY_SETTLEMENT_DATE
+  AllocationEventRequest.JSON_PROPERTY_SETTLEMENT_DATE,
+  AllocationEventRequest.JSON_PROPERTY_DEFAULTED_EVENT_ID,
+  AllocationEventRequest.JSON_PROPERTY_DEFAULTERS
 })
 
 public class AllocationEventRequest {
@@ -154,6 +157,16 @@ public class AllocationEventRequest {
   @JsonProperty(JSON_PROPERTY_SETTLEMENT_DATE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private OffsetDateTime settlementDate;
+
+  public static final String JSON_PROPERTY_DEFAULTED_EVENT_ID = "defaultedEventId";
+  @JsonProperty(JSON_PROPERTY_DEFAULTED_EVENT_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private ResourceId defaultedEventId;
+
+  public static final String JSON_PROPERTY_DEFAULTERS = "defaulters";
+  @JsonProperty(JSON_PROPERTY_DEFAULTERS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<AllocationEventDefaulterRequest> defaulters;
 
   public AllocationEventRequest() {
   }
@@ -532,6 +545,52 @@ public class AllocationEventRequest {
   }
 
 
+  public AllocationEventRequest defaultedEventId(ResourceId defaultedEventId) {
+    this.defaultedEventId = defaultedEventId;
+    return this;
+  }
+
+  /**
+   * Get defaultedEventId
+   * @return defaultedEventId
+   */
+  @javax.annotation.Nullable
+  public ResourceId getDefaultedEventId() {
+    return defaultedEventId;
+  }
+
+  public void setDefaultedEventId(ResourceId defaultedEventId) {
+    this.defaultedEventId = defaultedEventId;
+  }
+
+
+  public AllocationEventRequest defaulters(List<AllocationEventDefaulterRequest> defaulters) {
+    this.defaulters = defaulters;
+    return this;
+  }
+
+  public AllocationEventRequest addDefaultersItem(AllocationEventDefaulterRequest defaultersItem) {
+    if (this.defaulters == null) {
+      this.defaulters = new ArrayList<>();
+    }
+    this.defaulters.add(defaultersItem);
+    return this;
+  }
+
+  /**
+   * For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none.
+   * @return defaulters
+   */
+  @javax.annotation.Nullable
+  public List<AllocationEventDefaulterRequest> getDefaulters() {
+    return defaulters;
+  }
+
+  public void setDefaulters(List<AllocationEventDefaulterRequest> defaulters) {
+    this.defaulters = defaulters;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -558,7 +617,9 @@ public class AllocationEventRequest {
         Objects.equals(this.replaces, allocationEventRequest.replaces) &&
         Objects.equals(this.noticeDate, allocationEventRequest.noticeDate) &&
         Objects.equals(this.dueDate, allocationEventRequest.dueDate) &&
-        Objects.equals(this.settlementDate, allocationEventRequest.settlementDate);
+        Objects.equals(this.settlementDate, allocationEventRequest.settlementDate) &&
+        Objects.equals(this.defaultedEventId, allocationEventRequest.defaultedEventId) &&
+        Objects.equals(this.defaulters, allocationEventRequest.defaulters);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -567,7 +628,7 @@ public class AllocationEventRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(code, allocationMapId, eventType, amount, currency, eventDate, description, basisValues, components, transfers, equalisation, useOfProceeds, dealFunding, effectiveAt, replaces, noticeDate, dueDate, settlementDate);
+    return Objects.hash(code, allocationMapId, eventType, amount, currency, eventDate, description, basisValues, components, transfers, equalisation, useOfProceeds, dealFunding, effectiveAt, replaces, noticeDate, dueDate, settlementDate, defaultedEventId, defaulters);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -599,6 +660,8 @@ public class AllocationEventRequest {
     sb.append("    noticeDate: ").append(toIndentedString(noticeDate)).append("\n");
     sb.append("    dueDate: ").append(toIndentedString(dueDate)).append("\n");
     sb.append("    settlementDate: ").append(toIndentedString(settlementDate)).append("\n");
+    sb.append("    defaultedEventId: ").append(toIndentedString(defaultedEventId)).append("\n");
+    sb.append("    defaulters: ").append(toIndentedString(defaulters)).append("\n");
     sb.append("}");
     return sb.toString();
   }

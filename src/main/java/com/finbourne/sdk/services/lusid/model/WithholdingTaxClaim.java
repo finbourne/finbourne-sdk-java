@@ -59,7 +59,10 @@ import com.finbourne.sdk.JSON;
   WithholdingTaxClaim.JSON_PROPERTY_OUTSTANDING,
   WithholdingTaxClaim.JSON_PROPERTY_AGE_IN_DAYS,
   WithholdingTaxClaim.JSON_PROPERTY_INSTRUCTION_IDS,
-  WithholdingTaxClaim.JSON_PROPERTY_CORRECTED_UP_BY
+  WithholdingTaxClaim.JSON_PROPERTY_CORRECTED_UP_BY,
+  WithholdingTaxClaim.JSON_PROPERTY_HELD,
+  WithholdingTaxClaim.JSON_PROPERTY_OVERRECEIVED_BY,
+  WithholdingTaxClaim.JSON_PROPERTY_WINDFALL
 })
 
 public class WithholdingTaxClaim {
@@ -157,6 +160,21 @@ public class WithholdingTaxClaim {
   @JsonProperty(JSON_PROPERTY_CORRECTED_UP_BY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal correctedUpBy;
+
+  public static final String JSON_PROPERTY_HELD = "held";
+  @JsonProperty(JSON_PROPERTY_HELD)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal held;
+
+  public static final String JSON_PROPERTY_OVERRECEIVED_BY = "overreceivedBy";
+  @JsonProperty(JSON_PROPERTY_OVERRECEIVED_BY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal overreceivedBy;
+
+  public static final String JSON_PROPERTY_WINDFALL = "windfall";
+  @JsonProperty(JSON_PROPERTY_WINDFALL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal windfall;
 
   public WithholdingTaxClaim() {
   }
@@ -538,6 +556,63 @@ public class WithholdingTaxClaim {
   }
 
 
+  public WithholdingTaxClaim held(java.math.BigDecimal held) {
+    this.held = held;
+    return this;
+  }
+
+  /**
+   * The cash that the claim holds beyond its amount, in the claim currency, with the sign of the claim amount. Zero when it holds none.
+   * @return held
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getHeld() {
+    return held;
+  }
+
+  public void setHeld(java.math.BigDecimal held) {
+    this.held = held;
+  }
+
+
+  public WithholdingTaxClaim overreceivedBy(java.math.BigDecimal overreceivedBy) {
+    this.overreceivedBy = overreceivedBy;
+    return this;
+  }
+
+  /**
+   * The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the claim is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash.
+   * @return overreceivedBy
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getOverreceivedBy() {
+    return overreceivedBy;
+  }
+
+  public void setOverreceivedBy(java.math.BigDecimal overreceivedBy) {
+    this.overreceivedBy = overreceivedBy;
+  }
+
+
+  public WithholdingTaxClaim windfall(java.math.BigDecimal windfall) {
+    this.windfall = windfall;
+    return this;
+  }
+
+  /**
+   * The held cash that confirmations took as windfall, in the claim currency, with the sign of the claim amount. Zero when none is confirmed.
+   * @return windfall
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getWindfall() {
+    return windfall;
+  }
+
+  public void setWindfall(java.math.BigDecimal windfall) {
+    this.windfall = windfall;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -565,7 +640,10 @@ public class WithholdingTaxClaim {
         (this.outstanding == null ? withholdingTaxClaim.outstanding == null : (withholdingTaxClaim.outstanding != null && this.outstanding.compareTo(withholdingTaxClaim.getOutstanding()) == 0)) &&
         Objects.equals(this.ageInDays, withholdingTaxClaim.ageInDays) &&
         Objects.equals(this.instructionIds, withholdingTaxClaim.instructionIds) &&
-        (this.correctedUpBy == null ? withholdingTaxClaim.correctedUpBy == null : (withholdingTaxClaim.correctedUpBy != null && this.correctedUpBy.compareTo(withholdingTaxClaim.getCorrectedUpBy()) == 0));
+        (this.correctedUpBy == null ? withholdingTaxClaim.correctedUpBy == null : (withholdingTaxClaim.correctedUpBy != null && this.correctedUpBy.compareTo(withholdingTaxClaim.getCorrectedUpBy()) == 0)) &&
+        (this.held == null ? withholdingTaxClaim.held == null : (withholdingTaxClaim.held != null && this.held.compareTo(withholdingTaxClaim.getHeld()) == 0)) &&
+        (this.overreceivedBy == null ? withholdingTaxClaim.overreceivedBy == null : (withholdingTaxClaim.overreceivedBy != null && this.overreceivedBy.compareTo(withholdingTaxClaim.getOverreceivedBy()) == 0)) &&
+        (this.windfall == null ? withholdingTaxClaim.windfall == null : (withholdingTaxClaim.windfall != null && this.windfall.compareTo(withholdingTaxClaim.getWindfall()) == 0));
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -574,7 +652,7 @@ public class WithholdingTaxClaim {
 
   @Override
  public int hashCode() {
-    return Objects.hash(claimId, portfolioId, fundId, lusidInstrumentId, subHoldingKeys, currency, claimAmount, baseCurrency, baseAmountAtCreation, baseOutstandingAtCreation, tradeDate, payDate, status, received, writtenOff, outstanding, ageInDays, instructionIds, correctedUpBy);
+    return Objects.hash(claimId, portfolioId, fundId, lusidInstrumentId, subHoldingKeys, currency, claimAmount, baseCurrency, baseAmountAtCreation, baseOutstandingAtCreation, tradeDate, payDate, status, received, writtenOff, outstanding, ageInDays, instructionIds, correctedUpBy, held, overreceivedBy, windfall);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -607,6 +685,9 @@ public class WithholdingTaxClaim {
     sb.append("    ageInDays: ").append(toIndentedString(ageInDays)).append("\n");
     sb.append("    instructionIds: ").append(toIndentedString(instructionIds)).append("\n");
     sb.append("    correctedUpBy: ").append(toIndentedString(correctedUpBy)).append("\n");
+    sb.append("    held: ").append(toIndentedString(held)).append("\n");
+    sb.append("    overreceivedBy: ").append(toIndentedString(overreceivedBy)).append("\n");
+    sb.append("    windfall: ").append(toIndentedString(windfall)).append("\n");
     sb.append("}");
     return sb.toString();
   }

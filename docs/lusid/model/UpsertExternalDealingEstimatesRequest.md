@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **complete** | **Boolean** |  | [optional] [default to Boolean]
 **sentAt** | [**OffsetDateTime**](OffsetDateTime.md) |  | [optional] [default to OffsetDateTime]
 **lines** | [**Map&lt;String, ExternalDealingEstimateLine&gt;**](ExternalDealingEstimateLine.md) |  | [default to Map<String, ExternalDealingEstimateLine>]
+**mode** | **String** | Available values: Replace, Add. | [optional] [default to String]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.UpsertExternalDealingEstimatesRequest;
@@ -23,6 +24,7 @@ ExternalDealingEstimateSource source = new ExternalDealingEstimateSource();
 Boolean complete = true;
 @javax.annotation.Nullable OffsetDateTime sentAt = OffsetDateTime.now();
 Map<String, ExternalDealingEstimateLine> lines = new Map<String, ExternalDealingEstimateLine>();
+@javax.annotation.Nullable String mode = "example mode";
 
 
 UpsertExternalDealingEstimatesRequest upsertExternalDealingEstimatesRequestInstance = new UpsertExternalDealingEstimatesRequest()
@@ -30,7 +32,8 @@ UpsertExternalDealingEstimatesRequest upsertExternalDealingEstimatesRequestInsta
     .source(source)
     .complete(complete)
     .sentAt(sentAt)
-    .lines(lines);
+    .lines(lines)
+    .mode(mode);
 ```
 
 

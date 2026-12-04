@@ -39,7 +39,9 @@ import com.finbourne.sdk.JSON;
  */
 @JsonPropertyOrder({
   FundIdList.JSON_PROPERTY_VALUES,
-  FundIdList.JSON_PROPERTY_NAV_TYPE_CODES_HINT
+  FundIdList.JSON_PROPERTY_NAV_TYPE_CODES_HINT,
+  FundIdList.JSON_PROPERTY_ENTRY_NAV_TYPE_CODES,
+  FundIdList.JSON_PROPERTY_NAV_TYPE_FALLBACK
 })
 
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(
@@ -58,6 +60,50 @@ public class FundIdList extends ReferenceList {
   @JsonProperty(JSON_PROPERTY_NAV_TYPE_CODES_HINT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<String> navTypeCodesHint;
+
+  public static final String JSON_PROPERTY_ENTRY_NAV_TYPE_CODES = "entryNavTypeCodes";
+  @JsonProperty(JSON_PROPERTY_ENTRY_NAV_TYPE_CODES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<String> entryNavTypeCodes;
+
+  /**
+   * Available values: Primary, Exclude.
+   */
+  public enum NavTypeFallbackEnum {
+    PRIMARY("Primary"),
+    
+    EXCLUDE("Exclude");
+
+    private String value;
+
+    NavTypeFallbackEnum(String value) {
+      this.value = value;
+    }
+
+    @com.fasterxml.jackson.annotation.JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @com.fasterxml.jackson.annotation.JsonCreator
+    public static NavTypeFallbackEnum fromValue(String value) {
+      for (NavTypeFallbackEnum b : NavTypeFallbackEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+  }
+  public static final String JSON_PROPERTY_NAV_TYPE_FALLBACK = "navTypeFallback";
+  @JsonProperty(JSON_PROPERTY_NAV_TYPE_FALLBACK)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private NavTypeFallbackEnum navTypeFallback;
 
   public FundIdList() {
   }
@@ -103,7 +149,7 @@ public class FundIdList extends ReferenceList {
   }
 
   /**
-   * The NAV type codes this list nominates, in priority order; entries may contain &#39;*&#39; wildcards.  For each fund the first matching code the fund defines is picked, falling back to the fund&#39;s  primary (official) NAV type when the list is empty or nothing matches. Optional.
+   * The NAV type codes this list nominates, in priority order; entries may contain &#39;*&#39; wildcards.  For each entry that names no NAV type of its own, the first matching code the fund defines is  picked. An empty hint picks the fund&#39;s primary (official) NAV type; when nothing matches,  NavTypeFallback decides. Optional.
    * @return navTypeCodesHint
    */
   @javax.annotation.Nullable
@@ -113,6 +159,52 @@ public class FundIdList extends ReferenceList {
 
   public void setNavTypeCodesHint(List<String> navTypeCodesHint) {
     this.navTypeCodesHint = navTypeCodesHint;
+  }
+
+
+  public FundIdList entryNavTypeCodes(List<String> entryNavTypeCodes) {
+    this.entryNavTypeCodes = entryNavTypeCodes;
+    return this;
+  }
+
+  public FundIdList addEntryNavTypeCodesItem(String entryNavTypeCodesItem) {
+    if (this.entryNavTypeCodes == null) {
+      this.entryNavTypeCodes = new ArrayList<>();
+    }
+    this.entryNavTypeCodes.add(entryNavTypeCodesItem);
+    return this;
+  }
+
+  /**
+   * The NAV type code each entry of Values runs on, by position, so the same fund can appear more than  once with different NAV types. An empty string leaves that entry to NavTypeCodesHint. Each other  code must be one the fund defines. Optional; when given it must have one element per entry of Values.
+   * @return entryNavTypeCodes
+   */
+  @javax.annotation.Nullable
+  public List<String> getEntryNavTypeCodes() {
+    return entryNavTypeCodes;
+  }
+
+  public void setEntryNavTypeCodes(List<String> entryNavTypeCodes) {
+    this.entryNavTypeCodes = entryNavTypeCodes;
+  }
+
+
+  public FundIdList navTypeFallback(NavTypeFallbackEnum navTypeFallback) {
+    this.navTypeFallback = navTypeFallback;
+    return this;
+  }
+
+  /**
+   * Available values: Primary, Exclude.
+   * @return navTypeFallback
+   */
+  @javax.annotation.Nullable
+  public NavTypeFallbackEnum getNavTypeFallback() {
+    return navTypeFallback;
+  }
+
+  public void setNavTypeFallback(NavTypeFallbackEnum navTypeFallback) {
+    this.navTypeFallback = navTypeFallback;
   }
 
 
@@ -127,6 +219,8 @@ public class FundIdList extends ReferenceList {
     FundIdList fundIdList = (FundIdList) o;
     return Objects.equals(this.values, fundIdList.values) &&
         Objects.equals(this.navTypeCodesHint, fundIdList.navTypeCodesHint) &&
+        Objects.equals(this.entryNavTypeCodes, fundIdList.entryNavTypeCodes) &&
+        Objects.equals(this.navTypeFallback, fundIdList.navTypeFallback) &&
         super.equals(o);
   }
 
@@ -136,7 +230,7 @@ public class FundIdList extends ReferenceList {
 
   @Override
  public int hashCode() {
-    return Objects.hash(values, navTypeCodesHint, super.hashCode());
+    return Objects.hash(values, navTypeCodesHint, entryNavTypeCodes, navTypeFallback, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -153,6 +247,8 @@ public class FundIdList extends ReferenceList {
     sb.append("    ").append(toIndentedString(super.toString())).append("\n");
     sb.append("    values: ").append(toIndentedString(values)).append("\n");
     sb.append("    navTypeCodesHint: ").append(toIndentedString(navTypeCodesHint)).append("\n");
+    sb.append("    entryNavTypeCodes: ").append(toIndentedString(entryNavTypeCodes)).append("\n");
+    sb.append("    navTypeFallback: ").append(toIndentedString(navTypeFallback)).append("\n");
     sb.append("}");
     return sb.toString();
   }

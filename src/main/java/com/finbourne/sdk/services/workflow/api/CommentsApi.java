@@ -179,7 +179,7 @@ public class CommentsApi {
     }
 
     /**
-     * [EXPERIMENTAL] CreateTaskComment: Add a Comment to a Task
+     * CreateTaskComment: Add a Comment to a Task
      * Adding a Comment does not change the state of the Task, fire any of its triggers or run any of its             actions. The author of the Comment is the user making the request
      * @param id The Id of the Task to add the Comment to (required)
      * @param createTaskCommentRequest The Comment to add (required)
@@ -201,7 +201,7 @@ public class CommentsApi {
     }
 
     /**
-     * [EXPERIMENTAL] CreateTaskComment: Add a Comment to a Task
+     * CreateTaskComment: Add a Comment to a Task
      * Adding a Comment does not change the state of the Task, fire any of its triggers or run any of its             actions. The author of the Comment is the user making the requestUse any specified configuration options to override any other configuration for this request only
      * @param id The Id of the Task to add the Comment to (required)
      * @param createTaskCommentRequest The Comment to add (required)
@@ -223,7 +223,7 @@ public class CommentsApi {
     }
 
     /**
-     * [EXPERIMENTAL] CreateTaskComment: Add a Comment to a Task (asynchronously)
+     * CreateTaskComment: Add a Comment to a Task (asynchronously)
      * Adding a Comment does not change the state of the Task, fire any of its triggers or run any of its             actions. The author of the Comment is the user making the request
      * @param id The Id of the Task to add the Comment to (required)
      * @param createTaskCommentRequest The Comment to add (required)
@@ -246,7 +246,7 @@ public class CommentsApi {
     }
 
     /**
-     * [EXPERIMENTAL] CreateTaskComment: Add a Comment to a Task (asynchronously)
+     * CreateTaskComment: Add a Comment to a Task (asynchronously)
      * Adding a Comment does not change the state of the Task, fire any of its triggers or run any of its             actions. The author of the Comment is the user making the requestUse any specified configuration options to override any other configuration for this request only
      * @param id The Id of the Task to add the Comment to (required)
      * @param createTaskCommentRequest The Comment to add (required)
@@ -401,7 +401,7 @@ public class CommentsApi {
     }
 
     /**
-     * [EXPERIMENTAL] CreateTaskComment: Add a Comment to a Task
+     * CreateTaskComment: Add a Comment to a Task
      * Adding a Comment does not change the state of the Task, fire any of its triggers or run any of its             actions. The author of the Comment is the user making the request
      * @param id The Id of the Task to add the Comment to (required)
      * @param createTaskCommentRequest The Comment to add (required)
@@ -533,7 +533,7 @@ public class CommentsApi {
     }
 
     /**
-     * [EXPERIMENTAL] ListTaskComments: List the Comments of a Task
+     * ListTaskComments: List the Comments of a Task
      * 
      * @param id The Id of the Task that owns the Comments (required)
      * @param asAt The asAt datetime at which to list the Comments and to find the Task that owns them. A Task             that has since been deleted still lists its Comments at an asAt from before it was deleted. Defaults to the             latest version of the Task and of each Comment if not specified. (optional)
@@ -558,7 +558,7 @@ public class CommentsApi {
     }
 
     /**
-     * [EXPERIMENTAL] ListTaskComments: List the Comments of a Task
+     * ListTaskComments: List the Comments of a Task
      * Use any specified configuration options to override any other configuration for this request only
      * @param id The Id of the Task that owns the Comments (required)
      * @param asAt The asAt datetime at which to list the Comments and to find the Task that owns them. A Task             that has since been deleted still lists its Comments at an asAt from before it was deleted. Defaults to the             latest version of the Task and of each Comment if not specified. (optional)
@@ -583,7 +583,7 @@ public class CommentsApi {
     }
 
     /**
-     * [EXPERIMENTAL] ListTaskComments: List the Comments of a Task (asynchronously)
+     * ListTaskComments: List the Comments of a Task (asynchronously)
      * 
      * @param id The Id of the Task that owns the Comments (required)
      * @param asAt The asAt datetime at which to list the Comments and to find the Task that owns them. A Task             that has since been deleted still lists its Comments at an asAt from before it was deleted. Defaults to the             latest version of the Task and of each Comment if not specified. (optional)
@@ -609,7 +609,7 @@ public class CommentsApi {
     }
 
     /**
-     * [EXPERIMENTAL] ListTaskComments: List the Comments of a Task (asynchronously)
+     * ListTaskComments: List the Comments of a Task (asynchronously)
      * Use any specified configuration options to override any other configuration for this request only
      * @param id The Id of the Task that owns the Comments (required)
      * @param asAt The asAt datetime at which to list the Comments and to find the Task that owns them. A Task             that has since been deleted still lists its Comments at an asAt from before it was deleted. Defaults to the             latest version of the Task and of each Comment if not specified. (optional)
@@ -809,7 +809,7 @@ public class CommentsApi {
     }
 
     /**
-     * [EXPERIMENTAL] ListTaskComments: List the Comments of a Task
+     * ListTaskComments: List the Comments of a Task
      * 
      * @param id The Id of the Task that owns the Comments (required)
      * @return APIlistTaskCommentsRequest

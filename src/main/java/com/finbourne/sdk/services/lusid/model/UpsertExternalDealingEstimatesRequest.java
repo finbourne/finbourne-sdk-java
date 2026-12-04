@@ -43,7 +43,8 @@ import com.finbourne.sdk.JSON;
   UpsertExternalDealingEstimatesRequest.JSON_PROPERTY_SOURCE,
   UpsertExternalDealingEstimatesRequest.JSON_PROPERTY_COMPLETE,
   UpsertExternalDealingEstimatesRequest.JSON_PROPERTY_SENT_AT,
-  UpsertExternalDealingEstimatesRequest.JSON_PROPERTY_LINES
+  UpsertExternalDealingEstimatesRequest.JSON_PROPERTY_LINES,
+  UpsertExternalDealingEstimatesRequest.JSON_PROPERTY_MODE
 })
 
 public class UpsertExternalDealingEstimatesRequest {
@@ -71,6 +72,11 @@ public class UpsertExternalDealingEstimatesRequest {
   @JsonProperty(JSON_PROPERTY_LINES)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private Map<String, ExternalDealingEstimateLine> lines = new HashMap<>();
+
+  public static final String JSON_PROPERTY_MODE = "mode";
+  @JsonProperty(JSON_PROPERTY_MODE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String mode;
 
   public UpsertExternalDealingEstimatesRequest() {
   }
@@ -178,6 +184,25 @@ public class UpsertExternalDealingEstimatesRequest {
   }
 
 
+  public UpsertExternalDealingEstimatesRequest mode(String mode) {
+    this.mode = mode;
+    return this;
+  }
+
+  /**
+   * Available values: Replace, Add.
+   * @return mode
+   */
+  @javax.annotation.Nullable
+  public String getMode() {
+    return mode;
+  }
+
+  public void setMode(String mode) {
+    this.mode = mode;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -191,7 +216,8 @@ public class UpsertExternalDealingEstimatesRequest {
         Objects.equals(this.source, upsertExternalDealingEstimatesRequest.source) &&
         Objects.equals(this.complete, upsertExternalDealingEstimatesRequest.complete) &&
         Objects.equals(this.sentAt, upsertExternalDealingEstimatesRequest.sentAt) &&
-        Objects.equals(this.lines, upsertExternalDealingEstimatesRequest.lines);
+        Objects.equals(this.lines, upsertExternalDealingEstimatesRequest.lines) &&
+        Objects.equals(this.mode, upsertExternalDealingEstimatesRequest.mode);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -200,7 +226,7 @@ public class UpsertExternalDealingEstimatesRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(dealingPoint, source, complete, sentAt, lines);
+    return Objects.hash(dealingPoint, source, complete, sentAt, lines, mode);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -219,6 +245,7 @@ public class UpsertExternalDealingEstimatesRequest {
     sb.append("    complete: ").append(toIndentedString(complete)).append("\n");
     sb.append("    sentAt: ").append(toIndentedString(sentAt)).append("\n");
     sb.append("    lines: ").append(toIndentedString(lines)).append("\n");
+    sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
     sb.append("}");
     return sb.toString();
   }

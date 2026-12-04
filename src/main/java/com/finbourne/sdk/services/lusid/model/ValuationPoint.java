@@ -16,6 +16,7 @@ import com.finbourne.sdk.services.lusid.model.BucketSetSeed;
 import com.finbourne.sdk.services.lusid.model.Link;
 import com.finbourne.sdk.services.lusid.model.PreviousValuationPoint;
 import com.finbourne.sdk.services.lusid.model.Property;
+import com.finbourne.sdk.services.lusid.model.ResourceId;
 import com.finbourne.sdk.services.lusid.model.StagedModificationsInfo;
 import com.finbourne.sdk.services.lusid.model.Version;
 import java.io.IOException;
@@ -61,6 +62,7 @@ import com.finbourne.sdk.JSON;
   ValuationPoint.JSON_PROPERTY_VERSION,
   ValuationPoint.JSON_PROPERTY_STAGED_MODIFICATIONS,
   ValuationPoint.JSON_PROPERTY_BUCKET_SET_SEEDS,
+  ValuationPoint.JSON_PROPERTY_APPLY_DEEMED_DISPOSALS,
   ValuationPoint.JSON_PROPERTY_LINKS
 })
 
@@ -139,6 +141,11 @@ public class ValuationPoint {
   @JsonProperty(JSON_PROPERTY_BUCKET_SET_SEEDS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<BucketSetSeed> bucketSetSeeds;
+
+  public static final String JSON_PROPERTY_APPLY_DEEMED_DISPOSALS = "applyDeemedDisposals";
+  @JsonProperty(JSON_PROPERTY_APPLY_DEEMED_DISPOSALS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<ResourceId> applyDeemedDisposals;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -449,6 +456,33 @@ public class ValuationPoint {
   }
 
 
+  public ValuationPoint applyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    this.applyDeemedDisposals = applyDeemedDisposals;
+    return this;
+  }
+
+  public ValuationPoint addApplyDeemedDisposalsItem(ResourceId applyDeemedDisposalsItem) {
+    if (this.applyDeemedDisposals == null) {
+      this.applyDeemedDisposals = new ArrayList<>();
+    }
+    this.applyDeemedDisposals.add(applyDeemedDisposalsItem);
+    return this;
+  }
+
+  /**
+   * The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.
+   * @return applyDeemedDisposals
+   */
+  @javax.annotation.Nullable
+  public List<ResourceId> getApplyDeemedDisposals() {
+    return applyDeemedDisposals;
+  }
+
+  public void setApplyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    this.applyDeemedDisposals = applyDeemedDisposals;
+  }
+
+
   public ValuationPoint links(List<Link> links) {
     this.links = links;
     return this;
@@ -500,6 +534,7 @@ public class ValuationPoint {
         Objects.equals(this.version, valuationPoint.version) &&
         Objects.equals(this.stagedModifications, valuationPoint.stagedModifications) &&
         Objects.equals(this.bucketSetSeeds, valuationPoint.bucketSetSeeds) &&
+        Objects.equals(this.applyDeemedDisposals, valuationPoint.applyDeemedDisposals) &&
         Objects.equals(this.links, valuationPoint.links);
   }
 
@@ -509,7 +544,7 @@ public class ValuationPoint {
 
   @Override
  public int hashCode() {
-    return Objects.hash(href, valuationPointCode, variant, name, status, applyClearDown, effectiveAt, queryAsAt, holdingsAsAt, valuationAsAt, previous, properties, version, stagedModifications, bucketSetSeeds, links);
+    return Objects.hash(href, valuationPointCode, variant, name, status, applyClearDown, effectiveAt, queryAsAt, holdingsAsAt, valuationAsAt, previous, properties, version, stagedModifications, bucketSetSeeds, applyDeemedDisposals, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -538,6 +573,7 @@ public class ValuationPoint {
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    stagedModifications: ").append(toIndentedString(stagedModifications)).append("\n");
     sb.append("    bucketSetSeeds: ").append(toIndentedString(bucketSetSeeds)).append("\n");
+    sb.append("    applyDeemedDisposals: ").append(toIndentedString(applyDeemedDisposals)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

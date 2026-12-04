@@ -12,6 +12,7 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.ResourceId;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -33,7 +34,7 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * Specification of the dates on which a Processing Group is executed: a date range plus  tenor / roll / business-day conventions and holiday calendars that generate the schedule,  or an explicit override set of dates. Modelled on the valuation schedule shape, without the  bitemporal timeline fields.
+ * A schedule line of a Processing Group: a date range plus tenor / roll / business-day conventions and holiday  calendars that generate the dates, or an explicit override set of dates, run at the line&#39;s times of day.  Modelled on the valuation schedule shape, without the bitemporal timeline fields.
  */
 @JsonPropertyOrder({
   ProcessingGroupSchedule.JSON_PROPERTY_EFFECTIVE_FROM,
@@ -45,7 +46,10 @@ import com.finbourne.sdk.JSON;
   ProcessingGroupSchedule.JSON_PROPERTY_BUSINESS_DAY_CONVENTION,
   ProcessingGroupSchedule.JSON_PROPERTY_TIME_ZONE,
   ProcessingGroupSchedule.JSON_PROPERTY_BUSINESS_DAY_OFFSET,
-  ProcessingGroupSchedule.JSON_PROPERTY_DATE_EXCEPTIONS
+  ProcessingGroupSchedule.JSON_PROPERTY_DATE_EXCEPTIONS,
+  ProcessingGroupSchedule.JSON_PROPERTY_TIMES_OF_DAY,
+  ProcessingGroupSchedule.JSON_PROPERTY_NAV_PRODUCTION_STAGE,
+  ProcessingGroupSchedule.JSON_PROPERTY_HOLIDAY_CALENDAR_IDS
 })
 
 public class ProcessingGroupSchedule {
@@ -99,6 +103,21 @@ public class ProcessingGroupSchedule {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<String> dateExceptions;
 
+  public static final String JSON_PROPERTY_TIMES_OF_DAY = "timesOfDay";
+  @JsonProperty(JSON_PROPERTY_TIMES_OF_DAY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<String> timesOfDay;
+
+  public static final String JSON_PROPERTY_NAV_PRODUCTION_STAGE = "navProductionStage";
+  @JsonProperty(JSON_PROPERTY_NAV_PRODUCTION_STAGE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String navProductionStage;
+
+  public static final String JSON_PROPERTY_HOLIDAY_CALENDAR_IDS = "holidayCalendarIds";
+  @JsonProperty(JSON_PROPERTY_HOLIDAY_CALENDAR_IDS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<ResourceId> holidayCalendarIds;
+
   public ProcessingGroupSchedule() {
   }
 
@@ -127,7 +146,7 @@ public class ProcessingGroupSchedule {
   }
 
   /**
-   * The end of the date range over which the schedule is generated.
+   * The end of the date range over which the schedule is generated. Optional: without it the line is open-ended  and runs until it is given an end.
    * @return effectiveAt
    */
   @javax.annotation.Nullable
@@ -192,7 +211,7 @@ public class ProcessingGroupSchedule {
   }
 
   /**
-   * The holiday calendar(s), by name, used when determining business days for the schedule.
+   * The holiday calendar(s), by name, in the scope of the Processing Group, used when determining business days  for the schedule. Combined with HolidayCalendarIds.
    * @return holidayCalendars
    */
   @javax.annotation.Nullable
@@ -219,7 +238,7 @@ public class ProcessingGroupSchedule {
   }
 
   /**
-   * If given, the exact set of dates on which to execute. Overrides the generated schedule.
+   * If given, the exact set of dates on which to execute. Overrides the generated schedule. On a line with  TimesOfDay a date-only entry runs at each time of day, and an entry with a time runs at that local time.
    * @return scheduleDates
    */
   @javax.annotation.Nullable
@@ -257,7 +276,7 @@ public class ProcessingGroupSchedule {
   }
 
   /**
-   * The IANA approved time zone (tzdb id, e.g. \&quot;Europe/London\&quot;) the schedule is expressed in.  Informational for consumers of the schedule: the generated schedule dates are calendar dates  and are not adjusted by this time zone. Optional.
+   * The IANA approved time zone (tzdb id, e.g. \&quot;Europe/London\&quot;) of the schedule, when given as the Processing  Group&#39;s single schedule: it is then the group&#39;s time zone. On a schedule line leave it empty and give the  time zone on the group. Optional.
    * @return timeZone
    */
   @javax.annotation.Nullable
@@ -276,7 +295,7 @@ public class ProcessingGroupSchedule {
   }
 
   /**
-   * If given, the number of good business days (per the holiday calendars) added to each generated  date. Can be negative. For example, the 10th business day of each month is a \&quot;1M\&quot; tenor with an  \&quot;EndOfMonth\&quot; roll convention and a business day offset of 10. Cannot be combined with ScheduleDates.
+   * If given, the number of good business days (per the holiday calendars) added to each generated  date. Can be negative. For example, the 10th business day of each month is a \&quot;1M\&quot; tenor with an  \&quot;EndOfMonth\&quot; roll convention and a business day offset of 10. Not applied to explicit ScheduleDates, which run as given.
    * @return businessDayOffset
    */
   @javax.annotation.Nullable
@@ -303,7 +322,7 @@ public class ProcessingGroupSchedule {
   }
 
   /**
-   * Dates, in yyyy-MM-dd format, on which the Processing Group does not run. These are removed  from the generated schedule after all other conventions and offsets have been applied.
+   * The date exceptions of the schedule, when given as the Processing Group&#39;s single schedule: they are then the  group&#39;s DateExceptions. On a schedule line leave them empty and give them on the group.
    * @return dateExceptions
    */
   @javax.annotation.Nullable
@@ -313,6 +332,79 @@ public class ProcessingGroupSchedule {
 
   public void setDateExceptions(List<String> dateExceptions) {
     this.dateExceptions = dateExceptions;
+  }
+
+
+  public ProcessingGroupSchedule timesOfDay(List<String> timesOfDay) {
+    this.timesOfDay = timesOfDay;
+    return this;
+  }
+
+  public ProcessingGroupSchedule addTimesOfDayItem(String timesOfDayItem) {
+    if (this.timesOfDay == null) {
+      this.timesOfDay = new ArrayList<>();
+    }
+    this.timesOfDay.add(timesOfDayItem);
+    return this;
+  }
+
+  /**
+   * The local times of day, as HH:mm in the TimeZone, at which the line runs on each of its dates, e.g.  [\&quot;13:00\&quot;, \&quot;15:00\&quot;]. Either every schedule line of a group has times of day or none does.
+   * @return timesOfDay
+   */
+  @javax.annotation.Nullable
+  public List<String> getTimesOfDay() {
+    return timesOfDay;
+  }
+
+  public void setTimesOfDay(List<String> timesOfDay) {
+    this.timesOfDay = timesOfDay;
+  }
+
+
+  public ProcessingGroupSchedule navProductionStage(String navProductionStage) {
+    this.navProductionStage = navProductionStage;
+    return this;
+  }
+
+  /**
+   * The NAV production stage the line&#39;s NAV points produce: Estimate, Candidate or Final. Defaults to Estimate.  Where two lines give the same NAV point, the more advanced stage applies. Available values: Estimate, Candidate, Final.
+   * @return navProductionStage
+   */
+  @javax.annotation.Nullable
+  public String getNavProductionStage() {
+    return navProductionStage;
+  }
+
+  public void setNavProductionStage(String navProductionStage) {
+    this.navProductionStage = navProductionStage;
+  }
+
+
+  public ProcessingGroupSchedule holidayCalendarIds(List<ResourceId> holidayCalendarIds) {
+    this.holidayCalendarIds = holidayCalendarIds;
+    return this;
+  }
+
+  public ProcessingGroupSchedule addHolidayCalendarIdsItem(ResourceId holidayCalendarIdsItem) {
+    if (this.holidayCalendarIds == null) {
+      this.holidayCalendarIds = new ArrayList<>();
+    }
+    this.holidayCalendarIds.add(holidayCalendarIdsItem);
+    return this;
+  }
+
+  /**
+   * The holiday calendar(s), by scope and code, used when determining business days for the schedule. A  calendar from any scope can be given. Combined with HolidayCalendars.
+   * @return holidayCalendarIds
+   */
+  @javax.annotation.Nullable
+  public List<ResourceId> getHolidayCalendarIds() {
+    return holidayCalendarIds;
+  }
+
+  public void setHolidayCalendarIds(List<ResourceId> holidayCalendarIds) {
+    this.holidayCalendarIds = holidayCalendarIds;
   }
 
 
@@ -334,7 +426,10 @@ public class ProcessingGroupSchedule {
         Objects.equals(this.businessDayConvention, processingGroupSchedule.businessDayConvention) &&
         Objects.equals(this.timeZone, processingGroupSchedule.timeZone) &&
         Objects.equals(this.businessDayOffset, processingGroupSchedule.businessDayOffset) &&
-        Objects.equals(this.dateExceptions, processingGroupSchedule.dateExceptions);
+        Objects.equals(this.dateExceptions, processingGroupSchedule.dateExceptions) &&
+        Objects.equals(this.timesOfDay, processingGroupSchedule.timesOfDay) &&
+        Objects.equals(this.navProductionStage, processingGroupSchedule.navProductionStage) &&
+        Objects.equals(this.holidayCalendarIds, processingGroupSchedule.holidayCalendarIds);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -343,7 +438,7 @@ public class ProcessingGroupSchedule {
 
   @Override
  public int hashCode() {
-    return Objects.hash(effectiveFrom, effectiveAt, tenor, rollConvention, holidayCalendars, scheduleDates, businessDayConvention, timeZone, businessDayOffset, dateExceptions);
+    return Objects.hash(effectiveFrom, effectiveAt, tenor, rollConvention, holidayCalendars, scheduleDates, businessDayConvention, timeZone, businessDayOffset, dateExceptions, timesOfDay, navProductionStage, holidayCalendarIds);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -367,6 +462,9 @@ public class ProcessingGroupSchedule {
     sb.append("    timeZone: ").append(toIndentedString(timeZone)).append("\n");
     sb.append("    businessDayOffset: ").append(toIndentedString(businessDayOffset)).append("\n");
     sb.append("    dateExceptions: ").append(toIndentedString(dateExceptions)).append("\n");
+    sb.append("    timesOfDay: ").append(toIndentedString(timesOfDay)).append("\n");
+    sb.append("    navProductionStage: ").append(toIndentedString(navProductionStage)).append("\n");
+    sb.append("    holidayCalendarIds: ").append(toIndentedString(holidayCalendarIds)).append("\n");
     sb.append("}");
     return sb.toString();
   }

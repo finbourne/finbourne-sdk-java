@@ -15,6 +15,7 @@ package com.finbourne.sdk.services.lusid.model;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -37,7 +38,8 @@ import com.finbourne.sdk.JSON;
   AllocationEventRefundPaymentRequest.JSON_PROPERTY_INVESTOR_RECORD_ID,
   AllocationEventRefundPaymentRequest.JSON_PROPERTY_AMOUNT,
   AllocationEventRefundPaymentRequest.JSON_PROPERTY_PAID_DATE,
-  AllocationEventRefundPaymentRequest.JSON_PROPERTY_REFERENCE
+  AllocationEventRefundPaymentRequest.JSON_PROPERTY_REFERENCE,
+  AllocationEventRefundPaymentRequest.JSON_PROPERTY_COMMITMENT_LINE_ID
 })
 
 public class AllocationEventRefundPaymentRequest {
@@ -60,6 +62,11 @@ public class AllocationEventRefundPaymentRequest {
   @JsonProperty(JSON_PROPERTY_REFERENCE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private String reference;
+
+  public static final String JSON_PROPERTY_COMMITMENT_LINE_ID = "commitmentLineId";
+  @JsonProperty(JSON_PROPERTY_COMMITMENT_LINE_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String commitmentLineId;
 
   public AllocationEventRefundPaymentRequest() {
   }
@@ -108,7 +115,7 @@ public class AllocationEventRefundPaymentRequest {
   }
 
   /**
-   * The date the cash was paid out. Not before the receipt that created the refund payable.
+   * The date the cash was paid out. Not before the receipt that created the refund payable, and not in a closed period (a Final or Candidate valuation point ending on or after it).
    * @return paidDate
    */
   @javax.annotation.Nonnull
@@ -140,6 +147,25 @@ public class AllocationEventRefundPaymentRequest {
   }
 
 
+  public AllocationEventRefundPaymentRequest commitmentLineId(String commitmentLineId) {
+    this.commitmentLineId = commitmentLineId;
+    return this;
+  }
+
+  /**
+   * The commitment line whose refund is paid. Optional when only one of the investor record&#39;s lines has a refund owed on the event; required when several do.
+   * @return commitmentLineId
+   */
+  @javax.annotation.Nullable
+  public String getCommitmentLineId() {
+    return commitmentLineId;
+  }
+
+  public void setCommitmentLineId(String commitmentLineId) {
+    this.commitmentLineId = commitmentLineId;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -152,12 +178,24 @@ public class AllocationEventRefundPaymentRequest {
     return Objects.equals(this.investorRecordId, allocationEventRefundPaymentRequest.investorRecordId) &&
         (this.amount == null ? allocationEventRefundPaymentRequest.amount == null : (allocationEventRefundPaymentRequest.amount != null && this.amount.compareTo(allocationEventRefundPaymentRequest.getAmount()) == 0)) &&
         Objects.equals(this.paidDate, allocationEventRefundPaymentRequest.paidDate) &&
-        Objects.equals(this.reference, allocationEventRefundPaymentRequest.reference);
+        Objects.equals(this.reference, allocationEventRefundPaymentRequest.reference) &&
+        Objects.equals(this.commitmentLineId, allocationEventRefundPaymentRequest.commitmentLineId);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(investorRecordId, amount, paidDate, reference);
+    return Objects.hash(investorRecordId, amount, paidDate, reference, commitmentLineId);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -168,6 +206,7 @@ public class AllocationEventRefundPaymentRequest {
     sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
     sb.append("    paidDate: ").append(toIndentedString(paidDate)).append("\n");
     sb.append("    reference: ").append(toIndentedString(reference)).append("\n");
+    sb.append("    commitmentLineId: ").append(toIndentedString(commitmentLineId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

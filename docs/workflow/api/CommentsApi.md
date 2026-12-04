@@ -4,8 +4,8 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
-| [**createTaskComment**](CommentsApi.md#createTaskComment) | **POST** /workflow/api/tasks/{id}/comments | [EXPERIMENTAL] CreateTaskComment: Add a Comment to a Task |
-| [**listTaskComments**](CommentsApi.md#listTaskComments) | **GET** /workflow/api/tasks/{id}/comments | [EXPERIMENTAL] ListTaskComments: List the Comments of a Task |
+| [**createTaskComment**](CommentsApi.md#createTaskComment) | **POST** /workflow/api/tasks/{id}/comments | CreateTaskComment: Add a Comment to a Task |
+| [**listTaskComments**](CommentsApi.md#listTaskComments) | **GET** /workflow/api/tasks/{id}/comments | ListTaskComments: List the Comments of a Task |
 
 
 
@@ -13,7 +13,7 @@ All URIs are relative to *http://localhost*
 
 > TaskComment createTaskComment(id, createTaskCommentRequest)
 
-[EXPERIMENTAL] CreateTaskComment: Add a Comment to a Task
+CreateTaskComment: Add a Comment to a Task
 
 Adding a Comment does not change the state of the Task, fire any of its triggers or run any of its             actions. The author of the Comment is the user making the request
 
@@ -93,7 +93,7 @@ public class CommentsApiExample {
 
 > PagedResourceListOfTaskComment listTaskComments(id, asAt, filter, limit, page)
 
-[EXPERIMENTAL] ListTaskComments: List the Comments of a Task
+ListTaskComments: List the Comments of a Task
 
 ### Example
 

@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **valuationsAsAtOverride** | [**OffsetDateTime**](OffsetDateTime.md) | The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt. | [optional] [default to OffsetDateTime]
 **properties** | [**Map&lt;String, Property&gt;**](Property.md) | The Fee properties. These will be from the &#39;Fee&#39; domain. | [optional] [default to Map<String, Property>]
 **bucketSetSeeds** | [**List&lt;BucketSetSeed&gt;**](BucketSetSeed.md) | The bucket set seeds set on this variant of the Valuation Point. Null when it has none. | [optional] [default to List<BucketSetSeed>]
+**applyDeemedDisposals** | [**List&lt;ResourceId&gt;**](ResourceId.md) | The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none. | [optional] [default to List<ResourceId>]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]
 
 ```java
@@ -41,6 +42,7 @@ java.math.BigDecimal nav = new java.math.BigDecimal("100.00");
 @javax.annotation.Nullable OffsetDateTime valuationsAsAtOverride = OffsetDateTime.now();
 @javax.annotation.Nullable Map<String, Property> properties = new Map<String, Property>();
 @javax.annotation.Nullable List<BucketSetSeed> bucketSetSeeds = new List<BucketSetSeed>();
+@javax.annotation.Nullable List<ResourceId> applyDeemedDisposals = new List<ResourceId>();
 @javax.annotation.Nullable List<Link> links = new List<Link>();
 
 
@@ -59,6 +61,7 @@ ValuationPointOverview valuationPointOverviewInstance = new ValuationPointOvervi
     .valuationsAsAtOverride(valuationsAsAtOverride)
     .properties(properties)
     .bucketSetSeeds(bucketSetSeeds)
+    .applyDeemedDisposals(applyDeemedDisposals)
     .links(links);
 ```
 

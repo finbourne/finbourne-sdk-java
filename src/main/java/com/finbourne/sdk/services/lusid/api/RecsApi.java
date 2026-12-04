@@ -2731,7 +2731,7 @@ public class RecsApi {
      * @param scope The scope of the rec definition. (required)
      * @param code The code of the rec definition. Together with the scope this uniquely identifies the rec definition. (required)
      * @param asAt The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified. (optional)
-     * @param propertyKeys A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. (optional)
+     * @param propertyKeys A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. If not supplied, all of the rec definition&#39;s properties are returned. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -2752,7 +2752,7 @@ public class RecsApi {
      * @param scope The scope of the rec definition. (required). Use any specified configuration options to override any other configuration for this request only.
      * @param code The code of the rec definition. Together with the scope this uniquely identifies the rec definition. (required). Use any specified configuration options to override any other configuration for this request only.
      * @param asAt The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified. (optional). Use any specified configuration options to override any other configuration for this request only.
-     * @param propertyKeys A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. (optional)
+     * @param propertyKeys A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. If not supplied, all of the rec definition&#39;s properties are returned. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -2842,7 +2842,7 @@ public class RecsApi {
      * @param scope The scope of the rec definition. (required)
      * @param code The code of the rec definition. Together with the scope this uniquely identifies the rec definition. (required)
      * @param asAt The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified. (optional)
-     * @param propertyKeys A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. (optional)
+     * @param propertyKeys A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. If not supplied, all of the rec definition&#39;s properties are returned. (optional)
      * @return ApiResponse&lt;RecDefinition&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -2865,7 +2865,7 @@ public class RecsApi {
      * @param scope The scope of the rec definition. (required)
      * @param code The code of the rec definition. Together with the scope this uniquely identifies the rec definition. (required)
      * @param asAt The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified. (optional)
-     * @param propertyKeys A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. (optional)
+     * @param propertyKeys A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. If not supplied, all of the rec definition&#39;s properties are returned. (optional)
      * @return ApiResponse&lt;RecDefinition&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -2888,7 +2888,7 @@ public class RecsApi {
      * @param scope The scope of the rec definition. (required)
      * @param code The code of the rec definition. Together with the scope this uniquely identifies the rec definition. (required)
      * @param asAt The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified. (optional)
-     * @param propertyKeys A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. (optional)
+     * @param propertyKeys A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. If not supplied, all of the rec definition&#39;s properties are returned. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -2912,7 +2912,7 @@ public class RecsApi {
      * @param scope The scope of the rec definition. (required)
      * @param code The code of the rec definition. Together with the scope this uniquely identifies the rec definition. (required)
      * @param asAt The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified. (optional)
-     * @param propertyKeys A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. (optional)
+     * @param propertyKeys A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. If not supplied, all of the rec definition&#39;s properties are returned. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -2953,7 +2953,7 @@ public class RecsApi {
 
         /**
          * Set propertyKeys
-         * @param propertyKeys A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. (optional)
+         * @param propertyKeys A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. If not supplied, all of the rec definition&#39;s properties are returned. (optional)
          * @return APIgetRecDefinitionRequest
          */
         public APIgetRecDefinitionRequest propertyKeys(List<String> propertyKeys) {

@@ -27,6 +27,9 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import java.io.IOException;
 
 
+import com.finbourne.sdk.services.lusid.model.CloseComplianceBreachesV3Request;
+import com.finbourne.sdk.services.lusid.model.CloseComplianceBreachesV3Response;
+import com.finbourne.sdk.services.lusid.model.ComplianceBreachV3Response;
 import com.finbourne.sdk.services.lusid.model.ComplianceRuleGroupV3Response;
 import com.finbourne.sdk.services.lusid.model.ComplianceRuleResponse;
 import com.finbourne.sdk.services.lusid.model.ComplianceRuleResultV2;
@@ -36,6 +39,8 @@ import com.finbourne.sdk.services.lusid.model.ComplianceRuleV3DescribeResponse;
 import com.finbourne.sdk.services.lusid.model.ComplianceRuleV3Response;
 import com.finbourne.sdk.services.lusid.model.ComplianceRunConfiguration;
 import com.finbourne.sdk.services.lusid.model.ComplianceRunInfoV2;
+import com.finbourne.sdk.services.lusid.model.ComplianceRunV3Info;
+import com.finbourne.sdk.services.lusid.model.ComplianceRunV3PortfolioResultInfo;
 import com.finbourne.sdk.services.lusid.model.ComplianceRunV3Response;
 import com.finbourne.sdk.services.lusid.model.ComplianceTemplate;
 import com.finbourne.sdk.services.lusid.model.CreateComplianceTemplateRequest;
@@ -45,9 +50,12 @@ import com.finbourne.sdk.services.lusid.model.DeletedEntityResponse;
 import com.finbourne.sdk.services.lusid.model.LusidProblemDetails;
 import com.finbourne.sdk.services.lusid.model.LusidValidationProblemDetails;
 import java.time.OffsetDateTime;
+import com.finbourne.sdk.services.lusid.model.PagedResourceListOfComplianceBreachV3Response;
 import com.finbourne.sdk.services.lusid.model.PagedResourceListOfComplianceRuleResponse;
 import com.finbourne.sdk.services.lusid.model.PagedResourceListOfComplianceRuleV3Response;
 import com.finbourne.sdk.services.lusid.model.PagedResourceListOfComplianceRunInfoV2;
+import com.finbourne.sdk.services.lusid.model.PagedResourceListOfComplianceRunV3Info;
+import com.finbourne.sdk.services.lusid.model.PagedResourceListOfComplianceRunV3PortfolioResultInfo;
 import com.finbourne.sdk.services.lusid.model.PagedResourceListOfComplianceTemplate;
 import com.finbourne.sdk.services.lusid.model.PagedResourceListOfOrderBreachHistory;
 import com.finbourne.sdk.services.lusid.model.RunComplianceV3Request;
@@ -101,6 +109,320 @@ public class ComplianceApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for closeComplianceBreachesV3
+     * @param closeComplianceBreachesV3Request The breaches to close. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The breaches closed, and those that could not be. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest closeComplianceBreachesV3Call(CloseComplianceBreachesV3Request closeComplianceBreachesV3Request, final ApiCallback _callback) throws ApiException {
+        return closeComplianceBreachesV3Call(closeComplianceBreachesV3Request,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for closeComplianceBreachesV3. Use any specified configuration options to override any other configuration for this request only.
+     * @param closeComplianceBreachesV3Request The breaches to close. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The breaches closed, and those that could not be. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest closeComplianceBreachesV3Call(CloseComplianceBreachesV3Request closeComplianceBreachesV3Request, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = closeComplianceBreachesV3Request;
+
+        // create path and map variables
+        String localVarPath = "/api/api/compliance/v3/breaches/$close";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest closeComplianceBreachesV3ValidateBeforeCall(CloseComplianceBreachesV3Request closeComplianceBreachesV3Request, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'closeComplianceBreachesV3Request' is set
+        if (closeComplianceBreachesV3Request == null) {
+            throw new ApiException("Missing the required parameter 'closeComplianceBreachesV3Request' when calling closeComplianceBreachesV3(Async)");
+        }
+
+        return closeComplianceBreachesV3Call(closeComplianceBreachesV3Request, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] CloseComplianceBreachesV3: [EXPERIMENTAL] Close V3 compliance breaches.
+     * Use this endpoint to close up to 500 post-trade compliance breaches, whatever their status, with an optional  reason recorded on each. A breach that is already closed is returned as it is, with its original reason. A  breach that cannot be closed is reported in the response and does not stop the others.
+     * @param closeComplianceBreachesV3Request The breaches to close. (required)
+     * @return ApiResponse&lt;CloseComplianceBreachesV3Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The breaches closed, and those that could not be. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<CloseComplianceBreachesV3Response> closeComplianceBreachesV3WithHttpInfo(CloseComplianceBreachesV3Request closeComplianceBreachesV3Request) throws ApiException {
+        HttpRequest localVarCall = closeComplianceBreachesV3ValidateBeforeCall(closeComplianceBreachesV3Request, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<CloseComplianceBreachesV3Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] CloseComplianceBreachesV3: [EXPERIMENTAL] Close V3 compliance breaches.
+     * Use this endpoint to close up to 500 post-trade compliance breaches, whatever their status, with an optional  reason recorded on each. A breach that is already closed is returned as it is, with its original reason. A  breach that cannot be closed is reported in the response and does not stop the others.Use any specified configuration options to override any other configuration for this request only
+     * @param closeComplianceBreachesV3Request The breaches to close. (required)
+     * @return ApiResponse&lt;CloseComplianceBreachesV3Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The breaches closed, and those that could not be. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<CloseComplianceBreachesV3Response> closeComplianceBreachesV3WithHttpInfo(CloseComplianceBreachesV3Request closeComplianceBreachesV3Request, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = closeComplianceBreachesV3ValidateBeforeCall(closeComplianceBreachesV3Request, null, opts);
+        Type localVarReturnType = new TypeReference<CloseComplianceBreachesV3Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] CloseComplianceBreachesV3: [EXPERIMENTAL] Close V3 compliance breaches. (asynchronously)
+     * Use this endpoint to close up to 500 post-trade compliance breaches, whatever their status, with an optional  reason recorded on each. A breach that is already closed is returned as it is, with its original reason. A  breach that cannot be closed is reported in the response and does not stop the others.
+     * @param closeComplianceBreachesV3Request The breaches to close. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The breaches closed, and those that could not be. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void closeComplianceBreachesV3Async(CloseComplianceBreachesV3Request closeComplianceBreachesV3Request, final ApiCallback<CloseComplianceBreachesV3Response> _callback) throws ApiException {
+
+        HttpRequest localVarCall = closeComplianceBreachesV3ValidateBeforeCall(closeComplianceBreachesV3Request, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<CloseComplianceBreachesV3Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] CloseComplianceBreachesV3: [EXPERIMENTAL] Close V3 compliance breaches. (asynchronously)
+     * Use this endpoint to close up to 500 post-trade compliance breaches, whatever their status, with an optional  reason recorded on each. A breach that is already closed is returned as it is, with its original reason. A  breach that cannot be closed is reported in the response and does not stop the others.Use any specified configuration options to override any other configuration for this request only
+     * @param closeComplianceBreachesV3Request The breaches to close. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The breaches closed, and those that could not be. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void closeComplianceBreachesV3Async(CloseComplianceBreachesV3Request closeComplianceBreachesV3Request, final ApiCallback<CloseComplianceBreachesV3Response> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = closeComplianceBreachesV3ValidateBeforeCall(closeComplianceBreachesV3Request, _callback, opts);
+        Type localVarReturnType = new TypeReference<CloseComplianceBreachesV3Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIcloseComplianceBreachesV3Request {
+        private final CloseComplianceBreachesV3Request closeComplianceBreachesV3Request;
+
+        private APIcloseComplianceBreachesV3Request(CloseComplianceBreachesV3Request closeComplianceBreachesV3Request) {
+            this.closeComplianceBreachesV3Request = closeComplianceBreachesV3Request;
+        }
+
+        /**
+         * Build call for closeComplianceBreachesV3
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The breaches closed, and those that could not be. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return closeComplianceBreachesV3Call(closeComplianceBreachesV3Request, _callback);
+        }
+
+        /**
+         * Execute closeComplianceBreachesV3 request
+         * @return CloseComplianceBreachesV3Response
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The breaches closed, and those that could not be. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public CloseComplianceBreachesV3Response execute() throws ApiException {
+            ApiResponse<CloseComplianceBreachesV3Response> localVarResp = closeComplianceBreachesV3WithHttpInfo(closeComplianceBreachesV3Request);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute closeComplianceBreachesV3 request. Use any specified configuration options to override any other configuration for this request only.
+         * @return CloseComplianceBreachesV3Response
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The breaches closed, and those that could not be. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public CloseComplianceBreachesV3Response execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<CloseComplianceBreachesV3Response> localVarResp = closeComplianceBreachesV3WithHttpInfo(closeComplianceBreachesV3Request, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute closeComplianceBreachesV3 request with HTTP info returned
+         * @return ApiResponse&lt;CloseComplianceBreachesV3Response&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The breaches closed, and those that could not be. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CloseComplianceBreachesV3Response> executeWithHttpInfo() throws ApiException {
+            return closeComplianceBreachesV3WithHttpInfo(closeComplianceBreachesV3Request);
+        }
+
+        /**
+         * Execute closeComplianceBreachesV3 request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;CloseComplianceBreachesV3Response&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The breaches closed, and those that could not be. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CloseComplianceBreachesV3Response> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return closeComplianceBreachesV3WithHttpInfo(closeComplianceBreachesV3Request, opts);
+        }
+
+        /**
+         * Execute closeComplianceBreachesV3 request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The breaches closed, and those that could not be. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<CloseComplianceBreachesV3Response> _callback) throws ApiException {
+            closeComplianceBreachesV3Async(closeComplianceBreachesV3Request, _callback);
+        }
+
+        /**
+         * Execute closeComplianceBreachesV3 request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The breaches closed, and those that could not be. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<CloseComplianceBreachesV3Response> _callback, ConfigurationOptions opts) throws ApiException {
+            closeComplianceBreachesV3Async(closeComplianceBreachesV3Request, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] CloseComplianceBreachesV3: [EXPERIMENTAL] Close V3 compliance breaches.
+     * Use this endpoint to close up to 500 post-trade compliance breaches, whatever their status, with an optional  reason recorded on each. A breach that is already closed is returned as it is, with its original reason. A  breach that cannot be closed is reported in the response and does not stop the others.
+     * @param closeComplianceBreachesV3Request The breaches to close. (required)
+     * @return APIcloseComplianceBreachesV3Request
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The breaches closed, and those that could not be. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcloseComplianceBreachesV3Request closeComplianceBreachesV3(CloseComplianceBreachesV3Request closeComplianceBreachesV3Request) {
+        return new APIcloseComplianceBreachesV3Request(closeComplianceBreachesV3Request);
+    }
     /**
      * Build call for createComplianceTemplate
      * @param scope The scope of the Compliance Rule Template. (required)
@@ -2082,6 +2404,374 @@ public class ComplianceApi {
         return new APIdescribeComplianceRuleV3Request(scope, code);
     }
     /**
+     * Build call for getComplianceBreachV3
+     * @param scope The breach&#39;s scope. (required)
+     * @param code The breach&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the breach. Default: latest. (optional)
+     * @param propertyKeys Optional. A list of property keys from the &#39;ComplianceBreachV3&#39; domain to decorate              onto the breach, in the format {domain}/{scope}/{code}. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The requested V3 compliance breach. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getComplianceBreachV3Call(String scope, String code, OffsetDateTime asAt, List<String> propertyKeys, final ApiCallback _callback) throws ApiException {
+        return getComplianceBreachV3Call(scope, code, asAt, propertyKeys,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for getComplianceBreachV3. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The breach&#39;s scope. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The breach&#39;s code. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param asAt Optional. The asAt datetime at which to retrieve the breach. Default: latest. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param propertyKeys Optional. A list of property keys from the &#39;ComplianceBreachV3&#39; domain to decorate              onto the breach, in the format {domain}/{scope}/{code}. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The requested V3 compliance breach. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getComplianceBreachV3Call(String scope, String code, OffsetDateTime asAt, List<String> propertyKeys, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/api/compliance/v3/breaches/{scope}/{code}"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        if (propertyKeys != null) {
+            localVarCollectionQueryParams.addAll(localVarApiClient.parameterToPairs("multi", "propertyKeys", propertyKeys));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest getComplianceBreachV3ValidateBeforeCall(String scope, String code, OffsetDateTime asAt, List<String> propertyKeys, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling getComplianceBreachV3(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling getComplianceBreachV3(Async)");
+        }
+
+        return getComplianceBreachV3Call(scope, code, asAt, propertyKeys, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] GetComplianceBreachV3: [EXPERIMENTAL] Get a V3 compliance breach.
+     * Use this endpoint to retrieve a single post-trade compliance breach, with every run that has seen it.
+     * @param scope The breach&#39;s scope. (required)
+     * @param code The breach&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the breach. Default: latest. (optional)
+     * @param propertyKeys Optional. A list of property keys from the &#39;ComplianceBreachV3&#39; domain to decorate              onto the breach, in the format {domain}/{scope}/{code}. (optional)
+     * @return ApiResponse&lt;ComplianceBreachV3Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The requested V3 compliance breach. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ComplianceBreachV3Response> getComplianceBreachV3WithHttpInfo(String scope, String code, OffsetDateTime asAt, List<String> propertyKeys) throws ApiException {
+        HttpRequest localVarCall = getComplianceBreachV3ValidateBeforeCall(scope, code, asAt, propertyKeys, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ComplianceBreachV3Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] GetComplianceBreachV3: [EXPERIMENTAL] Get a V3 compliance breach.
+     * Use this endpoint to retrieve a single post-trade compliance breach, with every run that has seen it.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The breach&#39;s scope. (required)
+     * @param code The breach&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the breach. Default: latest. (optional)
+     * @param propertyKeys Optional. A list of property keys from the &#39;ComplianceBreachV3&#39; domain to decorate              onto the breach, in the format {domain}/{scope}/{code}. (optional)
+     * @return ApiResponse&lt;ComplianceBreachV3Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The requested V3 compliance breach. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ComplianceBreachV3Response> getComplianceBreachV3WithHttpInfo(String scope, String code, OffsetDateTime asAt, List<String> propertyKeys, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = getComplianceBreachV3ValidateBeforeCall(scope, code, asAt, propertyKeys, null, opts);
+        Type localVarReturnType = new TypeReference<ComplianceBreachV3Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] GetComplianceBreachV3: [EXPERIMENTAL] Get a V3 compliance breach. (asynchronously)
+     * Use this endpoint to retrieve a single post-trade compliance breach, with every run that has seen it.
+     * @param scope The breach&#39;s scope. (required)
+     * @param code The breach&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the breach. Default: latest. (optional)
+     * @param propertyKeys Optional. A list of property keys from the &#39;ComplianceBreachV3&#39; domain to decorate              onto the breach, in the format {domain}/{scope}/{code}. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The requested V3 compliance breach. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getComplianceBreachV3Async(String scope, String code, OffsetDateTime asAt, List<String> propertyKeys, final ApiCallback<ComplianceBreachV3Response> _callback) throws ApiException {
+
+        HttpRequest localVarCall = getComplianceBreachV3ValidateBeforeCall(scope, code, asAt, propertyKeys, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ComplianceBreachV3Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] GetComplianceBreachV3: [EXPERIMENTAL] Get a V3 compliance breach. (asynchronously)
+     * Use this endpoint to retrieve a single post-trade compliance breach, with every run that has seen it.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The breach&#39;s scope. (required)
+     * @param code The breach&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the breach. Default: latest. (optional)
+     * @param propertyKeys Optional. A list of property keys from the &#39;ComplianceBreachV3&#39; domain to decorate              onto the breach, in the format {domain}/{scope}/{code}. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The requested V3 compliance breach. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getComplianceBreachV3Async(String scope, String code, OffsetDateTime asAt, List<String> propertyKeys, final ApiCallback<ComplianceBreachV3Response> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = getComplianceBreachV3ValidateBeforeCall(scope, code, asAt, propertyKeys, _callback, opts);
+        Type localVarReturnType = new TypeReference<ComplianceBreachV3Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIgetComplianceBreachV3Request {
+        private final String scope;
+        private final String code;
+        private OffsetDateTime asAt;
+        private List<String> propertyKeys;
+
+        private APIgetComplianceBreachV3Request(String scope, String code) {
+            this.scope = scope;
+            this.code = code;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt Optional. The asAt datetime at which to retrieve the breach. Default: latest. (optional)
+         * @return APIgetComplianceBreachV3Request
+         */
+        public APIgetComplianceBreachV3Request asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Set propertyKeys
+         * @param propertyKeys Optional. A list of property keys from the &#39;ComplianceBreachV3&#39; domain to decorate              onto the breach, in the format {domain}/{scope}/{code}. (optional)
+         * @return APIgetComplianceBreachV3Request
+         */
+        public APIgetComplianceBreachV3Request propertyKeys(List<String> propertyKeys) {
+            this.propertyKeys = propertyKeys;
+            return this;
+        }
+
+        /**
+         * Build call for getComplianceBreachV3
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested V3 compliance breach. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return getComplianceBreachV3Call(scope, code, asAt, propertyKeys, _callback);
+        }
+
+        /**
+         * Execute getComplianceBreachV3 request
+         * @return ComplianceBreachV3Response
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested V3 compliance breach. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceBreachV3Response execute() throws ApiException {
+            ApiResponse<ComplianceBreachV3Response> localVarResp = getComplianceBreachV3WithHttpInfo(scope, code, asAt, propertyKeys);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getComplianceBreachV3 request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ComplianceBreachV3Response
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested V3 compliance breach. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceBreachV3Response execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ComplianceBreachV3Response> localVarResp = getComplianceBreachV3WithHttpInfo(scope, code, asAt, propertyKeys, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getComplianceBreachV3 request with HTTP info returned
+         * @return ApiResponse&lt;ComplianceBreachV3Response&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested V3 compliance breach. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceBreachV3Response> executeWithHttpInfo() throws ApiException {
+            return getComplianceBreachV3WithHttpInfo(scope, code, asAt, propertyKeys);
+        }
+
+        /**
+         * Execute getComplianceBreachV3 request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ComplianceBreachV3Response&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested V3 compliance breach. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceBreachV3Response> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return getComplianceBreachV3WithHttpInfo(scope, code, asAt, propertyKeys, opts);
+        }
+
+        /**
+         * Execute getComplianceBreachV3 request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested V3 compliance breach. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ComplianceBreachV3Response> _callback) throws ApiException {
+            getComplianceBreachV3Async(scope, code, asAt, propertyKeys, _callback);
+        }
+
+        /**
+         * Execute getComplianceBreachV3 request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested V3 compliance breach. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ComplianceBreachV3Response> _callback, ConfigurationOptions opts) throws ApiException {
+            getComplianceBreachV3Async(scope, code, asAt, propertyKeys, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] GetComplianceBreachV3: [EXPERIMENTAL] Get a V3 compliance breach.
+     * Use this endpoint to retrieve a single post-trade compliance breach, with every run that has seen it.
+     * @param scope The breach&#39;s scope. (required)
+     * @param code The breach&#39;s code. (required)
+     * @return APIgetComplianceBreachV3Request
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The requested V3 compliance breach. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetComplianceBreachV3Request getComplianceBreachV3(String scope, String code) {
+        return new APIgetComplianceBreachV3Request(scope, code);
+    }
+    /**
      * Build call for getComplianceRule
      * @param scope The compliance rule&#39;s scope. (required)
      * @param code The compliance rule&#39;s code. (required)
@@ -3856,6 +4546,353 @@ public class ComplianceApi {
         return new APIgetComplianceRuleV3Request(scope, code);
     }
     /**
+     * Build call for getComplianceRunV3
+     * @param scope The run&#39;s scope. (required)
+     * @param code The run&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the run. Default: latest. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The saved V3 compliance run. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getComplianceRunV3Call(String scope, String code, OffsetDateTime asAt, final ApiCallback _callback) throws ApiException {
+        return getComplianceRunV3Call(scope, code, asAt,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for getComplianceRunV3. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The run&#39;s scope. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The run&#39;s code. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param asAt Optional. The asAt datetime at which to retrieve the run. Default: latest. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The saved V3 compliance run. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getComplianceRunV3Call(String scope, String code, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/api/compliance/v3/runs/{scope}/{code}"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest getComplianceRunV3ValidateBeforeCall(String scope, String code, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling getComplianceRunV3(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling getComplianceRunV3(Async)");
+        }
+
+        return getComplianceRunV3Call(scope, code, asAt, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] GetComplianceRunV3: [EXPERIMENTAL] Get a saved V3 compliance run.
+     * Use this endpoint to retrieve a saved V3 compliance run. A Running run returns the portfolio outcomes saved so  far. Only the portfolios, and their outcomes, that the caller is entitled to read are returned. List the run&#39;s  portfolio results with ListComplianceRunV3PortfolioResults, filtering on its RunId.
+     * @param scope The run&#39;s scope. (required)
+     * @param code The run&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the run. Default: latest. (optional)
+     * @return ApiResponse&lt;ComplianceRunV3Info&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The saved V3 compliance run. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ComplianceRunV3Info> getComplianceRunV3WithHttpInfo(String scope, String code, OffsetDateTime asAt) throws ApiException {
+        HttpRequest localVarCall = getComplianceRunV3ValidateBeforeCall(scope, code, asAt, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ComplianceRunV3Info>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] GetComplianceRunV3: [EXPERIMENTAL] Get a saved V3 compliance run.
+     * Use this endpoint to retrieve a saved V3 compliance run. A Running run returns the portfolio outcomes saved so  far. Only the portfolios, and their outcomes, that the caller is entitled to read are returned. List the run&#39;s  portfolio results with ListComplianceRunV3PortfolioResults, filtering on its RunId.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The run&#39;s scope. (required)
+     * @param code The run&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the run. Default: latest. (optional)
+     * @return ApiResponse&lt;ComplianceRunV3Info&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The saved V3 compliance run. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ComplianceRunV3Info> getComplianceRunV3WithHttpInfo(String scope, String code, OffsetDateTime asAt, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = getComplianceRunV3ValidateBeforeCall(scope, code, asAt, null, opts);
+        Type localVarReturnType = new TypeReference<ComplianceRunV3Info>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] GetComplianceRunV3: [EXPERIMENTAL] Get a saved V3 compliance run. (asynchronously)
+     * Use this endpoint to retrieve a saved V3 compliance run. A Running run returns the portfolio outcomes saved so  far. Only the portfolios, and their outcomes, that the caller is entitled to read are returned. List the run&#39;s  portfolio results with ListComplianceRunV3PortfolioResults, filtering on its RunId.
+     * @param scope The run&#39;s scope. (required)
+     * @param code The run&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the run. Default: latest. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The saved V3 compliance run. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getComplianceRunV3Async(String scope, String code, OffsetDateTime asAt, final ApiCallback<ComplianceRunV3Info> _callback) throws ApiException {
+
+        HttpRequest localVarCall = getComplianceRunV3ValidateBeforeCall(scope, code, asAt, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ComplianceRunV3Info>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] GetComplianceRunV3: [EXPERIMENTAL] Get a saved V3 compliance run. (asynchronously)
+     * Use this endpoint to retrieve a saved V3 compliance run. A Running run returns the portfolio outcomes saved so  far. Only the portfolios, and their outcomes, that the caller is entitled to read are returned. List the run&#39;s  portfolio results with ListComplianceRunV3PortfolioResults, filtering on its RunId.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The run&#39;s scope. (required)
+     * @param code The run&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the run. Default: latest. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The saved V3 compliance run. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getComplianceRunV3Async(String scope, String code, OffsetDateTime asAt, final ApiCallback<ComplianceRunV3Info> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = getComplianceRunV3ValidateBeforeCall(scope, code, asAt, _callback, opts);
+        Type localVarReturnType = new TypeReference<ComplianceRunV3Info>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIgetComplianceRunV3Request {
+        private final String scope;
+        private final String code;
+        private OffsetDateTime asAt;
+
+        private APIgetComplianceRunV3Request(String scope, String code) {
+            this.scope = scope;
+            this.code = code;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt Optional. The asAt datetime at which to retrieve the run. Default: latest. (optional)
+         * @return APIgetComplianceRunV3Request
+         */
+        public APIgetComplianceRunV3Request asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Build call for getComplianceRunV3
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The saved V3 compliance run. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return getComplianceRunV3Call(scope, code, asAt, _callback);
+        }
+
+        /**
+         * Execute getComplianceRunV3 request
+         * @return ComplianceRunV3Info
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The saved V3 compliance run. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceRunV3Info execute() throws ApiException {
+            ApiResponse<ComplianceRunV3Info> localVarResp = getComplianceRunV3WithHttpInfo(scope, code, asAt);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getComplianceRunV3 request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ComplianceRunV3Info
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The saved V3 compliance run. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceRunV3Info execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ComplianceRunV3Info> localVarResp = getComplianceRunV3WithHttpInfo(scope, code, asAt, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getComplianceRunV3 request with HTTP info returned
+         * @return ApiResponse&lt;ComplianceRunV3Info&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The saved V3 compliance run. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceRunV3Info> executeWithHttpInfo() throws ApiException {
+            return getComplianceRunV3WithHttpInfo(scope, code, asAt);
+        }
+
+        /**
+         * Execute getComplianceRunV3 request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ComplianceRunV3Info&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The saved V3 compliance run. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceRunV3Info> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return getComplianceRunV3WithHttpInfo(scope, code, asAt, opts);
+        }
+
+        /**
+         * Execute getComplianceRunV3 request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The saved V3 compliance run. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ComplianceRunV3Info> _callback) throws ApiException {
+            getComplianceRunV3Async(scope, code, asAt, _callback);
+        }
+
+        /**
+         * Execute getComplianceRunV3 request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The saved V3 compliance run. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ComplianceRunV3Info> _callback, ConfigurationOptions opts) throws ApiException {
+            getComplianceRunV3Async(scope, code, asAt, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] GetComplianceRunV3: [EXPERIMENTAL] Get a saved V3 compliance run.
+     * Use this endpoint to retrieve a saved V3 compliance run. A Running run returns the portfolio outcomes saved so  far. Only the portfolios, and their outcomes, that the caller is entitled to read are returned. List the run&#39;s  portfolio results with ListComplianceRunV3PortfolioResults, filtering on its RunId.
+     * @param scope The run&#39;s scope. (required)
+     * @param code The run&#39;s code. (required)
+     * @return APIgetComplianceRunV3Request
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The saved V3 compliance run. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetComplianceRunV3Request getComplianceRunV3(String scope, String code) {
+        return new APIgetComplianceRunV3Request(scope, code);
+    }
+    /**
      * Build call for getComplianceTemplate
      * @param scope Scope of TemplateID (required)
      * @param code Code of TemplateID (required)
@@ -4867,6 +5904,880 @@ public class ComplianceApi {
         return new APIgetFilteredDecoratedComplianceRunSummaryRequest();
     }
     /**
+     * Build call for getLatestComplianceRunV3PortfolioResult
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the result. Default: latest. (optional)
+     * @param instigatedFrom Optional. Only consider runs started at or after this datetime. (optional)
+     * @param instigatedTo Optional. Only consider runs started at or before this datetime. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The portfolio&#39;s latest Standard pre-trade V3 compliance result. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getLatestComplianceRunV3PortfolioResultCall(String portfolioScope, String portfolioCode, OffsetDateTime asAt, OffsetDateTime instigatedFrom, OffsetDateTime instigatedTo, final ApiCallback _callback) throws ApiException {
+        return getLatestComplianceRunV3PortfolioResultCall(portfolioScope, portfolioCode, asAt, instigatedFrom, instigatedTo,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for getLatestComplianceRunV3PortfolioResult. Use any specified configuration options to override any other configuration for this request only.
+     * @param portfolioScope The portfolio&#39;s scope. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param portfolioCode The portfolio&#39;s code. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param asAt Optional. The asAt datetime at which to retrieve the result. Default: latest. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param instigatedFrom Optional. Only consider runs started at or after this datetime. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param instigatedTo Optional. Only consider runs started at or before this datetime. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The portfolio&#39;s latest Standard pre-trade V3 compliance result. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getLatestComplianceRunV3PortfolioResultCall(String portfolioScope, String portfolioCode, OffsetDateTime asAt, OffsetDateTime instigatedFrom, OffsetDateTime instigatedTo, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/api/compliance/v3/runs/portfolioresults/{portfolioScope}/{portfolioCode}/$latest"
+            .replace("{" + "portfolioScope" + "}", localVarApiClient.escapeString(portfolioScope.toString()))
+            .replace("{" + "portfolioCode" + "}", localVarApiClient.escapeString(portfolioCode.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        if (instigatedFrom != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("instigatedFrom", instigatedFrom));
+        }
+
+        if (instigatedTo != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("instigatedTo", instigatedTo));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest getLatestComplianceRunV3PortfolioResultValidateBeforeCall(String portfolioScope, String portfolioCode, OffsetDateTime asAt, OffsetDateTime instigatedFrom, OffsetDateTime instigatedTo, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'portfolioScope' is set
+        if (portfolioScope == null) {
+            throw new ApiException("Missing the required parameter 'portfolioScope' when calling getLatestComplianceRunV3PortfolioResult(Async)");
+        }
+
+        // verify the required parameter 'portfolioCode' is set
+        if (portfolioCode == null) {
+            throw new ApiException("Missing the required parameter 'portfolioCode' when calling getLatestComplianceRunV3PortfolioResult(Async)");
+        }
+
+        return getLatestComplianceRunV3PortfolioResultCall(portfolioScope, portfolioCode, asAt, instigatedFrom, instigatedTo, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] GetLatestComplianceRunV3PortfolioResult: [EXPERIMENTAL] Get the latest Standard pre-trade V3 compliance result for a portfolio.
+     * Use this endpoint to retrieve a portfolio&#39;s most recently instigated saved result of a Standard pre-trade run.  Test and post-trade runs are ignored. Supply instigatedFrom and instigatedTo to bound when the run was started.  The caller must be entitled to read both the portfolio and its results.
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the result. Default: latest. (optional)
+     * @param instigatedFrom Optional. Only consider runs started at or after this datetime. (optional)
+     * @param instigatedTo Optional. Only consider runs started at or before this datetime. (optional)
+     * @return ApiResponse&lt;ComplianceRunV3PortfolioResultInfo&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The portfolio&#39;s latest Standard pre-trade V3 compliance result. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ComplianceRunV3PortfolioResultInfo> getLatestComplianceRunV3PortfolioResultWithHttpInfo(String portfolioScope, String portfolioCode, OffsetDateTime asAt, OffsetDateTime instigatedFrom, OffsetDateTime instigatedTo) throws ApiException {
+        HttpRequest localVarCall = getLatestComplianceRunV3PortfolioResultValidateBeforeCall(portfolioScope, portfolioCode, asAt, instigatedFrom, instigatedTo, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ComplianceRunV3PortfolioResultInfo>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] GetLatestComplianceRunV3PortfolioResult: [EXPERIMENTAL] Get the latest Standard pre-trade V3 compliance result for a portfolio.
+     * Use this endpoint to retrieve a portfolio&#39;s most recently instigated saved result of a Standard pre-trade run.  Test and post-trade runs are ignored. Supply instigatedFrom and instigatedTo to bound when the run was started.  The caller must be entitled to read both the portfolio and its results.Use any specified configuration options to override any other configuration for this request only
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the result. Default: latest. (optional)
+     * @param instigatedFrom Optional. Only consider runs started at or after this datetime. (optional)
+     * @param instigatedTo Optional. Only consider runs started at or before this datetime. (optional)
+     * @return ApiResponse&lt;ComplianceRunV3PortfolioResultInfo&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The portfolio&#39;s latest Standard pre-trade V3 compliance result. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ComplianceRunV3PortfolioResultInfo> getLatestComplianceRunV3PortfolioResultWithHttpInfo(String portfolioScope, String portfolioCode, OffsetDateTime asAt, OffsetDateTime instigatedFrom, OffsetDateTime instigatedTo, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = getLatestComplianceRunV3PortfolioResultValidateBeforeCall(portfolioScope, portfolioCode, asAt, instigatedFrom, instigatedTo, null, opts);
+        Type localVarReturnType = new TypeReference<ComplianceRunV3PortfolioResultInfo>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] GetLatestComplianceRunV3PortfolioResult: [EXPERIMENTAL] Get the latest Standard pre-trade V3 compliance result for a portfolio. (asynchronously)
+     * Use this endpoint to retrieve a portfolio&#39;s most recently instigated saved result of a Standard pre-trade run.  Test and post-trade runs are ignored. Supply instigatedFrom and instigatedTo to bound when the run was started.  The caller must be entitled to read both the portfolio and its results.
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the result. Default: latest. (optional)
+     * @param instigatedFrom Optional. Only consider runs started at or after this datetime. (optional)
+     * @param instigatedTo Optional. Only consider runs started at or before this datetime. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The portfolio&#39;s latest Standard pre-trade V3 compliance result. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getLatestComplianceRunV3PortfolioResultAsync(String portfolioScope, String portfolioCode, OffsetDateTime asAt, OffsetDateTime instigatedFrom, OffsetDateTime instigatedTo, final ApiCallback<ComplianceRunV3PortfolioResultInfo> _callback) throws ApiException {
+
+        HttpRequest localVarCall = getLatestComplianceRunV3PortfolioResultValidateBeforeCall(portfolioScope, portfolioCode, asAt, instigatedFrom, instigatedTo, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ComplianceRunV3PortfolioResultInfo>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] GetLatestComplianceRunV3PortfolioResult: [EXPERIMENTAL] Get the latest Standard pre-trade V3 compliance result for a portfolio. (asynchronously)
+     * Use this endpoint to retrieve a portfolio&#39;s most recently instigated saved result of a Standard pre-trade run.  Test and post-trade runs are ignored. Supply instigatedFrom and instigatedTo to bound when the run was started.  The caller must be entitled to read both the portfolio and its results.Use any specified configuration options to override any other configuration for this request only
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the result. Default: latest. (optional)
+     * @param instigatedFrom Optional. Only consider runs started at or after this datetime. (optional)
+     * @param instigatedTo Optional. Only consider runs started at or before this datetime. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The portfolio&#39;s latest Standard pre-trade V3 compliance result. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getLatestComplianceRunV3PortfolioResultAsync(String portfolioScope, String portfolioCode, OffsetDateTime asAt, OffsetDateTime instigatedFrom, OffsetDateTime instigatedTo, final ApiCallback<ComplianceRunV3PortfolioResultInfo> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = getLatestComplianceRunV3PortfolioResultValidateBeforeCall(portfolioScope, portfolioCode, asAt, instigatedFrom, instigatedTo, _callback, opts);
+        Type localVarReturnType = new TypeReference<ComplianceRunV3PortfolioResultInfo>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIgetLatestComplianceRunV3PortfolioResultRequest {
+        private final String portfolioScope;
+        private final String portfolioCode;
+        private OffsetDateTime asAt;
+        private OffsetDateTime instigatedFrom;
+        private OffsetDateTime instigatedTo;
+
+        private APIgetLatestComplianceRunV3PortfolioResultRequest(String portfolioScope, String portfolioCode) {
+            this.portfolioScope = portfolioScope;
+            this.portfolioCode = portfolioCode;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt Optional. The asAt datetime at which to retrieve the result. Default: latest. (optional)
+         * @return APIgetLatestComplianceRunV3PortfolioResultRequest
+         */
+        public APIgetLatestComplianceRunV3PortfolioResultRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Set instigatedFrom
+         * @param instigatedFrom Optional. Only consider runs started at or after this datetime. (optional)
+         * @return APIgetLatestComplianceRunV3PortfolioResultRequest
+         */
+        public APIgetLatestComplianceRunV3PortfolioResultRequest instigatedFrom(OffsetDateTime instigatedFrom) {
+            this.instigatedFrom = instigatedFrom;
+            return this;
+        }
+
+        /**
+         * Set instigatedTo
+         * @param instigatedTo Optional. Only consider runs started at or before this datetime. (optional)
+         * @return APIgetLatestComplianceRunV3PortfolioResultRequest
+         */
+        public APIgetLatestComplianceRunV3PortfolioResultRequest instigatedTo(OffsetDateTime instigatedTo) {
+            this.instigatedTo = instigatedTo;
+            return this;
+        }
+
+        /**
+         * Build call for getLatestComplianceRunV3PortfolioResult
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The portfolio&#39;s latest Standard pre-trade V3 compliance result. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return getLatestComplianceRunV3PortfolioResultCall(portfolioScope, portfolioCode, asAt, instigatedFrom, instigatedTo, _callback);
+        }
+
+        /**
+         * Execute getLatestComplianceRunV3PortfolioResult request
+         * @return ComplianceRunV3PortfolioResultInfo
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The portfolio&#39;s latest Standard pre-trade V3 compliance result. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceRunV3PortfolioResultInfo execute() throws ApiException {
+            ApiResponse<ComplianceRunV3PortfolioResultInfo> localVarResp = getLatestComplianceRunV3PortfolioResultWithHttpInfo(portfolioScope, portfolioCode, asAt, instigatedFrom, instigatedTo);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getLatestComplianceRunV3PortfolioResult request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ComplianceRunV3PortfolioResultInfo
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The portfolio&#39;s latest Standard pre-trade V3 compliance result. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceRunV3PortfolioResultInfo execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ComplianceRunV3PortfolioResultInfo> localVarResp = getLatestComplianceRunV3PortfolioResultWithHttpInfo(portfolioScope, portfolioCode, asAt, instigatedFrom, instigatedTo, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getLatestComplianceRunV3PortfolioResult request with HTTP info returned
+         * @return ApiResponse&lt;ComplianceRunV3PortfolioResultInfo&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The portfolio&#39;s latest Standard pre-trade V3 compliance result. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceRunV3PortfolioResultInfo> executeWithHttpInfo() throws ApiException {
+            return getLatestComplianceRunV3PortfolioResultWithHttpInfo(portfolioScope, portfolioCode, asAt, instigatedFrom, instigatedTo);
+        }
+
+        /**
+         * Execute getLatestComplianceRunV3PortfolioResult request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ComplianceRunV3PortfolioResultInfo&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The portfolio&#39;s latest Standard pre-trade V3 compliance result. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceRunV3PortfolioResultInfo> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return getLatestComplianceRunV3PortfolioResultWithHttpInfo(portfolioScope, portfolioCode, asAt, instigatedFrom, instigatedTo, opts);
+        }
+
+        /**
+         * Execute getLatestComplianceRunV3PortfolioResult request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The portfolio&#39;s latest Standard pre-trade V3 compliance result. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ComplianceRunV3PortfolioResultInfo> _callback) throws ApiException {
+            getLatestComplianceRunV3PortfolioResultAsync(portfolioScope, portfolioCode, asAt, instigatedFrom, instigatedTo, _callback);
+        }
+
+        /**
+         * Execute getLatestComplianceRunV3PortfolioResult request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The portfolio&#39;s latest Standard pre-trade V3 compliance result. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ComplianceRunV3PortfolioResultInfo> _callback, ConfigurationOptions opts) throws ApiException {
+            getLatestComplianceRunV3PortfolioResultAsync(portfolioScope, portfolioCode, asAt, instigatedFrom, instigatedTo, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] GetLatestComplianceRunV3PortfolioResult: [EXPERIMENTAL] Get the latest Standard pre-trade V3 compliance result for a portfolio.
+     * Use this endpoint to retrieve a portfolio&#39;s most recently instigated saved result of a Standard pre-trade run.  Test and post-trade runs are ignored. Supply instigatedFrom and instigatedTo to bound when the run was started.  The caller must be entitled to read both the portfolio and its results.
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @return APIgetLatestComplianceRunV3PortfolioResultRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The portfolio&#39;s latest Standard pre-trade V3 compliance result. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetLatestComplianceRunV3PortfolioResultRequest getLatestComplianceRunV3PortfolioResult(String portfolioScope, String portfolioCode) {
+        return new APIgetLatestComplianceRunV3PortfolioResultRequest(portfolioScope, portfolioCode);
+    }
+    /**
+     * Build call for listComplianceBreachesV3
+     * @param asAt Optional. The asAt datetime at which to list the breaches. Default: latest. (optional)
+     * @param includeClosed Optional. Whether to include closed breaches. Default: false. (optional, default to false)
+     * @param fromEffectiveAt Optional. Only breaches first raised at or after this datetime. (optional)
+     * @param toEffectiveAt Optional. Only breaches first raised at or before this datetime. (optional)
+     * @param page Optional. The pagination token from a previous call. If supplied, asAt, includeClosed,              fromEffectiveAt, toEffectiveAt, filter and sortBy must be the same as on the original request. (optional)
+     * @param sortBy Optional. A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. (optional)
+     * @param limit Optional. When paginating, limit the number of returned results to this many. (optional)
+     * @param filter Optional. Expression to filter the result set, for example on portfolioId, ruleId,              status or type. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)
+     * @param propertyKeys Optional. A list of property keys from the &#39;ComplianceBreachV3&#39; domain to decorate              onto each breach, in the format {domain}/{scope}/{code}. They are not carried in the pagination token, so must              be supplied again with each page. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The list of V3 compliance breaches. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest listComplianceBreachesV3Call(OffsetDateTime asAt, Boolean includeClosed, OffsetDateTime fromEffectiveAt, OffsetDateTime toEffectiveAt, String page, List<String> sortBy, Integer limit, String filter, List<String> propertyKeys, final ApiCallback _callback) throws ApiException {
+        return listComplianceBreachesV3Call(asAt, includeClosed, fromEffectiveAt, toEffectiveAt, page, sortBy, limit, filter, propertyKeys,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for listComplianceBreachesV3. Use any specified configuration options to override any other configuration for this request only.
+     * @param asAt Optional. The asAt datetime at which to list the breaches. Default: latest. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param includeClosed Optional. Whether to include closed breaches. Default: false. (optional, default to false). Use any specified configuration options to override any other configuration for this request only.
+     * @param fromEffectiveAt Optional. Only breaches first raised at or after this datetime. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param toEffectiveAt Optional. Only breaches first raised at or before this datetime. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param page Optional. The pagination token from a previous call. If supplied, asAt, includeClosed,              fromEffectiveAt, toEffectiveAt, filter and sortBy must be the same as on the original request. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param sortBy Optional. A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param limit Optional. When paginating, limit the number of returned results to this many. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param filter Optional. Expression to filter the result set, for example on portfolioId, ruleId,              status or type. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param propertyKeys Optional. A list of property keys from the &#39;ComplianceBreachV3&#39; domain to decorate              onto each breach, in the format {domain}/{scope}/{code}. They are not carried in the pagination token, so must              be supplied again with each page. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The list of V3 compliance breaches. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest listComplianceBreachesV3Call(OffsetDateTime asAt, Boolean includeClosed, OffsetDateTime fromEffectiveAt, OffsetDateTime toEffectiveAt, String page, List<String> sortBy, Integer limit, String filter, List<String> propertyKeys, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/api/compliance/v3/breaches";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        if (includeClosed != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("includeClosed", includeClosed));
+        }
+
+        if (fromEffectiveAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("fromEffectiveAt", fromEffectiveAt));
+        }
+
+        if (toEffectiveAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("toEffectiveAt", toEffectiveAt));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (sortBy != null) {
+            localVarCollectionQueryParams.addAll(localVarApiClient.parameterToPairs("multi", "sortBy", sortBy));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (filter != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("filter", filter));
+        }
+
+        if (propertyKeys != null) {
+            localVarCollectionQueryParams.addAll(localVarApiClient.parameterToPairs("multi", "propertyKeys", propertyKeys));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest listComplianceBreachesV3ValidateBeforeCall(OffsetDateTime asAt, Boolean includeClosed, OffsetDateTime fromEffectiveAt, OffsetDateTime toEffectiveAt, String page, List<String> sortBy, Integer limit, String filter, List<String> propertyKeys, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        return listComplianceBreachesV3Call(asAt, includeClosed, fromEffectiveAt, toEffectiveAt, page, sortBy, limit, filter, propertyKeys, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] ListComplianceBreachesV3: [EXPERIMENTAL] List V3 compliance breaches.
+     * Use this endpoint to list the post-trade compliance breaches in the client&#39;s scopes, with every run that has  seen each one. Closed breaches are left out unless includeClosed is true. Supports pagination.
+     * @param asAt Optional. The asAt datetime at which to list the breaches. Default: latest. (optional)
+     * @param includeClosed Optional. Whether to include closed breaches. Default: false. (optional, default to false)
+     * @param fromEffectiveAt Optional. Only breaches first raised at or after this datetime. (optional)
+     * @param toEffectiveAt Optional. Only breaches first raised at or before this datetime. (optional)
+     * @param page Optional. The pagination token from a previous call. If supplied, asAt, includeClosed,              fromEffectiveAt, toEffectiveAt, filter and sortBy must be the same as on the original request. (optional)
+     * @param sortBy Optional. A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. (optional)
+     * @param limit Optional. When paginating, limit the number of returned results to this many. (optional)
+     * @param filter Optional. Expression to filter the result set, for example on portfolioId, ruleId,              status or type. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)
+     * @param propertyKeys Optional. A list of property keys from the &#39;ComplianceBreachV3&#39; domain to decorate              onto each breach, in the format {domain}/{scope}/{code}. They are not carried in the pagination token, so must              be supplied again with each page. (optional)
+     * @return ApiResponse&lt;PagedResourceListOfComplianceBreachV3Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The list of V3 compliance breaches. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<PagedResourceListOfComplianceBreachV3Response> listComplianceBreachesV3WithHttpInfo(OffsetDateTime asAt, Boolean includeClosed, OffsetDateTime fromEffectiveAt, OffsetDateTime toEffectiveAt, String page, List<String> sortBy, Integer limit, String filter, List<String> propertyKeys) throws ApiException {
+        HttpRequest localVarCall = listComplianceBreachesV3ValidateBeforeCall(asAt, includeClosed, fromEffectiveAt, toEffectiveAt, page, sortBy, limit, filter, propertyKeys, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<PagedResourceListOfComplianceBreachV3Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] ListComplianceBreachesV3: [EXPERIMENTAL] List V3 compliance breaches.
+     * Use this endpoint to list the post-trade compliance breaches in the client&#39;s scopes, with every run that has  seen each one. Closed breaches are left out unless includeClosed is true. Supports pagination.Use any specified configuration options to override any other configuration for this request only
+     * @param asAt Optional. The asAt datetime at which to list the breaches. Default: latest. (optional)
+     * @param includeClosed Optional. Whether to include closed breaches. Default: false. (optional, default to false)
+     * @param fromEffectiveAt Optional. Only breaches first raised at or after this datetime. (optional)
+     * @param toEffectiveAt Optional. Only breaches first raised at or before this datetime. (optional)
+     * @param page Optional. The pagination token from a previous call. If supplied, asAt, includeClosed,              fromEffectiveAt, toEffectiveAt, filter and sortBy must be the same as on the original request. (optional)
+     * @param sortBy Optional. A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. (optional)
+     * @param limit Optional. When paginating, limit the number of returned results to this many. (optional)
+     * @param filter Optional. Expression to filter the result set, for example on portfolioId, ruleId,              status or type. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)
+     * @param propertyKeys Optional. A list of property keys from the &#39;ComplianceBreachV3&#39; domain to decorate              onto each breach, in the format {domain}/{scope}/{code}. They are not carried in the pagination token, so must              be supplied again with each page. (optional)
+     * @return ApiResponse&lt;PagedResourceListOfComplianceBreachV3Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The list of V3 compliance breaches. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<PagedResourceListOfComplianceBreachV3Response> listComplianceBreachesV3WithHttpInfo(OffsetDateTime asAt, Boolean includeClosed, OffsetDateTime fromEffectiveAt, OffsetDateTime toEffectiveAt, String page, List<String> sortBy, Integer limit, String filter, List<String> propertyKeys, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = listComplianceBreachesV3ValidateBeforeCall(asAt, includeClosed, fromEffectiveAt, toEffectiveAt, page, sortBy, limit, filter, propertyKeys, null, opts);
+        Type localVarReturnType = new TypeReference<PagedResourceListOfComplianceBreachV3Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] ListComplianceBreachesV3: [EXPERIMENTAL] List V3 compliance breaches. (asynchronously)
+     * Use this endpoint to list the post-trade compliance breaches in the client&#39;s scopes, with every run that has  seen each one. Closed breaches are left out unless includeClosed is true. Supports pagination.
+     * @param asAt Optional. The asAt datetime at which to list the breaches. Default: latest. (optional)
+     * @param includeClosed Optional. Whether to include closed breaches. Default: false. (optional, default to false)
+     * @param fromEffectiveAt Optional. Only breaches first raised at or after this datetime. (optional)
+     * @param toEffectiveAt Optional. Only breaches first raised at or before this datetime. (optional)
+     * @param page Optional. The pagination token from a previous call. If supplied, asAt, includeClosed,              fromEffectiveAt, toEffectiveAt, filter and sortBy must be the same as on the original request. (optional)
+     * @param sortBy Optional. A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. (optional)
+     * @param limit Optional. When paginating, limit the number of returned results to this many. (optional)
+     * @param filter Optional. Expression to filter the result set, for example on portfolioId, ruleId,              status or type. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)
+     * @param propertyKeys Optional. A list of property keys from the &#39;ComplianceBreachV3&#39; domain to decorate              onto each breach, in the format {domain}/{scope}/{code}. They are not carried in the pagination token, so must              be supplied again with each page. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The list of V3 compliance breaches. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void listComplianceBreachesV3Async(OffsetDateTime asAt, Boolean includeClosed, OffsetDateTime fromEffectiveAt, OffsetDateTime toEffectiveAt, String page, List<String> sortBy, Integer limit, String filter, List<String> propertyKeys, final ApiCallback<PagedResourceListOfComplianceBreachV3Response> _callback) throws ApiException {
+
+        HttpRequest localVarCall = listComplianceBreachesV3ValidateBeforeCall(asAt, includeClosed, fromEffectiveAt, toEffectiveAt, page, sortBy, limit, filter, propertyKeys, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<PagedResourceListOfComplianceBreachV3Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] ListComplianceBreachesV3: [EXPERIMENTAL] List V3 compliance breaches. (asynchronously)
+     * Use this endpoint to list the post-trade compliance breaches in the client&#39;s scopes, with every run that has  seen each one. Closed breaches are left out unless includeClosed is true. Supports pagination.Use any specified configuration options to override any other configuration for this request only
+     * @param asAt Optional. The asAt datetime at which to list the breaches. Default: latest. (optional)
+     * @param includeClosed Optional. Whether to include closed breaches. Default: false. (optional, default to false)
+     * @param fromEffectiveAt Optional. Only breaches first raised at or after this datetime. (optional)
+     * @param toEffectiveAt Optional. Only breaches first raised at or before this datetime. (optional)
+     * @param page Optional. The pagination token from a previous call. If supplied, asAt, includeClosed,              fromEffectiveAt, toEffectiveAt, filter and sortBy must be the same as on the original request. (optional)
+     * @param sortBy Optional. A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. (optional)
+     * @param limit Optional. When paginating, limit the number of returned results to this many. (optional)
+     * @param filter Optional. Expression to filter the result set, for example on portfolioId, ruleId,              status or type. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)
+     * @param propertyKeys Optional. A list of property keys from the &#39;ComplianceBreachV3&#39; domain to decorate              onto each breach, in the format {domain}/{scope}/{code}. They are not carried in the pagination token, so must              be supplied again with each page. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The list of V3 compliance breaches. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void listComplianceBreachesV3Async(OffsetDateTime asAt, Boolean includeClosed, OffsetDateTime fromEffectiveAt, OffsetDateTime toEffectiveAt, String page, List<String> sortBy, Integer limit, String filter, List<String> propertyKeys, final ApiCallback<PagedResourceListOfComplianceBreachV3Response> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = listComplianceBreachesV3ValidateBeforeCall(asAt, includeClosed, fromEffectiveAt, toEffectiveAt, page, sortBy, limit, filter, propertyKeys, _callback, opts);
+        Type localVarReturnType = new TypeReference<PagedResourceListOfComplianceBreachV3Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIlistComplianceBreachesV3Request {
+        private OffsetDateTime asAt;
+        private Boolean includeClosed;
+        private OffsetDateTime fromEffectiveAt;
+        private OffsetDateTime toEffectiveAt;
+        private String page;
+        private List<String> sortBy;
+        private Integer limit;
+        private String filter;
+        private List<String> propertyKeys;
+
+        private APIlistComplianceBreachesV3Request() {
+        }
+
+        /**
+         * Set asAt
+         * @param asAt Optional. The asAt datetime at which to list the breaches. Default: latest. (optional)
+         * @return APIlistComplianceBreachesV3Request
+         */
+        public APIlistComplianceBreachesV3Request asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Set includeClosed
+         * @param includeClosed Optional. Whether to include closed breaches. Default: false. (optional, default to false)
+         * @return APIlistComplianceBreachesV3Request
+         */
+        public APIlistComplianceBreachesV3Request includeClosed(Boolean includeClosed) {
+            this.includeClosed = includeClosed;
+            return this;
+        }
+
+        /**
+         * Set fromEffectiveAt
+         * @param fromEffectiveAt Optional. Only breaches first raised at or after this datetime. (optional)
+         * @return APIlistComplianceBreachesV3Request
+         */
+        public APIlistComplianceBreachesV3Request fromEffectiveAt(OffsetDateTime fromEffectiveAt) {
+            this.fromEffectiveAt = fromEffectiveAt;
+            return this;
+        }
+
+        /**
+         * Set toEffectiveAt
+         * @param toEffectiveAt Optional. Only breaches first raised at or before this datetime. (optional)
+         * @return APIlistComplianceBreachesV3Request
+         */
+        public APIlistComplianceBreachesV3Request toEffectiveAt(OffsetDateTime toEffectiveAt) {
+            this.toEffectiveAt = toEffectiveAt;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page Optional. The pagination token from a previous call. If supplied, asAt, includeClosed,              fromEffectiveAt, toEffectiveAt, filter and sortBy must be the same as on the original request. (optional)
+         * @return APIlistComplianceBreachesV3Request
+         */
+        public APIlistComplianceBreachesV3Request page(String page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set sortBy
+         * @param sortBy Optional. A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. (optional)
+         * @return APIlistComplianceBreachesV3Request
+         */
+        public APIlistComplianceBreachesV3Request sortBy(List<String> sortBy) {
+            this.sortBy = sortBy;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit Optional. When paginating, limit the number of returned results to this many. (optional)
+         * @return APIlistComplianceBreachesV3Request
+         */
+        public APIlistComplianceBreachesV3Request limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set filter
+         * @param filter Optional. Expression to filter the result set, for example on portfolioId, ruleId,              status or type. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)
+         * @return APIlistComplianceBreachesV3Request
+         */
+        public APIlistComplianceBreachesV3Request filter(String filter) {
+            this.filter = filter;
+            return this;
+        }
+
+        /**
+         * Set propertyKeys
+         * @param propertyKeys Optional. A list of property keys from the &#39;ComplianceBreachV3&#39; domain to decorate              onto each breach, in the format {domain}/{scope}/{code}. They are not carried in the pagination token, so must              be supplied again with each page. (optional)
+         * @return APIlistComplianceBreachesV3Request
+         */
+        public APIlistComplianceBreachesV3Request propertyKeys(List<String> propertyKeys) {
+            this.propertyKeys = propertyKeys;
+            return this;
+        }
+
+        /**
+         * Build call for listComplianceBreachesV3
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The list of V3 compliance breaches. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return listComplianceBreachesV3Call(asAt, includeClosed, fromEffectiveAt, toEffectiveAt, page, sortBy, limit, filter, propertyKeys, _callback);
+        }
+
+        /**
+         * Execute listComplianceBreachesV3 request
+         * @return PagedResourceListOfComplianceBreachV3Response
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The list of V3 compliance breaches. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PagedResourceListOfComplianceBreachV3Response execute() throws ApiException {
+            ApiResponse<PagedResourceListOfComplianceBreachV3Response> localVarResp = listComplianceBreachesV3WithHttpInfo(asAt, includeClosed, fromEffectiveAt, toEffectiveAt, page, sortBy, limit, filter, propertyKeys);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listComplianceBreachesV3 request. Use any specified configuration options to override any other configuration for this request only.
+         * @return PagedResourceListOfComplianceBreachV3Response
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The list of V3 compliance breaches. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PagedResourceListOfComplianceBreachV3Response execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<PagedResourceListOfComplianceBreachV3Response> localVarResp = listComplianceBreachesV3WithHttpInfo(asAt, includeClosed, fromEffectiveAt, toEffectiveAt, page, sortBy, limit, filter, propertyKeys, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listComplianceBreachesV3 request with HTTP info returned
+         * @return ApiResponse&lt;PagedResourceListOfComplianceBreachV3Response&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The list of V3 compliance breaches. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PagedResourceListOfComplianceBreachV3Response> executeWithHttpInfo() throws ApiException {
+            return listComplianceBreachesV3WithHttpInfo(asAt, includeClosed, fromEffectiveAt, toEffectiveAt, page, sortBy, limit, filter, propertyKeys);
+        }
+
+        /**
+         * Execute listComplianceBreachesV3 request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;PagedResourceListOfComplianceBreachV3Response&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The list of V3 compliance breaches. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PagedResourceListOfComplianceBreachV3Response> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return listComplianceBreachesV3WithHttpInfo(asAt, includeClosed, fromEffectiveAt, toEffectiveAt, page, sortBy, limit, filter, propertyKeys, opts);
+        }
+
+        /**
+         * Execute listComplianceBreachesV3 request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The list of V3 compliance breaches. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<PagedResourceListOfComplianceBreachV3Response> _callback) throws ApiException {
+            listComplianceBreachesV3Async(asAt, includeClosed, fromEffectiveAt, toEffectiveAt, page, sortBy, limit, filter, propertyKeys, _callback);
+        }
+
+        /**
+         * Execute listComplianceBreachesV3 request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The list of V3 compliance breaches. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<PagedResourceListOfComplianceBreachV3Response> _callback, ConfigurationOptions opts) throws ApiException {
+            listComplianceBreachesV3Async(asAt, includeClosed, fromEffectiveAt, toEffectiveAt, page, sortBy, limit, filter, propertyKeys, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] ListComplianceBreachesV3: [EXPERIMENTAL] List V3 compliance breaches.
+     * Use this endpoint to list the post-trade compliance breaches in the client&#39;s scopes, with every run that has  seen each one. Closed breaches are left out unless includeClosed is true. Supports pagination.
+     * @return APIlistComplianceBreachesV3Request
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The list of V3 compliance breaches. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistComplianceBreachesV3Request listComplianceBreachesV3() {
+        return new APIlistComplianceBreachesV3Request();
+    }
+    /**
      * Build call for listComplianceRules
      * @param asAt Optional. Asat time. (optional)
      * @param page Optional. Pagination token. (optional)
@@ -5669,6 +7580,407 @@ public class ComplianceApi {
         return new APIlistComplianceRulesV3Request();
     }
     /**
+     * Build call for listComplianceRunV3PortfolioResults
+     * @param asAt Optional. The asAt datetime at which to list the results. Default: latest. (optional)
+     * @param page Optional. The pagination token from a previous call. (optional)
+     * @param limit Optional. When paginating, limit the number of returned results to this many. (optional)
+     * @param filter Optional. Expression to filter the results on RunId, PortfolioId, RunType, Schedule, Outcome,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt or Id. (optional)
+     * @param sortBy Optional. A list of field names to sort by, each suffixed by \&quot;ASC\&quot; or \&quot;DESC\&quot;. Default: InstigatedAt DESC. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The list of saved V3 compliance run portfolio results. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest listComplianceRunV3PortfolioResultsCall(OffsetDateTime asAt, String page, Integer limit, String filter, List<String> sortBy, final ApiCallback _callback) throws ApiException {
+        return listComplianceRunV3PortfolioResultsCall(asAt, page, limit, filter, sortBy,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for listComplianceRunV3PortfolioResults. Use any specified configuration options to override any other configuration for this request only.
+     * @param asAt Optional. The asAt datetime at which to list the results. Default: latest. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param page Optional. The pagination token from a previous call. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param limit Optional. When paginating, limit the number of returned results to this many. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param filter Optional. Expression to filter the results on RunId, PortfolioId, RunType, Schedule, Outcome,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt or Id. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param sortBy Optional. A list of field names to sort by, each suffixed by \&quot;ASC\&quot; or \&quot;DESC\&quot;. Default: InstigatedAt DESC. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The list of saved V3 compliance run portfolio results. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest listComplianceRunV3PortfolioResultsCall(OffsetDateTime asAt, String page, Integer limit, String filter, List<String> sortBy, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/api/compliance/v3/runs/portfolioresults";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (filter != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("filter", filter));
+        }
+
+        if (sortBy != null) {
+            localVarCollectionQueryParams.addAll(localVarApiClient.parameterToPairs("multi", "sortBy", sortBy));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest listComplianceRunV3PortfolioResultsValidateBeforeCall(OffsetDateTime asAt, String page, Integer limit, String filter, List<String> sortBy, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        return listComplianceRunV3PortfolioResultsCall(asAt, page, limit, filter, sortBy, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] ListComplianceRunV3PortfolioResults: [EXPERIMENTAL] List saved V3 compliance run portfolio results.
+     * Use this endpoint to list saved V3 compliance run portfolio results across runs, newest first by default. Only  the results the caller is entitled to read, of portfolios the caller is entitled to read, are returned.
+     * @param asAt Optional. The asAt datetime at which to list the results. Default: latest. (optional)
+     * @param page Optional. The pagination token from a previous call. (optional)
+     * @param limit Optional. When paginating, limit the number of returned results to this many. (optional)
+     * @param filter Optional. Expression to filter the results on RunId, PortfolioId, RunType, Schedule, Outcome,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt or Id. (optional)
+     * @param sortBy Optional. A list of field names to sort by, each suffixed by \&quot;ASC\&quot; or \&quot;DESC\&quot;. Default: InstigatedAt DESC. (optional)
+     * @return ApiResponse&lt;PagedResourceListOfComplianceRunV3PortfolioResultInfo&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The list of saved V3 compliance run portfolio results. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<PagedResourceListOfComplianceRunV3PortfolioResultInfo> listComplianceRunV3PortfolioResultsWithHttpInfo(OffsetDateTime asAt, String page, Integer limit, String filter, List<String> sortBy) throws ApiException {
+        HttpRequest localVarCall = listComplianceRunV3PortfolioResultsValidateBeforeCall(asAt, page, limit, filter, sortBy, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<PagedResourceListOfComplianceRunV3PortfolioResultInfo>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] ListComplianceRunV3PortfolioResults: [EXPERIMENTAL] List saved V3 compliance run portfolio results.
+     * Use this endpoint to list saved V3 compliance run portfolio results across runs, newest first by default. Only  the results the caller is entitled to read, of portfolios the caller is entitled to read, are returned.Use any specified configuration options to override any other configuration for this request only
+     * @param asAt Optional. The asAt datetime at which to list the results. Default: latest. (optional)
+     * @param page Optional. The pagination token from a previous call. (optional)
+     * @param limit Optional. When paginating, limit the number of returned results to this many. (optional)
+     * @param filter Optional. Expression to filter the results on RunId, PortfolioId, RunType, Schedule, Outcome,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt or Id. (optional)
+     * @param sortBy Optional. A list of field names to sort by, each suffixed by \&quot;ASC\&quot; or \&quot;DESC\&quot;. Default: InstigatedAt DESC. (optional)
+     * @return ApiResponse&lt;PagedResourceListOfComplianceRunV3PortfolioResultInfo&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The list of saved V3 compliance run portfolio results. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<PagedResourceListOfComplianceRunV3PortfolioResultInfo> listComplianceRunV3PortfolioResultsWithHttpInfo(OffsetDateTime asAt, String page, Integer limit, String filter, List<String> sortBy, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = listComplianceRunV3PortfolioResultsValidateBeforeCall(asAt, page, limit, filter, sortBy, null, opts);
+        Type localVarReturnType = new TypeReference<PagedResourceListOfComplianceRunV3PortfolioResultInfo>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] ListComplianceRunV3PortfolioResults: [EXPERIMENTAL] List saved V3 compliance run portfolio results. (asynchronously)
+     * Use this endpoint to list saved V3 compliance run portfolio results across runs, newest first by default. Only  the results the caller is entitled to read, of portfolios the caller is entitled to read, are returned.
+     * @param asAt Optional. The asAt datetime at which to list the results. Default: latest. (optional)
+     * @param page Optional. The pagination token from a previous call. (optional)
+     * @param limit Optional. When paginating, limit the number of returned results to this many. (optional)
+     * @param filter Optional. Expression to filter the results on RunId, PortfolioId, RunType, Schedule, Outcome,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt or Id. (optional)
+     * @param sortBy Optional. A list of field names to sort by, each suffixed by \&quot;ASC\&quot; or \&quot;DESC\&quot;. Default: InstigatedAt DESC. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The list of saved V3 compliance run portfolio results. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void listComplianceRunV3PortfolioResultsAsync(OffsetDateTime asAt, String page, Integer limit, String filter, List<String> sortBy, final ApiCallback<PagedResourceListOfComplianceRunV3PortfolioResultInfo> _callback) throws ApiException {
+
+        HttpRequest localVarCall = listComplianceRunV3PortfolioResultsValidateBeforeCall(asAt, page, limit, filter, sortBy, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<PagedResourceListOfComplianceRunV3PortfolioResultInfo>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] ListComplianceRunV3PortfolioResults: [EXPERIMENTAL] List saved V3 compliance run portfolio results. (asynchronously)
+     * Use this endpoint to list saved V3 compliance run portfolio results across runs, newest first by default. Only  the results the caller is entitled to read, of portfolios the caller is entitled to read, are returned.Use any specified configuration options to override any other configuration for this request only
+     * @param asAt Optional. The asAt datetime at which to list the results. Default: latest. (optional)
+     * @param page Optional. The pagination token from a previous call. (optional)
+     * @param limit Optional. When paginating, limit the number of returned results to this many. (optional)
+     * @param filter Optional. Expression to filter the results on RunId, PortfolioId, RunType, Schedule, Outcome,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt or Id. (optional)
+     * @param sortBy Optional. A list of field names to sort by, each suffixed by \&quot;ASC\&quot; or \&quot;DESC\&quot;. Default: InstigatedAt DESC. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The list of saved V3 compliance run portfolio results. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void listComplianceRunV3PortfolioResultsAsync(OffsetDateTime asAt, String page, Integer limit, String filter, List<String> sortBy, final ApiCallback<PagedResourceListOfComplianceRunV3PortfolioResultInfo> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = listComplianceRunV3PortfolioResultsValidateBeforeCall(asAt, page, limit, filter, sortBy, _callback, opts);
+        Type localVarReturnType = new TypeReference<PagedResourceListOfComplianceRunV3PortfolioResultInfo>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIlistComplianceRunV3PortfolioResultsRequest {
+        private OffsetDateTime asAt;
+        private String page;
+        private Integer limit;
+        private String filter;
+        private List<String> sortBy;
+
+        private APIlistComplianceRunV3PortfolioResultsRequest() {
+        }
+
+        /**
+         * Set asAt
+         * @param asAt Optional. The asAt datetime at which to list the results. Default: latest. (optional)
+         * @return APIlistComplianceRunV3PortfolioResultsRequest
+         */
+        public APIlistComplianceRunV3PortfolioResultsRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page Optional. The pagination token from a previous call. (optional)
+         * @return APIlistComplianceRunV3PortfolioResultsRequest
+         */
+        public APIlistComplianceRunV3PortfolioResultsRequest page(String page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit Optional. When paginating, limit the number of returned results to this many. (optional)
+         * @return APIlistComplianceRunV3PortfolioResultsRequest
+         */
+        public APIlistComplianceRunV3PortfolioResultsRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set filter
+         * @param filter Optional. Expression to filter the results on RunId, PortfolioId, RunType, Schedule, Outcome,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt or Id. (optional)
+         * @return APIlistComplianceRunV3PortfolioResultsRequest
+         */
+        public APIlistComplianceRunV3PortfolioResultsRequest filter(String filter) {
+            this.filter = filter;
+            return this;
+        }
+
+        /**
+         * Set sortBy
+         * @param sortBy Optional. A list of field names to sort by, each suffixed by \&quot;ASC\&quot; or \&quot;DESC\&quot;. Default: InstigatedAt DESC. (optional)
+         * @return APIlistComplianceRunV3PortfolioResultsRequest
+         */
+        public APIlistComplianceRunV3PortfolioResultsRequest sortBy(List<String> sortBy) {
+            this.sortBy = sortBy;
+            return this;
+        }
+
+        /**
+         * Build call for listComplianceRunV3PortfolioResults
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The list of saved V3 compliance run portfolio results. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return listComplianceRunV3PortfolioResultsCall(asAt, page, limit, filter, sortBy, _callback);
+        }
+
+        /**
+         * Execute listComplianceRunV3PortfolioResults request
+         * @return PagedResourceListOfComplianceRunV3PortfolioResultInfo
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The list of saved V3 compliance run portfolio results. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PagedResourceListOfComplianceRunV3PortfolioResultInfo execute() throws ApiException {
+            ApiResponse<PagedResourceListOfComplianceRunV3PortfolioResultInfo> localVarResp = listComplianceRunV3PortfolioResultsWithHttpInfo(asAt, page, limit, filter, sortBy);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listComplianceRunV3PortfolioResults request. Use any specified configuration options to override any other configuration for this request only.
+         * @return PagedResourceListOfComplianceRunV3PortfolioResultInfo
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The list of saved V3 compliance run portfolio results. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PagedResourceListOfComplianceRunV3PortfolioResultInfo execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<PagedResourceListOfComplianceRunV3PortfolioResultInfo> localVarResp = listComplianceRunV3PortfolioResultsWithHttpInfo(asAt, page, limit, filter, sortBy, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listComplianceRunV3PortfolioResults request with HTTP info returned
+         * @return ApiResponse&lt;PagedResourceListOfComplianceRunV3PortfolioResultInfo&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The list of saved V3 compliance run portfolio results. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PagedResourceListOfComplianceRunV3PortfolioResultInfo> executeWithHttpInfo() throws ApiException {
+            return listComplianceRunV3PortfolioResultsWithHttpInfo(asAt, page, limit, filter, sortBy);
+        }
+
+        /**
+         * Execute listComplianceRunV3PortfolioResults request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;PagedResourceListOfComplianceRunV3PortfolioResultInfo&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The list of saved V3 compliance run portfolio results. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PagedResourceListOfComplianceRunV3PortfolioResultInfo> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return listComplianceRunV3PortfolioResultsWithHttpInfo(asAt, page, limit, filter, sortBy, opts);
+        }
+
+        /**
+         * Execute listComplianceRunV3PortfolioResults request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The list of saved V3 compliance run portfolio results. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<PagedResourceListOfComplianceRunV3PortfolioResultInfo> _callback) throws ApiException {
+            listComplianceRunV3PortfolioResultsAsync(asAt, page, limit, filter, sortBy, _callback);
+        }
+
+        /**
+         * Execute listComplianceRunV3PortfolioResults request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The list of saved V3 compliance run portfolio results. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<PagedResourceListOfComplianceRunV3PortfolioResultInfo> _callback, ConfigurationOptions opts) throws ApiException {
+            listComplianceRunV3PortfolioResultsAsync(asAt, page, limit, filter, sortBy, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] ListComplianceRunV3PortfolioResults: [EXPERIMENTAL] List saved V3 compliance run portfolio results.
+     * Use this endpoint to list saved V3 compliance run portfolio results across runs, newest first by default. Only  the results the caller is entitled to read, of portfolios the caller is entitled to read, are returned.
+     * @return APIlistComplianceRunV3PortfolioResultsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The list of saved V3 compliance run portfolio results. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistComplianceRunV3PortfolioResultsRequest listComplianceRunV3PortfolioResults() {
+        return new APIlistComplianceRunV3PortfolioResultsRequest();
+    }
+    /**
      * Build call for listComplianceRuns
      * @param asAt Optional. The time at which to get results from. Default : latest (optional)
      * @param page Optional. The pagination token to use to continue listing compliance runs from a previous call to list compliance runs.              This value is returned from the previous call. If a pagination token is provided the sortBy, filter, and asAt fields              must not have changed since the original request. (optional)
@@ -6068,6 +8380,449 @@ public class ComplianceApi {
      */
     public APIlistComplianceRunsRequest listComplianceRuns() {
         return new APIlistComplianceRunsRequest();
+    }
+    /**
+     * Build call for listComplianceRunsV3
+     * @param asAt Optional. The asAt datetime at which to list the runs. Default: latest. (optional)
+     * @param page Optional. The pagination token from a previous call. (optional)
+     * @param limit Optional. When paginating, limit the number of returned results to this many. (optional)
+     * @param filter Optional. Expression to filter the runs on RunType, Schedule, Status, InstigatedBy,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt, CompletedAt or Id. (optional)
+     * @param sortBy Optional. A list of field names to sort by, each suffixed by \&quot;ASC\&quot; or \&quot;DESC\&quot;. Default: InstigatedAt DESC. (optional)
+     * @param portfolioScope Optional. With portfolioCode, list only the runs that cover this portfolio. (optional)
+     * @param portfolioCode Optional. With portfolioScope, list only the runs that cover this portfolio. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The list of saved V3 compliance runs. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest listComplianceRunsV3Call(OffsetDateTime asAt, String page, Integer limit, String filter, List<String> sortBy, String portfolioScope, String portfolioCode, final ApiCallback _callback) throws ApiException {
+        return listComplianceRunsV3Call(asAt, page, limit, filter, sortBy, portfolioScope, portfolioCode,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for listComplianceRunsV3. Use any specified configuration options to override any other configuration for this request only.
+     * @param asAt Optional. The asAt datetime at which to list the runs. Default: latest. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param page Optional. The pagination token from a previous call. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param limit Optional. When paginating, limit the number of returned results to this many. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param filter Optional. Expression to filter the runs on RunType, Schedule, Status, InstigatedBy,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt, CompletedAt or Id. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param sortBy Optional. A list of field names to sort by, each suffixed by \&quot;ASC\&quot; or \&quot;DESC\&quot;. Default: InstigatedAt DESC. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param portfolioScope Optional. With portfolioCode, list only the runs that cover this portfolio. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param portfolioCode Optional. With portfolioScope, list only the runs that cover this portfolio. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The list of saved V3 compliance runs. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest listComplianceRunsV3Call(OffsetDateTime asAt, String page, Integer limit, String filter, List<String> sortBy, String portfolioScope, String portfolioCode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/api/compliance/v3/runs";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (filter != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("filter", filter));
+        }
+
+        if (sortBy != null) {
+            localVarCollectionQueryParams.addAll(localVarApiClient.parameterToPairs("multi", "sortBy", sortBy));
+        }
+
+        if (portfolioScope != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("portfolioScope", portfolioScope));
+        }
+
+        if (portfolioCode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("portfolioCode", portfolioCode));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest listComplianceRunsV3ValidateBeforeCall(OffsetDateTime asAt, String page, Integer limit, String filter, List<String> sortBy, String portfolioScope, String portfolioCode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        return listComplianceRunsV3Call(asAt, page, limit, filter, sortBy, portfolioScope, portfolioCode, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] ListComplianceRunsV3: [EXPERIMENTAL] List saved V3 compliance runs.
+     * Use this endpoint to list saved V3 compliance runs, newest first by default. Each run shows only the portfolios,  and their outcomes, that the caller is entitled to read. Supply both portfolioScope and portfolioCode to list  only the runs that cover that portfolio, which returns none if the caller is not entitled to read the portfolio;  filter on Status as well to find its in-progress runs.
+     * @param asAt Optional. The asAt datetime at which to list the runs. Default: latest. (optional)
+     * @param page Optional. The pagination token from a previous call. (optional)
+     * @param limit Optional. When paginating, limit the number of returned results to this many. (optional)
+     * @param filter Optional. Expression to filter the runs on RunType, Schedule, Status, InstigatedBy,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt, CompletedAt or Id. (optional)
+     * @param sortBy Optional. A list of field names to sort by, each suffixed by \&quot;ASC\&quot; or \&quot;DESC\&quot;. Default: InstigatedAt DESC. (optional)
+     * @param portfolioScope Optional. With portfolioCode, list only the runs that cover this portfolio. (optional)
+     * @param portfolioCode Optional. With portfolioScope, list only the runs that cover this portfolio. (optional)
+     * @return ApiResponse&lt;PagedResourceListOfComplianceRunV3Info&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The list of saved V3 compliance runs. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<PagedResourceListOfComplianceRunV3Info> listComplianceRunsV3WithHttpInfo(OffsetDateTime asAt, String page, Integer limit, String filter, List<String> sortBy, String portfolioScope, String portfolioCode) throws ApiException {
+        HttpRequest localVarCall = listComplianceRunsV3ValidateBeforeCall(asAt, page, limit, filter, sortBy, portfolioScope, portfolioCode, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<PagedResourceListOfComplianceRunV3Info>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] ListComplianceRunsV3: [EXPERIMENTAL] List saved V3 compliance runs.
+     * Use this endpoint to list saved V3 compliance runs, newest first by default. Each run shows only the portfolios,  and their outcomes, that the caller is entitled to read. Supply both portfolioScope and portfolioCode to list  only the runs that cover that portfolio, which returns none if the caller is not entitled to read the portfolio;  filter on Status as well to find its in-progress runs.Use any specified configuration options to override any other configuration for this request only
+     * @param asAt Optional. The asAt datetime at which to list the runs. Default: latest. (optional)
+     * @param page Optional. The pagination token from a previous call. (optional)
+     * @param limit Optional. When paginating, limit the number of returned results to this many. (optional)
+     * @param filter Optional. Expression to filter the runs on RunType, Schedule, Status, InstigatedBy,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt, CompletedAt or Id. (optional)
+     * @param sortBy Optional. A list of field names to sort by, each suffixed by \&quot;ASC\&quot; or \&quot;DESC\&quot;. Default: InstigatedAt DESC. (optional)
+     * @param portfolioScope Optional. With portfolioCode, list only the runs that cover this portfolio. (optional)
+     * @param portfolioCode Optional. With portfolioScope, list only the runs that cover this portfolio. (optional)
+     * @return ApiResponse&lt;PagedResourceListOfComplianceRunV3Info&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The list of saved V3 compliance runs. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<PagedResourceListOfComplianceRunV3Info> listComplianceRunsV3WithHttpInfo(OffsetDateTime asAt, String page, Integer limit, String filter, List<String> sortBy, String portfolioScope, String portfolioCode, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = listComplianceRunsV3ValidateBeforeCall(asAt, page, limit, filter, sortBy, portfolioScope, portfolioCode, null, opts);
+        Type localVarReturnType = new TypeReference<PagedResourceListOfComplianceRunV3Info>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] ListComplianceRunsV3: [EXPERIMENTAL] List saved V3 compliance runs. (asynchronously)
+     * Use this endpoint to list saved V3 compliance runs, newest first by default. Each run shows only the portfolios,  and their outcomes, that the caller is entitled to read. Supply both portfolioScope and portfolioCode to list  only the runs that cover that portfolio, which returns none if the caller is not entitled to read the portfolio;  filter on Status as well to find its in-progress runs.
+     * @param asAt Optional. The asAt datetime at which to list the runs. Default: latest. (optional)
+     * @param page Optional. The pagination token from a previous call. (optional)
+     * @param limit Optional. When paginating, limit the number of returned results to this many. (optional)
+     * @param filter Optional. Expression to filter the runs on RunType, Schedule, Status, InstigatedBy,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt, CompletedAt or Id. (optional)
+     * @param sortBy Optional. A list of field names to sort by, each suffixed by \&quot;ASC\&quot; or \&quot;DESC\&quot;. Default: InstigatedAt DESC. (optional)
+     * @param portfolioScope Optional. With portfolioCode, list only the runs that cover this portfolio. (optional)
+     * @param portfolioCode Optional. With portfolioScope, list only the runs that cover this portfolio. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The list of saved V3 compliance runs. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void listComplianceRunsV3Async(OffsetDateTime asAt, String page, Integer limit, String filter, List<String> sortBy, String portfolioScope, String portfolioCode, final ApiCallback<PagedResourceListOfComplianceRunV3Info> _callback) throws ApiException {
+
+        HttpRequest localVarCall = listComplianceRunsV3ValidateBeforeCall(asAt, page, limit, filter, sortBy, portfolioScope, portfolioCode, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<PagedResourceListOfComplianceRunV3Info>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] ListComplianceRunsV3: [EXPERIMENTAL] List saved V3 compliance runs. (asynchronously)
+     * Use this endpoint to list saved V3 compliance runs, newest first by default. Each run shows only the portfolios,  and their outcomes, that the caller is entitled to read. Supply both portfolioScope and portfolioCode to list  only the runs that cover that portfolio, which returns none if the caller is not entitled to read the portfolio;  filter on Status as well to find its in-progress runs.Use any specified configuration options to override any other configuration for this request only
+     * @param asAt Optional. The asAt datetime at which to list the runs. Default: latest. (optional)
+     * @param page Optional. The pagination token from a previous call. (optional)
+     * @param limit Optional. When paginating, limit the number of returned results to this many. (optional)
+     * @param filter Optional. Expression to filter the runs on RunType, Schedule, Status, InstigatedBy,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt, CompletedAt or Id. (optional)
+     * @param sortBy Optional. A list of field names to sort by, each suffixed by \&quot;ASC\&quot; or \&quot;DESC\&quot;. Default: InstigatedAt DESC. (optional)
+     * @param portfolioScope Optional. With portfolioCode, list only the runs that cover this portfolio. (optional)
+     * @param portfolioCode Optional. With portfolioScope, list only the runs that cover this portfolio. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The list of saved V3 compliance runs. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void listComplianceRunsV3Async(OffsetDateTime asAt, String page, Integer limit, String filter, List<String> sortBy, String portfolioScope, String portfolioCode, final ApiCallback<PagedResourceListOfComplianceRunV3Info> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = listComplianceRunsV3ValidateBeforeCall(asAt, page, limit, filter, sortBy, portfolioScope, portfolioCode, _callback, opts);
+        Type localVarReturnType = new TypeReference<PagedResourceListOfComplianceRunV3Info>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIlistComplianceRunsV3Request {
+        private OffsetDateTime asAt;
+        private String page;
+        private Integer limit;
+        private String filter;
+        private List<String> sortBy;
+        private String portfolioScope;
+        private String portfolioCode;
+
+        private APIlistComplianceRunsV3Request() {
+        }
+
+        /**
+         * Set asAt
+         * @param asAt Optional. The asAt datetime at which to list the runs. Default: latest. (optional)
+         * @return APIlistComplianceRunsV3Request
+         */
+        public APIlistComplianceRunsV3Request asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page Optional. The pagination token from a previous call. (optional)
+         * @return APIlistComplianceRunsV3Request
+         */
+        public APIlistComplianceRunsV3Request page(String page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit Optional. When paginating, limit the number of returned results to this many. (optional)
+         * @return APIlistComplianceRunsV3Request
+         */
+        public APIlistComplianceRunsV3Request limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set filter
+         * @param filter Optional. Expression to filter the runs on RunType, Schedule, Status, InstigatedBy,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt, CompletedAt or Id. (optional)
+         * @return APIlistComplianceRunsV3Request
+         */
+        public APIlistComplianceRunsV3Request filter(String filter) {
+            this.filter = filter;
+            return this;
+        }
+
+        /**
+         * Set sortBy
+         * @param sortBy Optional. A list of field names to sort by, each suffixed by \&quot;ASC\&quot; or \&quot;DESC\&quot;. Default: InstigatedAt DESC. (optional)
+         * @return APIlistComplianceRunsV3Request
+         */
+        public APIlistComplianceRunsV3Request sortBy(List<String> sortBy) {
+            this.sortBy = sortBy;
+            return this;
+        }
+
+        /**
+         * Set portfolioScope
+         * @param portfolioScope Optional. With portfolioCode, list only the runs that cover this portfolio. (optional)
+         * @return APIlistComplianceRunsV3Request
+         */
+        public APIlistComplianceRunsV3Request portfolioScope(String portfolioScope) {
+            this.portfolioScope = portfolioScope;
+            return this;
+        }
+
+        /**
+         * Set portfolioCode
+         * @param portfolioCode Optional. With portfolioScope, list only the runs that cover this portfolio. (optional)
+         * @return APIlistComplianceRunsV3Request
+         */
+        public APIlistComplianceRunsV3Request portfolioCode(String portfolioCode) {
+            this.portfolioCode = portfolioCode;
+            return this;
+        }
+
+        /**
+         * Build call for listComplianceRunsV3
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The list of saved V3 compliance runs. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return listComplianceRunsV3Call(asAt, page, limit, filter, sortBy, portfolioScope, portfolioCode, _callback);
+        }
+
+        /**
+         * Execute listComplianceRunsV3 request
+         * @return PagedResourceListOfComplianceRunV3Info
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The list of saved V3 compliance runs. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PagedResourceListOfComplianceRunV3Info execute() throws ApiException {
+            ApiResponse<PagedResourceListOfComplianceRunV3Info> localVarResp = listComplianceRunsV3WithHttpInfo(asAt, page, limit, filter, sortBy, portfolioScope, portfolioCode);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listComplianceRunsV3 request. Use any specified configuration options to override any other configuration for this request only.
+         * @return PagedResourceListOfComplianceRunV3Info
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The list of saved V3 compliance runs. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PagedResourceListOfComplianceRunV3Info execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<PagedResourceListOfComplianceRunV3Info> localVarResp = listComplianceRunsV3WithHttpInfo(asAt, page, limit, filter, sortBy, portfolioScope, portfolioCode, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listComplianceRunsV3 request with HTTP info returned
+         * @return ApiResponse&lt;PagedResourceListOfComplianceRunV3Info&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The list of saved V3 compliance runs. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PagedResourceListOfComplianceRunV3Info> executeWithHttpInfo() throws ApiException {
+            return listComplianceRunsV3WithHttpInfo(asAt, page, limit, filter, sortBy, portfolioScope, portfolioCode);
+        }
+
+        /**
+         * Execute listComplianceRunsV3 request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;PagedResourceListOfComplianceRunV3Info&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The list of saved V3 compliance runs. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PagedResourceListOfComplianceRunV3Info> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return listComplianceRunsV3WithHttpInfo(asAt, page, limit, filter, sortBy, portfolioScope, portfolioCode, opts);
+        }
+
+        /**
+         * Execute listComplianceRunsV3 request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The list of saved V3 compliance runs. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<PagedResourceListOfComplianceRunV3Info> _callback) throws ApiException {
+            listComplianceRunsV3Async(asAt, page, limit, filter, sortBy, portfolioScope, portfolioCode, _callback);
+        }
+
+        /**
+         * Execute listComplianceRunsV3 request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The list of saved V3 compliance runs. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<PagedResourceListOfComplianceRunV3Info> _callback, ConfigurationOptions opts) throws ApiException {
+            listComplianceRunsV3Async(asAt, page, limit, filter, sortBy, portfolioScope, portfolioCode, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] ListComplianceRunsV3: [EXPERIMENTAL] List saved V3 compliance runs.
+     * Use this endpoint to list saved V3 compliance runs, newest first by default. Each run shows only the portfolios,  and their outcomes, that the caller is entitled to read. Supply both portfolioScope and portfolioCode to list  only the runs that cover that portfolio, which returns none if the caller is not entitled to read the portfolio;  filter on Status as well to find its in-progress runs.
+     * @return APIlistComplianceRunsV3Request
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The list of saved V3 compliance runs. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistComplianceRunsV3Request listComplianceRunsV3() {
+        return new APIlistComplianceRunsV3Request();
     }
     /**
      * Build call for listComplianceTemplates
@@ -6562,7 +9317,7 @@ public class ComplianceApi {
     }
 
     /**
-     * [EXPERIMENTAL] ListOrderBreachHistory: List Historical Order Breaches.
+     * [EARLY ACCESS] ListOrderBreachHistory: List Historical Order Breaches.
      * Lists Order Ids and Run Ids of prior compliance runs, with the breached Rules Ids specified, or a subset with a filter.
      * @param asAt Optional. The time at which to get results from. Default : latest (optional)
      * @param page Optional. The pagination token to use to continue listing historical order breaches from a previous call to list historical order breaches.              This value is returned from the previous call. If a pagination token is provided the sortBy, filter, and asAt fields              must not have changed since the original request. (optional)
@@ -6586,7 +9341,7 @@ public class ComplianceApi {
     }
 
     /**
-     * [EXPERIMENTAL] ListOrderBreachHistory: List Historical Order Breaches.
+     * [EARLY ACCESS] ListOrderBreachHistory: List Historical Order Breaches.
      * Lists Order Ids and Run Ids of prior compliance runs, with the breached Rules Ids specified, or a subset with a filter.Use any specified configuration options to override any other configuration for this request only
      * @param asAt Optional. The time at which to get results from. Default : latest (optional)
      * @param page Optional. The pagination token to use to continue listing historical order breaches from a previous call to list historical order breaches.              This value is returned from the previous call. If a pagination token is provided the sortBy, filter, and asAt fields              must not have changed since the original request. (optional)
@@ -6610,7 +9365,7 @@ public class ComplianceApi {
     }
 
     /**
-     * [EXPERIMENTAL] ListOrderBreachHistory: List Historical Order Breaches. (asynchronously)
+     * [EARLY ACCESS] ListOrderBreachHistory: List Historical Order Breaches. (asynchronously)
      * Lists Order Ids and Run Ids of prior compliance runs, with the breached Rules Ids specified, or a subset with a filter.
      * @param asAt Optional. The time at which to get results from. Default : latest (optional)
      * @param page Optional. The pagination token to use to continue listing historical order breaches from a previous call to list historical order breaches.              This value is returned from the previous call. If a pagination token is provided the sortBy, filter, and asAt fields              must not have changed since the original request. (optional)
@@ -6635,7 +9390,7 @@ public class ComplianceApi {
     }
 
     /**
-     * [EXPERIMENTAL] ListOrderBreachHistory: List Historical Order Breaches. (asynchronously)
+     * [EARLY ACCESS] ListOrderBreachHistory: List Historical Order Breaches. (asynchronously)
      * Lists Order Ids and Run Ids of prior compliance runs, with the breached Rules Ids specified, or a subset with a filter.Use any specified configuration options to override any other configuration for this request only
      * @param asAt Optional. The time at which to get results from. Default : latest (optional)
      * @param page Optional. The pagination token to use to continue listing historical order breaches from a previous call to list historical order breaches.              This value is returned from the previous call. If a pagination token is provided the sortBy, filter, and asAt fields              must not have changed since the original request. (optional)
@@ -6836,7 +9591,7 @@ public class ComplianceApi {
     }
 
     /**
-     * [EXPERIMENTAL] ListOrderBreachHistory: List Historical Order Breaches.
+     * [EARLY ACCESS] ListOrderBreachHistory: List Historical Order Breaches.
      * Lists Order Ids and Run Ids of prior compliance runs, with the breached Rules Ids specified, or a subset with a filter.
      * @return APIlistOrderBreachHistoryRequest
      * @http.response.details

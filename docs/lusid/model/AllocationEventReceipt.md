@@ -20,6 +20,10 @@ Name | Type | Description | Notes
 **postingId** | **String** | The identifier of the receipt posting on the investor&#39;s line. | [optional] [default to String]
 **settledLineId** | **String** | The register line the receipt settled, as the booking posted it. Written by the booking, not by the caller; absent on a receipt recorded before the line was kept. | [optional] [default to String]
 **reference** | **String** | The caller&#39;s reference the receipt was recorded under, as sent. Absent on a receipt sent without one. | [optional] [default to String]
+**stands** | **Boolean** | Whether the receipt still stands. False once it has been reversed, which only a cure is: it then settles nothing. | [optional] [default to Boolean]
+**isCure** | **Boolean** | Whether the receipt cured a defaulted receivable: part of it settled what a Default moved to the defaulted state. | [optional] [default to Boolean]
+**cured** | **java.math.BigDecimal** | How much of what the receipt applied cured a defaulted receivable; 0 for any other receipt. | [optional] [default to java.math.BigDecimal]
+**reversedOn** | [**OffsetDateTime**](OffsetDateTime.md) | The date the receipt&#39;s reversal was posted at, when it has been reversed. | [optional] [default to OffsetDateTime]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.AllocationEventReceipt;
@@ -41,6 +45,10 @@ java.math.BigDecimal shortfallWrittenOff = new java.math.BigDecimal("100.00");
 @javax.annotation.Nullable String postingId = "example postingId";
 @javax.annotation.Nullable String settledLineId = "example settledLineId";
 @javax.annotation.Nullable String reference = "example reference";
+Boolean stands = true;
+Boolean isCure = true;
+java.math.BigDecimal cured = new java.math.BigDecimal("100.00");
+@javax.annotation.Nullable OffsetDateTime reversedOn = OffsetDateTime.now();
 
 
 AllocationEventReceipt allocationEventReceiptInstance = new AllocationEventReceipt()
@@ -57,7 +65,11 @@ AllocationEventReceipt allocationEventReceiptInstance = new AllocationEventRecei
     .shortfallWrittenOff(shortfallWrittenOff)
     .postingId(postingId)
     .settledLineId(settledLineId)
-    .reference(reference);
+    .reference(reference)
+    .stands(stands)
+    .isCure(isCure)
+    .cured(cured)
+    .reversedOn(reversedOn);
 ```
 
 
