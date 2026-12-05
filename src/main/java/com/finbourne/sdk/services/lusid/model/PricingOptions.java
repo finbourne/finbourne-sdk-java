@@ -74,7 +74,8 @@ import com.finbourne.sdk.JSON;
   PricingOptions.JSON_PROPERTY_SUPPRESS_AUTOMATIC_LOAN_PRINCIPAL_REPAYMENT,
   PricingOptions.JSON_PROPERTY_USE_LOAN_FACILITY_ROLLOVER_TEMPLATE,
   PricingOptions.JSON_PROPERTY_MATURED_INSTRUMENT_VALUATION,
-  PricingOptions.JSON_PROPERTY_INFLATION_LINKED_BOND_INDEXATION_EVENTS
+  PricingOptions.JSON_PROPERTY_INFLATION_LINKED_BOND_INDEXATION_EVENTS,
+  PricingOptions.JSON_PROPERTY_SWAP_NOTIONAL_STEP_TRANSACTIONS
 })
 
 public class PricingOptions {
@@ -237,6 +238,11 @@ public class PricingOptions {
   @JsonProperty(JSON_PROPERTY_INFLATION_LINKED_BOND_INDEXATION_EVENTS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean inflationLinkedBondIndexationEvents;
+
+  public static final String JSON_PROPERTY_SWAP_NOTIONAL_STEP_TRANSACTIONS = "swapNotionalStepTransactions";
+  @JsonProperty(JSON_PROPERTY_SWAP_NOTIONAL_STEP_TRANSACTIONS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean swapNotionalStepTransactions;
 
   public PricingOptions() {
   }
@@ -865,6 +871,25 @@ public class PricingOptions {
   }
 
 
+  public PricingOptions swapNotionalStepTransactions(Boolean swapNotionalStepTransactions) {
+    this.swapNotionalStepTransactions = swapNotionalStepTransactions;
+    return this;
+  }
+
+  /**
+   * Book a SwapNotionalStep memo transaction for each notional step of a swap leg that carries an amortisation  schedule and exchanges no notional. The memo&#39;s units carry the leg&#39;s notional change for the units held and its  total consideration is zero; the type has no movements, so nothing moves. A leg that exchanges notional is  left out: its notional changes are the business of its principal cash flows, not of this memo. A leg that  amortises through a cash-flow override alone has no step schedule and books nothing. Defaults to false.  The memo uses the SwapNotionalStep transaction type, which ships only in LUSID&#39;s default transaction type  source: a customised default source must add it, with no movements, or every holding gets a \&quot;not configured\&quot;  transaction diagnostic for each step.
+   * @return swapNotionalStepTransactions
+   */
+  @javax.annotation.Nullable
+  public Boolean getSwapNotionalStepTransactions() {
+    return swapNotionalStepTransactions;
+  }
+
+  public void setSwapNotionalStepTransactions(Boolean swapNotionalStepTransactions) {
+    this.swapNotionalStepTransactions = swapNotionalStepTransactions;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -905,7 +930,8 @@ public class PricingOptions {
         Objects.equals(this.suppressAutomaticLoanPrincipalRepayment, pricingOptions.suppressAutomaticLoanPrincipalRepayment) &&
         Objects.equals(this.useLoanFacilityRolloverTemplate, pricingOptions.useLoanFacilityRolloverTemplate) &&
         Objects.equals(this.maturedInstrumentValuation, pricingOptions.maturedInstrumentValuation) &&
-        Objects.equals(this.inflationLinkedBondIndexationEvents, pricingOptions.inflationLinkedBondIndexationEvents);
+        Objects.equals(this.inflationLinkedBondIndexationEvents, pricingOptions.inflationLinkedBondIndexationEvents) &&
+        Objects.equals(this.swapNotionalStepTransactions, pricingOptions.swapNotionalStepTransactions);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -914,7 +940,7 @@ public class PricingOptions {
 
   @Override
  public int hashCode() {
-    return Objects.hash(modelSelection, useInstrumentTypeToDeterminePricer, allowAnyInstrumentsWithSecUidToPriceOffLookup, allowPartiallySuccessfulEvaluation, riskEngine, findOrCalculate, produceSeparateResultForLinearOtcLegs, fxForwardContractsAsUnitsInBothLegs, enableUseOfCachedUnitResults, windowValuationOnInstrumentStartEnd, removeContingentCashflowsInPaymentDiary, useChildSubHoldingKeysForPortfolioExpansion, validateDomesticAndQuoteCurrenciesAreConsistent, mbsValuationUsingHoldingCurrentFace, fixedIncomeValuationsUsingCurrentFace, convertSrsCashFlowsToPortfolioCurrency, conservedQuantityForLookthroughExpansion, returnZeroPv, enableLegLevelInferenceForCustomSrsColumns, useInstrumentScaleFactorAsDefault, scaleInstrumentAccruedOverrideByContractSize, riskBumpOptions, fundingCurveByCurrency, defaultPoolFactorsToUnity, findOrCalculateWriteThrough, inflationConvexity, allowFallbackOnModelDecline, namedPrices, suppressAutomaticLoanPrincipalRepayment, useLoanFacilityRolloverTemplate, maturedInstrumentValuation, inflationLinkedBondIndexationEvents);
+    return Objects.hash(modelSelection, useInstrumentTypeToDeterminePricer, allowAnyInstrumentsWithSecUidToPriceOffLookup, allowPartiallySuccessfulEvaluation, riskEngine, findOrCalculate, produceSeparateResultForLinearOtcLegs, fxForwardContractsAsUnitsInBothLegs, enableUseOfCachedUnitResults, windowValuationOnInstrumentStartEnd, removeContingentCashflowsInPaymentDiary, useChildSubHoldingKeysForPortfolioExpansion, validateDomesticAndQuoteCurrenciesAreConsistent, mbsValuationUsingHoldingCurrentFace, fixedIncomeValuationsUsingCurrentFace, convertSrsCashFlowsToPortfolioCurrency, conservedQuantityForLookthroughExpansion, returnZeroPv, enableLegLevelInferenceForCustomSrsColumns, useInstrumentScaleFactorAsDefault, scaleInstrumentAccruedOverrideByContractSize, riskBumpOptions, fundingCurveByCurrency, defaultPoolFactorsToUnity, findOrCalculateWriteThrough, inflationConvexity, allowFallbackOnModelDecline, namedPrices, suppressAutomaticLoanPrincipalRepayment, useLoanFacilityRolloverTemplate, maturedInstrumentValuation, inflationLinkedBondIndexationEvents, swapNotionalStepTransactions);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -960,6 +986,7 @@ public class PricingOptions {
     sb.append("    useLoanFacilityRolloverTemplate: ").append(toIndentedString(useLoanFacilityRolloverTemplate)).append("\n");
     sb.append("    maturedInstrumentValuation: ").append(toIndentedString(maturedInstrumentValuation)).append("\n");
     sb.append("    inflationLinkedBondIndexationEvents: ").append(toIndentedString(inflationLinkedBondIndexationEvents)).append("\n");
+    sb.append("    swapNotionalStepTransactions: ").append(toIndentedString(swapNotionalStepTransactions)).append("\n");
     sb.append("}");
     return sb.toString();
   }

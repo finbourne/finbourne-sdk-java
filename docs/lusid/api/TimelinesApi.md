@@ -12,9 +12,11 @@ All URIs are relative to *http://localhost*
 | [**createTimeline**](TimelinesApi.md#createTimeline) | **POST** /api/api/timelines | [EXPERIMENTAL] CreateTimeline: Create a Timeline |
 | [**deleteTimeline**](TimelinesApi.md#deleteTimeline) | **DELETE** /api/api/timelines/{scope}/{code} | [EXPERIMENTAL] DeleteTimeline: Deletes a particular Timeline |
 | [**getClosedPeriod**](TimelinesApi.md#getClosedPeriod) | **GET** /api/api/timelines/{scope}/{code}/closedperiods/{closedPeriodId} | [EXPERIMENTAL] GetClosedPeriod: Gets a Closed Period entity. |
+| [**getClosedPeriodHistory**](TimelinesApi.md#getClosedPeriodHistory) | **GET** /api/api/timelines/{scope}/{code}/closedperiods/{closedPeriodId}/$history | [EXPERIMENTAL] GetClosedPeriodHistory: [EXPERIMENTAL] List the versions of a Closed Period |
 | [**getTimeline**](TimelinesApi.md#getTimeline) | **GET** /api/api/timelines/{scope}/{code} | [EXPERIMENTAL] GetTimeline: Get a single Timeline by scope and code. |
 | [**listClosedPeriods**](TimelinesApi.md#listClosedPeriods) | **GET** /api/api/timelines/{scope}/{code}/closedperiods | [EXPERIMENTAL] ListClosedPeriods: List ClosedPeriods for a specified Timeline. |
 | [**listTimelines**](TimelinesApi.md#listTimelines) | **GET** /api/api/timelines | [EXPERIMENTAL] ListTimelines: List Timelines |
+| [**recloseClosedPeriod**](TimelinesApi.md#recloseClosedPeriod) | **POST** /api/api/timelines/{scope}/{code}/closedperiods/{closedPeriodId}/$reclose | [EXPERIMENTAL] RecloseClosedPeriod: [EXPERIMENTAL] Re-close a Closed Period at later cut-offs |
 | [**setPostCloseActivity**](TimelinesApi.md#setPostCloseActivity) | **POST** /api/api/timelines/{scope}/{code}/closedperiods/{closedPeriodId}/postcloseactivity | [EXPERIMENTAL] SetPostCloseActivity: Sets post-close activities to a Closed Period. |
 | [**unconfirmClosedPeriod**](TimelinesApi.md#unconfirmClosedPeriod) | **POST** /api/api/timelines/{scope}/{code}/closedperiods/{closedPeriodId}/$unconfirm | [EXPERIMENTAL] UnconfirmClosedPeriod: Unconfirm a confirmed Closed Period against a Timeline Entity |
 | [**updateTimeline**](TimelinesApi.md#updateTimeline) | **PUT** /api/api/timelines/{scope}/{code} | [EXPERIMENTAL] UpdateTimeline: Update Timeline defined by scope and code |
@@ -669,6 +671,89 @@ public class TimelinesApiExample {
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
 
 
+## getClosedPeriodHistory
+
+> ResourceListOfClosedPeriodVersion getClosedPeriodHistory(scope, code, closedPeriodId, asAt)
+
+[EXPERIMENTAL] GetClosedPeriodHistory: [EXPERIMENTAL] List the versions of a Closed Period
+
+Lists every version of a Closed Period, oldest first, with why it was written and the cut-offs it was left with.  To read a Closed Period, or holdings or transactions on its Timeline, as an earlier version left them, query with  asAt set to that version&#39;s versionAsAt. The closes are the versions whose causes include Created, Reclosed,  CloseAsAtsRaised, PredecessorReclosed or PostCloseActivitiesChanged. The Closed Period&#39;s version.asAtVersionNumber  counts every change, including renames, so it is not a count of closes. A deleted Closed Period has no history.
+
+### Example
+
+```java
+import com.finbourne.sdk.services.lusid.model.*;
+import com.finbourne.sdk.services.lusid.api.TimelinesApi;
+import com.finbourne.sdk.core.config.ApiConfigurationException;
+import com.finbourne.sdk.extensions.ApiFactoryBuilder;
+import com.finbourne.sdk.core.auth.FinbourneTokenException;
+
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.io.UnsupportedEncodingException;
+
+public class TimelinesApiExample {
+
+    public static void main(String[] args) throws FileNotFoundException, UnsupportedEncodingException, ApiConfigurationException, FinbourneTokenException {
+        
+        // uncomment the below to use configuration overrides
+        // ConfigurationOptions opts = new ConfigurationOptions();
+        // opts.setTotalTimeoutMs(2000);
+        
+        // uncomment the below to use an api factory with overrides
+        ApiFactory apiFactory = new ApiFactoryBuilder().build();
+        
+        TimelinesApi apiInstance = apiFactory.build(TimelinesApi.class);
+        String scope = "scope_example"; // String | The scope of the specified Timeline.
+        String code = "code_example"; // String | The code of the specified Timeline. Together with the scope this uniquely identifies the Timeline.
+        String closedPeriodId = "closedPeriodId_example"; // String | The id of the Closed Period.
+        OffsetDateTime asAt = OffsetDateTime.now(); // OffsetDateTime | The asAt datetime up to which to list versions. Defaults to the latest.
+        try {
+            // uncomment the below to set overrides at the request level
+            // ResourceListOfClosedPeriodVersion result = apiInstance.getClosedPeriodHistory(scope, code, closedPeriodId, asAt).execute(opts);
+
+            ResourceListOfClosedPeriodVersion result = apiInstance.getClosedPeriodHistory(scope, code, closedPeriodId, asAt).execute();
+            System.out.println(result.toJson());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling TimelinesApi#getClosedPeriodHistory");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **scope** | **String**| The scope of the specified Timeline. | |
+| **code** | **String**| The code of the specified Timeline. Together with the scope this uniquely identifies the Timeline. | |
+| **closedPeriodId** | **String**| The id of the Closed Period. | |
+| **asAt** | **OffsetDateTime**| The asAt datetime up to which to list versions. Defaults to the latest. | [optional] |
+
+### Return type
+
+[**ResourceListOfClosedPeriodVersion**](../model/ResourceListOfClosedPeriodVersion.md)
+
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The versions of the Closed Period |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+
 ## getTimeline
 
 > Timeline getTimeline(scope, code, asAt, effectiveAt, propertyKeys)
@@ -928,6 +1013,89 @@ public class TimelinesApiExample {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The requested Timelines. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+
+## recloseClosedPeriod
+
+> RecloseClosedPeriodResponse recloseClosedPeriod(scope, code, closedPeriodId, recloseClosedPeriodRequest)
+
+[EXPERIMENTAL] RecloseClosedPeriod: [EXPERIMENTAL] Re-close a Closed Period at later cut-offs
+
+Moves a Closed Period&#39;s cut-offs later so that activity booked since it was closed is included in it. Every later  Closed Period whose cut-offs would otherwise be earlier is raised to the same cut-off, and the first Closed Period  after those is given a new version too, because the activity it carried as true-ups moves back. All of this is  written in one step, so every version shares one asAt; the earlier versions stay readable with that asAt.  Cut-offs only move later and never past the latest asAt in LUSID. Re-closing does not check that the restated  periods&#39; data still values; a recipe or market data that resolved at the old cut-off may not at the new one.  Closed Periods of Funds cannot be re-closed through this endpoint.
+
+### Example
+
+```java
+import com.finbourne.sdk.services.lusid.model.*;
+import com.finbourne.sdk.services.lusid.api.TimelinesApi;
+import com.finbourne.sdk.core.config.ApiConfigurationException;
+import com.finbourne.sdk.extensions.ApiFactoryBuilder;
+import com.finbourne.sdk.core.auth.FinbourneTokenException;
+
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.io.UnsupportedEncodingException;
+
+public class TimelinesApiExample {
+
+    public static void main(String[] args) throws FileNotFoundException, UnsupportedEncodingException, ApiConfigurationException, FinbourneTokenException {
+        
+        // uncomment the below to use configuration overrides
+        // ConfigurationOptions opts = new ConfigurationOptions();
+        // opts.setTotalTimeoutMs(2000);
+        
+        // uncomment the below to use an api factory with overrides
+        ApiFactory apiFactory = new ApiFactoryBuilder().build();
+        
+        TimelinesApi apiInstance = apiFactory.build(TimelinesApi.class);
+        String scope = "scope_example"; // String | The scope of the specified Timeline.
+        String code = "code_example"; // String | The code of the specified Timeline. Together with the scope this uniquely identifies the Timeline.
+        String closedPeriodId = "closedPeriodId_example"; // String | The id of the Closed Period to re-close.
+        RecloseClosedPeriodRequest recloseClosedPeriodRequest = new RecloseClosedPeriodRequest(); // RecloseClosedPeriodRequest | The new cut-offs, an optional reason, and whether to only preview the changes.
+        try {
+            // uncomment the below to set overrides at the request level
+            // RecloseClosedPeriodResponse result = apiInstance.recloseClosedPeriod(scope, code, closedPeriodId, recloseClosedPeriodRequest).execute(opts);
+
+            RecloseClosedPeriodResponse result = apiInstance.recloseClosedPeriod(scope, code, closedPeriodId, recloseClosedPeriodRequest).execute();
+            System.out.println(result.toJson());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling TimelinesApi#recloseClosedPeriod");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **scope** | **String**| The scope of the specified Timeline. | |
+| **code** | **String**| The code of the specified Timeline. Together with the scope this uniquely identifies the Timeline. | |
+| **closedPeriodId** | **String**| The id of the Closed Period to re-close. | |
+| **recloseClosedPeriodRequest** | [**RecloseClosedPeriodRequest**](../model/RecloseClosedPeriodRequest.md)| The new cut-offs, an optional reason, and whether to only preview the changes. | |
+
+### Return type
+
+[**RecloseClosedPeriodResponse**](../model/RecloseClosedPeriodResponse.md)
+
+
+### HTTP request headers
+
+- **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+- **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Closed Periods the re-close versioned |  -  |
 | **400** | The details of the input related failure |  -  |
 | **0** | Error response |  -  |
 

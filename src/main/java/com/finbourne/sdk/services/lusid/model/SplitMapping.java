@@ -19,6 +19,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -41,7 +42,8 @@ import com.finbourne.sdk.JSON;
   SplitMapping.JSON_PROPERTY_TRANSACTION_CLASSES,
   SplitMapping.JSON_PROPERTY_BUCKET_SET,
   SplitMapping.JSON_PROPERTY_COMPONENTS,
-  SplitMapping.JSON_PROPERTY_TOTAL_RATE_ROUNDING
+  SplitMapping.JSON_PROPERTY_TOTAL_RATE_ROUNDING,
+  SplitMapping.JSON_PROPERTY_POST_DILUTION_TO_FUND
 })
 
 public class SplitMapping {
@@ -64,6 +66,11 @@ public class SplitMapping {
   @JsonProperty(JSON_PROPERTY_TOTAL_RATE_ROUNDING)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private SplitRateRounding totalRateRounding;
+
+  public static final String JSON_PROPERTY_POST_DILUTION_TO_FUND = "postDilutionToFund";
+  @JsonProperty(JSON_PROPERTY_POST_DILUTION_TO_FUND)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean postDilutionToFund;
 
   public SplitMapping() {
   }
@@ -160,6 +167,25 @@ public class SplitMapping {
   }
 
 
+  public SplitMapping postDilutionToFund(Boolean postDilutionToFund) {
+    this.postDilutionToFund = postDilutionToFund;
+    return this;
+  }
+
+  /**
+   * Get postDilutionToFund
+   * @return postDilutionToFund
+   */
+  @javax.annotation.Nullable
+  public Boolean getPostDilutionToFund() {
+    return postDilutionToFund;
+  }
+
+  public void setPostDilutionToFund(Boolean postDilutionToFund) {
+    this.postDilutionToFund = postDilutionToFund;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -172,12 +198,24 @@ public class SplitMapping {
     return Objects.equals(this.transactionClasses, splitMapping.transactionClasses) &&
         Objects.equals(this.bucketSet, splitMapping.bucketSet) &&
         Objects.equals(this.components, splitMapping.components) &&
-        Objects.equals(this.totalRateRounding, splitMapping.totalRateRounding);
+        Objects.equals(this.totalRateRounding, splitMapping.totalRateRounding) &&
+        Objects.equals(this.postDilutionToFund, splitMapping.postDilutionToFund);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(transactionClasses, bucketSet, components, totalRateRounding);
+    return Objects.hash(transactionClasses, bucketSet, components, totalRateRounding, postDilutionToFund);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -188,6 +226,7 @@ public class SplitMapping {
     sb.append("    bucketSet: ").append(toIndentedString(bucketSet)).append("\n");
     sb.append("    components: ").append(toIndentedString(components)).append("\n");
     sb.append("    totalRateRounding: ").append(toIndentedString(totalRateRounding)).append("\n");
+    sb.append("    postDilutionToFund: ").append(toIndentedString(postDilutionToFund)).append("\n");
     sb.append("}");
     return sb.toString();
   }

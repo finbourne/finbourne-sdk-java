@@ -69,7 +69,8 @@ import com.finbourne.sdk.JSON;
   DutchAuctionEvent.JSON_PROPERTY_ELECTION_PRORATION_RATES,
   DutchAuctionEvent.JSON_PROPERTY_MIN_PIECE_SIZE,
   DutchAuctionEvent.JSON_PROPERTY_MIN_INCREMENT,
-  DutchAuctionEvent.JSON_PROPERTY_ACCEPTED_QUANTITY_ROUNDING
+  DutchAuctionEvent.JSON_PROPERTY_ACCEPTED_QUANTITY_ROUNDING,
+  DutchAuctionEvent.JSON_PROPERTY_ACCRUED_INTEREST_PER_UNIT
 })
 
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(
@@ -198,6 +199,11 @@ public class DutchAuctionEvent extends InstrumentEvent {
   @JsonProperty(JSON_PROPERTY_ACCEPTED_QUANTITY_ROUNDING)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String acceptedQuantityRounding;
+
+  public static final String JSON_PROPERTY_ACCRUED_INTEREST_PER_UNIT = "accruedInterestPerUnit";
+  @JsonProperty(JSON_PROPERTY_ACCRUED_INTEREST_PER_UNIT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal accruedInterestPerUnit;
 
   public DutchAuctionEvent() {
   }
@@ -714,6 +720,25 @@ public class DutchAuctionEvent extends InstrumentEvent {
   }
 
 
+  public DutchAuctionEvent accruedInterestPerUnit(java.math.BigDecimal accruedInterestPerUnit) {
+    this.accruedInterestPerUnit = accruedInterestPerUnit;
+    return this;
+  }
+
+  /**
+   * Optional per-unit interest accrued on the bond that the auction pays in cash. Taken from the notice and never  calculated. If supplied and above zero, a chosen security, cash-and-security or mixed-lot election books one  additional cash transaction per holding of settled quantity multiplied by this value. Bond and complex bond  instrument types only. Must be 0 or more.
+   * @return accruedInterestPerUnit
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getAccruedInterestPerUnit() {
+    return accruedInterestPerUnit;
+  }
+
+  public void setAccruedInterestPerUnit(java.math.BigDecimal accruedInterestPerUnit) {
+    this.accruedInterestPerUnit = accruedInterestPerUnit;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -747,6 +772,7 @@ public class DutchAuctionEvent extends InstrumentEvent {
         (this.minPieceSize == null ? dutchAuctionEvent.minPieceSize == null : (dutchAuctionEvent.minPieceSize != null && this.minPieceSize.compareTo(dutchAuctionEvent.getMinPieceSize()) == 0)) &&
         (this.minIncrement == null ? dutchAuctionEvent.minIncrement == null : (dutchAuctionEvent.minIncrement != null && this.minIncrement.compareTo(dutchAuctionEvent.getMinIncrement()) == 0)) &&
         Objects.equals(this.acceptedQuantityRounding, dutchAuctionEvent.acceptedQuantityRounding) &&
+        (this.accruedInterestPerUnit == null ? dutchAuctionEvent.accruedInterestPerUnit == null : (dutchAuctionEvent.accruedInterestPerUnit != null && this.accruedInterestPerUnit.compareTo(dutchAuctionEvent.getAccruedInterestPerUnit()) == 0)) &&
         super.equals(o);
   }
 
@@ -756,7 +782,7 @@ public class DutchAuctionEvent extends InstrumentEvent {
 
   @Override
  public int hashCode() {
-    return Objects.hash(paymentDate, marketDeadlineDate, currency, tenderOfferElections, securityOfferElections, cashAndSecurityOfferElections, lapseElections, mixedLotConstituentsElections, unknownProceedsElections, responseDeadlineDate, earlyResponseDeadline, exDate, recordDate, announcementDate, targetQuantity, prorationRate, newInstrument, fractionalUnitsCashPrice, fractionalUnitsCashCurrency, bidPrice, electionProrationRates, minPieceSize, minIncrement, acceptedQuantityRounding, super.hashCode());
+    return Objects.hash(paymentDate, marketDeadlineDate, currency, tenderOfferElections, securityOfferElections, cashAndSecurityOfferElections, lapseElections, mixedLotConstituentsElections, unknownProceedsElections, responseDeadlineDate, earlyResponseDeadline, exDate, recordDate, announcementDate, targetQuantity, prorationRate, newInstrument, fractionalUnitsCashPrice, fractionalUnitsCashCurrency, bidPrice, electionProrationRates, minPieceSize, minIncrement, acceptedQuantityRounding, accruedInterestPerUnit, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -795,6 +821,7 @@ public class DutchAuctionEvent extends InstrumentEvent {
     sb.append("    minPieceSize: ").append(toIndentedString(minPieceSize)).append("\n");
     sb.append("    minIncrement: ").append(toIndentedString(minIncrement)).append("\n");
     sb.append("    acceptedQuantityRounding: ").append(toIndentedString(acceptedQuantityRounding)).append("\n");
+    sb.append("    accruedInterestPerUnit: ").append(toIndentedString(accruedInterestPerUnit)).append("\n");
     sb.append("}");
     return sb.toString();
   }

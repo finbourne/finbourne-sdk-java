@@ -12,6 +12,7 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.PortfolioTimeZoneConventions;
 import com.finbourne.sdk.services.lusid.model.Property;
 import java.io.IOException;
 import java.time.OffsetDateTime;
@@ -46,7 +47,8 @@ import com.finbourne.sdk.JSON;
   CreateReferencePortfolioRequest.JSON_PROPERTY_CREATED,
   CreateReferencePortfolioRequest.JSON_PROPERTY_PROPERTIES,
   CreateReferencePortfolioRequest.JSON_PROPERTY_INSTRUMENT_SCOPES,
-  CreateReferencePortfolioRequest.JSON_PROPERTY_BASE_CURRENCY
+  CreateReferencePortfolioRequest.JSON_PROPERTY_BASE_CURRENCY,
+  CreateReferencePortfolioRequest.JSON_PROPERTY_TIME_ZONE_CONVENTIONS
 })
 
 public class CreateReferencePortfolioRequest {
@@ -84,6 +86,11 @@ public class CreateReferencePortfolioRequest {
   @JsonProperty(JSON_PROPERTY_BASE_CURRENCY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String baseCurrency;
+
+  public static final String JSON_PROPERTY_TIME_ZONE_CONVENTIONS = "timeZoneConventions";
+  @JsonProperty(JSON_PROPERTY_TIME_ZONE_CONVENTIONS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private PortfolioTimeZoneConventions timeZoneConventions;
 
   public CreateReferencePortfolioRequest() {
   }
@@ -237,6 +244,25 @@ public class CreateReferencePortfolioRequest {
   }
 
 
+  public CreateReferencePortfolioRequest timeZoneConventions(PortfolioTimeZoneConventions timeZoneConventions) {
+    this.timeZoneConventions = timeZoneConventions;
+    return this;
+  }
+
+  /**
+   * Get timeZoneConventions
+   * @return timeZoneConventions
+   */
+  @javax.annotation.Nullable
+  public PortfolioTimeZoneConventions getTimeZoneConventions() {
+    return timeZoneConventions;
+  }
+
+  public void setTimeZoneConventions(PortfolioTimeZoneConventions timeZoneConventions) {
+    this.timeZoneConventions = timeZoneConventions;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -252,7 +278,8 @@ public class CreateReferencePortfolioRequest {
         Objects.equals(this.created, createReferencePortfolioRequest.created) &&
         Objects.equals(this.properties, createReferencePortfolioRequest.properties) &&
         Objects.equals(this.instrumentScopes, createReferencePortfolioRequest.instrumentScopes) &&
-        Objects.equals(this.baseCurrency, createReferencePortfolioRequest.baseCurrency);
+        Objects.equals(this.baseCurrency, createReferencePortfolioRequest.baseCurrency) &&
+        Objects.equals(this.timeZoneConventions, createReferencePortfolioRequest.timeZoneConventions);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -261,7 +288,7 @@ public class CreateReferencePortfolioRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(displayName, description, code, created, properties, instrumentScopes, baseCurrency);
+    return Objects.hash(displayName, description, code, created, properties, instrumentScopes, baseCurrency, timeZoneConventions);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -282,6 +309,7 @@ public class CreateReferencePortfolioRequest {
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
     sb.append("    instrumentScopes: ").append(toIndentedString(instrumentScopes)).append("\n");
     sb.append("    baseCurrency: ").append(toIndentedString(baseCurrency)).append("\n");
+    sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
     sb.append("}");
     return sb.toString();
   }

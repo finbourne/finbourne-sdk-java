@@ -62,7 +62,10 @@ import com.finbourne.sdk.JSON;
   WithholdingTaxClaim.JSON_PROPERTY_CORRECTED_UP_BY,
   WithholdingTaxClaim.JSON_PROPERTY_HELD,
   WithholdingTaxClaim.JSON_PROPERTY_OVERRECEIVED_BY,
-  WithholdingTaxClaim.JSON_PROPERTY_WINDFALL
+  WithholdingTaxClaim.JSON_PROPERTY_WINDFALL,
+  WithholdingTaxClaim.JSON_PROPERTY_TAX_MARKET,
+  WithholdingTaxClaim.JSON_PROPERTY_DEADLINE,
+  WithholdingTaxClaim.JSON_PROPERTY_NO_DEADLINE_REASON
 })
 
 public class WithholdingTaxClaim {
@@ -175,6 +178,21 @@ public class WithholdingTaxClaim {
   @JsonProperty(JSON_PROPERTY_WINDFALL)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal windfall;
+
+  public static final String JSON_PROPERTY_TAX_MARKET = "taxMarket";
+  @JsonProperty(JSON_PROPERTY_TAX_MARKET)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String taxMarket;
+
+  public static final String JSON_PROPERTY_DEADLINE = "deadline";
+  @JsonProperty(JSON_PROPERTY_DEADLINE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OffsetDateTime deadline;
+
+  public static final String JSON_PROPERTY_NO_DEADLINE_REASON = "noDeadlineReason";
+  @JsonProperty(JSON_PROPERTY_NO_DEADLINE_REASON)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String noDeadlineReason;
 
   public WithholdingTaxClaim() {
   }
@@ -613,6 +631,63 @@ public class WithholdingTaxClaim {
   }
 
 
+  public WithholdingTaxClaim taxMarket(String taxMarket) {
+    this.taxMarket = taxMarket;
+    return this;
+  }
+
+  /**
+   * The tax market of the claim: the country of the instrument that paid the dividend, as the withholding tax calculation read it. Null when it read none.
+   * @return taxMarket
+   */
+  @javax.annotation.Nullable
+  public String getTaxMarket() {
+    return taxMarket;
+  }
+
+  public void setTaxMarket(String taxMarket) {
+    this.taxMarket = taxMarket;
+  }
+
+
+  public WithholdingTaxClaim deadline(OffsetDateTime deadline) {
+    this.deadline = deadline;
+    return this;
+  }
+
+  /**
+   * The last day on which the claim is in time, at midnight UTC: the claim is in time for the whole of that UTC day. It comes from the claim deadline dataset of the withholding tax configuration of the portfolio, or of its fund when the portfolio has no withholding tax parameters of its own. Null when that configuration names no claim deadline dataset, or when no deadline applies to the claim.
+   * @return deadline
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getDeadline() {
+    return deadline;
+  }
+
+  public void setDeadline(OffsetDateTime deadline) {
+    this.deadline = deadline;
+  }
+
+
+  public WithholdingTaxClaim noDeadlineReason(String noDeadlineReason) {
+    this.noDeadlineReason = noDeadlineReason;
+    return this;
+  }
+
+  /**
+   * Why a claim that still owes money has no deadline although its portfolio has a claim deadline dataset: NoDeadlineRow when no claim deadline was in force on the pay date for the tax market of the claim, or NoTaxMarket when the claim has no tax market. The rows of one claim id owe money together, so a row can show a reason when another row of its claim owes. Null for any other claim. Available values: NoDeadlineRow, NoTaxMarket.
+   * @return noDeadlineReason
+   */
+  @javax.annotation.Nullable
+  public String getNoDeadlineReason() {
+    return noDeadlineReason;
+  }
+
+  public void setNoDeadlineReason(String noDeadlineReason) {
+    this.noDeadlineReason = noDeadlineReason;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -643,7 +718,10 @@ public class WithholdingTaxClaim {
         (this.correctedUpBy == null ? withholdingTaxClaim.correctedUpBy == null : (withholdingTaxClaim.correctedUpBy != null && this.correctedUpBy.compareTo(withholdingTaxClaim.getCorrectedUpBy()) == 0)) &&
         (this.held == null ? withholdingTaxClaim.held == null : (withholdingTaxClaim.held != null && this.held.compareTo(withholdingTaxClaim.getHeld()) == 0)) &&
         (this.overreceivedBy == null ? withholdingTaxClaim.overreceivedBy == null : (withholdingTaxClaim.overreceivedBy != null && this.overreceivedBy.compareTo(withholdingTaxClaim.getOverreceivedBy()) == 0)) &&
-        (this.windfall == null ? withholdingTaxClaim.windfall == null : (withholdingTaxClaim.windfall != null && this.windfall.compareTo(withholdingTaxClaim.getWindfall()) == 0));
+        (this.windfall == null ? withholdingTaxClaim.windfall == null : (withholdingTaxClaim.windfall != null && this.windfall.compareTo(withholdingTaxClaim.getWindfall()) == 0)) &&
+        Objects.equals(this.taxMarket, withholdingTaxClaim.taxMarket) &&
+        Objects.equals(this.deadline, withholdingTaxClaim.deadline) &&
+        Objects.equals(this.noDeadlineReason, withholdingTaxClaim.noDeadlineReason);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -652,7 +730,7 @@ public class WithholdingTaxClaim {
 
   @Override
  public int hashCode() {
-    return Objects.hash(claimId, portfolioId, fundId, lusidInstrumentId, subHoldingKeys, currency, claimAmount, baseCurrency, baseAmountAtCreation, baseOutstandingAtCreation, tradeDate, payDate, status, received, writtenOff, outstanding, ageInDays, instructionIds, correctedUpBy, held, overreceivedBy, windfall);
+    return Objects.hash(claimId, portfolioId, fundId, lusidInstrumentId, subHoldingKeys, currency, claimAmount, baseCurrency, baseAmountAtCreation, baseOutstandingAtCreation, tradeDate, payDate, status, received, writtenOff, outstanding, ageInDays, instructionIds, correctedUpBy, held, overreceivedBy, windfall, taxMarket, deadline, noDeadlineReason);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -688,6 +766,9 @@ public class WithholdingTaxClaim {
     sb.append("    held: ").append(toIndentedString(held)).append("\n");
     sb.append("    overreceivedBy: ").append(toIndentedString(overreceivedBy)).append("\n");
     sb.append("    windfall: ").append(toIndentedString(windfall)).append("\n");
+    sb.append("    taxMarket: ").append(toIndentedString(taxMarket)).append("\n");
+    sb.append("    deadline: ").append(toIndentedString(deadline)).append("\n");
+    sb.append("    noDeadlineReason: ").append(toIndentedString(noDeadlineReason)).append("\n");
     sb.append("}");
     return sb.toString();
   }

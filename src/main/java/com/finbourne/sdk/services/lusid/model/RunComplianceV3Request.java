@@ -35,14 +35,16 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * A request to run one or more V3 compliance rules against one or more individual portfolios, valuing  holdings with the supplied recipe. Each portfolio is evaluated on its own. The pre-trade variant  additionally includes each portfolio&#39;s live order flow.
+ * A request for a Test run: the given V3 compliance rules evaluated against each of the given portfolios on its own,  valuing holdings with the supplied recipe, and each portfolio&#39;s result saved. A PreTrade run also includes each  portfolio&#39;s live order flow.
  */
 @JsonPropertyOrder({
   RunComplianceV3Request.JSON_PROPERTY_RULE_IDS,
   RunComplianceV3Request.JSON_PROPERTY_PORTFOLIO_IDS,
   RunComplianceV3Request.JSON_PROPERTY_RECIPE_ID,
   RunComplianceV3Request.JSON_PROPERTY_EVALUATION_EFFECTIVE_AT,
-  RunComplianceV3Request.JSON_PROPERTY_EVALUATION_AS_AT
+  RunComplianceV3Request.JSON_PROPERTY_EVALUATION_AS_AT,
+  RunComplianceV3Request.JSON_PROPERTY_SCHEDULE,
+  RunComplianceV3Request.JSON_PROPERTY_RUN_SCOPE
 })
 
 public class RunComplianceV3Request {
@@ -70,6 +72,16 @@ public class RunComplianceV3Request {
   @JsonProperty(JSON_PROPERTY_EVALUATION_AS_AT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private OffsetDateTime evaluationAsAt;
+
+  public static final String JSON_PROPERTY_SCHEDULE = "schedule";
+  @JsonProperty(JSON_PROPERTY_SCHEDULE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private String schedule;
+
+  public static final String JSON_PROPERTY_RUN_SCOPE = "runScope";
+  @JsonProperty(JSON_PROPERTY_RUN_SCOPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String runScope;
 
   public RunComplianceV3Request() {
   }
@@ -185,6 +197,44 @@ public class RunComplianceV3Request {
   }
 
 
+  public RunComplianceV3Request schedule(String schedule) {
+    this.schedule = schedule;
+    return this;
+  }
+
+  /**
+   * Available values: PreTrade, PostTrade.
+   * @return schedule
+   */
+  @javax.annotation.Nonnull
+  public String getSchedule() {
+    return schedule;
+  }
+
+  public void setSchedule(String schedule) {
+    this.schedule = schedule;
+  }
+
+
+  public RunComplianceV3Request runScope(String runScope) {
+    this.runScope = runScope;
+    return this;
+  }
+
+  /**
+   * Get runScope
+   * @return runScope
+   */
+  @javax.annotation.Nullable
+  public String getRunScope() {
+    return runScope;
+  }
+
+  public void setRunScope(String runScope) {
+    this.runScope = runScope;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -198,7 +248,9 @@ public class RunComplianceV3Request {
         Objects.equals(this.portfolioIds, runComplianceV3Request.portfolioIds) &&
         Objects.equals(this.recipeId, runComplianceV3Request.recipeId) &&
         Objects.equals(this.evaluationEffectiveAt, runComplianceV3Request.evaluationEffectiveAt) &&
-        Objects.equals(this.evaluationAsAt, runComplianceV3Request.evaluationAsAt);
+        Objects.equals(this.evaluationAsAt, runComplianceV3Request.evaluationAsAt) &&
+        Objects.equals(this.schedule, runComplianceV3Request.schedule) &&
+        Objects.equals(this.runScope, runComplianceV3Request.runScope);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -207,7 +259,7 @@ public class RunComplianceV3Request {
 
   @Override
  public int hashCode() {
-    return Objects.hash(ruleIds, portfolioIds, recipeId, evaluationEffectiveAt, evaluationAsAt);
+    return Objects.hash(ruleIds, portfolioIds, recipeId, evaluationEffectiveAt, evaluationAsAt, schedule, runScope);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -226,6 +278,8 @@ public class RunComplianceV3Request {
     sb.append("    recipeId: ").append(toIndentedString(recipeId)).append("\n");
     sb.append("    evaluationEffectiveAt: ").append(toIndentedString(evaluationEffectiveAt)).append("\n");
     sb.append("    evaluationAsAt: ").append(toIndentedString(evaluationAsAt)).append("\n");
+    sb.append("    schedule: ").append(toIndentedString(schedule)).append("\n");
+    sb.append("    runScope: ").append(toIndentedString(runScope)).append("\n");
     sb.append("}");
     return sb.toString();
   }

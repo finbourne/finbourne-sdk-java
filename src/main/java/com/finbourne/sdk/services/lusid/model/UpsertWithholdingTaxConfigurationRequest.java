@@ -42,7 +42,9 @@ import com.finbourne.sdk.JSON;
   UpsertWithholdingTaxConfigurationRequest.JSON_PROPERTY_MAIN_DATASET,
   UpsertWithholdingTaxConfigurationRequest.JSON_PROPERTY_SOURCE_PRIORITY,
   UpsertWithholdingTaxConfigurationRequest.JSON_PROPERTY_VALUE_SOURCES,
-  UpsertWithholdingTaxConfigurationRequest.JSON_PROPERTY_CLAIM_DEADLINE_DATASET
+  UpsertWithholdingTaxConfigurationRequest.JSON_PROPERTY_CLAIM_DEADLINE_DATASET,
+  UpsertWithholdingTaxConfigurationRequest.JSON_PROPERTY_DEFAULT_REVIEW_TEAM,
+  UpsertWithholdingTaxConfigurationRequest.JSON_PROPERTY_OTHER_REVIEW_TEAMS
 })
 
 public class UpsertWithholdingTaxConfigurationRequest {
@@ -70,6 +72,16 @@ public class UpsertWithholdingTaxConfigurationRequest {
   @JsonProperty(JSON_PROPERTY_CLAIM_DEADLINE_DATASET)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ResourceId claimDeadlineDataset;
+
+  public static final String JSON_PROPERTY_DEFAULT_REVIEW_TEAM = "defaultReviewTeam";
+  @JsonProperty(JSON_PROPERTY_DEFAULT_REVIEW_TEAM)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String defaultReviewTeam;
+
+  public static final String JSON_PROPERTY_OTHER_REVIEW_TEAMS = "otherReviewTeams";
+  @JsonProperty(JSON_PROPERTY_OTHER_REVIEW_TEAMS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<String> otherReviewTeams;
 
   public UpsertWithholdingTaxConfigurationRequest() {
   }
@@ -185,6 +197,52 @@ public class UpsertWithholdingTaxConfigurationRequest {
   }
 
 
+  public UpsertWithholdingTaxConfigurationRequest defaultReviewTeam(String defaultReviewTeam) {
+    this.defaultReviewTeam = defaultReviewTeam;
+    return this;
+  }
+
+  /**
+   * The team that owns a new withholding tax reclaim review. Optional. A team is a label of at most 64 characters. It starts with a letter or a digit, and after that it has only letters, digits, single spaces and the characters &amp; . _ - ( ). A letter or a digit can carry combining marks, such as an accent written as a separate mark. A name cannot end with a space, and characters above U+FFFF are not accepted.
+   * @return defaultReviewTeam
+   */
+  @javax.annotation.Nullable
+  public String getDefaultReviewTeam() {
+    return defaultReviewTeam;
+  }
+
+  public void setDefaultReviewTeam(String defaultReviewTeam) {
+    this.defaultReviewTeam = defaultReviewTeam;
+  }
+
+
+  public UpsertWithholdingTaxConfigurationRequest otherReviewTeams(List<String> otherReviewTeams) {
+    this.otherReviewTeams = otherReviewTeams;
+    return this;
+  }
+
+  public UpsertWithholdingTaxConfigurationRequest addOtherReviewTeamsItem(String otherReviewTeamsItem) {
+    if (this.otherReviewTeams == null) {
+      this.otherReviewTeams = new ArrayList<>();
+    }
+    this.otherReviewTeams.add(otherReviewTeamsItem);
+    return this;
+  }
+
+  /**
+   * The other teams that a withholding tax reclaim review can be assigned to. Optional, and at most 50. Each name keeps the rules of the default review team&#39;s name. They need a default review team, and no team may appear twice across the two, whatever the case of its letters or the form of its accents.
+   * @return otherReviewTeams
+   */
+  @javax.annotation.Nullable
+  public List<String> getOtherReviewTeams() {
+    return otherReviewTeams;
+  }
+
+  public void setOtherReviewTeams(List<String> otherReviewTeams) {
+    this.otherReviewTeams = otherReviewTeams;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -198,7 +256,9 @@ public class UpsertWithholdingTaxConfigurationRequest {
         Objects.equals(this.mainDataset, upsertWithholdingTaxConfigurationRequest.mainDataset) &&
         Objects.equals(this.sourcePriority, upsertWithholdingTaxConfigurationRequest.sourcePriority) &&
         Objects.equals(this.valueSources, upsertWithholdingTaxConfigurationRequest.valueSources) &&
-        Objects.equals(this.claimDeadlineDataset, upsertWithholdingTaxConfigurationRequest.claimDeadlineDataset);
+        Objects.equals(this.claimDeadlineDataset, upsertWithholdingTaxConfigurationRequest.claimDeadlineDataset) &&
+        Objects.equals(this.defaultReviewTeam, upsertWithholdingTaxConfigurationRequest.defaultReviewTeam) &&
+        Objects.equals(this.otherReviewTeams, upsertWithholdingTaxConfigurationRequest.otherReviewTeams);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -207,7 +267,7 @@ public class UpsertWithholdingTaxConfigurationRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(anomalyDataset, mainDataset, sourcePriority, valueSources, claimDeadlineDataset);
+    return Objects.hash(anomalyDataset, mainDataset, sourcePriority, valueSources, claimDeadlineDataset, defaultReviewTeam, otherReviewTeams);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -226,6 +286,8 @@ public class UpsertWithholdingTaxConfigurationRequest {
     sb.append("    sourcePriority: ").append(toIndentedString(sourcePriority)).append("\n");
     sb.append("    valueSources: ").append(toIndentedString(valueSources)).append("\n");
     sb.append("    claimDeadlineDataset: ").append(toIndentedString(claimDeadlineDataset)).append("\n");
+    sb.append("    defaultReviewTeam: ").append(toIndentedString(defaultReviewTeam)).append("\n");
+    sb.append("    otherReviewTeams: ").append(toIndentedString(otherReviewTeams)).append("\n");
     sb.append("}");
     return sb.toString();
   }

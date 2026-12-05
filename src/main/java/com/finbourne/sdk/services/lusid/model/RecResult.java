@@ -16,6 +16,7 @@ import com.finbourne.sdk.services.lusid.model.AggregateRuleValues;
 import com.finbourne.sdk.services.lusid.model.CoreRuleValues;
 import com.finbourne.sdk.services.lusid.model.Link;
 import com.finbourne.sdk.services.lusid.model.PerpetualProperty;
+import com.finbourne.sdk.services.lusid.model.RecCapability;
 import com.finbourne.sdk.services.lusid.model.RecDatesReconciled;
 import com.finbourne.sdk.services.lusid.model.RecInstanceId;
 import com.finbourne.sdk.services.lusid.model.RecLinkedResult;
@@ -84,6 +85,7 @@ import com.finbourne.sdk.JSON;
   RecResult.JSON_PROPERTY_PROPERTIES,
   RecResult.JSON_PROPERTY_ASSIGNED_USER,
   RecResult.JSON_PROPERTY_ASSIGNED_ROLE,
+  RecResult.JSON_PROPERTY_CURRENT_USER_CAPABILITIES,
   RecResult.JSON_PROPERTY_HREF,
   RecResult.JSON_PROPERTY_VERSION,
   RecResult.JSON_PROPERTY_LINKS
@@ -234,6 +236,11 @@ public class RecResult {
   @JsonProperty(JSON_PROPERTY_ASSIGNED_ROLE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String assignedRole;
+
+  public static final String JSON_PROPERTY_CURRENT_USER_CAPABILITIES = "currentUserCapabilities";
+  @JsonProperty(JSON_PROPERTY_CURRENT_USER_CAPABILITIES)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private Map<String, RecCapability> currentUserCapabilities = new HashMap<>();
 
   public static final String JSON_PROPERTY_HREF = "href";
   @JsonProperty(JSON_PROPERTY_HREF)
@@ -852,6 +859,33 @@ public class RecResult {
   }
 
 
+  public RecResult currentUserCapabilities(Map<String, RecCapability> currentUserCapabilities) {
+    this.currentUserCapabilities = currentUserCapabilities;
+    return this;
+  }
+
+  public RecResult putCurrentUserCapabilitiesItem(String key, RecCapability currentUserCapabilitiesItem) {
+    if (this.currentUserCapabilities == null) {
+      this.currentUserCapabilities = new HashMap<>();
+    }
+    this.currentUserCapabilities.put(key, currentUserCapabilitiesItem);
+    return this;
+  }
+
+  /**
+   * The review operations that the calling user can try on the result, keyed by name: provideReviewDecision, assign and annotate. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. A batch response uses the latest asAt. The endpoint for each operation checks its gates again.
+   * @return currentUserCapabilities
+   */
+  @javax.annotation.Nonnull
+  public Map<String, RecCapability> getCurrentUserCapabilities() {
+    return currentUserCapabilities;
+  }
+
+  public void setCurrentUserCapabilities(Map<String, RecCapability> currentUserCapabilities) {
+    this.currentUserCapabilities = currentUserCapabilities;
+  }
+
+
   public RecResult href(URI href) {
     this.href = href;
     return this;
@@ -955,6 +989,7 @@ public class RecResult {
         Objects.equals(this.properties, recResult.properties) &&
         Objects.equals(this.assignedUser, recResult.assignedUser) &&
         Objects.equals(this.assignedRole, recResult.assignedRole) &&
+        Objects.equals(this.currentUserCapabilities, recResult.currentUserCapabilities) &&
         Objects.equals(this.href, recResult.href) &&
         Objects.equals(this.version, recResult.version) &&
         Objects.equals(this.links, recResult.links);
@@ -966,7 +1001,7 @@ public class RecResult {
 
   @Override
  public int hashCode() {
-    return Objects.hash(id, resultNumber, firstRunSeen, asAtFirstSeen, recType, externalRecTypeName, customEntityType, instanceId, asAtInstantiated, recDefinitionId, recDefinitionDisplayName, runNumber, runAsAt, datesReconciled, resultType, resultCardinality, resultLifeCycle, exception, review, coreRules, aggregateRules, supplementalAttributes, items, linkedResults, comments, streak, properties, assignedUser, assignedRole, href, version, links);
+    return Objects.hash(id, resultNumber, firstRunSeen, asAtFirstSeen, recType, externalRecTypeName, customEntityType, instanceId, asAtInstantiated, recDefinitionId, recDefinitionDisplayName, runNumber, runAsAt, datesReconciled, resultType, resultCardinality, resultLifeCycle, exception, review, coreRules, aggregateRules, supplementalAttributes, items, linkedResults, comments, streak, properties, assignedUser, assignedRole, currentUserCapabilities, href, version, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1009,6 +1044,7 @@ public class RecResult {
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
     sb.append("    assignedUser: ").append(toIndentedString(assignedUser)).append("\n");
     sb.append("    assignedRole: ").append(toIndentedString(assignedRole)).append("\n");
+    sb.append("    currentUserCapabilities: ").append(toIndentedString(currentUserCapabilities)).append("\n");
     sb.append("    href: ").append(toIndentedString(href)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");

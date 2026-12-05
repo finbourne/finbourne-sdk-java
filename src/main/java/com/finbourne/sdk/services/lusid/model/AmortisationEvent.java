@@ -38,7 +38,12 @@ import com.finbourne.sdk.JSON;
   AmortisationEvent.JSON_PROPERTY_AMOUNT_REDUCED,
   AmortisationEvent.JSON_PROPERTY_DOM_CCY,
   AmortisationEvent.JSON_PROPERTY_PAY_RECEIVE,
-  AmortisationEvent.JSON_PROPERTY_PAYMENT_DATE
+  AmortisationEvent.JSON_PROPERTY_PAYMENT_DATE,
+  AmortisationEvent.JSON_PROPERTY_SETTLEMENT_DATE,
+  AmortisationEvent.JSON_PROPERTY_NOTIONAL_BEFORE_PER_UNIT,
+  AmortisationEvent.JSON_PROPERTY_NOTIONAL_AFTER_PER_UNIT,
+  AmortisationEvent.JSON_PROPERTY_NOTIONAL_CHANGE_PER_UNIT,
+  AmortisationEvent.JSON_PROPERTY_NOTIONAL_EXCHANGE_TYPE
 })
 
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(
@@ -68,7 +73,39 @@ public class AmortisationEvent extends InstrumentEvent {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private OffsetDateTime paymentDate;
 
+  public static final String JSON_PROPERTY_SETTLEMENT_DATE = "settlementDate";
+  @JsonProperty(JSON_PROPERTY_SETTLEMENT_DATE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private OffsetDateTime settlementDate;
+
+  public static final String JSON_PROPERTY_NOTIONAL_BEFORE_PER_UNIT = "notionalBeforePerUnit";
+  @JsonProperty(JSON_PROPERTY_NOTIONAL_BEFORE_PER_UNIT)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private java.math.BigDecimal notionalBeforePerUnit;
+
+  public static final String JSON_PROPERTY_NOTIONAL_AFTER_PER_UNIT = "notionalAfterPerUnit";
+  @JsonProperty(JSON_PROPERTY_NOTIONAL_AFTER_PER_UNIT)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private java.math.BigDecimal notionalAfterPerUnit;
+
+  public static final String JSON_PROPERTY_NOTIONAL_CHANGE_PER_UNIT = "notionalChangePerUnit";
+  @JsonProperty(JSON_PROPERTY_NOTIONAL_CHANGE_PER_UNIT)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private java.math.BigDecimal notionalChangePerUnit;
+
+  public static final String JSON_PROPERTY_NOTIONAL_EXCHANGE_TYPE = "notionalExchangeType";
+  @JsonProperty(JSON_PROPERTY_NOTIONAL_EXCHANGE_TYPE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private String notionalExchangeType;
+
   public AmortisationEvent() {
+  }
+
+  public AmortisationEvent(
+     java.math.BigDecimal notionalChangePerUnit
+  ) {
+    this();
+    this.notionalChangePerUnit = notionalChangePerUnit;
   }
 
   public AmortisationEvent amountReduced(java.math.BigDecimal amountReduced) {
@@ -147,6 +184,93 @@ public class AmortisationEvent extends InstrumentEvent {
   }
 
 
+  public AmortisationEvent settlementDate(OffsetDateTime settlementDate) {
+    this.settlementDate = settlementDate;
+    return this;
+  }
+
+  /**
+   * The date the notional step settles: the payment date rolled by the leg&#39;s payment calendar.
+   * @return settlementDate
+   */
+  @javax.annotation.Nonnull
+  public OffsetDateTime getSettlementDate() {
+    return settlementDate;
+  }
+
+  public void setSettlementDate(OffsetDateTime settlementDate) {
+    this.settlementDate = settlementDate;
+  }
+
+
+  public AmortisationEvent notionalBeforePerUnit(java.math.BigDecimal notionalBeforePerUnit) {
+    this.notionalBeforePerUnit = notionalBeforePerUnit;
+    return this;
+  }
+
+  /**
+   * The leg&#39;s notional per unit before this step.
+   * @return notionalBeforePerUnit
+   */
+  @javax.annotation.Nonnull
+  public java.math.BigDecimal getNotionalBeforePerUnit() {
+    return notionalBeforePerUnit;
+  }
+
+  public void setNotionalBeforePerUnit(java.math.BigDecimal notionalBeforePerUnit) {
+    this.notionalBeforePerUnit = notionalBeforePerUnit;
+  }
+
+
+  public AmortisationEvent notionalAfterPerUnit(java.math.BigDecimal notionalAfterPerUnit) {
+    this.notionalAfterPerUnit = notionalAfterPerUnit;
+    return this;
+  }
+
+  /**
+   * The leg&#39;s notional per unit after this step.
+   * @return notionalAfterPerUnit
+   */
+  @javax.annotation.Nonnull
+  public java.math.BigDecimal getNotionalAfterPerUnit() {
+    return notionalAfterPerUnit;
+  }
+
+  public void setNotionalAfterPerUnit(java.math.BigDecimal notionalAfterPerUnit) {
+    this.notionalAfterPerUnit = notionalAfterPerUnit;
+  }
+
+
+  /**
+   * The signed change in notional per unit at this step: notional after minus notional before, so a  reduction is negative. AmountReduced carries the same change as a positive magnitude.
+   * @return notionalChangePerUnit
+   */
+  @javax.annotation.Nonnull
+  public java.math.BigDecimal getNotionalChangePerUnit() {
+    return notionalChangePerUnit;
+  }
+
+
+
+  public AmortisationEvent notionalExchangeType(String notionalExchangeType) {
+    this.notionalExchangeType = notionalExchangeType;
+    return this;
+  }
+
+  /**
+   * The leg&#39;s notional exchange type: None, Initial, Final or Both. Only legs with None book a  SwapNotionalStep memo, since on the others the step is already a principal cash flow.
+   * @return notionalExchangeType
+   */
+  @javax.annotation.Nonnull
+  public String getNotionalExchangeType() {
+    return notionalExchangeType;
+  }
+
+  public void setNotionalExchangeType(String notionalExchangeType) {
+    this.notionalExchangeType = notionalExchangeType;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -160,12 +284,17 @@ public class AmortisationEvent extends InstrumentEvent {
         Objects.equals(this.domCcy, amortisationEvent.domCcy) &&
         Objects.equals(this.payReceive, amortisationEvent.payReceive) &&
         Objects.equals(this.paymentDate, amortisationEvent.paymentDate) &&
+        Objects.equals(this.settlementDate, amortisationEvent.settlementDate) &&
+        (this.notionalBeforePerUnit == null ? amortisationEvent.notionalBeforePerUnit == null : (amortisationEvent.notionalBeforePerUnit != null && this.notionalBeforePerUnit.compareTo(amortisationEvent.getNotionalBeforePerUnit()) == 0)) &&
+        (this.notionalAfterPerUnit == null ? amortisationEvent.notionalAfterPerUnit == null : (amortisationEvent.notionalAfterPerUnit != null && this.notionalAfterPerUnit.compareTo(amortisationEvent.getNotionalAfterPerUnit()) == 0)) &&
+        (this.notionalChangePerUnit == null ? amortisationEvent.notionalChangePerUnit == null : (amortisationEvent.notionalChangePerUnit != null && this.notionalChangePerUnit.compareTo(amortisationEvent.getNotionalChangePerUnit()) == 0)) &&
+        Objects.equals(this.notionalExchangeType, amortisationEvent.notionalExchangeType) &&
         super.equals(o);
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(amountReduced, domCcy, payReceive, paymentDate, super.hashCode());
+    return Objects.hash(amountReduced, domCcy, payReceive, paymentDate, settlementDate, notionalBeforePerUnit, notionalAfterPerUnit, notionalChangePerUnit, notionalExchangeType, super.hashCode());
   }
 
   @Override
@@ -177,6 +306,11 @@ public class AmortisationEvent extends InstrumentEvent {
     sb.append("    domCcy: ").append(toIndentedString(domCcy)).append("\n");
     sb.append("    payReceive: ").append(toIndentedString(payReceive)).append("\n");
     sb.append("    paymentDate: ").append(toIndentedString(paymentDate)).append("\n");
+    sb.append("    settlementDate: ").append(toIndentedString(settlementDate)).append("\n");
+    sb.append("    notionalBeforePerUnit: ").append(toIndentedString(notionalBeforePerUnit)).append("\n");
+    sb.append("    notionalAfterPerUnit: ").append(toIndentedString(notionalAfterPerUnit)).append("\n");
+    sb.append("    notionalChangePerUnit: ").append(toIndentedString(notionalChangePerUnit)).append("\n");
+    sb.append("    notionalExchangeType: ").append(toIndentedString(notionalExchangeType)).append("\n");
     sb.append("}");
     return sb.toString();
   }

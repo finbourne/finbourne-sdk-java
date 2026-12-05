@@ -49,6 +49,8 @@ import com.finbourne.sdk.JSON;
   WithholdingTaxConfiguration.JSON_PROPERTY_VALUE_SOURCES,
   WithholdingTaxConfiguration.JSON_PROPERTY_VERSION,
   WithholdingTaxConfiguration.JSON_PROPERTY_CLAIM_DEADLINE_DATASET,
+  WithholdingTaxConfiguration.JSON_PROPERTY_DEFAULT_REVIEW_TEAM,
+  WithholdingTaxConfiguration.JSON_PROPERTY_OTHER_REVIEW_TEAMS,
   WithholdingTaxConfiguration.JSON_PROPERTY_LINKS
 })
 
@@ -92,6 +94,16 @@ public class WithholdingTaxConfiguration {
   @JsonProperty(JSON_PROPERTY_CLAIM_DEADLINE_DATASET)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ResourceId claimDeadlineDataset;
+
+  public static final String JSON_PROPERTY_DEFAULT_REVIEW_TEAM = "defaultReviewTeam";
+  @JsonProperty(JSON_PROPERTY_DEFAULT_REVIEW_TEAM)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String defaultReviewTeam;
+
+  public static final String JSON_PROPERTY_OTHER_REVIEW_TEAMS = "otherReviewTeams";
+  @JsonProperty(JSON_PROPERTY_OTHER_REVIEW_TEAMS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<String> otherReviewTeams;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -269,6 +281,52 @@ public class WithholdingTaxConfiguration {
   }
 
 
+  public WithholdingTaxConfiguration defaultReviewTeam(String defaultReviewTeam) {
+    this.defaultReviewTeam = defaultReviewTeam;
+    return this;
+  }
+
+  /**
+   * The team that owns a new withholding tax reclaim review. Optional. A team is a label of at most 64 characters. It starts with a letter or a digit, and after that it has only letters, digits, single spaces and the characters &amp; . _ - ( ). A letter or a digit can carry combining marks, such as an accent written as a separate mark. A name cannot end with a space, and characters above U+FFFF are not accepted.
+   * @return defaultReviewTeam
+   */
+  @javax.annotation.Nullable
+  public String getDefaultReviewTeam() {
+    return defaultReviewTeam;
+  }
+
+  public void setDefaultReviewTeam(String defaultReviewTeam) {
+    this.defaultReviewTeam = defaultReviewTeam;
+  }
+
+
+  public WithholdingTaxConfiguration otherReviewTeams(List<String> otherReviewTeams) {
+    this.otherReviewTeams = otherReviewTeams;
+    return this;
+  }
+
+  public WithholdingTaxConfiguration addOtherReviewTeamsItem(String otherReviewTeamsItem) {
+    if (this.otherReviewTeams == null) {
+      this.otherReviewTeams = new ArrayList<>();
+    }
+    this.otherReviewTeams.add(otherReviewTeamsItem);
+    return this;
+  }
+
+  /**
+   * The other teams that a withholding tax reclaim review can be assigned to. Optional, and at most 50. Each name keeps the rules of the default review team&#39;s name. They need a default review team, and no team may appear twice across the two, whatever the case of its letters or the form of its accents.
+   * @return otherReviewTeams
+   */
+  @javax.annotation.Nullable
+  public List<String> getOtherReviewTeams() {
+    return otherReviewTeams;
+  }
+
+  public void setOtherReviewTeams(List<String> otherReviewTeams) {
+    this.otherReviewTeams = otherReviewTeams;
+  }
+
+
   public WithholdingTaxConfiguration links(List<Link> links) {
     this.links = links;
     return this;
@@ -313,6 +371,8 @@ public class WithholdingTaxConfiguration {
         Objects.equals(this.valueSources, withholdingTaxConfiguration.valueSources) &&
         Objects.equals(this.version, withholdingTaxConfiguration.version) &&
         Objects.equals(this.claimDeadlineDataset, withholdingTaxConfiguration.claimDeadlineDataset) &&
+        Objects.equals(this.defaultReviewTeam, withholdingTaxConfiguration.defaultReviewTeam) &&
+        Objects.equals(this.otherReviewTeams, withholdingTaxConfiguration.otherReviewTeams) &&
         Objects.equals(this.links, withholdingTaxConfiguration.links);
   }
 
@@ -322,7 +382,7 @@ public class WithholdingTaxConfiguration {
 
   @Override
  public int hashCode() {
-    return Objects.hash(href, id, anomalyDataset, mainDataset, sourcePriority, valueSources, version, claimDeadlineDataset, links);
+    return Objects.hash(href, id, anomalyDataset, mainDataset, sourcePriority, valueSources, version, claimDeadlineDataset, defaultReviewTeam, otherReviewTeams, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -344,6 +404,8 @@ public class WithholdingTaxConfiguration {
     sb.append("    valueSources: ").append(toIndentedString(valueSources)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    claimDeadlineDataset: ").append(toIndentedString(claimDeadlineDataset)).append("\n");
+    sb.append("    defaultReviewTeam: ").append(toIndentedString(defaultReviewTeam)).append("\n");
+    sb.append("    otherReviewTeams: ").append(toIndentedString(otherReviewTeams)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

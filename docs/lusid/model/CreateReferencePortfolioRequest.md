@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **properties** | [**Map&lt;String, Property&gt;**](Property.md) | Portfolio properties to add to the portfolio. | [optional] [default to Map<String, Property>]
 **instrumentScopes** | **List&lt;String&gt;** | Instrument Scopes. | [optional] [default to List<String>]
 **baseCurrency** | **String** | The base currency of the transaction portfolio in ISO 4217 currency code format. | [optional] [default to String]
+**timeZoneConventions** | [**PortfolioTimeZoneConventions**](PortfolioTimeZoneConventions.md) |  | [optional] [default to PortfolioTimeZoneConventions]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.CreateReferencePortfolioRequest;
@@ -26,6 +27,7 @@ String code = "example code";
 @javax.annotation.Nullable Map<String, Property> properties = new Map<String, Property>();
 @javax.annotation.Nullable List<String> instrumentScopes = new List<String>();
 @javax.annotation.Nullable String baseCurrency = "example baseCurrency";
+PortfolioTimeZoneConventions timeZoneConventions = new PortfolioTimeZoneConventions();
 
 
 CreateReferencePortfolioRequest createReferencePortfolioRequestInstance = new CreateReferencePortfolioRequest()
@@ -35,7 +37,8 @@ CreateReferencePortfolioRequest createReferencePortfolioRequestInstance = new Cr
     .created(created)
     .properties(properties)
     .instrumentScopes(instrumentScopes)
-    .baseCurrency(baseCurrency);
+    .baseCurrency(baseCurrency)
+    .timeZoneConventions(timeZoneConventions);
 ```
 
 

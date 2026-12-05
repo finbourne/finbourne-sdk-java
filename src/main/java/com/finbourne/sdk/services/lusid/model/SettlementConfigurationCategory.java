@@ -13,6 +13,7 @@
 package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.SettlementConfigurationMethodOverride;
+import com.finbourne.sdk.services.lusid.model.SettlementConfigurationTolerance;
 import java.io.IOException;
 import java.util.Arrays;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -39,7 +40,9 @@ import com.finbourne.sdk.JSON;
   SettlementConfigurationCategory.JSON_PROPERTY_CALCULATE_INSTRUCTION_TO_PORTFOLIO_RATE,
   SettlementConfigurationCategory.JSON_PROPERTY_CALCULATE_IN_LIEU_SETTLEMENT_AMOUNT,
   SettlementConfigurationCategory.JSON_PROPERTY_METHOD_OVERRIDE,
-  SettlementConfigurationCategory.JSON_PROPERTY_CALCULATE_TRADE_DATE_TO_SETTLEMENT_FX_PN_L
+  SettlementConfigurationCategory.JSON_PROPERTY_CALCULATE_TRADE_DATE_TO_SETTLEMENT_FX_PN_L,
+  SettlementConfigurationCategory.JSON_PROPERTY_TOLERANCE,
+  SettlementConfigurationCategory.JSON_PROPERTY_DIFFERENCES_HANDLED_BY
 })
 
 public class SettlementConfigurationCategory {
@@ -67,6 +70,16 @@ public class SettlementConfigurationCategory {
   @JsonProperty(JSON_PROPERTY_CALCULATE_TRADE_DATE_TO_SETTLEMENT_FX_PN_L)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean calculateTradeDateToSettlementFxPnL;
+
+  public static final String JSON_PROPERTY_TOLERANCE = "tolerance";
+  @JsonProperty(JSON_PROPERTY_TOLERANCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private SettlementConfigurationTolerance tolerance;
+
+  public static final String JSON_PROPERTY_DIFFERENCES_HANDLED_BY = "differencesHandledBy";
+  @JsonProperty(JSON_PROPERTY_DIFFERENCES_HANDLED_BY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String differencesHandledBy;
 
   public SettlementConfigurationCategory() {
   }
@@ -166,6 +179,44 @@ public class SettlementConfigurationCategory {
   }
 
 
+  public SettlementConfigurationCategory tolerance(SettlementConfigurationTolerance tolerance) {
+    this.tolerance = tolerance;
+    return this;
+  }
+
+  /**
+   * Get tolerance
+   * @return tolerance
+   */
+  @javax.annotation.Nullable
+  public SettlementConfigurationTolerance getTolerance() {
+    return tolerance;
+  }
+
+  public void setTolerance(SettlementConfigurationTolerance tolerance) {
+    this.tolerance = tolerance;
+  }
+
+
+  public SettlementConfigurationCategory differencesHandledBy(String differencesHandledBy) {
+    this.differencesHandledBy = differencesHandledBy;
+    return this;
+  }
+
+  /**
+   * What handles a difference between the amount due and the amount settled. Can be set on DeferredCashReceipt only. Defaults to SettlementTolerance if not specified. A tolerance cannot be set with a value of WhtReclaimLifecycle. A value given when the portfolio is created is recorded as chosen. On an update, a value is recorded as chosen only if it differs from the one in force. Available values: SettlementTolerance, WhtReclaimLifecycle.
+   * @return differencesHandledBy
+   */
+  @javax.annotation.Nullable
+  public String getDifferencesHandledBy() {
+    return differencesHandledBy;
+  }
+
+  public void setDifferencesHandledBy(String differencesHandledBy) {
+    this.differencesHandledBy = differencesHandledBy;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -179,7 +230,9 @@ public class SettlementConfigurationCategory {
         Objects.equals(this.calculateInstructionToPortfolioRate, settlementConfigurationCategory.calculateInstructionToPortfolioRate) &&
         Objects.equals(this.calculateInLieuSettlementAmount, settlementConfigurationCategory.calculateInLieuSettlementAmount) &&
         Objects.equals(this.methodOverride, settlementConfigurationCategory.methodOverride) &&
-        Objects.equals(this.calculateTradeDateToSettlementFxPnL, settlementConfigurationCategory.calculateTradeDateToSettlementFxPnL);
+        Objects.equals(this.calculateTradeDateToSettlementFxPnL, settlementConfigurationCategory.calculateTradeDateToSettlementFxPnL) &&
+        Objects.equals(this.tolerance, settlementConfigurationCategory.tolerance) &&
+        Objects.equals(this.differencesHandledBy, settlementConfigurationCategory.differencesHandledBy);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -188,7 +241,7 @@ public class SettlementConfigurationCategory {
 
   @Override
  public int hashCode() {
-    return Objects.hash(method, calculateInstructionToPortfolioRate, calculateInLieuSettlementAmount, methodOverride, calculateTradeDateToSettlementFxPnL);
+    return Objects.hash(method, calculateInstructionToPortfolioRate, calculateInLieuSettlementAmount, methodOverride, calculateTradeDateToSettlementFxPnL, tolerance, differencesHandledBy);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -207,6 +260,8 @@ public class SettlementConfigurationCategory {
     sb.append("    calculateInLieuSettlementAmount: ").append(toIndentedString(calculateInLieuSettlementAmount)).append("\n");
     sb.append("    methodOverride: ").append(toIndentedString(methodOverride)).append("\n");
     sb.append("    calculateTradeDateToSettlementFxPnL: ").append(toIndentedString(calculateTradeDateToSettlementFxPnL)).append("\n");
+    sb.append("    tolerance: ").append(toIndentedString(tolerance)).append("\n");
+    sb.append("    differencesHandledBy: ").append(toIndentedString(differencesHandledBy)).append("\n");
     sb.append("}");
     return sb.toString();
   }

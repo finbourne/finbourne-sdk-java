@@ -13,6 +13,7 @@
 package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.InstrumentEventConfiguration;
+import com.finbourne.sdk.services.lusid.model.PortfolioTimeZoneConventions;
 import com.finbourne.sdk.services.lusid.model.Property;
 import com.finbourne.sdk.services.lusid.model.ResourceId;
 import java.io.IOException;
@@ -58,7 +59,8 @@ import com.finbourne.sdk.JSON;
   CreateSimplePositionPortfolioRequest.JSON_PROPERTY_CASH_GAIN_LOSS_CALCULATION_DATE,
   CreateSimplePositionPortfolioRequest.JSON_PROPERTY_INSTRUMENT_EVENT_CONFIGURATION,
   CreateSimplePositionPortfolioRequest.JSON_PROPERTY_AMORTISATION_RULE_SET_ID,
-  CreateSimplePositionPortfolioRequest.JSON_PROPERTY_TAX_LOT_SELECTION_COST_BASIS
+  CreateSimplePositionPortfolioRequest.JSON_PROPERTY_TAX_LOT_SELECTION_COST_BASIS,
+  CreateSimplePositionPortfolioRequest.JSON_PROPERTY_TIME_ZONE_CONVENTIONS
 })
 
 public class CreateSimplePositionPortfolioRequest {
@@ -208,6 +210,11 @@ public class CreateSimplePositionPortfolioRequest {
   @JsonProperty(JSON_PROPERTY_TAX_LOT_SELECTION_COST_BASIS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String taxLotSelectionCostBasis;
+
+  public static final String JSON_PROPERTY_TIME_ZONE_CONVENTIONS = "timeZoneConventions";
+  @JsonProperty(JSON_PROPERTY_TIME_ZONE_CONVENTIONS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private PortfolioTimeZoneConventions timeZoneConventions;
 
   public CreateSimplePositionPortfolioRequest() {
   }
@@ -559,6 +566,25 @@ public class CreateSimplePositionPortfolioRequest {
   }
 
 
+  public CreateSimplePositionPortfolioRequest timeZoneConventions(PortfolioTimeZoneConventions timeZoneConventions) {
+    this.timeZoneConventions = timeZoneConventions;
+    return this;
+  }
+
+  /**
+   * Get timeZoneConventions
+   * @return timeZoneConventions
+   */
+  @javax.annotation.Nullable
+  public PortfolioTimeZoneConventions getTimeZoneConventions() {
+    return timeZoneConventions;
+  }
+
+  public void setTimeZoneConventions(PortfolioTimeZoneConventions timeZoneConventions) {
+    this.timeZoneConventions = timeZoneConventions;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -584,7 +610,8 @@ public class CreateSimplePositionPortfolioRequest {
         Objects.equals(this.cashGainLossCalculationDate, createSimplePositionPortfolioRequest.cashGainLossCalculationDate) &&
         Objects.equals(this.instrumentEventConfiguration, createSimplePositionPortfolioRequest.instrumentEventConfiguration) &&
         Objects.equals(this.amortisationRuleSetId, createSimplePositionPortfolioRequest.amortisationRuleSetId) &&
-        Objects.equals(this.taxLotSelectionCostBasis, createSimplePositionPortfolioRequest.taxLotSelectionCostBasis);
+        Objects.equals(this.taxLotSelectionCostBasis, createSimplePositionPortfolioRequest.taxLotSelectionCostBasis) &&
+        Objects.equals(this.timeZoneConventions, createSimplePositionPortfolioRequest.timeZoneConventions);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -593,7 +620,7 @@ public class CreateSimplePositionPortfolioRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(displayName, description, code, created, enablementDate, baseCurrency, corporateActionSourceId, accountingMethod, subHoldingKeys, properties, instrumentScopes, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, instrumentEventConfiguration, amortisationRuleSetId, taxLotSelectionCostBasis);
+    return Objects.hash(displayName, description, code, created, enablementDate, baseCurrency, corporateActionSourceId, accountingMethod, subHoldingKeys, properties, instrumentScopes, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, instrumentEventConfiguration, amortisationRuleSetId, taxLotSelectionCostBasis, timeZoneConventions);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -624,6 +651,7 @@ public class CreateSimplePositionPortfolioRequest {
     sb.append("    instrumentEventConfiguration: ").append(toIndentedString(instrumentEventConfiguration)).append("\n");
     sb.append("    amortisationRuleSetId: ").append(toIndentedString(amortisationRuleSetId)).append("\n");
     sb.append("    taxLotSelectionCostBasis: ").append(toIndentedString(taxLotSelectionCostBasis)).append("\n");
+    sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
     sb.append("}");
     return sb.toString();
   }

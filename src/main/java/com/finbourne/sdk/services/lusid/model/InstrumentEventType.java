@@ -295,7 +295,9 @@ public enum InstrumentEventType {
   
   PARTIAL_CALL_EVENT("PartialCallEvent"),
   
-  CASH_ON_ACCOUNT_EVENT("CashOnAccountEvent");
+  CASH_ON_ACCOUNT_EVENT("CashOnAccountEvent"),
+  
+  INFORMATION_NOTICE_EVENT("InformationNoticeEvent");
 
   private String value;
 

@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **calculateInLieuSettlementAmount** | **Boolean** | An optional flag that allows for the calculation of the in lieu amount for instructions with settlement category CashSettlement or DeferredCashReceipt, if it is not provided on the settlement instruction. Defaults to false if not specified. | [optional] [default to Boolean]
 **methodOverride** | [**SettlementConfigurationMethodOverride**](SettlementConfigurationMethodOverride.md) |  | [optional] [default to SettlementConfigurationMethodOverride]
 **calculateTradeDateToSettlementFxPnL** | **Boolean** | An optional flag that allows for the calculation of the in lieu amount for instructions with settlement category CashSettlement or DeferredCashReceipt, if it is not provided on the settlement instruction. Defaults to false if not specified. | [optional] [default to Boolean]
+**tolerance** | [**SettlementConfigurationTolerance**](SettlementConfigurationTolerance.md) |  | [optional] [default to SettlementConfigurationTolerance]
+**differencesHandledBy** | **String** | What handles a difference between the amount due and the amount settled. Can be set on DeferredCashReceipt only. Defaults to SettlementTolerance if not specified. A tolerance cannot be set with a value of WhtReclaimLifecycle. A value given when the portfolio is created is recorded as chosen. On an update, a value is recorded as chosen only if it differs from the one in force. Available values: SettlementTolerance, WhtReclaimLifecycle. | [optional] [default to String]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.SettlementConfigurationCategory;
@@ -22,6 +24,8 @@ Boolean calculateInstructionToPortfolioRate = true;
 Boolean calculateInLieuSettlementAmount = true;
 SettlementConfigurationMethodOverride methodOverride = new SettlementConfigurationMethodOverride();
 Boolean calculateTradeDateToSettlementFxPnL = true;
+SettlementConfigurationTolerance tolerance = new SettlementConfigurationTolerance();
+@javax.annotation.Nullable String differencesHandledBy = "example differencesHandledBy";
 
 
 SettlementConfigurationCategory settlementConfigurationCategoryInstance = new SettlementConfigurationCategory()
@@ -29,7 +33,9 @@ SettlementConfigurationCategory settlementConfigurationCategoryInstance = new Se
     .calculateInstructionToPortfolioRate(calculateInstructionToPortfolioRate)
     .calculateInLieuSettlementAmount(calculateInLieuSettlementAmount)
     .methodOverride(methodOverride)
-    .calculateTradeDateToSettlementFxPnL(calculateTradeDateToSettlementFxPnL);
+    .calculateTradeDateToSettlementFxPnL(calculateTradeDateToSettlementFxPnL)
+    .tolerance(tolerance)
+    .differencesHandledBy(differencesHandledBy);
 ```
 
 

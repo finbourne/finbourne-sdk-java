@@ -35,6 +35,7 @@ Name | Type | Description | Notes
 **properties** | [**Map&lt;String, PerpetualProperty&gt;**](PerpetualProperty.md) | Properties in the RecResult domain. Filterable and sortable. Always includes the properties the matching ruleset populates, with a null value where the result holds none yet. | [optional] [default to Map<String, PerpetualProperty>]
 **assignedUser** | **String** | The LUSID user id assigned to the result. | [optional] [default to String]
 **assignedRole** | **String** | The LUSID IAM role id assigned to the result. | [optional] [default to String]
+**currentUserCapabilities** | [**Map&lt;String, RecCapability&gt;**](RecCapability.md) | The review operations that the calling user can try on the result, keyed by name: provideReviewDecision, assign and annotate. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. A batch response uses the latest asAt. The endpoint for each operation checks its gates again. | [default to Map<String, RecCapability>]
 **href** | [**URI**](URI.md) | The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime. | [optional] [default to URI]
 **version** | [**Version**](Version.md) |  | [optional] [default to Version]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]
@@ -74,6 +75,7 @@ RecResultStreak streak = new RecResultStreak();
 @javax.annotation.Nullable Map<String, PerpetualProperty> properties = new Map<String, PerpetualProperty>();
 @javax.annotation.Nullable String assignedUser = "example assignedUser";
 @javax.annotation.Nullable String assignedRole = "example assignedRole";
+Map<String, RecCapability> currentUserCapabilities = new Map<String, RecCapability>();
 @javax.annotation.Nullable URI href = URI.create("http://example.com/href");
 Version version = new Version();
 @javax.annotation.Nullable List<Link> links = new List<Link>();
@@ -109,6 +111,7 @@ RecResult recResultInstance = new RecResult()
     .properties(properties)
     .assignedUser(assignedUser)
     .assignedRole(assignedRole)
+    .currentUserCapabilities(currentUserCapabilities)
     .href(href)
     .version(version)
     .links(links);

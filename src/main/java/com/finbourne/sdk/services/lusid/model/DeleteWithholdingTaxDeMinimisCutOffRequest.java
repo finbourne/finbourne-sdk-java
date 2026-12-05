@@ -35,17 +35,18 @@ import com.finbourne.sdk.JSON;
  * DeleteWithholdingTaxDeMinimisCutOffRequest
  */
 @JsonPropertyOrder({
-  DeleteWithholdingTaxDeMinimisCutOffRequest.JSON_PROPERTY_FUND,
+  DeleteWithholdingTaxDeMinimisCutOffRequest.JSON_PROPERTY_PORTFOLIO,
   DeleteWithholdingTaxDeMinimisCutOffRequest.JSON_PROPERTY_TAX_MARKET,
   DeleteWithholdingTaxDeMinimisCutOffRequest.JSON_PROPERTY_INSTRUMENT_TYPE,
-  DeleteWithholdingTaxDeMinimisCutOffRequest.JSON_PROPERTY_EFFECTIVE_AT
+  DeleteWithholdingTaxDeMinimisCutOffRequest.JSON_PROPERTY_EFFECTIVE_AT,
+  DeleteWithholdingTaxDeMinimisCutOffRequest.JSON_PROPERTY_BASE_CURRENCY
 })
 
 public class DeleteWithholdingTaxDeMinimisCutOffRequest {
-  public static final String JSON_PROPERTY_FUND = "fund";
-  @JsonProperty(JSON_PROPERTY_FUND)
+  public static final String JSON_PROPERTY_PORTFOLIO = "portfolio";
+  @JsonProperty(JSON_PROPERTY_PORTFOLIO)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private ResourceId fund;
+  private ResourceId portfolio;
 
   public static final String JSON_PROPERTY_TAX_MARKET = "taxMarket";
   @JsonProperty(JSON_PROPERTY_TAX_MARKET)
@@ -62,25 +63,30 @@ public class DeleteWithholdingTaxDeMinimisCutOffRequest {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private String effectiveAt;
 
+  public static final String JSON_PROPERTY_BASE_CURRENCY = "baseCurrency";
+  @JsonProperty(JSON_PROPERTY_BASE_CURRENCY)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private String baseCurrency;
+
   public DeleteWithholdingTaxDeMinimisCutOffRequest() {
   }
 
-  public DeleteWithholdingTaxDeMinimisCutOffRequest fund(ResourceId fund) {
-    this.fund = fund;
+  public DeleteWithholdingTaxDeMinimisCutOffRequest portfolio(ResourceId portfolio) {
+    this.portfolio = portfolio;
     return this;
   }
 
   /**
-   * Get fund
-   * @return fund
+   * Get portfolio
+   * @return portfolio
    */
   @javax.annotation.Nullable
-  public ResourceId getFund() {
-    return fund;
+  public ResourceId getPortfolio() {
+    return portfolio;
   }
 
-  public void setFund(ResourceId fund) {
-    this.fund = fund;
+  public void setPortfolio(ResourceId portfolio) {
+    this.portfolio = portfolio;
   }
 
 
@@ -109,7 +115,7 @@ public class DeleteWithholdingTaxDeMinimisCutOffRequest {
   }
 
   /**
-   * The instrument type the cut-off applies to: the LUSID instrument type of the instrument that paid the income. It is compared exactly and case-sensitively. Omitted for a cut-off that applies to every instrument type. Available values: Bond, CashPerpetual, CapFloor, CashSettled, CreditDefaultSwap, ForwardRateAgreement, Future, FxForward, FxOption, Index, InterestRateSwap, QuotedSecurity, Repo, ExoticInstrument, Equity, InterestRateSwaption, EquityOption, FixedLeg, FloatingLeg, BespokeCashFlowsLeg, StructuredInstrument, TermDeposit, ContractForDifference, EquitySwap, CdsIndex, Basket, FundingLeg, FxSwap, SimpleInstrument, ExchangeTradedOption, ReferenceInstrument, ComplexBond, InflationLinkedBond, InflationSwap, SimpleCashFlowLoan, TotalReturnSwap, InflationLeg, FundShareClass, FlexibleLoan, Cash, UnsettledCash, MasteredInstrument, LoanFacility, FlexibleDeposit, FlexibleRepo, ToBeAnnounced, VolatilitySwap, ToBeAnnouncedOption, CommodityForward, BondOption, CdsOption, CommodityCalendarSwap, CapitalInterest, BondForward, PreferredShare, WholeLoanFacility, StripBond, Unknown.
+   * The instrument type the cut-off applies to: your own class of the instrument that paid the income, the same value as in your withholding tax rate datasets. It is compared exactly and case-sensitively, and it is not trimmed. Omitted for a cut-off that applies to every instrument type.
    * @return instrumentType
    */
   @javax.annotation.Nullable
@@ -128,7 +134,7 @@ public class DeleteWithholdingTaxDeMinimisCutOffRequest {
   }
 
   /**
-   * The effective datetime or cut label from which the cut-off applies. With the fund, the tax market and the instrument type it identifies the cut-off: a later effectiveAt for the same fund, tax market and instrument type supersedes it from then on.
+   * The effective datetime or cut label from which the cut-off applies. With the portfolio, the tax market, the instrument type and the base currency it identifies the cut-off: a later effectiveAt for the same portfolio, tax market, instrument type and base currency supersedes it from then on.
    * @return effectiveAt
    */
   @javax.annotation.Nonnull
@@ -141,6 +147,25 @@ public class DeleteWithholdingTaxDeMinimisCutOffRequest {
   }
 
 
+  public DeleteWithholdingTaxDeMinimisCutOffRequest baseCurrency(String baseCurrency) {
+    this.baseCurrency = baseCurrency;
+    return this;
+  }
+
+  /**
+   * The base currency of the portfolios the cut-off applies to, which is the currency of the cut-off amount. The cut-off applies only to a portfolio with this base currency, and its amount is never converted. It is compared exactly and case-sensitively.
+   * @return baseCurrency
+   */
+  @javax.annotation.Nonnull
+  public String getBaseCurrency() {
+    return baseCurrency;
+  }
+
+  public void setBaseCurrency(String baseCurrency) {
+    this.baseCurrency = baseCurrency;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -150,10 +175,11 @@ public class DeleteWithholdingTaxDeMinimisCutOffRequest {
       return false;
     }
     DeleteWithholdingTaxDeMinimisCutOffRequest deleteWithholdingTaxDeMinimisCutOffRequest = (DeleteWithholdingTaxDeMinimisCutOffRequest) o;
-    return Objects.equals(this.fund, deleteWithholdingTaxDeMinimisCutOffRequest.fund) &&
+    return Objects.equals(this.portfolio, deleteWithholdingTaxDeMinimisCutOffRequest.portfolio) &&
         Objects.equals(this.taxMarket, deleteWithholdingTaxDeMinimisCutOffRequest.taxMarket) &&
         Objects.equals(this.instrumentType, deleteWithholdingTaxDeMinimisCutOffRequest.instrumentType) &&
-        Objects.equals(this.effectiveAt, deleteWithholdingTaxDeMinimisCutOffRequest.effectiveAt);
+        Objects.equals(this.effectiveAt, deleteWithholdingTaxDeMinimisCutOffRequest.effectiveAt) &&
+        Objects.equals(this.baseCurrency, deleteWithholdingTaxDeMinimisCutOffRequest.baseCurrency);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -162,7 +188,7 @@ public class DeleteWithholdingTaxDeMinimisCutOffRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(fund, taxMarket, instrumentType, effectiveAt);
+    return Objects.hash(portfolio, taxMarket, instrumentType, effectiveAt, baseCurrency);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -176,10 +202,11 @@ public class DeleteWithholdingTaxDeMinimisCutOffRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class DeleteWithholdingTaxDeMinimisCutOffRequest {\n");
-    sb.append("    fund: ").append(toIndentedString(fund)).append("\n");
+    sb.append("    portfolio: ").append(toIndentedString(portfolio)).append("\n");
     sb.append("    taxMarket: ").append(toIndentedString(taxMarket)).append("\n");
     sb.append("    instrumentType: ").append(toIndentedString(instrumentType)).append("\n");
     sb.append("    effectiveAt: ").append(toIndentedString(effectiveAt)).append("\n");
+    sb.append("    baseCurrency: ").append(toIndentedString(baseCurrency)).append("\n");
     sb.append("}");
     return sb.toString();
   }

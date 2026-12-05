@@ -37,6 +37,7 @@ import com.finbourne.sdk.services.lusid.model.ProcessingGroup;
 import com.finbourne.sdk.services.lusid.model.ProcessingGroupNavPoints;
 import com.finbourne.sdk.services.lusid.model.ProcessingGroupNextScheduledDetails;
 import com.finbourne.sdk.services.lusid.model.ProcessingGroupRequest;
+import com.finbourne.sdk.services.lusid.model.ProcessingGroupWorkflowLinkStatus;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -1867,6 +1868,332 @@ public class ProcessingGroupApi {
         return new APIgetProcessingGroupNextScheduledDetailsRequest(scope, code, effectiveAt);
     }
     /**
+     * Build call for getProcessingGroupWorkflowLink
+     * @param scope The scope of the Processing Group. (required)
+     * @param code The code of the Processing Group. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getProcessingGroupWorkflowLinkCall(String scope, String code, final ApiCallback _callback) throws ApiException {
+        return getProcessingGroupWorkflowLinkCall(scope, code,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for getProcessingGroupWorkflowLink. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The scope of the Processing Group. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The code of the Processing Group. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getProcessingGroupWorkflowLinkCall(String scope, String code, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/api/processinggroups/{scope}/{code}/$workflowlink"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest getProcessingGroupWorkflowLinkValidateBeforeCall(String scope, String code, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling getProcessingGroupWorkflowLink(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling getProcessingGroupWorkflowLink(Async)");
+        }
+
+        return getProcessingGroupWorkflowLinkCall(scope, code, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] GetProcessingGroupWorkflowLink: Get the state of the launcher that starts a Processing Group&#39;s workflow.
+     * Compare the launcher on the Processing Group&#39;s workflow with the Processing Group, without changing anything.  A Processing Group that names a workflow has one launcher on it, which starts the workflow at the group&#39;s times  of day. The state is NotLinked when the group names no workflow, WorkflowMissing when the workflow cannot be  found, LauncherMissing when the workflow has no launcher for the group, LauncherOutOfStep when the launcher  differs from the group, and InStep otherwise.
+     * @param scope The scope of the Processing Group. (required)
+     * @param code The code of the Processing Group. (required)
+     * @return ApiResponse&lt;ProcessingGroupWorkflowLinkStatus&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ProcessingGroupWorkflowLinkStatus> getProcessingGroupWorkflowLinkWithHttpInfo(String scope, String code) throws ApiException {
+        HttpRequest localVarCall = getProcessingGroupWorkflowLinkValidateBeforeCall(scope, code, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ProcessingGroupWorkflowLinkStatus>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] GetProcessingGroupWorkflowLink: Get the state of the launcher that starts a Processing Group&#39;s workflow.
+     * Compare the launcher on the Processing Group&#39;s workflow with the Processing Group, without changing anything.  A Processing Group that names a workflow has one launcher on it, which starts the workflow at the group&#39;s times  of day. The state is NotLinked when the group names no workflow, WorkflowMissing when the workflow cannot be  found, LauncherMissing when the workflow has no launcher for the group, LauncherOutOfStep when the launcher  differs from the group, and InStep otherwise.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Processing Group. (required)
+     * @param code The code of the Processing Group. (required)
+     * @return ApiResponse&lt;ProcessingGroupWorkflowLinkStatus&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ProcessingGroupWorkflowLinkStatus> getProcessingGroupWorkflowLinkWithHttpInfo(String scope, String code, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = getProcessingGroupWorkflowLinkValidateBeforeCall(scope, code, null, opts);
+        Type localVarReturnType = new TypeReference<ProcessingGroupWorkflowLinkStatus>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] GetProcessingGroupWorkflowLink: Get the state of the launcher that starts a Processing Group&#39;s workflow. (asynchronously)
+     * Compare the launcher on the Processing Group&#39;s workflow with the Processing Group, without changing anything.  A Processing Group that names a workflow has one launcher on it, which starts the workflow at the group&#39;s times  of day. The state is NotLinked when the group names no workflow, WorkflowMissing when the workflow cannot be  found, LauncherMissing when the workflow has no launcher for the group, LauncherOutOfStep when the launcher  differs from the group, and InStep otherwise.
+     * @param scope The scope of the Processing Group. (required)
+     * @param code The code of the Processing Group. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getProcessingGroupWorkflowLinkAsync(String scope, String code, final ApiCallback<ProcessingGroupWorkflowLinkStatus> _callback) throws ApiException {
+
+        HttpRequest localVarCall = getProcessingGroupWorkflowLinkValidateBeforeCall(scope, code, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ProcessingGroupWorkflowLinkStatus>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] GetProcessingGroupWorkflowLink: Get the state of the launcher that starts a Processing Group&#39;s workflow. (asynchronously)
+     * Compare the launcher on the Processing Group&#39;s workflow with the Processing Group, without changing anything.  A Processing Group that names a workflow has one launcher on it, which starts the workflow at the group&#39;s times  of day. The state is NotLinked when the group names no workflow, WorkflowMissing when the workflow cannot be  found, LauncherMissing when the workflow has no launcher for the group, LauncherOutOfStep when the launcher  differs from the group, and InStep otherwise.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Processing Group. (required)
+     * @param code The code of the Processing Group. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getProcessingGroupWorkflowLinkAsync(String scope, String code, final ApiCallback<ProcessingGroupWorkflowLinkStatus> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = getProcessingGroupWorkflowLinkValidateBeforeCall(scope, code, _callback, opts);
+        Type localVarReturnType = new TypeReference<ProcessingGroupWorkflowLinkStatus>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIgetProcessingGroupWorkflowLinkRequest {
+        private final String scope;
+        private final String code;
+
+        private APIgetProcessingGroupWorkflowLinkRequest(String scope, String code) {
+            this.scope = scope;
+            this.code = code;
+        }
+
+        /**
+         * Build call for getProcessingGroupWorkflowLink
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return getProcessingGroupWorkflowLinkCall(scope, code, _callback);
+        }
+
+        /**
+         * Execute getProcessingGroupWorkflowLink request
+         * @return ProcessingGroupWorkflowLinkStatus
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ProcessingGroupWorkflowLinkStatus execute() throws ApiException {
+            ApiResponse<ProcessingGroupWorkflowLinkStatus> localVarResp = getProcessingGroupWorkflowLinkWithHttpInfo(scope, code);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getProcessingGroupWorkflowLink request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ProcessingGroupWorkflowLinkStatus
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ProcessingGroupWorkflowLinkStatus execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ProcessingGroupWorkflowLinkStatus> localVarResp = getProcessingGroupWorkflowLinkWithHttpInfo(scope, code, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getProcessingGroupWorkflowLink request with HTTP info returned
+         * @return ApiResponse&lt;ProcessingGroupWorkflowLinkStatus&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ProcessingGroupWorkflowLinkStatus> executeWithHttpInfo() throws ApiException {
+            return getProcessingGroupWorkflowLinkWithHttpInfo(scope, code);
+        }
+
+        /**
+         * Execute getProcessingGroupWorkflowLink request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ProcessingGroupWorkflowLinkStatus&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ProcessingGroupWorkflowLinkStatus> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return getProcessingGroupWorkflowLinkWithHttpInfo(scope, code, opts);
+        }
+
+        /**
+         * Execute getProcessingGroupWorkflowLink request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ProcessingGroupWorkflowLinkStatus> _callback) throws ApiException {
+            getProcessingGroupWorkflowLinkAsync(scope, code, _callback);
+        }
+
+        /**
+         * Execute getProcessingGroupWorkflowLink request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ProcessingGroupWorkflowLinkStatus> _callback, ConfigurationOptions opts) throws ApiException {
+            getProcessingGroupWorkflowLinkAsync(scope, code, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] GetProcessingGroupWorkflowLink: Get the state of the launcher that starts a Processing Group&#39;s workflow.
+     * Compare the launcher on the Processing Group&#39;s workflow with the Processing Group, without changing anything.  A Processing Group that names a workflow has one launcher on it, which starts the workflow at the group&#39;s times  of day. The state is NotLinked when the group names no workflow, WorkflowMissing when the workflow cannot be  found, LauncherMissing when the workflow has no launcher for the group, LauncherOutOfStep when the launcher  differs from the group, and InStep otherwise.
+     * @param scope The scope of the Processing Group. (required)
+     * @param code The code of the Processing Group. (required)
+     * @return APIgetProcessingGroupWorkflowLinkRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetProcessingGroupWorkflowLinkRequest getProcessingGroupWorkflowLink(String scope, String code) {
+        return new APIgetProcessingGroupWorkflowLinkRequest(scope, code);
+    }
+    /**
      * Build call for getResolvedProcessingGroupSchedule
      * @param scope The scope of the Processing Group. (required)
      * @param code The code of the Processing Group. (required)
@@ -3014,5 +3341,331 @@ public class ProcessingGroupApi {
      */
     public APIpatchProcessingGroupRequest patchProcessingGroup(String scope, String code, List<Operation> operation) {
         return new APIpatchProcessingGroupRequest(scope, code, operation);
+    }
+    /**
+     * Build call for repairProcessingGroupWorkflowLink
+     * @param scope The scope of the Processing Group. (required)
+     * @param code The code of the Processing Group. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow after the repair. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest repairProcessingGroupWorkflowLinkCall(String scope, String code, final ApiCallback _callback) throws ApiException {
+        return repairProcessingGroupWorkflowLinkCall(scope, code,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for repairProcessingGroupWorkflowLink. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The scope of the Processing Group. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The code of the Processing Group. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow after the repair. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest repairProcessingGroupWorkflowLinkCall(String scope, String code, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/api/processinggroups/{scope}/{code}/$workflowlink/$repair"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest repairProcessingGroupWorkflowLinkValidateBeforeCall(String scope, String code, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling repairProcessingGroupWorkflowLink(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling repairProcessingGroupWorkflowLink(Async)");
+        }
+
+        return repairProcessingGroupWorkflowLinkCall(scope, code, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] RepairProcessingGroupWorkflowLink: Bring the launcher that starts a Processing Group&#39;s workflow back in step with the group.
+     * Create the launcher on the Processing Group&#39;s workflow when it is missing, or update it when it differs from  the Processing Group, and return its state afterwards. Nothing is written when the launcher already matches or  the group names no workflow. The Processing Group itself is not changed.
+     * @param scope The scope of the Processing Group. (required)
+     * @param code The code of the Processing Group. (required)
+     * @return ApiResponse&lt;ProcessingGroupWorkflowLinkStatus&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow after the repair. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ProcessingGroupWorkflowLinkStatus> repairProcessingGroupWorkflowLinkWithHttpInfo(String scope, String code) throws ApiException {
+        HttpRequest localVarCall = repairProcessingGroupWorkflowLinkValidateBeforeCall(scope, code, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ProcessingGroupWorkflowLinkStatus>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] RepairProcessingGroupWorkflowLink: Bring the launcher that starts a Processing Group&#39;s workflow back in step with the group.
+     * Create the launcher on the Processing Group&#39;s workflow when it is missing, or update it when it differs from  the Processing Group, and return its state afterwards. Nothing is written when the launcher already matches or  the group names no workflow. The Processing Group itself is not changed.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Processing Group. (required)
+     * @param code The code of the Processing Group. (required)
+     * @return ApiResponse&lt;ProcessingGroupWorkflowLinkStatus&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow after the repair. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ProcessingGroupWorkflowLinkStatus> repairProcessingGroupWorkflowLinkWithHttpInfo(String scope, String code, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = repairProcessingGroupWorkflowLinkValidateBeforeCall(scope, code, null, opts);
+        Type localVarReturnType = new TypeReference<ProcessingGroupWorkflowLinkStatus>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] RepairProcessingGroupWorkflowLink: Bring the launcher that starts a Processing Group&#39;s workflow back in step with the group. (asynchronously)
+     * Create the launcher on the Processing Group&#39;s workflow when it is missing, or update it when it differs from  the Processing Group, and return its state afterwards. Nothing is written when the launcher already matches or  the group names no workflow. The Processing Group itself is not changed.
+     * @param scope The scope of the Processing Group. (required)
+     * @param code The code of the Processing Group. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow after the repair. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void repairProcessingGroupWorkflowLinkAsync(String scope, String code, final ApiCallback<ProcessingGroupWorkflowLinkStatus> _callback) throws ApiException {
+
+        HttpRequest localVarCall = repairProcessingGroupWorkflowLinkValidateBeforeCall(scope, code, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ProcessingGroupWorkflowLinkStatus>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] RepairProcessingGroupWorkflowLink: Bring the launcher that starts a Processing Group&#39;s workflow back in step with the group. (asynchronously)
+     * Create the launcher on the Processing Group&#39;s workflow when it is missing, or update it when it differs from  the Processing Group, and return its state afterwards. Nothing is written when the launcher already matches or  the group names no workflow. The Processing Group itself is not changed.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Processing Group. (required)
+     * @param code The code of the Processing Group. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow after the repair. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void repairProcessingGroupWorkflowLinkAsync(String scope, String code, final ApiCallback<ProcessingGroupWorkflowLinkStatus> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = repairProcessingGroupWorkflowLinkValidateBeforeCall(scope, code, _callback, opts);
+        Type localVarReturnType = new TypeReference<ProcessingGroupWorkflowLinkStatus>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIrepairProcessingGroupWorkflowLinkRequest {
+        private final String scope;
+        private final String code;
+
+        private APIrepairProcessingGroupWorkflowLinkRequest(String scope, String code) {
+            this.scope = scope;
+            this.code = code;
+        }
+
+        /**
+         * Build call for repairProcessingGroupWorkflowLink
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow after the repair. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return repairProcessingGroupWorkflowLinkCall(scope, code, _callback);
+        }
+
+        /**
+         * Execute repairProcessingGroupWorkflowLink request
+         * @return ProcessingGroupWorkflowLinkStatus
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow after the repair. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ProcessingGroupWorkflowLinkStatus execute() throws ApiException {
+            ApiResponse<ProcessingGroupWorkflowLinkStatus> localVarResp = repairProcessingGroupWorkflowLinkWithHttpInfo(scope, code);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute repairProcessingGroupWorkflowLink request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ProcessingGroupWorkflowLinkStatus
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow after the repair. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ProcessingGroupWorkflowLinkStatus execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ProcessingGroupWorkflowLinkStatus> localVarResp = repairProcessingGroupWorkflowLinkWithHttpInfo(scope, code, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute repairProcessingGroupWorkflowLink request with HTTP info returned
+         * @return ApiResponse&lt;ProcessingGroupWorkflowLinkStatus&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow after the repair. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ProcessingGroupWorkflowLinkStatus> executeWithHttpInfo() throws ApiException {
+            return repairProcessingGroupWorkflowLinkWithHttpInfo(scope, code);
+        }
+
+        /**
+         * Execute repairProcessingGroupWorkflowLink request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ProcessingGroupWorkflowLinkStatus&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow after the repair. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ProcessingGroupWorkflowLinkStatus> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return repairProcessingGroupWorkflowLinkWithHttpInfo(scope, code, opts);
+        }
+
+        /**
+         * Execute repairProcessingGroupWorkflowLink request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow after the repair. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ProcessingGroupWorkflowLinkStatus> _callback) throws ApiException {
+            repairProcessingGroupWorkflowLinkAsync(scope, code, _callback);
+        }
+
+        /**
+         * Execute repairProcessingGroupWorkflowLink request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow after the repair. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ProcessingGroupWorkflowLinkStatus> _callback, ConfigurationOptions opts) throws ApiException {
+            repairProcessingGroupWorkflowLinkAsync(scope, code, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] RepairProcessingGroupWorkflowLink: Bring the launcher that starts a Processing Group&#39;s workflow back in step with the group.
+     * Create the launcher on the Processing Group&#39;s workflow when it is missing, or update it when it differs from  the Processing Group, and return its state afterwards. Nothing is written when the launcher already matches or  the group names no workflow. The Processing Group itself is not changed.
+     * @param scope The scope of the Processing Group. (required)
+     * @param code The code of the Processing Group. (required)
+     * @return APIrepairProcessingGroupWorkflowLinkRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The state of the launcher on the Processing Group&#39;s workflow after the repair. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIrepairProcessingGroupWorkflowLinkRequest repairProcessingGroupWorkflowLink(String scope, String code) {
+        return new APIrepairProcessingGroupWorkflowLinkRequest(scope, code);
     }
 }

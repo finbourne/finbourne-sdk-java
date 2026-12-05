@@ -45,6 +45,7 @@ import com.finbourne.sdk.JSON;
   CustomMultiQueryRequest.JSON_PROPERTY_SCALAR_PARAMETERS,
   CustomMultiQueryRequest.JSON_PROPERTY_QUERIES,
   CustomMultiQueryRequest.JSON_PROPERTY_QUERIES_FROM_WORKSPACE,
+  CustomMultiQueryRequest.JSON_PROPERTY_IGNORE_LAST_SAVED_VALUES,
   CustomMultiQueryRequest.JSON_PROPERTY_MAX_IN_PARALLEL,
   CustomMultiQueryRequest.JSON_PROPERTY_TIMEOUT_SECONDS,
   CustomMultiQueryRequest.JSON_PROPERTY_KEEP_FOR_SECONDS,
@@ -73,6 +74,11 @@ public class CustomMultiQueryRequest {
   @JsonProperty(JSON_PROPERTY_QUERIES_FROM_WORKSPACE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String queriesFromWorkspace;
+
+  public static final String JSON_PROPERTY_IGNORE_LAST_SAVED_VALUES = "ignoreLastSavedValues";
+  @JsonProperty(JSON_PROPERTY_IGNORE_LAST_SAVED_VALUES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean ignoreLastSavedValues;
 
   public static final String JSON_PROPERTY_MAX_IN_PARALLEL = "maxInParallel";
   @JsonProperty(JSON_PROPERTY_MAX_IN_PARALLEL)
@@ -140,7 +146,7 @@ public class CustomMultiQueryRequest {
   }
 
   /**
-   * Scalar parameter values, handed to every query that runs (e.g. filling in &#x60;:someParameter:defaultValue&#x60; style references). At most 100, each named as an identifier of at most 256 characters, with a value of at most 4096.
+   * Scalar parameter values, handed to every query that runs (e.g. filling in &#x60;:someParameter:defaultValue&#x60; style references). At most 100, each named as it is in the SQL (without any &#x60;[ ]&#x60; around it, so &#x60;Portfolio scope&#x60; for &#x60;:[Portfolio scope]:&#x60;) in at most 256 characters, with a value of at most 4096.
    * @return scalarParameters
    */
   @javax.annotation.Nullable
@@ -186,7 +192,7 @@ public class CustomMultiQueryRequest {
   }
 
   /**
-   * A custom multi-query saved in the Workspaces API to take the queries from, rather than giving them in &#x60;Queries&#x60; (exactly one of which must be given), e.g. &#x60;shared/SomeWorkspace/items/sets/SomeSet&#x60;. What this request leaves unspecified of &#x60;maxInParallel&#x60;, &#x60;timeoutSeconds&#x60;, &#x60;keepForSeconds&#x60; and &#x60;queryName&#x60; is taken from it too, and its saved scalar parameter values are used for any this request does not give. It may instead be a Saved Query, e.g. &#x60;shared/SomeWorkspace/items/queries/SomeQuery&#x60;, run as the one query, named &#x60;Result&#x60;.
+   * A custom multi-query saved in the Workspaces API to take the queries from, rather than giving them in &#x60;Queries&#x60; (exactly one of which must be given), e.g. &#x60;shared/SomeWorkspace/items/sets/SomeSet&#x60;. What this request leaves unspecified of &#x60;maxInParallel&#x60;, &#x60;timeoutSeconds&#x60;, &#x60;keepForSeconds&#x60; and &#x60;queryName&#x60; is taken from it too, and its saved scalar parameter values are used for any this request does not give (unless &#x60;ignoreLastSavedValues&#x60;). It may instead be a Saved Query, e.g. &#x60;shared/SomeWorkspace/items/queries/SomeQuery&#x60;, run as the one query, named &#x60;Result&#x60;.
    * @return queriesFromWorkspace
    */
   @javax.annotation.Nullable
@@ -196,6 +202,25 @@ public class CustomMultiQueryRequest {
 
   public void setQueriesFromWorkspace(String queriesFromWorkspace) {
     this.queriesFromWorkspace = queriesFromWorkspace;
+  }
+
+
+  public CustomMultiQueryRequest ignoreLastSavedValues(Boolean ignoreLastSavedValues) {
+    this.ignoreLastSavedValues = ignoreLastSavedValues;
+    return this;
+  }
+
+  /**
+   * With &#x60;queriesFromWorkspace&#x60;, whether the values saved with it (those it was last run with) are ignored: its scalar parameter values, so only this request&#39;s own &#x60;scalarParameters&#x60; are used, any it does not give taking the default in the SQL; and its export settings, so an &#x60;export&#x60; is only as this request gives it, whatever it leaves unspecified taking its default. Defaults to false.  Without &#x60;queriesFromWorkspace&#x60; there are no saved values, so this changes nothing.
+   * @return ignoreLastSavedValues
+   */
+  @javax.annotation.Nullable
+  public Boolean getIgnoreLastSavedValues() {
+    return ignoreLastSavedValues;
+  }
+
+  public void setIgnoreLastSavedValues(Boolean ignoreLastSavedValues) {
+    this.ignoreLastSavedValues = ignoreLastSavedValues;
   }
 
 
@@ -326,6 +351,7 @@ public class CustomMultiQueryRequest {
         Objects.equals(this.scalarParameters, customMultiQueryRequest.scalarParameters) &&
         Objects.equals(this.queries, customMultiQueryRequest.queries) &&
         Objects.equals(this.queriesFromWorkspace, customMultiQueryRequest.queriesFromWorkspace) &&
+        Objects.equals(this.ignoreLastSavedValues, customMultiQueryRequest.ignoreLastSavedValues) &&
         Objects.equals(this.maxInParallel, customMultiQueryRequest.maxInParallel) &&
         Objects.equals(this.timeoutSeconds, customMultiQueryRequest.timeoutSeconds) &&
         Objects.equals(this.keepForSeconds, customMultiQueryRequest.keepForSeconds) &&
@@ -340,7 +366,7 @@ public class CustomMultiQueryRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(executionId, scalarParameters, queries, queriesFromWorkspace, maxInParallel, timeoutSeconds, keepForSeconds, executionFlags, queryName, export);
+    return Objects.hash(executionId, scalarParameters, queries, queriesFromWorkspace, ignoreLastSavedValues, maxInParallel, timeoutSeconds, keepForSeconds, executionFlags, queryName, export);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -358,6 +384,7 @@ public class CustomMultiQueryRequest {
     sb.append("    scalarParameters: ").append(toIndentedString(scalarParameters)).append("\n");
     sb.append("    queries: ").append(toIndentedString(queries)).append("\n");
     sb.append("    queriesFromWorkspace: ").append(toIndentedString(queriesFromWorkspace)).append("\n");
+    sb.append("    ignoreLastSavedValues: ").append(toIndentedString(ignoreLastSavedValues)).append("\n");
     sb.append("    maxInParallel: ").append(toIndentedString(maxInParallel)).append("\n");
     sb.append("    timeoutSeconds: ").append(toIndentedString(timeoutSeconds)).append("\n");
     sb.append("    keepForSeconds: ").append(toIndentedString(keepForSeconds)).append("\n");

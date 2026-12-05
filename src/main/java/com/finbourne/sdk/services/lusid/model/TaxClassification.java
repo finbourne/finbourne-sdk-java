@@ -46,7 +46,6 @@ import com.finbourne.sdk.JSON;
   TaxClassification.JSON_PROPERTY_LUID,
   TaxClassification.JSON_PROPERTY_INSTRUMENT_NAME,
   TaxClassification.JSON_PROPERTY_INSTRUMENT_TYPE,
-  TaxClassification.JSON_PROPERTY_WITHIN_BLAGAB,
   TaxClassification.JSON_PROPERTY_INPUTS,
   TaxClassification.JSON_PROPERTY_TREATMENT_OVERRIDE,
   TaxClassification.JSON_PROPERTY_LEAF,
@@ -81,11 +80,6 @@ public class TaxClassification {
   @JsonProperty(JSON_PROPERTY_INSTRUMENT_TYPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String instrumentType;
-
-  public static final String JSON_PROPERTY_WITHIN_BLAGAB = "withinBlagab";
-  @JsonProperty(JSON_PROPERTY_WITHIN_BLAGAB)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private Boolean withinBlagab;
 
   public static final String JSON_PROPERTY_INPUTS = "inputs";
   @JsonProperty(JSON_PROPERTY_INPUTS)
@@ -226,25 +220,6 @@ public class TaxClassification {
   }
 
 
-  public TaxClassification withinBlagab(Boolean withinBlagab) {
-    this.withinBlagab = withinBlagab;
-    return this;
-  }
-
-  /**
-   * Whether the instrument is held within the basic life assurance and general annuity business of the fund. Absent when the input has not been set.
-   * @return withinBlagab
-   */
-  @javax.annotation.Nullable
-  public Boolean getWithinBlagab() {
-    return withinBlagab;
-  }
-
-  public void setWithinBlagab(Boolean withinBlagab) {
-    this.withinBlagab = withinBlagab;
-  }
-
-
   public TaxClassification inputs(TaxClassificationInputs inputs) {
     this.inputs = inputs;
     return this;
@@ -270,7 +245,7 @@ public class TaxClassification {
   }
 
   /**
-   * The user-supplied treatment leaf that replaces the system-derived one, if any. Available values: OutsideBlagab, LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.
+   * The user-supplied treatment leaf that replaces the system-derived one, if any. Available values: LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.
    * @return treatmentOverride
    */
   @javax.annotation.Nullable
@@ -289,7 +264,7 @@ public class TaxClassification {
   }
 
   /**
-   * The treatment leaf the decision tree arrived at. Absent when the instrument could not be classified. Available values: OutsideBlagab, LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.
+   * The treatment leaf the decision tree arrived at. Absent when the instrument could not be classified. Available values: LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.
    * @return leaf
    */
   @javax.annotation.Nullable
@@ -502,7 +477,6 @@ public class TaxClassification {
         Objects.equals(this.luid, taxClassification.luid) &&
         Objects.equals(this.instrumentName, taxClassification.instrumentName) &&
         Objects.equals(this.instrumentType, taxClassification.instrumentType) &&
-        Objects.equals(this.withinBlagab, taxClassification.withinBlagab) &&
         Objects.equals(this.inputs, taxClassification.inputs) &&
         Objects.equals(this.treatmentOverride, taxClassification.treatmentOverride) &&
         Objects.equals(this.leaf, taxClassification.leaf) &&
@@ -523,7 +497,7 @@ public class TaxClassification {
 
   @Override
  public int hashCode() {
-    return Objects.hash(href, luid, instrumentName, instrumentType, withinBlagab, inputs, treatmentOverride, leaf, treatment, status, source, ruleFired, trace, exception, effectiveAt, asAt, links);
+    return Objects.hash(href, luid, instrumentName, instrumentType, inputs, treatmentOverride, leaf, treatment, status, source, ruleFired, trace, exception, effectiveAt, asAt, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -541,7 +515,6 @@ public class TaxClassification {
     sb.append("    luid: ").append(toIndentedString(luid)).append("\n");
     sb.append("    instrumentName: ").append(toIndentedString(instrumentName)).append("\n");
     sb.append("    instrumentType: ").append(toIndentedString(instrumentType)).append("\n");
-    sb.append("    withinBlagab: ").append(toIndentedString(withinBlagab)).append("\n");
     sb.append("    inputs: ").append(toIndentedString(inputs)).append("\n");
     sb.append("    treatmentOverride: ").append(toIndentedString(treatmentOverride)).append("\n");
     sb.append("    leaf: ").append(toIndentedString(leaf)).append("\n");

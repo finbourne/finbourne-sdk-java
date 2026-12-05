@@ -1,6 +1,6 @@
 # com.finbourne.sdk.services.lusid.model.RunComplianceV3Request
 classname RunComplianceV3Request
-A request to run one or more V3 compliance rules against one or more individual portfolios, valuing  holdings with the supplied recipe. Each portfolio is evaluated on its own. The pre-trade variant  additionally includes each portfolio's live order flow.
+A request for a Test run: the given V3 compliance rules evaluated against each of the given portfolios on its own,  valuing holdings with the supplied recipe, and each portfolio's result saved. A PreTrade run also includes each  portfolio's live order flow.
 
 ## Properties
 
@@ -11,6 +11,8 @@ Name | Type | Description | Notes
 **recipeId** | [**ResourceId**](ResourceId.md) |  | [default to ResourceId]
 **evaluationEffectiveAt** | [**OffsetDateTime**](OffsetDateTime.md) |  | [optional] [default to OffsetDateTime]
 **evaluationAsAt** | [**OffsetDateTime**](OffsetDateTime.md) |  | [optional] [default to OffsetDateTime]
+**schedule** | **String** | Available values: PreTrade, PostTrade. | [default to String]
+**runScope** | **String** |  | [optional] [default to String]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.RunComplianceV3Request;
@@ -23,6 +25,8 @@ List<ResourceId> portfolioIds = new List<ResourceId>();
 ResourceId recipeId = new ResourceId();
 @javax.annotation.Nullable OffsetDateTime evaluationEffectiveAt = OffsetDateTime.now();
 @javax.annotation.Nullable OffsetDateTime evaluationAsAt = OffsetDateTime.now();
+String schedule = "example schedule";
+@javax.annotation.Nullable String runScope = "example runScope";
 
 
 RunComplianceV3Request runComplianceV3RequestInstance = new RunComplianceV3Request()
@@ -30,7 +34,9 @@ RunComplianceV3Request runComplianceV3RequestInstance = new RunComplianceV3Reque
     .portfolioIds(portfolioIds)
     .recipeId(recipeId)
     .evaluationEffectiveAt(evaluationEffectiveAt)
-    .evaluationAsAt(evaluationAsAt);
+    .evaluationAsAt(evaluationAsAt)
+    .schedule(schedule)
+    .runScope(runScope);
 ```
 
 

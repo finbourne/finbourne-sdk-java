@@ -47,6 +47,7 @@ import com.finbourne.sdk.services.lusid.model.CustodianAccountRequest;
 import com.finbourne.sdk.services.lusid.model.CustodianAccountsUpsertResponse;
 import com.finbourne.sdk.services.lusid.model.DeleteCustodianAccountsResponse;
 import com.finbourne.sdk.services.lusid.model.DeletedEntityResponse;
+import com.finbourne.sdk.services.lusid.model.GetCustodianAccountsByPortfolioIdsResponse;
 import com.finbourne.sdk.services.lusid.model.HoldingIdsRequest;
 import com.finbourne.sdk.services.lusid.model.HoldingsAdjustment;
 import com.finbourne.sdk.services.lusid.model.LusidProblemDetails;
@@ -9633,6 +9634,383 @@ public class TransactionPortfoliosApi {
      */
     public APIgetCustodianAccountRequest getCustodianAccount(String scope, String code, String custodianAccountScope, String custodianAccountCode) {
         return new APIgetCustodianAccountRequest(scope, code, custodianAccountScope, custodianAccountCode);
+    }
+    /**
+     * Build call for getCustodianAccountsByPortfolioIds
+     * @param resourceId The scope and code of each Transaction Portfolio to get custodian accounts for.              Duplicate ids are ignored. (required)
+     * @param propertyKeys A list of property keys from the &#39;CustodianAccount&#39; domain to decorate onto each Custodian Account.              These must have the format {domain}/{scope}/{code}, for example &#39;CustodianAccount/system/Name&#39;.              If no property keys are specified, it will return &#39;IsDefault&#39; and &#39;RelatedAccounts&#39; properties, if they exist. (optional)
+     * @param effectiveAt The effective datetime or cut label at which to list the TimeVariant properties decorated on Custodian Accounts. Defaults to the current LUSID              system datetime if not specified. (optional)
+     * @param asAt The asAt datetime at which to retrieve the custodian accounts. Defaults to              returning the latest version if not specified. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The custodian accounts of the requested Transaction Portfolios, along with any failures. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getCustodianAccountsByPortfolioIdsCall(List<ResourceId> resourceId, List<String> propertyKeys, String effectiveAt, OffsetDateTime asAt, final ApiCallback _callback) throws ApiException {
+        return getCustodianAccountsByPortfolioIdsCall(resourceId, propertyKeys, effectiveAt, asAt,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for getCustodianAccountsByPortfolioIds. Use any specified configuration options to override any other configuration for this request only.
+     * @param resourceId The scope and code of each Transaction Portfolio to get custodian accounts for.              Duplicate ids are ignored. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param propertyKeys A list of property keys from the &#39;CustodianAccount&#39; domain to decorate onto each Custodian Account.              These must have the format {domain}/{scope}/{code}, for example &#39;CustodianAccount/system/Name&#39;.              If no property keys are specified, it will return &#39;IsDefault&#39; and &#39;RelatedAccounts&#39; properties, if they exist. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param effectiveAt The effective datetime or cut label at which to list the TimeVariant properties decorated on Custodian Accounts. Defaults to the current LUSID              system datetime if not specified. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param asAt The asAt datetime at which to retrieve the custodian accounts. Defaults to              returning the latest version if not specified. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The custodian accounts of the requested Transaction Portfolios, along with any failures. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getCustodianAccountsByPortfolioIdsCall(List<ResourceId> resourceId, List<String> propertyKeys, String effectiveAt, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = resourceId;
+
+        // create path and map variables
+        String localVarPath = "/api/api/transactionportfolios/$getCustodianAccountsByPortfolioIds";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (propertyKeys != null) {
+            localVarCollectionQueryParams.addAll(localVarApiClient.parameterToPairs("multi", "propertyKeys", propertyKeys));
+        }
+
+        if (effectiveAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("effectiveAt", effectiveAt));
+        }
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest getCustodianAccountsByPortfolioIdsValidateBeforeCall(List<ResourceId> resourceId, List<String> propertyKeys, String effectiveAt, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'resourceId' is set
+        if (resourceId == null) {
+            throw new ApiException("Missing the required parameter 'resourceId' when calling getCustodianAccountsByPortfolioIds(Async)");
+        }
+
+        return getCustodianAccountsByPortfolioIdsCall(resourceId, propertyKeys, effectiveAt, asAt, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] GetCustodianAccountsByPortfolioIds: Get Custodian Accounts by Portfolio Ids
+     * Get the custodian accounts of up to 1,000 Transaction Portfolios. The response contains the custodian  accounts of each portfolio that has at least one, keyed by the portfolio&#39;s {scope}/{code}, along with the  nature of the failure for every other requested portfolio. Each requested portfolio appears in exactly  one of Values or Failed. Custodian accounts with a status of &#39;Inactive&#39; are returned with that status;  deleted custodian accounts are not returned.
+     * @param resourceId The scope and code of each Transaction Portfolio to get custodian accounts for.              Duplicate ids are ignored. (required)
+     * @param propertyKeys A list of property keys from the &#39;CustodianAccount&#39; domain to decorate onto each Custodian Account.              These must have the format {domain}/{scope}/{code}, for example &#39;CustodianAccount/system/Name&#39;.              If no property keys are specified, it will return &#39;IsDefault&#39; and &#39;RelatedAccounts&#39; properties, if they exist. (optional)
+     * @param effectiveAt The effective datetime or cut label at which to list the TimeVariant properties decorated on Custodian Accounts. Defaults to the current LUSID              system datetime if not specified. (optional)
+     * @param asAt The asAt datetime at which to retrieve the custodian accounts. Defaults to              returning the latest version if not specified. (optional)
+     * @return ApiResponse&lt;GetCustodianAccountsByPortfolioIdsResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The custodian accounts of the requested Transaction Portfolios, along with any failures. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<GetCustodianAccountsByPortfolioIdsResponse> getCustodianAccountsByPortfolioIdsWithHttpInfo(List<ResourceId> resourceId, List<String> propertyKeys, String effectiveAt, OffsetDateTime asAt) throws ApiException {
+        HttpRequest localVarCall = getCustodianAccountsByPortfolioIdsValidateBeforeCall(resourceId, propertyKeys, effectiveAt, asAt, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<GetCustodianAccountsByPortfolioIdsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] GetCustodianAccountsByPortfolioIds: Get Custodian Accounts by Portfolio Ids
+     * Get the custodian accounts of up to 1,000 Transaction Portfolios. The response contains the custodian  accounts of each portfolio that has at least one, keyed by the portfolio&#39;s {scope}/{code}, along with the  nature of the failure for every other requested portfolio. Each requested portfolio appears in exactly  one of Values or Failed. Custodian accounts with a status of &#39;Inactive&#39; are returned with that status;  deleted custodian accounts are not returned.Use any specified configuration options to override any other configuration for this request only
+     * @param resourceId The scope and code of each Transaction Portfolio to get custodian accounts for.              Duplicate ids are ignored. (required)
+     * @param propertyKeys A list of property keys from the &#39;CustodianAccount&#39; domain to decorate onto each Custodian Account.              These must have the format {domain}/{scope}/{code}, for example &#39;CustodianAccount/system/Name&#39;.              If no property keys are specified, it will return &#39;IsDefault&#39; and &#39;RelatedAccounts&#39; properties, if they exist. (optional)
+     * @param effectiveAt The effective datetime or cut label at which to list the TimeVariant properties decorated on Custodian Accounts. Defaults to the current LUSID              system datetime if not specified. (optional)
+     * @param asAt The asAt datetime at which to retrieve the custodian accounts. Defaults to              returning the latest version if not specified. (optional)
+     * @return ApiResponse&lt;GetCustodianAccountsByPortfolioIdsResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The custodian accounts of the requested Transaction Portfolios, along with any failures. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<GetCustodianAccountsByPortfolioIdsResponse> getCustodianAccountsByPortfolioIdsWithHttpInfo(List<ResourceId> resourceId, List<String> propertyKeys, String effectiveAt, OffsetDateTime asAt, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = getCustodianAccountsByPortfolioIdsValidateBeforeCall(resourceId, propertyKeys, effectiveAt, asAt, null, opts);
+        Type localVarReturnType = new TypeReference<GetCustodianAccountsByPortfolioIdsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] GetCustodianAccountsByPortfolioIds: Get Custodian Accounts by Portfolio Ids (asynchronously)
+     * Get the custodian accounts of up to 1,000 Transaction Portfolios. The response contains the custodian  accounts of each portfolio that has at least one, keyed by the portfolio&#39;s {scope}/{code}, along with the  nature of the failure for every other requested portfolio. Each requested portfolio appears in exactly  one of Values or Failed. Custodian accounts with a status of &#39;Inactive&#39; are returned with that status;  deleted custodian accounts are not returned.
+     * @param resourceId The scope and code of each Transaction Portfolio to get custodian accounts for.              Duplicate ids are ignored. (required)
+     * @param propertyKeys A list of property keys from the &#39;CustodianAccount&#39; domain to decorate onto each Custodian Account.              These must have the format {domain}/{scope}/{code}, for example &#39;CustodianAccount/system/Name&#39;.              If no property keys are specified, it will return &#39;IsDefault&#39; and &#39;RelatedAccounts&#39; properties, if they exist. (optional)
+     * @param effectiveAt The effective datetime or cut label at which to list the TimeVariant properties decorated on Custodian Accounts. Defaults to the current LUSID              system datetime if not specified. (optional)
+     * @param asAt The asAt datetime at which to retrieve the custodian accounts. Defaults to              returning the latest version if not specified. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The custodian accounts of the requested Transaction Portfolios, along with any failures. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getCustodianAccountsByPortfolioIdsAsync(List<ResourceId> resourceId, List<String> propertyKeys, String effectiveAt, OffsetDateTime asAt, final ApiCallback<GetCustodianAccountsByPortfolioIdsResponse> _callback) throws ApiException {
+
+        HttpRequest localVarCall = getCustodianAccountsByPortfolioIdsValidateBeforeCall(resourceId, propertyKeys, effectiveAt, asAt, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<GetCustodianAccountsByPortfolioIdsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] GetCustodianAccountsByPortfolioIds: Get Custodian Accounts by Portfolio Ids (asynchronously)
+     * Get the custodian accounts of up to 1,000 Transaction Portfolios. The response contains the custodian  accounts of each portfolio that has at least one, keyed by the portfolio&#39;s {scope}/{code}, along with the  nature of the failure for every other requested portfolio. Each requested portfolio appears in exactly  one of Values or Failed. Custodian accounts with a status of &#39;Inactive&#39; are returned with that status;  deleted custodian accounts are not returned.Use any specified configuration options to override any other configuration for this request only
+     * @param resourceId The scope and code of each Transaction Portfolio to get custodian accounts for.              Duplicate ids are ignored. (required)
+     * @param propertyKeys A list of property keys from the &#39;CustodianAccount&#39; domain to decorate onto each Custodian Account.              These must have the format {domain}/{scope}/{code}, for example &#39;CustodianAccount/system/Name&#39;.              If no property keys are specified, it will return &#39;IsDefault&#39; and &#39;RelatedAccounts&#39; properties, if they exist. (optional)
+     * @param effectiveAt The effective datetime or cut label at which to list the TimeVariant properties decorated on Custodian Accounts. Defaults to the current LUSID              system datetime if not specified. (optional)
+     * @param asAt The asAt datetime at which to retrieve the custodian accounts. Defaults to              returning the latest version if not specified. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The custodian accounts of the requested Transaction Portfolios, along with any failures. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getCustodianAccountsByPortfolioIdsAsync(List<ResourceId> resourceId, List<String> propertyKeys, String effectiveAt, OffsetDateTime asAt, final ApiCallback<GetCustodianAccountsByPortfolioIdsResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = getCustodianAccountsByPortfolioIdsValidateBeforeCall(resourceId, propertyKeys, effectiveAt, asAt, _callback, opts);
+        Type localVarReturnType = new TypeReference<GetCustodianAccountsByPortfolioIdsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIgetCustodianAccountsByPortfolioIdsRequest {
+        private final List<ResourceId> resourceId;
+        private List<String> propertyKeys;
+        private String effectiveAt;
+        private OffsetDateTime asAt;
+
+        private APIgetCustodianAccountsByPortfolioIdsRequest(List<ResourceId> resourceId) {
+            this.resourceId = resourceId;
+        }
+
+        /**
+         * Set propertyKeys
+         * @param propertyKeys A list of property keys from the &#39;CustodianAccount&#39; domain to decorate onto each Custodian Account.              These must have the format {domain}/{scope}/{code}, for example &#39;CustodianAccount/system/Name&#39;.              If no property keys are specified, it will return &#39;IsDefault&#39; and &#39;RelatedAccounts&#39; properties, if they exist. (optional)
+         * @return APIgetCustodianAccountsByPortfolioIdsRequest
+         */
+        public APIgetCustodianAccountsByPortfolioIdsRequest propertyKeys(List<String> propertyKeys) {
+            this.propertyKeys = propertyKeys;
+            return this;
+        }
+
+        /**
+         * Set effectiveAt
+         * @param effectiveAt The effective datetime or cut label at which to list the TimeVariant properties decorated on Custodian Accounts. Defaults to the current LUSID              system datetime if not specified. (optional)
+         * @return APIgetCustodianAccountsByPortfolioIdsRequest
+         */
+        public APIgetCustodianAccountsByPortfolioIdsRequest effectiveAt(String effectiveAt) {
+            this.effectiveAt = effectiveAt;
+            return this;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt The asAt datetime at which to retrieve the custodian accounts. Defaults to              returning the latest version if not specified. (optional)
+         * @return APIgetCustodianAccountsByPortfolioIdsRequest
+         */
+        public APIgetCustodianAccountsByPortfolioIdsRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Build call for getCustodianAccountsByPortfolioIds
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The custodian accounts of the requested Transaction Portfolios, along with any failures. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return getCustodianAccountsByPortfolioIdsCall(resourceId, propertyKeys, effectiveAt, asAt, _callback);
+        }
+
+        /**
+         * Execute getCustodianAccountsByPortfolioIds request
+         * @return GetCustodianAccountsByPortfolioIdsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The custodian accounts of the requested Transaction Portfolios, along with any failures. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCustodianAccountsByPortfolioIdsResponse execute() throws ApiException {
+            ApiResponse<GetCustodianAccountsByPortfolioIdsResponse> localVarResp = getCustodianAccountsByPortfolioIdsWithHttpInfo(resourceId, propertyKeys, effectiveAt, asAt);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCustodianAccountsByPortfolioIds request. Use any specified configuration options to override any other configuration for this request only.
+         * @return GetCustodianAccountsByPortfolioIdsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The custodian accounts of the requested Transaction Portfolios, along with any failures. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCustodianAccountsByPortfolioIdsResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<GetCustodianAccountsByPortfolioIdsResponse> localVarResp = getCustodianAccountsByPortfolioIdsWithHttpInfo(resourceId, propertyKeys, effectiveAt, asAt, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCustodianAccountsByPortfolioIds request with HTTP info returned
+         * @return ApiResponse&lt;GetCustodianAccountsByPortfolioIdsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The custodian accounts of the requested Transaction Portfolios, along with any failures. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCustodianAccountsByPortfolioIdsResponse> executeWithHttpInfo() throws ApiException {
+            return getCustodianAccountsByPortfolioIdsWithHttpInfo(resourceId, propertyKeys, effectiveAt, asAt);
+        }
+
+        /**
+         * Execute getCustodianAccountsByPortfolioIds request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;GetCustodianAccountsByPortfolioIdsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The custodian accounts of the requested Transaction Portfolios, along with any failures. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCustodianAccountsByPortfolioIdsResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return getCustodianAccountsByPortfolioIdsWithHttpInfo(resourceId, propertyKeys, effectiveAt, asAt, opts);
+        }
+
+        /**
+         * Execute getCustodianAccountsByPortfolioIds request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The custodian accounts of the requested Transaction Portfolios, along with any failures. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<GetCustodianAccountsByPortfolioIdsResponse> _callback) throws ApiException {
+            getCustodianAccountsByPortfolioIdsAsync(resourceId, propertyKeys, effectiveAt, asAt, _callback);
+        }
+
+        /**
+         * Execute getCustodianAccountsByPortfolioIds request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The custodian accounts of the requested Transaction Portfolios, along with any failures. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<GetCustodianAccountsByPortfolioIdsResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            getCustodianAccountsByPortfolioIdsAsync(resourceId, propertyKeys, effectiveAt, asAt, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] GetCustodianAccountsByPortfolioIds: Get Custodian Accounts by Portfolio Ids
+     * Get the custodian accounts of up to 1,000 Transaction Portfolios. The response contains the custodian  accounts of each portfolio that has at least one, keyed by the portfolio&#39;s {scope}/{code}, along with the  nature of the failure for every other requested portfolio. Each requested portfolio appears in exactly  one of Values or Failed. Custodian accounts with a status of &#39;Inactive&#39; are returned with that status;  deleted custodian accounts are not returned.
+     * @param resourceId The scope and code of each Transaction Portfolio to get custodian accounts for.              Duplicate ids are ignored. (required)
+     * @return APIgetCustodianAccountsByPortfolioIdsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The custodian accounts of the requested Transaction Portfolios, along with any failures. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetCustodianAccountsByPortfolioIdsRequest getCustodianAccountsByPortfolioIds(List<ResourceId> resourceId) {
+        return new APIgetCustodianAccountsByPortfolioIdsRequest(resourceId);
     }
     /**
      * Build call for getDetails

@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **instrumentEventConfiguration** | [**InstrumentEventConfiguration**](InstrumentEventConfiguration.md) |  | [optional] [default to InstrumentEventConfiguration]
 **amortisationRuleSetId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 **taxLotSelectionCostBasis** | **String** | The cost figure that cost-referencing accounting methods evaluate when selecting tax lots for a disposal. This can be: Cost or AmortisedCost. Defaults to Cost if not specified. Supply Default to explicitly reset it; a reset or never-configured basis reads back as absent. Available values: Default, Cost, AmortisedCost. | [optional] [default to String]
+**timeZoneConventions** | [**PortfolioTimeZoneConventions**](PortfolioTimeZoneConventions.md) |  | [optional] [default to PortfolioTimeZoneConventions]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.CreateSimplePositionPortfolioRequest;
@@ -46,6 +47,7 @@ String accountingMethod = "example accountingMethod";
 InstrumentEventConfiguration instrumentEventConfiguration = new InstrumentEventConfiguration();
 ResourceId amortisationRuleSetId = new ResourceId();
 @javax.annotation.Nullable String taxLotSelectionCostBasis = "example taxLotSelectionCostBasis";
+PortfolioTimeZoneConventions timeZoneConventions = new PortfolioTimeZoneConventions();
 
 
 CreateSimplePositionPortfolioRequest createSimplePositionPortfolioRequestInstance = new CreateSimplePositionPortfolioRequest()
@@ -65,7 +67,8 @@ CreateSimplePositionPortfolioRequest createSimplePositionPortfolioRequestInstanc
     .cashGainLossCalculationDate(cashGainLossCalculationDate)
     .instrumentEventConfiguration(instrumentEventConfiguration)
     .amortisationRuleSetId(amortisationRuleSetId)
-    .taxLotSelectionCostBasis(taxLotSelectionCostBasis);
+    .taxLotSelectionCostBasis(taxLotSelectionCostBasis)
+    .timeZoneConventions(timeZoneConventions);
 ```
 
 

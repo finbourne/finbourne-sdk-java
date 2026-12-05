@@ -9,9 +9,11 @@ All URIs are relative to *http://localhost*
 | [**getProcessingGroup**](ProcessingGroupApi.md#getProcessingGroup) | **GET** /api/api/processinggroups/{scope}/{code} | [EXPERIMENTAL] GetProcessingGroup: Get a Processing Group. |
 | [**getProcessingGroupNavPoints**](ProcessingGroupApi.md#getProcessingGroupNavPoints) | **GET** /api/api/processinggroups/{scope}/{code}/$navpoints | [EXPERIMENTAL] GetProcessingGroupNavPoints: Get the NAV points of a Processing Group with the members due at each. |
 | [**getProcessingGroupNextScheduledDetails**](ProcessingGroupApi.md#getProcessingGroupNextScheduledDetails) | **GET** /api/api/processinggroups/{scope}/{code}/schedule/$next | [EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group. |
+| [**getProcessingGroupWorkflowLink**](ProcessingGroupApi.md#getProcessingGroupWorkflowLink) | **GET** /api/api/processinggroups/{scope}/{code}/$workflowlink | [EXPERIMENTAL] GetProcessingGroupWorkflowLink: Get the state of the launcher that starts a Processing Group&#39;s workflow. |
 | [**getResolvedProcessingGroupSchedule**](ProcessingGroupApi.md#getResolvedProcessingGroupSchedule) | **GET** /api/api/processinggroups/{scope}/{code}/schedule/$dates | [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group. |
 | [**listProcessingGroups**](ProcessingGroupApi.md#listProcessingGroups) | **GET** /api/api/processinggroups | [EXPERIMENTAL] ListProcessingGroups: List Processing Groups. |
 | [**patchProcessingGroup**](ProcessingGroupApi.md#patchProcessingGroup) | **PATCH** /api/api/processinggroups/{scope}/{code} | [EXPERIMENTAL] PatchProcessingGroup: Patch a Processing Group. |
+| [**repairProcessingGroupWorkflowLink**](ProcessingGroupApi.md#repairProcessingGroupWorkflowLink) | **POST** /api/api/processinggroups/{scope}/{code}/$workflowlink/$repair | [EXPERIMENTAL] RepairProcessingGroupWorkflowLink: Bring the launcher that starts a Processing Group&#39;s workflow back in step with the group. |
 
 
 
@@ -425,6 +427,85 @@ public class ProcessingGroupApiExample {
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
 
 
+## getProcessingGroupWorkflowLink
+
+> ProcessingGroupWorkflowLinkStatus getProcessingGroupWorkflowLink(scope, code)
+
+[EXPERIMENTAL] GetProcessingGroupWorkflowLink: Get the state of the launcher that starts a Processing Group&#39;s workflow.
+
+Compare the launcher on the Processing Group&#39;s workflow with the Processing Group, without changing anything.  A Processing Group that names a workflow has one launcher on it, which starts the workflow at the group&#39;s times  of day. The state is NotLinked when the group names no workflow, WorkflowMissing when the workflow cannot be  found, LauncherMissing when the workflow has no launcher for the group, LauncherOutOfStep when the launcher  differs from the group, and InStep otherwise.
+
+### Example
+
+```java
+import com.finbourne.sdk.services.lusid.model.*;
+import com.finbourne.sdk.services.lusid.api.ProcessingGroupApi;
+import com.finbourne.sdk.core.config.ApiConfigurationException;
+import com.finbourne.sdk.extensions.ApiFactoryBuilder;
+import com.finbourne.sdk.core.auth.FinbourneTokenException;
+
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.io.UnsupportedEncodingException;
+
+public class ProcessingGroupApiExample {
+
+    public static void main(String[] args) throws FileNotFoundException, UnsupportedEncodingException, ApiConfigurationException, FinbourneTokenException {
+        
+        // uncomment the below to use configuration overrides
+        // ConfigurationOptions opts = new ConfigurationOptions();
+        // opts.setTotalTimeoutMs(2000);
+        
+        // uncomment the below to use an api factory with overrides
+        ApiFactory apiFactory = new ApiFactoryBuilder().build();
+        
+        ProcessingGroupApi apiInstance = apiFactory.build(ProcessingGroupApi.class);
+        String scope = "scope_example"; // String | The scope of the Processing Group.
+        String code = "code_example"; // String | The code of the Processing Group.
+        try {
+            // uncomment the below to set overrides at the request level
+            // ProcessingGroupWorkflowLinkStatus result = apiInstance.getProcessingGroupWorkflowLink(scope, code).execute(opts);
+
+            ProcessingGroupWorkflowLinkStatus result = apiInstance.getProcessingGroupWorkflowLink(scope, code).execute();
+            System.out.println(result.toJson());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ProcessingGroupApi#getProcessingGroupWorkflowLink");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **scope** | **String**| The scope of the Processing Group. | |
+| **code** | **String**| The code of the Processing Group. | |
+
+### Return type
+
+[**ProcessingGroupWorkflowLinkStatus**](../model/ProcessingGroupWorkflowLinkStatus.md)
+
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The state of the launcher on the Processing Group&#39;s workflow. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+
 ## getResolvedProcessingGroupSchedule
 
 > List&lt;OffsetDateTime&gt; getResolvedProcessingGroupSchedule(scope, code, fromEffectiveAt, toEffectiveAt, asAt)
@@ -672,6 +753,85 @@ public class ProcessingGroupApiExample {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The newly patched Processing Group |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+
+## repairProcessingGroupWorkflowLink
+
+> ProcessingGroupWorkflowLinkStatus repairProcessingGroupWorkflowLink(scope, code)
+
+[EXPERIMENTAL] RepairProcessingGroupWorkflowLink: Bring the launcher that starts a Processing Group&#39;s workflow back in step with the group.
+
+Create the launcher on the Processing Group&#39;s workflow when it is missing, or update it when it differs from  the Processing Group, and return its state afterwards. Nothing is written when the launcher already matches or  the group names no workflow. The Processing Group itself is not changed.
+
+### Example
+
+```java
+import com.finbourne.sdk.services.lusid.model.*;
+import com.finbourne.sdk.services.lusid.api.ProcessingGroupApi;
+import com.finbourne.sdk.core.config.ApiConfigurationException;
+import com.finbourne.sdk.extensions.ApiFactoryBuilder;
+import com.finbourne.sdk.core.auth.FinbourneTokenException;
+
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.io.UnsupportedEncodingException;
+
+public class ProcessingGroupApiExample {
+
+    public static void main(String[] args) throws FileNotFoundException, UnsupportedEncodingException, ApiConfigurationException, FinbourneTokenException {
+        
+        // uncomment the below to use configuration overrides
+        // ConfigurationOptions opts = new ConfigurationOptions();
+        // opts.setTotalTimeoutMs(2000);
+        
+        // uncomment the below to use an api factory with overrides
+        ApiFactory apiFactory = new ApiFactoryBuilder().build();
+        
+        ProcessingGroupApi apiInstance = apiFactory.build(ProcessingGroupApi.class);
+        String scope = "scope_example"; // String | The scope of the Processing Group.
+        String code = "code_example"; // String | The code of the Processing Group.
+        try {
+            // uncomment the below to set overrides at the request level
+            // ProcessingGroupWorkflowLinkStatus result = apiInstance.repairProcessingGroupWorkflowLink(scope, code).execute(opts);
+
+            ProcessingGroupWorkflowLinkStatus result = apiInstance.repairProcessingGroupWorkflowLink(scope, code).execute();
+            System.out.println(result.toJson());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ProcessingGroupApi#repairProcessingGroupWorkflowLink");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **scope** | **String**| The scope of the Processing Group. | |
+| **code** | **String**| The code of the Processing Group. | |
+
+### Return type
+
+[**ProcessingGroupWorkflowLinkStatus**](../model/ProcessingGroupWorkflowLinkStatus.md)
+
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The state of the launcher on the Processing Group&#39;s workflow after the repair. |  -  |
 | **400** | The details of the input related failure |  -  |
 | **0** | Error response |  -  |
 
