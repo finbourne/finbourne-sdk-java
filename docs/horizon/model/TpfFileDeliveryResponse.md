@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 **destinationError** | **String** |  | [optional] [default to String]
 **destinationName** | **String** |  | [optional] [default to String]
 **fileUuid** | [**UUID**](UUID.md) |  | [default to UUID]
-**canResend** | **Boolean** | Whether the data the file is rebuilt from is still retained, so a resend can be requested. | [default to Boolean]
+**canResend** | **Boolean** | Whether a resend can be requested: the data the file is rebuilt from is still retained and the instance is enabled. | [default to Boolean]
 **deliveredAt** | [**OffsetDateTime**](OffsetDateTime.md) | When the file reached the destination; null for a Failed or Pending row. | [optional] [default to OffsetDateTime]
 **attempt** | **Integer** | The highest attempt number (1-based) made for this delivery&#39;s run, including automatic retries and resends. | [optional] [default to Integer]
 **referenceId** | **String** | The root run id of this row&#39;s run chain, the same value run history reports as referenceId. | [optional] [default to String]

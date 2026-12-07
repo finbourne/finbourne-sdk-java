@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **transactionIds** | **List&lt;String&gt;** |  | [default to List<String>]
 **fileUuid** | [**UUID**](UUID.md) |  | [default to UUID]
 **failedTransactionIds** | **List&lt;String&gt;** |  | [default to List<String>]
-**canResend** | **Boolean** | Whether the data the file is rebuilt from is still retained, so a resend can be requested. | [default to Boolean]
+**canResend** | **Boolean** | Whether a resend can be requested: the data the file is rebuilt from is still retained and the instance is enabled. | [default to Boolean]
 
 ```java
 import com.finbourne.sdk.services.horizon.model.RunFileResponse;

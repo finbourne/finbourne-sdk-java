@@ -4299,7 +4299,7 @@ public class TradePublicationFrameworkApi {
         <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
-        <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The resend was refused: the errorDetails entry names the reason, such as a duplicate delivery or a disabled instance </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
@@ -4321,7 +4321,7 @@ public class TradePublicationFrameworkApi {
         <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
-        <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The resend was refused: the errorDetails entry names the reason, such as a duplicate delivery or a disabled instance </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
@@ -4405,7 +4405,7 @@ public class TradePublicationFrameworkApi {
         <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
-        <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The resend was refused: the errorDetails entry names the reason, such as a duplicate delivery or a disabled instance </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
@@ -4429,7 +4429,7 @@ public class TradePublicationFrameworkApi {
         <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
-        <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The resend was refused: the errorDetails entry names the reason, such as a duplicate delivery or a disabled instance </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
@@ -4453,7 +4453,7 @@ public class TradePublicationFrameworkApi {
         <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
-        <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The resend was refused: the errorDetails entry names the reason, such as a duplicate delivery or a disabled instance </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
@@ -4478,7 +4478,7 @@ public class TradePublicationFrameworkApi {
         <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
-        <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The resend was refused: the errorDetails entry names the reason, such as a duplicate delivery or a disabled instance </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
@@ -4520,7 +4520,7 @@ public class TradePublicationFrameworkApi {
             <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
             <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
-            <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
+            <tr><td> 409 </td><td> The resend was refused: the errorDetails entry names the reason, such as a duplicate delivery or a disabled instance </td><td>  -  </td></tr>
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
@@ -4538,7 +4538,7 @@ public class TradePublicationFrameworkApi {
             <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
             <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
-            <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
+            <tr><td> 409 </td><td> The resend was refused: the errorDetails entry names the reason, such as a duplicate delivery or a disabled instance </td><td>  -  </td></tr>
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
@@ -4557,7 +4557,7 @@ public class TradePublicationFrameworkApi {
             <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
             <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
-            <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
+            <tr><td> 409 </td><td> The resend was refused: the errorDetails entry names the reason, such as a duplicate delivery or a disabled instance </td><td>  -  </td></tr>
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
@@ -4576,7 +4576,7 @@ public class TradePublicationFrameworkApi {
             <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
             <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
-            <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
+            <tr><td> 409 </td><td> The resend was refused: the errorDetails entry names the reason, such as a duplicate delivery or a disabled instance </td><td>  -  </td></tr>
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
@@ -4594,7 +4594,7 @@ public class TradePublicationFrameworkApi {
             <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
             <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
-            <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
+            <tr><td> 409 </td><td> The resend was refused: the errorDetails entry names the reason, such as a duplicate delivery or a disabled instance </td><td>  -  </td></tr>
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
@@ -4612,7 +4612,7 @@ public class TradePublicationFrameworkApi {
             <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
             <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
-            <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
+            <tr><td> 409 </td><td> The resend was refused: the errorDetails entry names the reason, such as a duplicate delivery or a disabled instance </td><td>  -  </td></tr>
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
@@ -4630,7 +4630,7 @@ public class TradePublicationFrameworkApi {
             <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
             <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
-            <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
+            <tr><td> 409 </td><td> The resend was refused: the errorDetails entry names the reason, such as a duplicate delivery or a disabled instance </td><td>  -  </td></tr>
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
@@ -4651,7 +4651,7 @@ public class TradePublicationFrameworkApi {
         <tr><td> 200 </td><td> Resend queued </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> File delivery record not found </td><td>  -  </td></tr>
-        <tr><td> 409 </td><td> Duplicate file detected - same hash already delivered to destination </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The resend was refused: the errorDetails entry names the reason, such as a duplicate delivery or a disabled instance </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */

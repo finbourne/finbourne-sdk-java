@@ -305,7 +305,7 @@ public class RunFileResponse {
   }
 
   /**
-   * Whether the data the file is rebuilt from is still retained, so a resend can be requested.
+   * Whether a resend can be requested: the data the file is rebuilt from is still retained and the instance is enabled.
    * @return canResend
    */
   @javax.annotation.Nonnull
