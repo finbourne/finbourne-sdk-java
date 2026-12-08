@@ -42,9 +42,21 @@ import com.finbourne.sdk.JSON;
   AlertRule.JSON_PROPERTY_TIME_ZONE,
   AlertRule.JSON_PROPERTY_DAYS_OF_WEEK,
   AlertRule.JSON_PROPERTY_GRACE_MINUTES,
+  AlertRule.JSON_PROPERTY_AFTER_SCHEDULE_MINUTES,
+  AlertRule.JSON_PROPERTY_APPROACHING_AT,
   AlertRule.JSON_PROPERTY_MAX_MINUTES,
   AlertRule.JSON_PROPERTY_INCLUDE_PAUSED,
-  AlertRule.JSON_PROPERTY_ALERT_ON_FIRST_FAILURE
+  AlertRule.JSON_PROPERTY_BASELINE_MULTIPLIER,
+  AlertRule.JSON_PROPERTY_BASELINE_RUNS,
+  AlertRule.JSON_PROPERTY_ALERT_ON_FIRST_FAILURE,
+  AlertRule.JSON_PROPERTY_COUNT,
+  AlertRule.JSON_PROPERTY_BASELINE_FLOOR,
+  AlertRule.JSON_PROPERTY_MAX_FAILED_COUNT,
+  AlertRule.JSON_PROPERTY_MAX_FAILED_PERCENT,
+  AlertRule.JSON_PROPERTY_MAX_SKIPPED_COUNT,
+  AlertRule.JSON_PROPERTY_MAX_SKIPPED_PERCENT,
+  AlertRule.JSON_PROPERTY_COUNT_UNFINISHED_AS_FAILED,
+  AlertRule.JSON_PROPERTY_STALE_AFTER_MINUTES
 })
 
 public class AlertRule {
@@ -78,6 +90,16 @@ public class AlertRule {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Integer graceMinutes;
 
+  public static final String JSON_PROPERTY_AFTER_SCHEDULE_MINUTES = "afterScheduleMinutes";
+  @JsonProperty(JSON_PROPERTY_AFTER_SCHEDULE_MINUTES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Integer afterScheduleMinutes;
+
+  public static final String JSON_PROPERTY_APPROACHING_AT = "approachingAt";
+  @JsonProperty(JSON_PROPERTY_APPROACHING_AT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal approachingAt;
+
   public static final String JSON_PROPERTY_MAX_MINUTES = "maxMinutes";
   @JsonProperty(JSON_PROPERTY_MAX_MINUTES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -88,10 +110,60 @@ public class AlertRule {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean includePaused;
 
+  public static final String JSON_PROPERTY_BASELINE_MULTIPLIER = "baselineMultiplier";
+  @JsonProperty(JSON_PROPERTY_BASELINE_MULTIPLIER)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal baselineMultiplier;
+
+  public static final String JSON_PROPERTY_BASELINE_RUNS = "baselineRuns";
+  @JsonProperty(JSON_PROPERTY_BASELINE_RUNS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Integer baselineRuns;
+
   public static final String JSON_PROPERTY_ALERT_ON_FIRST_FAILURE = "alertOnFirstFailure";
   @JsonProperty(JSON_PROPERTY_ALERT_ON_FIRST_FAILURE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean alertOnFirstFailure;
+
+  public static final String JSON_PROPERTY_COUNT = "count";
+  @JsonProperty(JSON_PROPERTY_COUNT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Integer count;
+
+  public static final String JSON_PROPERTY_BASELINE_FLOOR = "baselineFloor";
+  @JsonProperty(JSON_PROPERTY_BASELINE_FLOOR)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal baselineFloor;
+
+  public static final String JSON_PROPERTY_MAX_FAILED_COUNT = "maxFailedCount";
+  @JsonProperty(JSON_PROPERTY_MAX_FAILED_COUNT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Integer maxFailedCount;
+
+  public static final String JSON_PROPERTY_MAX_FAILED_PERCENT = "maxFailedPercent";
+  @JsonProperty(JSON_PROPERTY_MAX_FAILED_PERCENT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal maxFailedPercent;
+
+  public static final String JSON_PROPERTY_MAX_SKIPPED_COUNT = "maxSkippedCount";
+  @JsonProperty(JSON_PROPERTY_MAX_SKIPPED_COUNT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Integer maxSkippedCount;
+
+  public static final String JSON_PROPERTY_MAX_SKIPPED_PERCENT = "maxSkippedPercent";
+  @JsonProperty(JSON_PROPERTY_MAX_SKIPPED_PERCENT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal maxSkippedPercent;
+
+  public static final String JSON_PROPERTY_COUNT_UNFINISHED_AS_FAILED = "countUnfinishedAsFailed";
+  @JsonProperty(JSON_PROPERTY_COUNT_UNFINISHED_AS_FAILED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean countUnfinishedAsFailed;
+
+  public static final String JSON_PROPERTY_STALE_AFTER_MINUTES = "staleAfterMinutes";
+  @JsonProperty(JSON_PROPERTY_STALE_AFTER_MINUTES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Integer staleAfterMinutes;
 
   public AlertRule() {
   }
@@ -102,7 +174,7 @@ public class AlertRule {
   }
 
   /**
-   * The rule type (Allowed: MustStartBy, MaxDuration, FailedAfterRetries)
+   * The rule type (Allowed: MustStartBy, CompleteBy, MaxDuration, FailedAfterRetries, ConsecutiveFailures, MinimumRecords, FailedOrSkipped, Stale, DisabledOrUnscheduled)
    * @return type
    */
   @javax.annotation.Nonnull
@@ -121,7 +193,7 @@ public class AlertRule {
   }
 
   /**
-   * The severity alerts from this rule are raised at (Allowed: Critical, High, Medium, Low, Informational). Critical pages on-call for a client-facing outage. High needs action today. Medium is a missed or late run. Low is an overrun or record-count check. Informational never pages. Defaults per type when omitted: MustStartBy and FailedAfterRetries Medium, MaxDuration Low.
+   * The severity alerts from this rule are raised at (Allowed: Critical, High, Medium, Low, Informational). Critical pages on-call for a client-facing outage. High needs action today. Medium is a missed or late run. Low is an overrun or record-count check. Informational never pages. Defaults per type when omitted are Medium for MustStartBy, CompleteBy, FailedAfterRetries and Stale, High for ConsecutiveFailures and DisabledOrUnscheduled, and Low for MaxDuration, MinimumRecords and FailedOrSkipped.
    * @return severity
    */
   @javax.annotation.Nullable
@@ -140,7 +212,7 @@ public class AlertRule {
   }
 
   /**
-   * MustStartBy only. The local time of day, as HH:mm, by which a run must have started.
+   * MustStartBy and CompleteBy. The local time of day, as HH:mm, that is the deadline. Either this or AfterScheduleMinutes.
    * @return timeOfDay
    */
   @javax.annotation.Nullable
@@ -159,7 +231,7 @@ public class AlertRule {
   }
 
   /**
-   * MustStartBy only. The IANA or Windows time zone id that TimeOfDay is expressed in.
+   * MustStartBy and CompleteBy. The IANA or Windows time zone id that TimeOfDay is expressed in. The schedule&#39;s zone when omitted.
    * @return timeZone
    */
   @javax.annotation.Nullable
@@ -186,7 +258,7 @@ public class AlertRule {
   }
 
   /**
-   * MustStartBy only. The days the rule applies on, by name (e.g. Monday). Every day when omitted.
+   * MustStartBy and CompleteBy. The days the rule applies on, by name (e.g. Monday). Every day when omitted.
    * @return daysOfWeek
    */
   @javax.annotation.Nullable
@@ -205,7 +277,7 @@ public class AlertRule {
   }
 
   /**
-   * MustStartBy only. Minutes after TimeOfDay before a missing run counts as a breach. 0 when omitted.
+   * MustStartBy, CompleteBy and DisabledOrUnscheduled. Minutes past the deadline, or since the instance was disabled, before the condition counts as a breach. 0 when omitted.
    * @return graceMinutes
    */
   @javax.annotation.Nullable
@@ -218,13 +290,51 @@ public class AlertRule {
   }
 
 
+  public AlertRule afterScheduleMinutes(Integer afterScheduleMinutes) {
+    this.afterScheduleMinutes = afterScheduleMinutes;
+    return this;
+  }
+
+  /**
+   * MustStartBy and CompleteBy. The deadline is this many minutes after each cron occurrence of the instance&#39;s time trigger. Either this or TimeOfDay.
+   * @return afterScheduleMinutes
+   */
+  @javax.annotation.Nullable
+  public Integer getAfterScheduleMinutes() {
+    return afterScheduleMinutes;
+  }
+
+  public void setAfterScheduleMinutes(Integer afterScheduleMinutes) {
+    this.afterScheduleMinutes = afterScheduleMinutes;
+  }
+
+
+  public AlertRule approachingAt(java.math.BigDecimal approachingAt) {
+    this.approachingAt = approachingAt;
+    return this;
+  }
+
+  /**
+   * MustStartBy and CompleteBy. Raise an Informational early warning when this fraction (0 to 1 exclusive) of the time from the schedule occurrence to the deadline has passed with no run. No early warning when omitted.
+   * @return approachingAt
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getApproachingAt() {
+    return approachingAt;
+  }
+
+  public void setApproachingAt(java.math.BigDecimal approachingAt) {
+    this.approachingAt = approachingAt;
+  }
+
+
   public AlertRule maxMinutes(Integer maxMinutes) {
     this.maxMinutes = maxMinutes;
     return this;
   }
 
   /**
-   * MaxDuration only. Alert once a run has been running for longer than this many minutes. Minimum 10.
+   * MaxDuration. Alert once a run has been running for longer than this many minutes. Minimum 10. Either this or BaselineMultiplier.
    * @return maxMinutes
    */
   @javax.annotation.Nullable
@@ -243,7 +353,7 @@ public class AlertRule {
   }
 
   /**
-   * MaxDuration only. Also measure paused runs. False when omitted.
+   * MaxDuration. Also measure paused runs. False when omitted.
    * @return includePaused
    */
   @javax.annotation.Nullable
@@ -253,6 +363,44 @@ public class AlertRule {
 
   public void setIncludePaused(Boolean includePaused) {
     this.includePaused = includePaused;
+  }
+
+
+  public AlertRule baselineMultiplier(java.math.BigDecimal baselineMultiplier) {
+    this.baselineMultiplier = baselineMultiplier;
+    return this;
+  }
+
+  /**
+   * MaxDuration. Alert once a run exceeds this multiple of the median duration of recent successful runs, never less than 5 minutes. Either this or MaxMinutes.
+   * @return baselineMultiplier
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getBaselineMultiplier() {
+    return baselineMultiplier;
+  }
+
+  public void setBaselineMultiplier(java.math.BigDecimal baselineMultiplier) {
+    this.baselineMultiplier = baselineMultiplier;
+  }
+
+
+  public AlertRule baselineRuns(Integer baselineRuns) {
+    this.baselineRuns = baselineRuns;
+    return this;
+  }
+
+  /**
+   * MaxDuration and MinimumRecords. How many recent completed runs the baseline median is taken over. 14 when omitted.
+   * @return baselineRuns
+   */
+  @javax.annotation.Nullable
+  public Integer getBaselineRuns() {
+    return baselineRuns;
+  }
+
+  public void setBaselineRuns(Integer baselineRuns) {
+    this.baselineRuns = baselineRuns;
   }
 
 
@@ -275,6 +423,158 @@ public class AlertRule {
   }
 
 
+  public AlertRule count(Integer count) {
+    this.count = count;
+    return this;
+  }
+
+  /**
+   * ConsecutiveFailures only. How many consecutive failed runs, with no success between, raise the alert. 3 when omitted.
+   * @return count
+   */
+  @javax.annotation.Nullable
+  public Integer getCount() {
+    return count;
+  }
+
+  public void setCount(Integer count) {
+    this.count = count;
+  }
+
+
+  public AlertRule baselineFloor(java.math.BigDecimal baselineFloor) {
+    this.baselineFloor = baselineFloor;
+    return this;
+  }
+
+  /**
+   * MinimumRecords. Alert when a completed run processed fewer records than this fraction (0 to 1) of the baseline median.
+   * @return baselineFloor
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getBaselineFloor() {
+    return baselineFloor;
+  }
+
+  public void setBaselineFloor(java.math.BigDecimal baselineFloor) {
+    this.baselineFloor = baselineFloor;
+  }
+
+
+  public AlertRule maxFailedCount(Integer maxFailedCount) {
+    this.maxFailedCount = maxFailedCount;
+    return this;
+  }
+
+  /**
+   * FailedOrSkipped. Alert when more than this many records of an ended run failed.
+   * @return maxFailedCount
+   */
+  @javax.annotation.Nullable
+  public Integer getMaxFailedCount() {
+    return maxFailedCount;
+  }
+
+  public void setMaxFailedCount(Integer maxFailedCount) {
+    this.maxFailedCount = maxFailedCount;
+  }
+
+
+  public AlertRule maxFailedPercent(java.math.BigDecimal maxFailedPercent) {
+    this.maxFailedPercent = maxFailedPercent;
+    return this;
+  }
+
+  /**
+   * FailedOrSkipped. Alert when more than this percentage (0 to 100) of an ended run&#39;s records failed.
+   * @return maxFailedPercent
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getMaxFailedPercent() {
+    return maxFailedPercent;
+  }
+
+  public void setMaxFailedPercent(java.math.BigDecimal maxFailedPercent) {
+    this.maxFailedPercent = maxFailedPercent;
+  }
+
+
+  public AlertRule maxSkippedCount(Integer maxSkippedCount) {
+    this.maxSkippedCount = maxSkippedCount;
+    return this;
+  }
+
+  /**
+   * FailedOrSkipped. Alert when more than this many records of an ended run were skipped.
+   * @return maxSkippedCount
+   */
+  @javax.annotation.Nullable
+  public Integer getMaxSkippedCount() {
+    return maxSkippedCount;
+  }
+
+  public void setMaxSkippedCount(Integer maxSkippedCount) {
+    this.maxSkippedCount = maxSkippedCount;
+  }
+
+
+  public AlertRule maxSkippedPercent(java.math.BigDecimal maxSkippedPercent) {
+    this.maxSkippedPercent = maxSkippedPercent;
+    return this;
+  }
+
+  /**
+   * FailedOrSkipped. Alert when more than this percentage (0 to 100) of an ended run&#39;s records were skipped.
+   * @return maxSkippedPercent
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getMaxSkippedPercent() {
+    return maxSkippedPercent;
+  }
+
+  public void setMaxSkippedPercent(java.math.BigDecimal maxSkippedPercent) {
+    this.maxSkippedPercent = maxSkippedPercent;
+  }
+
+
+  public AlertRule countUnfinishedAsFailed(Boolean countUnfinishedAsFailed) {
+    this.countUnfinishedAsFailed = countUnfinishedAsFailed;
+    return this;
+  }
+
+  /**
+   * FailedOrSkipped. Count records that reached neither Loaded nor Failed as failed. False when omitted.
+   * @return countUnfinishedAsFailed
+   */
+  @javax.annotation.Nullable
+  public Boolean getCountUnfinishedAsFailed() {
+    return countUnfinishedAsFailed;
+  }
+
+  public void setCountUnfinishedAsFailed(Boolean countUnfinishedAsFailed) {
+    this.countUnfinishedAsFailed = countUnfinishedAsFailed;
+  }
+
+
+  public AlertRule staleAfterMinutes(Integer staleAfterMinutes) {
+    this.staleAfterMinutes = staleAfterMinutes;
+    return this;
+  }
+
+  /**
+   * Stale only. Alert when no run has started for this many minutes. Measured from the instance&#39;s creation until its first run.
+   * @return staleAfterMinutes
+   */
+  @javax.annotation.Nullable
+  public Integer getStaleAfterMinutes() {
+    return staleAfterMinutes;
+  }
+
+  public void setStaleAfterMinutes(Integer staleAfterMinutes) {
+    this.staleAfterMinutes = staleAfterMinutes;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -290,9 +590,21 @@ public class AlertRule {
         Objects.equals(this.timeZone, alertRule.timeZone) &&
         Objects.equals(this.daysOfWeek, alertRule.daysOfWeek) &&
         Objects.equals(this.graceMinutes, alertRule.graceMinutes) &&
+        Objects.equals(this.afterScheduleMinutes, alertRule.afterScheduleMinutes) &&
+        (this.approachingAt == null ? alertRule.approachingAt == null : (alertRule.approachingAt != null && this.approachingAt.compareTo(alertRule.getApproachingAt()) == 0)) &&
         Objects.equals(this.maxMinutes, alertRule.maxMinutes) &&
         Objects.equals(this.includePaused, alertRule.includePaused) &&
-        Objects.equals(this.alertOnFirstFailure, alertRule.alertOnFirstFailure);
+        (this.baselineMultiplier == null ? alertRule.baselineMultiplier == null : (alertRule.baselineMultiplier != null && this.baselineMultiplier.compareTo(alertRule.getBaselineMultiplier()) == 0)) &&
+        Objects.equals(this.baselineRuns, alertRule.baselineRuns) &&
+        Objects.equals(this.alertOnFirstFailure, alertRule.alertOnFirstFailure) &&
+        Objects.equals(this.count, alertRule.count) &&
+        (this.baselineFloor == null ? alertRule.baselineFloor == null : (alertRule.baselineFloor != null && this.baselineFloor.compareTo(alertRule.getBaselineFloor()) == 0)) &&
+        Objects.equals(this.maxFailedCount, alertRule.maxFailedCount) &&
+        (this.maxFailedPercent == null ? alertRule.maxFailedPercent == null : (alertRule.maxFailedPercent != null && this.maxFailedPercent.compareTo(alertRule.getMaxFailedPercent()) == 0)) &&
+        Objects.equals(this.maxSkippedCount, alertRule.maxSkippedCount) &&
+        (this.maxSkippedPercent == null ? alertRule.maxSkippedPercent == null : (alertRule.maxSkippedPercent != null && this.maxSkippedPercent.compareTo(alertRule.getMaxSkippedPercent()) == 0)) &&
+        Objects.equals(this.countUnfinishedAsFailed, alertRule.countUnfinishedAsFailed) &&
+        Objects.equals(this.staleAfterMinutes, alertRule.staleAfterMinutes);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -301,7 +613,7 @@ public class AlertRule {
 
   @Override
  public int hashCode() {
-    return Objects.hash(type, severity, timeOfDay, timeZone, daysOfWeek, graceMinutes, maxMinutes, includePaused, alertOnFirstFailure);
+    return Objects.hash(type, severity, timeOfDay, timeZone, daysOfWeek, graceMinutes, afterScheduleMinutes, approachingAt, maxMinutes, includePaused, baselineMultiplier, baselineRuns, alertOnFirstFailure, count, baselineFloor, maxFailedCount, maxFailedPercent, maxSkippedCount, maxSkippedPercent, countUnfinishedAsFailed, staleAfterMinutes);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -321,9 +633,21 @@ public class AlertRule {
     sb.append("    timeZone: ").append(toIndentedString(timeZone)).append("\n");
     sb.append("    daysOfWeek: ").append(toIndentedString(daysOfWeek)).append("\n");
     sb.append("    graceMinutes: ").append(toIndentedString(graceMinutes)).append("\n");
+    sb.append("    afterScheduleMinutes: ").append(toIndentedString(afterScheduleMinutes)).append("\n");
+    sb.append("    approachingAt: ").append(toIndentedString(approachingAt)).append("\n");
     sb.append("    maxMinutes: ").append(toIndentedString(maxMinutes)).append("\n");
     sb.append("    includePaused: ").append(toIndentedString(includePaused)).append("\n");
+    sb.append("    baselineMultiplier: ").append(toIndentedString(baselineMultiplier)).append("\n");
+    sb.append("    baselineRuns: ").append(toIndentedString(baselineRuns)).append("\n");
     sb.append("    alertOnFirstFailure: ").append(toIndentedString(alertOnFirstFailure)).append("\n");
+    sb.append("    count: ").append(toIndentedString(count)).append("\n");
+    sb.append("    baselineFloor: ").append(toIndentedString(baselineFloor)).append("\n");
+    sb.append("    maxFailedCount: ").append(toIndentedString(maxFailedCount)).append("\n");
+    sb.append("    maxFailedPercent: ").append(toIndentedString(maxFailedPercent)).append("\n");
+    sb.append("    maxSkippedCount: ").append(toIndentedString(maxSkippedCount)).append("\n");
+    sb.append("    maxSkippedPercent: ").append(toIndentedString(maxSkippedPercent)).append("\n");
+    sb.append("    countUnfinishedAsFailed: ").append(toIndentedString(countUnfinishedAsFailed)).append("\n");
+    sb.append("    staleAfterMinutes: ").append(toIndentedString(staleAfterMinutes)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -13,6 +13,7 @@
 package com.finbourne.sdk.services.horizon.model;
 
 import com.finbourne.sdk.services.horizon.model.AlertRule;
+import com.finbourne.sdk.services.horizon.model.DataflowCalendarId;
 import com.finbourne.sdk.services.horizon.model.PostProcessTask;
 import com.finbourne.sdk.services.horizon.model.Trigger;
 import java.io.IOException;
@@ -46,7 +47,8 @@ import com.finbourne.sdk.JSON;
   IntegrationInstanceResponse.JSON_PROPERTY_TRIGGERS,
   IntegrationInstanceResponse.JSON_PROPERTY_DETAILS,
   IntegrationInstanceResponse.JSON_PROPERTY_POST_PROCESS_TASKS,
-  IntegrationInstanceResponse.JSON_PROPERTY_ALERT_RULES
+  IntegrationInstanceResponse.JSON_PROPERTY_ALERT_RULES,
+  IntegrationInstanceResponse.JSON_PROPERTY_CALENDARS
 })
 
 public class IntegrationInstanceResponse {
@@ -94,6 +96,11 @@ public class IntegrationInstanceResponse {
   @JsonProperty(JSON_PROPERTY_ALERT_RULES)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private List<AlertRule> alertRules = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_CALENDARS = "calendars";
+  @JsonProperty(JSON_PROPERTY_CALENDARS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private List<DataflowCalendarId> calendars = new ArrayList<>();
 
   public IntegrationInstanceResponse() {
   }
@@ -293,6 +300,33 @@ public class IntegrationInstanceResponse {
   }
 
 
+  public IntegrationInstanceResponse calendars(List<DataflowCalendarId> calendars) {
+    this.calendars = calendars;
+    return this;
+  }
+
+  public IntegrationInstanceResponse addCalendarsItem(DataflowCalendarId calendarsItem) {
+    if (this.calendars == null) {
+      this.calendars = new ArrayList<>();
+    }
+    this.calendars.add(calendarsItem);
+    return this;
+  }
+
+  /**
+   * The LUSID business calendars declared on the integration instance.
+   * @return calendars
+   */
+  @javax.annotation.Nonnull
+  public List<DataflowCalendarId> getCalendars() {
+    return calendars;
+  }
+
+  public void setCalendars(List<DataflowCalendarId> calendars) {
+    this.calendars = calendars;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -310,12 +344,13 @@ public class IntegrationInstanceResponse {
         Objects.equals(this.triggers, integrationInstanceResponse.triggers) &&
         Objects.equals(this.details, integrationInstanceResponse.details) &&
         Objects.equals(this.postProcessTasks, integrationInstanceResponse.postProcessTasks) &&
-        Objects.equals(this.alertRules, integrationInstanceResponse.alertRules);
+        Objects.equals(this.alertRules, integrationInstanceResponse.alertRules) &&
+        Objects.equals(this.calendars, integrationInstanceResponse.calendars);
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(id, integrationType, name, description, enabled, triggers, details, postProcessTasks, alertRules);
+    return Objects.hash(id, integrationType, name, description, enabled, triggers, details, postProcessTasks, alertRules, calendars);
   }
 
   @Override
@@ -331,6 +366,7 @@ public class IntegrationInstanceResponse {
     sb.append("    details: ").append(toIndentedString(details)).append("\n");
     sb.append("    postProcessTasks: ").append(toIndentedString(postProcessTasks)).append("\n");
     sb.append("    alertRules: ").append(toIndentedString(alertRules)).append("\n");
+    sb.append("    calendars: ").append(toIndentedString(calendars)).append("\n");
     sb.append("}");
     return sb.toString();
   }

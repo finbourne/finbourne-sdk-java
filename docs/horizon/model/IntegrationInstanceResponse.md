@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **details** | **Object** | Base DTO type of an integration configuration specific to the integration type.              N.B. ASP.NET Core model validation is normally applied automatically when [ApiController] is added to a controller, however it doesn&#39;t work here with the polymorphic integration subtypes of this class (see https://github.com/dotnet/aspnetcore/issues/27882). The workaround here is to implement the IValidatableObject interface and each subtype must call Validate() or ValidateContents() on its properties (the validation is not recursive).  Located in Horizon.Integrations.Web so both specific integration projects and Horizon.WebApi can reference it. | [default to Object]
 **postProcessTasks** | [**List&lt;PostProcessTask&gt;**](PostProcessTask.md) | The post process tasks associated with the integration instance. | [default to List<PostProcessTask>]
 **alertRules** | [**List&lt;AlertRule&gt;**](AlertRule.md) | The alert rules configured on the integration instance. | [default to List<AlertRule>]
+**calendars** | [**List&lt;DataflowCalendarId&gt;**](DataflowCalendarId.md) | The LUSID business calendars declared on the integration instance. | [default to List<DataflowCalendarId>]
 
 ```java
 import com.finbourne.sdk.services.horizon.model.IntegrationInstanceResponse;
@@ -30,6 +31,7 @@ Boolean enabled = true;
 List<Trigger> triggers = new List<Trigger>();
 Object List<PostProcessTask> postProcessTasks = new List<PostProcessTask>();
 List<AlertRule> alertRules = new List<AlertRule>();
+List<DataflowCalendarId> calendars = new List<DataflowCalendarId>();
 
 
 IntegrationInstanceResponse integrationInstanceResponseInstance = new IntegrationInstanceResponse()
@@ -41,7 +43,8 @@ IntegrationInstanceResponse integrationInstanceResponseInstance = new Integratio
     .triggers(triggers)
     .details(details)
     .postProcessTasks(postProcessTasks)
-    .alertRules(alertRules);
+    .alertRules(alertRules)
+    .calendars(calendars);
 ```
 
 

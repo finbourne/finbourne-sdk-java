@@ -13,6 +13,7 @@
 package com.finbourne.sdk.services.horizon.model;
 
 import com.finbourne.sdk.services.horizon.model.AlertRule;
+import com.finbourne.sdk.services.horizon.model.DataflowCalendarId;
 import com.finbourne.sdk.services.horizon.model.LusidPropertyDefinitionOverridesByType;
 import com.finbourne.sdk.services.horizon.model.PostProcessTask;
 import com.finbourne.sdk.services.horizon.model.Trigger;
@@ -50,7 +51,8 @@ import com.finbourne.sdk.JSON;
   CreateInstanceRequest.JSON_PROPERTY_TRIGGERS,
   CreateInstanceRequest.JSON_PROPERTY_DETAILS,
   CreateInstanceRequest.JSON_PROPERTY_POST_PROCESS_TASKS,
-  CreateInstanceRequest.JSON_PROPERTY_ALERT_RULES
+  CreateInstanceRequest.JSON_PROPERTY_ALERT_RULES,
+  CreateInstanceRequest.JSON_PROPERTY_CALENDARS
 })
 
 public class CreateInstanceRequest {
@@ -98,6 +100,11 @@ public class CreateInstanceRequest {
   @JsonProperty(JSON_PROPERTY_ALERT_RULES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<AlertRule> alertRules;
+
+  public static final String JSON_PROPERTY_CALENDARS = "calendars";
+  @JsonProperty(JSON_PROPERTY_CALENDARS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<DataflowCalendarId> calendars;
 
   public CreateInstanceRequest() {
   }
@@ -305,6 +312,33 @@ public class CreateInstanceRequest {
   }
 
 
+  public CreateInstanceRequest calendars(List<DataflowCalendarId> calendars) {
+    this.calendars = calendars;
+    return this;
+  }
+
+  public CreateInstanceRequest addCalendarsItem(DataflowCalendarId calendarsItem) {
+    if (this.calendars == null) {
+      this.calendars = new ArrayList<>();
+    }
+    this.calendars.add(calendarsItem);
+    return this;
+  }
+
+  /**
+   * LUSID business calendars for the instance, consulted by business-day aware alert rules (union semantics). On update the stored set is replaced by this set when it is present, an empty set clears it, and omitting the field leaves it unchanged.
+   * @return calendars
+   */
+  @javax.annotation.Nullable
+  public List<DataflowCalendarId> getCalendars() {
+    return calendars;
+  }
+
+  public void setCalendars(List<DataflowCalendarId> calendars) {
+    this.calendars = calendars;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -322,7 +356,8 @@ public class CreateInstanceRequest {
         Objects.equals(this.triggers, createInstanceRequest.triggers) &&
         Objects.equals(this.details, createInstanceRequest.details) &&
         Objects.equals(this.postProcessTasks, createInstanceRequest.postProcessTasks) &&
-        Objects.equals(this.alertRules, createInstanceRequest.alertRules);
+        Objects.equals(this.alertRules, createInstanceRequest.alertRules) &&
+        Objects.equals(this.calendars, createInstanceRequest.calendars);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -331,7 +366,7 @@ public class CreateInstanceRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(instanceOptionalProps, integrationType, name, description, enabled, triggers, details, postProcessTasks, alertRules);
+    return Objects.hash(instanceOptionalProps, integrationType, name, description, enabled, triggers, details, postProcessTasks, alertRules, calendars);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -354,6 +389,7 @@ public class CreateInstanceRequest {
     sb.append("    details: ").append(toIndentedString(details)).append("\n");
     sb.append("    postProcessTasks: ").append(toIndentedString(postProcessTasks)).append("\n");
     sb.append("    alertRules: ").append(toIndentedString(alertRules)).append("\n");
+    sb.append("    calendars: ").append(toIndentedString(calendars)).append("\n");
     sb.append("}");
     return sb.toString();
   }
