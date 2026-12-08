@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **corporateActionSourceId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 **scenario** | [**ScenarioReference**](ScenarioReference.md) |  | [optional] [default to ScenarioReference]
 **notionalDealingCostTableId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
+**additionalRecipes** | [**List&lt;AdditionalRecipeReference&gt;**](AdditionalRecipeReference.md) | Further recipes to value the same request under, one after another. Each is valued as if it were the recipe  of a separate request and returned as one block of additionalResults. Early access: off unless enabled for the client. | [optional] [default to List<AdditionalRecipeReference>]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.ValuationRequest;
@@ -45,6 +46,7 @@ MarketDataOverrides marketDataOverrides = new MarketDataOverrides();
 ResourceId corporateActionSourceId = new ResourceId();
 ScenarioReference scenario = new ScenarioReference();
 ResourceId notionalDealingCostTableId = new ResourceId();
+@javax.annotation.Nullable List<AdditionalRecipeReference> additionalRecipes = new List<AdditionalRecipeReference>();
 
 
 ValuationRequest valuationRequestInstance = new ValuationRequest()
@@ -63,7 +65,8 @@ ValuationRequest valuationRequestInstance = new ValuationRequest()
     .marketDataOverrides(marketDataOverrides)
     .corporateActionSourceId(corporateActionSourceId)
     .scenario(scenario)
-    .notionalDealingCostTableId(notionalDealingCostTableId);
+    .notionalDealingCostTableId(notionalDealingCostTableId)
+    .additionalRecipes(additionalRecipes);
 ```
 
 

@@ -67,7 +67,8 @@ import com.finbourne.sdk.JSON;
   ExchangeOfferEvent.JSON_PROPERTY_FRACTIONAL_UNITS_DECIMAL_PLACES,
   ExchangeOfferEvent.JSON_PROPERTY_INSTRUCTION_REFERENCE,
   ExchangeOfferEvent.JSON_PROPERTY_ACCRUED_INTEREST_PER_UNIT,
-  ExchangeOfferEvent.JSON_PROPERTY_PRORATION_RATE
+  ExchangeOfferEvent.JSON_PROPERTY_PRORATION_RATE,
+  ExchangeOfferEvent.JSON_PROPERTY_ACCEPTED_QUANTITY_ROUNDING
 })
 
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(
@@ -181,6 +182,11 @@ public class ExchangeOfferEvent extends InstrumentEvent {
   @JsonProperty(JSON_PROPERTY_PRORATION_RATE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal prorationRate = java.math.BigDecimal.valueOf(1d);
+
+  public static final String JSON_PROPERTY_ACCEPTED_QUANTITY_ROUNDING = "acceptedQuantityRounding";
+  @JsonProperty(JSON_PROPERTY_ACCEPTED_QUANTITY_ROUNDING)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String acceptedQuantityRounding;
 
   public ExchangeOfferEvent() {
   }
@@ -483,7 +489,7 @@ public class ExchangeOfferEvent extends InstrumentEvent {
   }
 
   /**
-   * Get minPieceSize
+   * The smallest tradable amount, in face for a bond and in units otherwise. It lots the new units entitled, and  with AcceptedQuantityRounding RoundDown it also lots the units accepted.
    * @return minPieceSize
    */
   @javax.annotation.Nullable
@@ -502,7 +508,7 @@ public class ExchangeOfferEvent extends InstrumentEvent {
   }
 
   /**
-   * Get minIncrement
+   * The tradable step above MinPieceSize, in the same unit. Requires MinPieceSize.
    * @return minIncrement
    */
   @javax.annotation.Nullable
@@ -648,6 +654,25 @@ public class ExchangeOfferEvent extends InstrumentEvent {
   }
 
 
+  public ExchangeOfferEvent acceptedQuantityRounding(String acceptedQuantityRounding) {
+    this.acceptedQuantityRounding = acceptedQuantityRounding;
+    return this;
+  }
+
+  /**
+   * How the accepted quantity is placed on the tradable lot that MinPieceSize and MinIncrement set. RoundDown  rounds the accepted units down to the lot, or to a whole unit when no lot size is given, and below  MinPieceSize accepts nothing; the units not accepted stay on the old instrument at their own cost.  CashInLieu accepts the unrounded quantity, as when the field is omitted. Available values: RoundDown, CashInLieu.
+   * @return acceptedQuantityRounding
+   */
+  @javax.annotation.Nullable
+  public String getAcceptedQuantityRounding() {
+    return acceptedQuantityRounding;
+  }
+
+  public void setAcceptedQuantityRounding(String acceptedQuantityRounding) {
+    this.acceptedQuantityRounding = acceptedQuantityRounding;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -678,6 +703,7 @@ public class ExchangeOfferEvent extends InstrumentEvent {
         Objects.equals(this.instructionReference, exchangeOfferEvent.instructionReference) &&
         (this.accruedInterestPerUnit == null ? exchangeOfferEvent.accruedInterestPerUnit == null : (exchangeOfferEvent.accruedInterestPerUnit != null && this.accruedInterestPerUnit.compareTo(exchangeOfferEvent.getAccruedInterestPerUnit()) == 0)) &&
         (this.prorationRate == null ? exchangeOfferEvent.prorationRate == null : (exchangeOfferEvent.prorationRate != null && this.prorationRate.compareTo(exchangeOfferEvent.getProrationRate()) == 0)) &&
+        Objects.equals(this.acceptedQuantityRounding, exchangeOfferEvent.acceptedQuantityRounding) &&
         super.equals(o);
   }
 
@@ -687,7 +713,7 @@ public class ExchangeOfferEvent extends InstrumentEvent {
 
   @Override
  public int hashCode() {
-    return Objects.hash(effectiveDate, settlementDate, eventSource, newInstrument, cashOfferElections, securityOfferElections, mixedLotConstituentsElections, lapseElections, cashAndSecurityOfferElections, consentAndExchangeElections, abstainElections, unknownProceedsElections, minPieceSize, minIncrement, fractionalUnitsCashPrice, fractionalUnitsCashCurrency, fractionalUnitsRoundingConvention, fractionalUnitsDecimalPlaces, instructionReference, accruedInterestPerUnit, prorationRate, super.hashCode());
+    return Objects.hash(effectiveDate, settlementDate, eventSource, newInstrument, cashOfferElections, securityOfferElections, mixedLotConstituentsElections, lapseElections, cashAndSecurityOfferElections, consentAndExchangeElections, abstainElections, unknownProceedsElections, minPieceSize, minIncrement, fractionalUnitsCashPrice, fractionalUnitsCashCurrency, fractionalUnitsRoundingConvention, fractionalUnitsDecimalPlaces, instructionReference, accruedInterestPerUnit, prorationRate, acceptedQuantityRounding, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -723,6 +749,7 @@ public class ExchangeOfferEvent extends InstrumentEvent {
     sb.append("    instructionReference: ").append(toIndentedString(instructionReference)).append("\n");
     sb.append("    accruedInterestPerUnit: ").append(toIndentedString(accruedInterestPerUnit)).append("\n");
     sb.append("    prorationRate: ").append(toIndentedString(prorationRate)).append("\n");
+    sb.append("    acceptedQuantityRounding: ").append(toIndentedString(acceptedQuantityRounding)).append("\n");
     sb.append("}");
     return sb.toString();
   }

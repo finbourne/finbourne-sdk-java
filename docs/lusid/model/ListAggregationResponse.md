@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **recipeProvenance** | [**RecipeProvenance**](RecipeProvenance.md) |  | [optional] [default to RecipeProvenance]
 **warnings** | [**List&lt;Warning&gt;**](Warning.md) |  | [optional] [default to List<Warning>]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]
+**additionalResults** | [**List&lt;AdditionalRecipeResultOfListAggregationBlock&gt;**](AdditionalRecipeResultOfListAggregationBlock.md) | One entry per element of the request&#39;s additionalRecipes, in request order. Absent when none was requested.  Blocks are alternatives: join them by the groupBy key values and never by row position. | [optional] [default to List<AdditionalRecipeResultOfListAggregationBlock>]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.ListAggregationResponse;
@@ -36,6 +37,7 @@ ScenarioDiagnostics scenarioDiagnostics = new ScenarioDiagnostics();
 RecipeProvenance recipeProvenance = new RecipeProvenance();
 @javax.annotation.Nullable List<Warning> warnings = new List<Warning>();
 @javax.annotation.Nullable List<Link> links = new List<Link>();
+@javax.annotation.Nullable List<AdditionalRecipeResultOfListAggregationBlock> additionalResults = new List<AdditionalRecipeResultOfListAggregationBlock>();
 
 
 ListAggregationResponse listAggregationResponseInstance = new ListAggregationResponse()
@@ -50,7 +52,8 @@ ListAggregationResponse listAggregationResponseInstance = new ListAggregationRes
     .scenarioDiagnostics(scenarioDiagnostics)
     .recipeProvenance(recipeProvenance)
     .warnings(warnings)
-    .links(links);
+    .links(links)
+    .additionalResults(additionalResults);
 ```
 
 

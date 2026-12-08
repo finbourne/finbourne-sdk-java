@@ -325,7 +325,7 @@ public class CreateTransferRequest {
   }
 
   /**
-   * The LUSID instrument id of the instrument moving in. Equal to InstrumentIdentifierOut for a transfer between portfolios.
+   * The LUSID instrument id of the instrument moving in. Equal to InstrumentIdentifierOut for a transfer between portfolios, custodian accounts or counterparties.
    * @return instrumentIdentifierIn
    */
   @javax.annotation.Nonnull
@@ -591,7 +591,7 @@ public class CreateTransferRequest {
   }
 
   /**
-   * The unit price of the incoming leg. Not accepted for a transfer of one instrument between portfolios, which carries the outgoing price across. For a switch, required when PricingMethod is &#39;AtPrice&#39; and defaults to the outgoing price otherwise.
+   * The unit price of the incoming leg. Not accepted for a transfer of one instrument between portfolios, custodian accounts or counterparties, which carries the outgoing price across. For a switch, required when PricingMethod is &#39;AtPrice&#39; and defaults to the outgoing price otherwise.
    * @return transactionPriceIn
    */
   @javax.annotation.Nullable
@@ -629,7 +629,7 @@ public class CreateTransferRequest {
   }
 
   /**
-   * The counterparty identifier of the incoming leg. Defaults to CounterpartyIdOut.
+   * The counterparty identifier of the incoming leg. The incoming leg has no counterparty when this is not supplied.
    * @return counterpartyIdIn
    */
   @javax.annotation.Nullable

@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **marketDataOverrides** | [**MarketDataOverrides**](MarketDataOverrides.md) |  | [optional] [default to MarketDataOverrides]
 **corporateActionSourceId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 **scenario** | [**ScenarioReference**](ScenarioReference.md) |  | [optional] [default to ScenarioReference]
+**additionalRecipes** | [**List&lt;AdditionalRecipeReference&gt;**](AdditionalRecipeReference.md) | Not supported on inline valuations: a request that holds any additional recipe is rejected. | [optional] [default to List<AdditionalRecipeReference>]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.InlineValuationRequest;
@@ -41,6 +42,7 @@ List<WeightedInstrument> instruments = new List<WeightedInstrument>();
 MarketDataOverrides marketDataOverrides = new MarketDataOverrides();
 ResourceId corporateActionSourceId = new ResourceId();
 ScenarioReference scenario = new ScenarioReference();
+@javax.annotation.Nullable List<AdditionalRecipeReference> additionalRecipes = new List<AdditionalRecipeReference>();
 
 
 InlineValuationRequest inlineValuationRequestInstance = new InlineValuationRequest()
@@ -57,7 +59,8 @@ InlineValuationRequest inlineValuationRequestInstance = new InlineValuationReque
     .instruments(instruments)
     .marketDataOverrides(marketDataOverrides)
     .corporateActionSourceId(corporateActionSourceId)
-    .scenario(scenario);
+    .scenario(scenario)
+    .additionalRecipes(additionalRecipes);
 ```
 
 

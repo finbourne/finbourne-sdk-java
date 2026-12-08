@@ -14,7 +14,6 @@ package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.RecReviewRequiredApproval;
 import com.finbourne.sdk.services.lusid.model.RecReviewRequirementRule;
-import com.finbourne.sdk.services.lusid.model.RecReviewSubmission;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -36,13 +35,12 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * How the results of a rec definition&#39;s runs are reviewed and approved: what needs reviewing, when the  reviewer may submit, and who has to approve the submission.
+ * How the results of a rec definition&#39;s runs are reviewed and approved: what needs reviewing, and who has  to approve the submission.
  */
 @JsonPropertyOrder({
   RecReviewConfiguration.JSON_PROPERTY_OPEN_EXCEPTIONS,
   RecReviewConfiguration.JSON_PROPERTY_CLOSED_EXCEPTIONS,
   RecReviewConfiguration.JSON_PROPERTY_MATCHES,
-  RecReviewConfiguration.JSON_PROPERTY_REVIEW_SUBMISSION,
   RecReviewConfiguration.JSON_PROPERTY_REQUIRED_APPROVALS
 })
 
@@ -61,11 +59,6 @@ public class RecReviewConfiguration {
   @JsonProperty(JSON_PROPERTY_MATCHES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private RecReviewRequirementRule matches;
-
-  public static final String JSON_PROPERTY_REVIEW_SUBMISSION = "reviewSubmission";
-  @JsonProperty(JSON_PROPERTY_REVIEW_SUBMISSION)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private RecReviewSubmission reviewSubmission;
 
   public static final String JSON_PROPERTY_REQUIRED_APPROVALS = "requiredApprovals";
   @JsonProperty(JSON_PROPERTY_REQUIRED_APPROVALS)
@@ -132,25 +125,6 @@ public class RecReviewConfiguration {
   }
 
 
-  public RecReviewConfiguration reviewSubmission(RecReviewSubmission reviewSubmission) {
-    this.reviewSubmission = reviewSubmission;
-    return this;
-  }
-
-  /**
-   * Get reviewSubmission
-   * @return reviewSubmission
-   */
-  @javax.annotation.Nullable
-  public RecReviewSubmission getReviewSubmission() {
-    return reviewSubmission;
-  }
-
-  public void setReviewSubmission(RecReviewSubmission reviewSubmission) {
-    this.reviewSubmission = reviewSubmission;
-  }
-
-
   public RecReviewConfiguration requiredApprovals(List<RecReviewRequiredApproval> requiredApprovals) {
     this.requiredApprovals = requiredApprovals;
     return this;
@@ -190,7 +164,6 @@ public class RecReviewConfiguration {
     return Objects.equals(this.openExceptions, recReviewConfiguration.openExceptions) &&
         Objects.equals(this.closedExceptions, recReviewConfiguration.closedExceptions) &&
         Objects.equals(this.matches, recReviewConfiguration.matches) &&
-        Objects.equals(this.reviewSubmission, recReviewConfiguration.reviewSubmission) &&
         Objects.equals(this.requiredApprovals, recReviewConfiguration.requiredApprovals);
   }
 
@@ -200,7 +173,7 @@ public class RecReviewConfiguration {
 
   @Override
  public int hashCode() {
-    return Objects.hash(openExceptions, closedExceptions, matches, reviewSubmission, requiredApprovals);
+    return Objects.hash(openExceptions, closedExceptions, matches, requiredApprovals);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -217,7 +190,6 @@ public class RecReviewConfiguration {
     sb.append("    openExceptions: ").append(toIndentedString(openExceptions)).append("\n");
     sb.append("    closedExceptions: ").append(toIndentedString(closedExceptions)).append("\n");
     sb.append("    matches: ").append(toIndentedString(matches)).append("\n");
-    sb.append("    reviewSubmission: ").append(toIndentedString(reviewSubmission)).append("\n");
     sb.append("    requiredApprovals: ").append(toIndentedString(requiredApprovals)).append("\n");
     sb.append("}");
     return sb.toString();

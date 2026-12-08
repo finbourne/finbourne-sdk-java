@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **swingFrom** | **String** | The baseline the price swung away from. Absent when it did not swing. | [optional] [default to String]
 **perValuationSource** | **String** | Bid or Offer when the dealing price is that side&#39;s share class price read as published, from a Bid or Offer baseline or a Market swing. Absent when the price is the mid or a stored spread was applied to it. | [optional] [default to String]
 **spreadBps** | **java.math.BigDecimal** | The stored spread applied, in basis points. Absent when the price did not swing or swung to a market price. | [optional] [default to java.math.BigDecimal]
+**perValuationIncludesNdc** | **Boolean** | Whether the Bid or Offer price in perValuationSource was read including notional dealing costs. Absent when perValuationSource is. | [optional] [default to Boolean]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.SinglePriceDealing;
@@ -25,6 +26,7 @@ Boolean swung = true;
 @javax.annotation.Nullable String swingFrom = "example swingFrom";
 @javax.annotation.Nullable String perValuationSource = "example perValuationSource";
 @javax.annotation.Nullable java.math.BigDecimal spreadBps = new java.math.BigDecimal("100.00");
+@javax.annotation.Nullable Boolean perValuationIncludesNdc = true;
 
 
 SinglePriceDealing singlePriceDealingInstance = new SinglePriceDealing()
@@ -33,7 +35,8 @@ SinglePriceDealing singlePriceDealingInstance = new SinglePriceDealing()
     .swingDirection(swingDirection)
     .swingFrom(swingFrom)
     .perValuationSource(perValuationSource)
-    .spreadBps(spreadBps);
+    .spreadBps(spreadBps)
+    .perValuationIncludesNdc(perValuationIncludesNdc);
 ```
 
 

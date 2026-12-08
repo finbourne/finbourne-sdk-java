@@ -53,7 +53,8 @@ import com.finbourne.sdk.JSON;
   SubscriptionDefinition.JSON_PROPERTY_END_EFFECTIVE_AT,
   SubscriptionDefinition.JSON_PROPERTY_EFFECTIVE_FORWARD_DAYS,
   SubscriptionDefinition.JSON_PROPERTY_INSTRUMENT_IDENTIFIERS,
-  SubscriptionDefinition.JSON_PROPERTY_REPORT_CURRENCY
+  SubscriptionDefinition.JSON_PROPERTY_REPORT_CURRENCY,
+  SubscriptionDefinition.JSON_PROPERTY_TRANSACTION_PROPERTIES
 })
 
 public class SubscriptionDefinition {
@@ -136,6 +137,11 @@ public class SubscriptionDefinition {
   @JsonProperty(JSON_PROPERTY_REPORT_CURRENCY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String reportCurrency;
+
+  public static final String JSON_PROPERTY_TRANSACTION_PROPERTIES = "transactionProperties";
+  @JsonProperty(JSON_PROPERTY_TRANSACTION_PROPERTIES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<String> transactionProperties;
 
   public SubscriptionDefinition() {
   }
@@ -460,6 +466,33 @@ public class SubscriptionDefinition {
   }
 
 
+  public SubscriptionDefinition transactionProperties(List<String> transactionProperties) {
+    this.transactionProperties = transactionProperties;
+    return this;
+  }
+
+  public SubscriptionDefinition addTransactionPropertiesItem(String transactionPropertiesItem) {
+    if (this.transactionProperties == null) {
+      this.transactionProperties = new ArrayList<>();
+    }
+    this.transactionProperties.add(transactionPropertiesItem);
+    return this;
+  }
+
+  /**
+   * The property keys each published transaction carries, as for propertyKeys on the transactions API, for example  Transaction/MyScope/Broker or Instrument/MyScope/Sector. Each must be defined, in the Transaction, Instrument,  Leg or Portfolio domain, and readable by the caller; a derived property is supported. Each transaction  carries these keys as well as its stored properties and the system properties, each key once. At most 20.  Only valid for a transactions subscription.
+   * @return transactionProperties
+   */
+  @javax.annotation.Nullable
+  public List<String> getTransactionProperties() {
+    return transactionProperties;
+  }
+
+  public void setTransactionProperties(List<String> transactionProperties) {
+    this.transactionProperties = transactionProperties;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -484,7 +517,8 @@ public class SubscriptionDefinition {
         Objects.equals(this.endEffectiveAt, subscriptionDefinition.endEffectiveAt) &&
         Objects.equals(this.effectiveForwardDays, subscriptionDefinition.effectiveForwardDays) &&
         Objects.equals(this.instrumentIdentifiers, subscriptionDefinition.instrumentIdentifiers) &&
-        Objects.equals(this.reportCurrency, subscriptionDefinition.reportCurrency);
+        Objects.equals(this.reportCurrency, subscriptionDefinition.reportCurrency) &&
+        Objects.equals(this.transactionProperties, subscriptionDefinition.transactionProperties);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -493,7 +527,7 @@ public class SubscriptionDefinition {
 
   @Override
  public int hashCode() {
-    return Objects.hash(scope, code, displayName, description, portfolioId, timelineId, timelineProperty, portfolioFilter, addressKeys, byTaxLots, subscriptionType, startEffectiveAt, endEffectiveAt, effectiveForwardDays, instrumentIdentifiers, reportCurrency);
+    return Objects.hash(scope, code, displayName, description, portfolioId, timelineId, timelineProperty, portfolioFilter, addressKeys, byTaxLots, subscriptionType, startEffectiveAt, endEffectiveAt, effectiveForwardDays, instrumentIdentifiers, reportCurrency, transactionProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -523,6 +557,7 @@ public class SubscriptionDefinition {
     sb.append("    effectiveForwardDays: ").append(toIndentedString(effectiveForwardDays)).append("\n");
     sb.append("    instrumentIdentifiers: ").append(toIndentedString(instrumentIdentifiers)).append("\n");
     sb.append("    reportCurrency: ").append(toIndentedString(reportCurrency)).append("\n");
+    sb.append("    transactionProperties: ").append(toIndentedString(transactionProperties)).append("\n");
     sb.append("}");
     return sb.toString();
   }

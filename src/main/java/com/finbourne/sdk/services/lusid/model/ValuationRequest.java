@@ -12,6 +12,7 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.AdditionalRecipeReference;
 import com.finbourne.sdk.services.lusid.model.AggregateSpec;
 import com.finbourne.sdk.services.lusid.model.MarketDataOverrides;
 import com.finbourne.sdk.services.lusid.model.OrderBySpec;
@@ -61,7 +62,8 @@ import com.finbourne.sdk.JSON;
   ValuationRequest.JSON_PROPERTY_MARKET_DATA_OVERRIDES,
   ValuationRequest.JSON_PROPERTY_CORPORATE_ACTION_SOURCE_ID,
   ValuationRequest.JSON_PROPERTY_SCENARIO,
-  ValuationRequest.JSON_PROPERTY_NOTIONAL_DEALING_COST_TABLE_ID
+  ValuationRequest.JSON_PROPERTY_NOTIONAL_DEALING_COST_TABLE_ID,
+  ValuationRequest.JSON_PROPERTY_ADDITIONAL_RECIPES
 })
 
 public class ValuationRequest {
@@ -144,6 +146,11 @@ public class ValuationRequest {
   @JsonProperty(JSON_PROPERTY_NOTIONAL_DEALING_COST_TABLE_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ResourceId notionalDealingCostTableId;
+
+  public static final String JSON_PROPERTY_ADDITIONAL_RECIPES = "additionalRecipes";
+  @JsonProperty(JSON_PROPERTY_ADDITIONAL_RECIPES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<AdditionalRecipeReference> additionalRecipes;
 
   public ValuationRequest() {
   }
@@ -492,6 +499,33 @@ public class ValuationRequest {
   }
 
 
+  public ValuationRequest additionalRecipes(List<AdditionalRecipeReference> additionalRecipes) {
+    this.additionalRecipes = additionalRecipes;
+    return this;
+  }
+
+  public ValuationRequest addAdditionalRecipesItem(AdditionalRecipeReference additionalRecipesItem) {
+    if (this.additionalRecipes == null) {
+      this.additionalRecipes = new ArrayList<>();
+    }
+    this.additionalRecipes.add(additionalRecipesItem);
+    return this;
+  }
+
+  /**
+   * Further recipes to value the same request under, one after another. Each is valued as if it were the recipe  of a separate request and returned as one block of additionalResults. Early access: off unless enabled for the client.
+   * @return additionalRecipes
+   */
+  @javax.annotation.Nullable
+  public List<AdditionalRecipeReference> getAdditionalRecipes() {
+    return additionalRecipes;
+  }
+
+  public void setAdditionalRecipes(List<AdditionalRecipeReference> additionalRecipes) {
+    this.additionalRecipes = additionalRecipes;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -516,7 +550,8 @@ public class ValuationRequest {
         Objects.equals(this.marketDataOverrides, valuationRequest.marketDataOverrides) &&
         Objects.equals(this.corporateActionSourceId, valuationRequest.corporateActionSourceId) &&
         Objects.equals(this.scenario, valuationRequest.scenario) &&
-        Objects.equals(this.notionalDealingCostTableId, valuationRequest.notionalDealingCostTableId);
+        Objects.equals(this.notionalDealingCostTableId, valuationRequest.notionalDealingCostTableId) &&
+        Objects.equals(this.additionalRecipes, valuationRequest.additionalRecipes);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -525,7 +560,7 @@ public class ValuationRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(recipeId, asAt, metrics, groupBy, filters, sort, reportCurrency, equipWithSubtotals, returnResultAsExpandedTypes, includeOrderFlow, portfolioEntityIds, valuationSchedule, marketDataOverrides, corporateActionSourceId, scenario, notionalDealingCostTableId);
+    return Objects.hash(recipeId, asAt, metrics, groupBy, filters, sort, reportCurrency, equipWithSubtotals, returnResultAsExpandedTypes, includeOrderFlow, portfolioEntityIds, valuationSchedule, marketDataOverrides, corporateActionSourceId, scenario, notionalDealingCostTableId, additionalRecipes);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -555,6 +590,7 @@ public class ValuationRequest {
     sb.append("    corporateActionSourceId: ").append(toIndentedString(corporateActionSourceId)).append("\n");
     sb.append("    scenario: ").append(toIndentedString(scenario)).append("\n");
     sb.append("    notionalDealingCostTableId: ").append(toIndentedString(notionalDealingCostTableId)).append("\n");
+    sb.append("    additionalRecipes: ").append(toIndentedString(additionalRecipes)).append("\n");
     sb.append("}");
     return sb.toString();
   }

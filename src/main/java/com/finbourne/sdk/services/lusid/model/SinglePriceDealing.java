@@ -39,7 +39,8 @@ import com.finbourne.sdk.JSON;
   SinglePriceDealing.JSON_PROPERTY_SWING_DIRECTION,
   SinglePriceDealing.JSON_PROPERTY_SWING_FROM,
   SinglePriceDealing.JSON_PROPERTY_PER_VALUATION_SOURCE,
-  SinglePriceDealing.JSON_PROPERTY_SPREAD_BPS
+  SinglePriceDealing.JSON_PROPERTY_SPREAD_BPS,
+  SinglePriceDealing.JSON_PROPERTY_PER_VALUATION_INCLUDES_NDC
 })
 
 public class SinglePriceDealing {
@@ -72,6 +73,11 @@ public class SinglePriceDealing {
   @JsonProperty(JSON_PROPERTY_SPREAD_BPS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal spreadBps;
+
+  public static final String JSON_PROPERTY_PER_VALUATION_INCLUDES_NDC = "perValuationIncludesNdc";
+  @JsonProperty(JSON_PROPERTY_PER_VALUATION_INCLUDES_NDC)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean perValuationIncludesNdc;
 
   public SinglePriceDealing() {
   }
@@ -190,6 +196,25 @@ public class SinglePriceDealing {
   }
 
 
+  public SinglePriceDealing perValuationIncludesNdc(Boolean perValuationIncludesNdc) {
+    this.perValuationIncludesNdc = perValuationIncludesNdc;
+    return this;
+  }
+
+  /**
+   * Whether the Bid or Offer price in perValuationSource was read including notional dealing costs. Absent when perValuationSource is.
+   * @return perValuationIncludesNdc
+   */
+  @javax.annotation.Nullable
+  public Boolean getPerValuationIncludesNdc() {
+    return perValuationIncludesNdc;
+  }
+
+  public void setPerValuationIncludesNdc(Boolean perValuationIncludesNdc) {
+    this.perValuationIncludesNdc = perValuationIncludesNdc;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -204,7 +229,8 @@ public class SinglePriceDealing {
         Objects.equals(this.swingDirection, singlePriceDealing.swingDirection) &&
         Objects.equals(this.swingFrom, singlePriceDealing.swingFrom) &&
         Objects.equals(this.perValuationSource, singlePriceDealing.perValuationSource) &&
-        (this.spreadBps == null ? singlePriceDealing.spreadBps == null : (singlePriceDealing.spreadBps != null && this.spreadBps.compareTo(singlePriceDealing.getSpreadBps()) == 0));
+        (this.spreadBps == null ? singlePriceDealing.spreadBps == null : (singlePriceDealing.spreadBps != null && this.spreadBps.compareTo(singlePriceDealing.getSpreadBps()) == 0)) &&
+        Objects.equals(this.perValuationIncludesNdc, singlePriceDealing.perValuationIncludesNdc);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -213,7 +239,7 @@ public class SinglePriceDealing {
 
   @Override
  public int hashCode() {
-    return Objects.hash(dealingPrice, swung, swingDirection, swingFrom, perValuationSource, spreadBps);
+    return Objects.hash(dealingPrice, swung, swingDirection, swingFrom, perValuationSource, spreadBps, perValuationIncludesNdc);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -233,6 +259,7 @@ public class SinglePriceDealing {
     sb.append("    swingFrom: ").append(toIndentedString(swingFrom)).append("\n");
     sb.append("    perValuationSource: ").append(toIndentedString(perValuationSource)).append("\n");
     sb.append("    spreadBps: ").append(toIndentedString(spreadBps)).append("\n");
+    sb.append("    perValuationIncludesNdc: ").append(toIndentedString(perValuationIncludesNdc)).append("\n");
     sb.append("}");
     return sb.toString();
   }

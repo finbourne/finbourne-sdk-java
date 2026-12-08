@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **effectiveForwardDays** | **Integer** | How far forward the subscription reports, as a number of calendar days past the live  edge — a rolling forward view that advances as time passes. | [optional] [default to Integer]
 **instrumentIdentifiers** | **List&lt;String&gt;** | The instrument identifiers each published change carries, as Instrument/default/{type} property keys, for  example Instrument/default/ClientInternal. Each must name an instrument identifier type. At most 5. | [optional] [default to List<String>]
 **reportCurrency** | **String** | The currency the report-currency values are given in, as a three-letter ISO code stored upper-case. Required  when addressKeys names any key other than the quantity, cost, current face, notional cost, variation margin  and currency keys: Holding/Units, Holding/SettledUnits, Holding/Cost/Dom, Holding/Cost/Pfolio,  Holding/CurrentFace, Holding/NotionalCost, Holding/VariationMargin, Holding/VariationMarginInPortfolioCcy,  Holding/HoldingType, Holding/DomCcy and Holding/PortfolioCcy. Not valid for a transactions subscription. | [optional] [default to String]
+**transactionProperties** | **List&lt;String&gt;** | The property keys each published transaction carries, as for propertyKeys on the transactions API, for example  Transaction/MyScope/Broker or Instrument/MyScope/Sector. Each must be defined, in the Transaction, Instrument,  Leg or Portfolio domain, and readable by the caller; a derived property is supported. Each transaction  carries these keys as well as its stored properties and the system properties, each key once. At most 20.  Only valid for a transactions subscription. | [optional] [default to List<String>]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.SubscriptionDefinition;
@@ -44,6 +45,7 @@ String subscriptionType = "example subscriptionType";
 @javax.annotation.Nullable Integer effectiveForwardDays = new Integer("100.00");
 @javax.annotation.Nullable List<String> instrumentIdentifiers = new List<String>();
 @javax.annotation.Nullable String reportCurrency = "example reportCurrency";
+@javax.annotation.Nullable List<String> transactionProperties = new List<String>();
 
 
 SubscriptionDefinition subscriptionDefinitionInstance = new SubscriptionDefinition()
@@ -62,7 +64,8 @@ SubscriptionDefinition subscriptionDefinitionInstance = new SubscriptionDefiniti
     .endEffectiveAt(endEffectiveAt)
     .effectiveForwardDays(effectiveForwardDays)
     .instrumentIdentifiers(instrumentIdentifiers)
-    .reportCurrency(reportCurrency);
+    .reportCurrency(reportCurrency)
+    .transactionProperties(transactionProperties);
 ```
 
 

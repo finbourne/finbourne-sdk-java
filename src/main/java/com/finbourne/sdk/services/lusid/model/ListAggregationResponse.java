@@ -12,6 +12,7 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.AdditionalRecipeResultOfListAggregationBlock;
 import com.finbourne.sdk.services.lusid.model.AggregationMeasureFailureDetail;
 import com.finbourne.sdk.services.lusid.model.Link;
 import com.finbourne.sdk.services.lusid.model.RecipeProvenance;
@@ -57,7 +58,8 @@ import com.finbourne.sdk.JSON;
   ListAggregationResponse.JSON_PROPERTY_SCENARIO_DIAGNOSTICS,
   ListAggregationResponse.JSON_PROPERTY_RECIPE_PROVENANCE,
   ListAggregationResponse.JSON_PROPERTY_WARNINGS,
-  ListAggregationResponse.JSON_PROPERTY_LINKS
+  ListAggregationResponse.JSON_PROPERTY_LINKS,
+  ListAggregationResponse.JSON_PROPERTY_ADDITIONAL_RESULTS
 })
 
 public class ListAggregationResponse {
@@ -120,6 +122,11 @@ public class ListAggregationResponse {
   @JsonProperty(JSON_PROPERTY_LINKS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<Link> links;
+
+  public static final String JSON_PROPERTY_ADDITIONAL_RESULTS = "additionalResults";
+  @JsonProperty(JSON_PROPERTY_ADDITIONAL_RESULTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<AdditionalRecipeResultOfListAggregationBlock> additionalResults;
 
   public ListAggregationResponse() {
   }
@@ -384,6 +391,33 @@ public class ListAggregationResponse {
   }
 
 
+  public ListAggregationResponse additionalResults(List<AdditionalRecipeResultOfListAggregationBlock> additionalResults) {
+    this.additionalResults = additionalResults;
+    return this;
+  }
+
+  public ListAggregationResponse addAdditionalResultsItem(AdditionalRecipeResultOfListAggregationBlock additionalResultsItem) {
+    if (this.additionalResults == null) {
+      this.additionalResults = new ArrayList<>();
+    }
+    this.additionalResults.add(additionalResultsItem);
+    return this;
+  }
+
+  /**
+   * One entry per element of the request&#39;s additionalRecipes, in request order. Absent when none was requested.  Blocks are alternatives: join them by the groupBy key values and never by row position.
+   * @return additionalResults
+   */
+  @javax.annotation.Nullable
+  public List<AdditionalRecipeResultOfListAggregationBlock> getAdditionalResults() {
+    return additionalResults;
+  }
+
+  public void setAdditionalResults(List<AdditionalRecipeResultOfListAggregationBlock> additionalResults) {
+    this.additionalResults = additionalResults;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -404,7 +438,8 @@ public class ListAggregationResponse {
         Objects.equals(this.scenarioDiagnostics, listAggregationResponse.scenarioDiagnostics) &&
         Objects.equals(this.recipeProvenance, listAggregationResponse.recipeProvenance) &&
         Objects.equals(this.warnings, listAggregationResponse.warnings) &&
-        Objects.equals(this.links, listAggregationResponse.links);
+        Objects.equals(this.links, listAggregationResponse.links) &&
+        Objects.equals(this.additionalResults, listAggregationResponse.additionalResults);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -413,7 +448,7 @@ public class ListAggregationResponse {
 
   @Override
  public int hashCode() {
-    return Objects.hash(aggregationEffectiveAt, aggregationAsAt, href, data, aggregationCurrency, dataSchema, aggregationFailures, recipeId, scenarioDiagnostics, recipeProvenance, warnings, links);
+    return Objects.hash(aggregationEffectiveAt, aggregationAsAt, href, data, aggregationCurrency, dataSchema, aggregationFailures, recipeId, scenarioDiagnostics, recipeProvenance, warnings, links, additionalResults);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -439,6 +474,7 @@ public class ListAggregationResponse {
     sb.append("    recipeProvenance: ").append(toIndentedString(recipeProvenance)).append("\n");
     sb.append("    warnings: ").append(toIndentedString(warnings)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
+    sb.append("    additionalResults: ").append(toIndentedString(additionalResults)).append("\n");
     sb.append("}");
     return sb.toString();
   }
