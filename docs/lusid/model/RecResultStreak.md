@@ -12,6 +12,8 @@ Name | Type | Description | Notes
 **startResult** | [**RecAgedResult**](RecAgedResult.md) |  | [default to RecAgedResult]
 **differenceStreak** | [**RecResultSubStreak**](RecResultSubStreak.md) |  | [default to RecResultSubStreak]
 **openStreak** | [**RecResultSubStreak**](RecResultSubStreak.md) |  | [default to RecResultSubStreak]
+**countComments** | **Integer** | The number of comments on all earlier members of the streak, open or closed, as they stood at this result&#39;s latest run. Comments on a member whose result has since been cleared are not counted. Read from the members&#39; current comments at the run, so a comment added, edited or deleted later shows when this instance is re-run. | [default to Integer]
+**latestComment** | [**RecResultStreakComment**](RecResultStreakComment.md) |  | [optional] [default to RecResultStreakComment]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.RecResultStreak;
@@ -25,6 +27,8 @@ Integer countInstances = new Integer("100.00");
 RecAgedResult startResult = new RecAgedResult();
 RecResultSubStreak differenceStreak = new RecResultSubStreak();
 RecResultSubStreak openStreak = new RecResultSubStreak();
+Integer countComments = new Integer("100.00");
+RecResultStreakComment latestComment = new RecResultStreakComment();
 
 
 RecResultStreak recResultStreakInstance = new RecResultStreak()
@@ -33,7 +37,9 @@ RecResultStreak recResultStreakInstance = new RecResultStreak()
     .countInstances(countInstances)
     .startResult(startResult)
     .differenceStreak(differenceStreak)
-    .openStreak(openStreak);
+    .openStreak(openStreak)
+    .countComments(countComments)
+    .latestComment(latestComment);
 ```
 
 

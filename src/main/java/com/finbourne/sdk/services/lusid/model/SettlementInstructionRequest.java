@@ -54,7 +54,8 @@ import com.finbourne.sdk.JSON;
   SettlementInstructionRequest.JSON_PROPERTY_CUSTODIAN_ACCOUNT_OVERRIDE,
   SettlementInstructionRequest.JSON_PROPERTY_INSTRUCTION_TO_PORTFOLIO_RATE,
   SettlementInstructionRequest.JSON_PROPERTY_SETTLEMENT_IN_LIEU,
-  SettlementInstructionRequest.JSON_PROPERTY_PROPERTIES
+  SettlementInstructionRequest.JSON_PROPERTY_PROPERTIES,
+  SettlementInstructionRequest.JSON_PROPERTY_APPLY_TOLERANCE
 })
 
 public class SettlementInstructionRequest {
@@ -122,6 +123,11 @@ public class SettlementInstructionRequest {
   @JsonProperty(JSON_PROPERTY_PROPERTIES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<PerpetualProperty> properties;
+
+  public static final String JSON_PROPERTY_APPLY_TOLERANCE = "applyTolerance";
+  @JsonProperty(JSON_PROPERTY_APPLY_TOLERANCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean applyTolerance;
 
   public SettlementInstructionRequest() {
   }
@@ -397,6 +403,25 @@ public class SettlementInstructionRequest {
   }
 
 
+  public SettlementInstructionRequest applyTolerance(Boolean applyTolerance) {
+    this.applyTolerance = applyTolerance;
+    return this;
+  }
+
+  /**
+   * Get applyTolerance
+   * @return applyTolerance
+   */
+  @javax.annotation.Nullable
+  public Boolean getApplyTolerance() {
+    return applyTolerance;
+  }
+
+  public void setApplyTolerance(Boolean applyTolerance) {
+    this.applyTolerance = applyTolerance;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -418,7 +443,8 @@ public class SettlementInstructionRequest {
         Objects.equals(this.custodianAccountOverride, settlementInstructionRequest.custodianAccountOverride) &&
         (this.instructionToPortfolioRate == null ? settlementInstructionRequest.instructionToPortfolioRate == null : (settlementInstructionRequest.instructionToPortfolioRate != null && this.instructionToPortfolioRate.compareTo(settlementInstructionRequest.getInstructionToPortfolioRate()) == 0)) &&
         Objects.equals(this.settlementInLieu, settlementInstructionRequest.settlementInLieu) &&
-        Objects.equals(this.properties, settlementInstructionRequest.properties);
+        Objects.equals(this.properties, settlementInstructionRequest.properties) &&
+        Objects.equals(this.applyTolerance, settlementInstructionRequest.applyTolerance);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -427,7 +453,7 @@ public class SettlementInstructionRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(settlementInstructionId, transactionId, settlementCategory, instructionType, instrumentIdentifiers, contractualSettlementDate, actualSettlementDate, units, subHoldingKeyOverrides, custodianAccountOverride, instructionToPortfolioRate, settlementInLieu, properties);
+    return Objects.hash(settlementInstructionId, transactionId, settlementCategory, instructionType, instrumentIdentifiers, contractualSettlementDate, actualSettlementDate, units, subHoldingKeyOverrides, custodianAccountOverride, instructionToPortfolioRate, settlementInLieu, properties, applyTolerance);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -454,6 +480,7 @@ public class SettlementInstructionRequest {
     sb.append("    instructionToPortfolioRate: ").append(toIndentedString(instructionToPortfolioRate)).append("\n");
     sb.append("    settlementInLieu: ").append(toIndentedString(settlementInLieu)).append("\n");
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
+    sb.append("    applyTolerance: ").append(toIndentedString(applyTolerance)).append("\n");
     sb.append("}");
     return sb.toString();
   }

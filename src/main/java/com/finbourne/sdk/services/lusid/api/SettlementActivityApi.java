@@ -169,7 +169,7 @@ public class SettlementActivityApi {
     }
 
     /**
-     * [EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity
+     * QuerySettlementActivity: Query Settlement Activity
      * Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.
      * @param settlementActivityQuery The query parameters controlling which settlement activity is returned. (required)
      * @return ApiResponse&lt;ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery&gt;
@@ -189,7 +189,7 @@ public class SettlementActivityApi {
     }
 
     /**
-     * [EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity
+     * QuerySettlementActivity: Query Settlement Activity
      * Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.Use any specified configuration options to override any other configuration for this request only
      * @param settlementActivityQuery The query parameters controlling which settlement activity is returned. (required)
      * @return ApiResponse&lt;ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery&gt;
@@ -209,7 +209,7 @@ public class SettlementActivityApi {
     }
 
     /**
-     * [EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity (asynchronously)
+     * QuerySettlementActivity: Query Settlement Activity (asynchronously)
      * Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.
      * @param settlementActivityQuery The query parameters controlling which settlement activity is returned. (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -230,7 +230,7 @@ public class SettlementActivityApi {
     }
 
     /**
-     * [EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity (asynchronously)
+     * QuerySettlementActivity: Query Settlement Activity (asynchronously)
      * Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.Use any specified configuration options to override any other configuration for this request only
      * @param settlementActivityQuery The query parameters controlling which settlement activity is returned. (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -374,7 +374,7 @@ public class SettlementActivityApi {
     }
 
     /**
-     * [EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity
+     * QuerySettlementActivity: Query Settlement Activity
      * Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.
      * @param settlementActivityQuery The query parameters controlling which settlement activity is returned. (required)
      * @return APIquerySettlementActivityRequest

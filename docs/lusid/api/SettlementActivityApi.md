@@ -4,7 +4,7 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
-| [**querySettlementActivity**](SettlementActivityApi.md#querySettlementActivity) | **POST** /api/api/settlementactivities/$query | [EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity |
+| [**querySettlementActivity**](SettlementActivityApi.md#querySettlementActivity) | **POST** /api/api/settlementactivities/$query | QuerySettlementActivity: Query Settlement Activity |
 
 
 
@@ -12,7 +12,7 @@ All URIs are relative to *http://localhost*
 
 > ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery querySettlementActivity(settlementActivityQuery)
 
-[EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity
+QuerySettlementActivity: Query Settlement Activity
 
 Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.
 

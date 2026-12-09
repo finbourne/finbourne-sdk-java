@@ -25,6 +25,7 @@ import com.finbourne.sdk.services.lusid.model.Property;
 import com.finbourne.sdk.services.lusid.model.ReportingPrice;
 import com.finbourne.sdk.services.lusid.model.ResourceId;
 import com.finbourne.sdk.services.lusid.model.ShareClass;
+import com.finbourne.sdk.services.lusid.model.TimeZoneConventions;
 import com.finbourne.sdk.services.lusid.model.Version;
 import com.finbourne.sdk.services.lusid.model.WhtParameters;
 import java.io.IOException;
@@ -86,6 +87,7 @@ import com.finbourne.sdk.JSON;
   Fund.JSON_PROPERTY_WHT_PARAMETERS,
   Fund.JSON_PROPERTY_VALUATION_TEMPLATE_ID,
   Fund.JSON_PROPERTY_PARTNERSHIP_ACCOUNTING_PORTFOLIO_ID,
+  Fund.JSON_PROPERTY_TIME_ZONE_CONVENTIONS,
   Fund.JSON_PROPERTY_LINKS
 })
 
@@ -244,6 +246,11 @@ public class Fund {
   @JsonProperty(JSON_PROPERTY_PARTNERSHIP_ACCOUNTING_PORTFOLIO_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ResourceId partnershipAccountingPortfolioId;
+
+  public static final String JSON_PROPERTY_TIME_ZONE_CONVENTIONS = "timeZoneConventions";
+  @JsonProperty(JSON_PROPERTY_TIME_ZONE_CONVENTIONS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private TimeZoneConventions timeZoneConventions;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -898,6 +905,25 @@ public class Fund {
   }
 
 
+  public Fund timeZoneConventions(TimeZoneConventions timeZoneConventions) {
+    this.timeZoneConventions = timeZoneConventions;
+    return this;
+  }
+
+  /**
+   * Get timeZoneConventions
+   * @return timeZoneConventions
+   */
+  @javax.annotation.Nullable
+  public TimeZoneConventions getTimeZoneConventions() {
+    return timeZoneConventions;
+  }
+
+  public void setTimeZoneConventions(TimeZoneConventions timeZoneConventions) {
+    this.timeZoneConventions = timeZoneConventions;
+  }
+
+
   public Fund links(List<Link> links) {
     this.links = links;
     return this;
@@ -965,6 +991,7 @@ public class Fund {
         Objects.equals(this.whtParameters, fund.whtParameters) &&
         Objects.equals(this.valuationTemplateId, fund.valuationTemplateId) &&
         Objects.equals(this.partnershipAccountingPortfolioId, fund.partnershipAccountingPortfolioId) &&
+        Objects.equals(this.timeZoneConventions, fund.timeZoneConventions) &&
         Objects.equals(this.links, fund.links);
   }
 
@@ -974,7 +1001,7 @@ public class Fund {
 
   @Override
  public int hashCode() {
-    return Objects.hash(href, id, displayName, description, baseCurrency, investorStructure, portfolioIds, fundConfigurationId, shortCode, aborId, shareClassInstruments, type, taxTransparency, inceptionDate, decimalPlaces, yearEndDate, primaryNavType, additionalNavTypes, properties, createInstrument, instrumentScope, allocationGroups, shareClasses, fundInstrument, pricingMethodology, reportingPrices, dealingEstimates, version, whtParameters, valuationTemplateId, partnershipAccountingPortfolioId, links);
+    return Objects.hash(href, id, displayName, description, baseCurrency, investorStructure, portfolioIds, fundConfigurationId, shortCode, aborId, shareClassInstruments, type, taxTransparency, inceptionDate, decimalPlaces, yearEndDate, primaryNavType, additionalNavTypes, properties, createInstrument, instrumentScope, allocationGroups, shareClasses, fundInstrument, pricingMethodology, reportingPrices, dealingEstimates, version, whtParameters, valuationTemplateId, partnershipAccountingPortfolioId, timeZoneConventions, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1019,6 +1046,7 @@ public class Fund {
     sb.append("    whtParameters: ").append(toIndentedString(whtParameters)).append("\n");
     sb.append("    valuationTemplateId: ").append(toIndentedString(valuationTemplateId)).append("\n");
     sb.append("    partnershipAccountingPortfolioId: ").append(toIndentedString(partnershipAccountingPortfolioId)).append("\n");
+    sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

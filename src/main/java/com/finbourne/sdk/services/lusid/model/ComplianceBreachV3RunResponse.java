@@ -33,11 +33,11 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * One compliance run that saw a breach: the run, when it completed, and the result it had for the breach&#39;s rule and  portfolio.
+ * One compliance run that saw a breach: the run, the instant it evaluated at, and the result it had for the breach&#39;s  rule and portfolio.
  */
 @JsonPropertyOrder({
   ComplianceBreachV3RunResponse.JSON_PROPERTY_RUN_ID,
-  ComplianceBreachV3RunResponse.JSON_PROPERTY_COMPLETED_AT,
+  ComplianceBreachV3RunResponse.JSON_PROPERTY_EVALUATED_AT,
   ComplianceBreachV3RunResponse.JSON_PROPERTY_RESULT
 })
 
@@ -47,10 +47,10 @@ public class ComplianceBreachV3RunResponse {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ResourceId runId;
 
-  public static final String JSON_PROPERTY_COMPLETED_AT = "completedAt";
-  @JsonProperty(JSON_PROPERTY_COMPLETED_AT)
+  public static final String JSON_PROPERTY_EVALUATED_AT = "evaluatedAt";
+  @JsonProperty(JSON_PROPERTY_EVALUATED_AT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private OffsetDateTime completedAt;
+  private OffsetDateTime evaluatedAt;
 
   public static final String JSON_PROPERTY_RESULT = "result";
   @JsonProperty(JSON_PROPERTY_RESULT)
@@ -79,22 +79,22 @@ public class ComplianceBreachV3RunResponse {
   }
 
 
-  public ComplianceBreachV3RunResponse completedAt(OffsetDateTime completedAt) {
-    this.completedAt = completedAt;
+  public ComplianceBreachV3RunResponse evaluatedAt(OffsetDateTime evaluatedAt) {
+    this.evaluatedAt = evaluatedAt;
     return this;
   }
 
   /**
-   * Get completedAt
-   * @return completedAt
+   * Get evaluatedAt
+   * @return evaluatedAt
    */
   @javax.annotation.Nullable
-  public OffsetDateTime getCompletedAt() {
-    return completedAt;
+  public OffsetDateTime getEvaluatedAt() {
+    return evaluatedAt;
   }
 
-  public void setCompletedAt(OffsetDateTime completedAt) {
-    this.completedAt = completedAt;
+  public void setEvaluatedAt(OffsetDateTime evaluatedAt) {
+    this.evaluatedAt = evaluatedAt;
   }
 
 
@@ -127,7 +127,7 @@ public class ComplianceBreachV3RunResponse {
     }
     ComplianceBreachV3RunResponse complianceBreachV3RunResponse = (ComplianceBreachV3RunResponse) o;
     return Objects.equals(this.runId, complianceBreachV3RunResponse.runId) &&
-        Objects.equals(this.completedAt, complianceBreachV3RunResponse.completedAt) &&
+        Objects.equals(this.evaluatedAt, complianceBreachV3RunResponse.evaluatedAt) &&
         Objects.equals(this.result, complianceBreachV3RunResponse.result);
   }
 
@@ -137,7 +137,7 @@ public class ComplianceBreachV3RunResponse {
 
   @Override
  public int hashCode() {
-    return Objects.hash(runId, completedAt, result);
+    return Objects.hash(runId, evaluatedAt, result);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -152,7 +152,7 @@ public class ComplianceBreachV3RunResponse {
     StringBuilder sb = new StringBuilder();
     sb.append("class ComplianceBreachV3RunResponse {\n");
     sb.append("    runId: ").append(toIndentedString(runId)).append("\n");
-    sb.append("    completedAt: ").append(toIndentedString(completedAt)).append("\n");
+    sb.append("    evaluatedAt: ").append(toIndentedString(evaluatedAt)).append("\n");
     sb.append("    result: ").append(toIndentedString(result)).append("\n");
     sb.append("}");
     return sb.toString();

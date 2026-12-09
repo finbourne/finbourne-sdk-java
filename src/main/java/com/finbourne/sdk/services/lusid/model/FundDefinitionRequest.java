@@ -21,6 +21,7 @@ import com.finbourne.sdk.services.lusid.model.Property;
 import com.finbourne.sdk.services.lusid.model.ReportingPrice;
 import com.finbourne.sdk.services.lusid.model.ResourceId;
 import com.finbourne.sdk.services.lusid.model.ShareClassDefinition;
+import com.finbourne.sdk.services.lusid.model.TimeZoneConventions;
 import com.finbourne.sdk.services.lusid.model.WhtParameters;
 import java.io.IOException;
 import java.time.OffsetDateTime;
@@ -74,7 +75,8 @@ import com.finbourne.sdk.JSON;
   FundDefinitionRequest.JSON_PROPERTY_DEALING_ESTIMATES,
   FundDefinitionRequest.JSON_PROPERTY_WHT_PARAMETERS,
   FundDefinitionRequest.JSON_PROPERTY_VALUATION_TEMPLATE_ID,
-  FundDefinitionRequest.JSON_PROPERTY_PARTNERSHIP_ACCOUNTING_PORTFOLIO_ID
+  FundDefinitionRequest.JSON_PROPERTY_PARTNERSHIP_ACCOUNTING_PORTFOLIO_ID,
+  FundDefinitionRequest.JSON_PROPERTY_TIME_ZONE_CONVENTIONS
 })
 
 public class FundDefinitionRequest {
@@ -207,6 +209,11 @@ public class FundDefinitionRequest {
   @JsonProperty(JSON_PROPERTY_PARTNERSHIP_ACCOUNTING_PORTFOLIO_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ResourceId partnershipAccountingPortfolioId;
+
+  public static final String JSON_PROPERTY_TIME_ZONE_CONVENTIONS = "timeZoneConventions";
+  @JsonProperty(JSON_PROPERTY_TIME_ZONE_CONVENTIONS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private TimeZoneConventions timeZoneConventions;
 
   public FundDefinitionRequest() {
   }
@@ -761,6 +768,25 @@ public class FundDefinitionRequest {
   }
 
 
+  public FundDefinitionRequest timeZoneConventions(TimeZoneConventions timeZoneConventions) {
+    this.timeZoneConventions = timeZoneConventions;
+    return this;
+  }
+
+  /**
+   * Get timeZoneConventions
+   * @return timeZoneConventions
+   */
+  @javax.annotation.Nullable
+  public TimeZoneConventions getTimeZoneConventions() {
+    return timeZoneConventions;
+  }
+
+  public void setTimeZoneConventions(TimeZoneConventions timeZoneConventions) {
+    this.timeZoneConventions = timeZoneConventions;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -795,7 +821,8 @@ public class FundDefinitionRequest {
         Objects.equals(this.dealingEstimates, fundDefinitionRequest.dealingEstimates) &&
         Objects.equals(this.whtParameters, fundDefinitionRequest.whtParameters) &&
         Objects.equals(this.valuationTemplateId, fundDefinitionRequest.valuationTemplateId) &&
-        Objects.equals(this.partnershipAccountingPortfolioId, fundDefinitionRequest.partnershipAccountingPortfolioId);
+        Objects.equals(this.partnershipAccountingPortfolioId, fundDefinitionRequest.partnershipAccountingPortfolioId) &&
+        Objects.equals(this.timeZoneConventions, fundDefinitionRequest.timeZoneConventions);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -804,7 +831,7 @@ public class FundDefinitionRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(code, shortCode, displayName, description, baseCurrency, investorStructure, portfolioIds, fundConfigurationId, shareClassInstrumentScopes, shareClassInstruments, type, taxTransparency, inceptionDate, decimalPlaces, primaryNavType, additionalNavTypes, properties, createInstrument, instrumentScope, shareClasses, pricingMethodology, reportingPrices, dealingEstimates, whtParameters, valuationTemplateId, partnershipAccountingPortfolioId);
+    return Objects.hash(code, shortCode, displayName, description, baseCurrency, investorStructure, portfolioIds, fundConfigurationId, shareClassInstrumentScopes, shareClassInstruments, type, taxTransparency, inceptionDate, decimalPlaces, primaryNavType, additionalNavTypes, properties, createInstrument, instrumentScope, shareClasses, pricingMethodology, reportingPrices, dealingEstimates, whtParameters, valuationTemplateId, partnershipAccountingPortfolioId, timeZoneConventions);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -844,6 +871,7 @@ public class FundDefinitionRequest {
     sb.append("    whtParameters: ").append(toIndentedString(whtParameters)).append("\n");
     sb.append("    valuationTemplateId: ").append(toIndentedString(valuationTemplateId)).append("\n");
     sb.append("    partnershipAccountingPortfolioId: ").append(toIndentedString(partnershipAccountingPortfolioId)).append("\n");
+    sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
     sb.append("}");
     return sb.toString();
   }

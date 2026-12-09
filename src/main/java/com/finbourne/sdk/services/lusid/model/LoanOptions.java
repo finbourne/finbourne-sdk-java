@@ -33,7 +33,8 @@ import com.finbourne.sdk.JSON;
  * Options for loan facilities and their contracts.
  */
 @JsonPropertyOrder({
-  LoanOptions.JSON_PROPERTY_ENHANCED_ROUNDING
+  LoanOptions.JSON_PROPERTY_ENHANCED_ROUNDING,
+  LoanOptions.JSON_PROPERTY_PRECISE_INTEREST_CALCULATION
 })
 
 public class LoanOptions {
@@ -41,6 +42,11 @@ public class LoanOptions {
   @JsonProperty(JSON_PROPERTY_ENHANCED_ROUNDING)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean enhancedRounding;
+
+  public static final String JSON_PROPERTY_PRECISE_INTEREST_CALCULATION = "preciseInterestCalculation";
+  @JsonProperty(JSON_PROPERTY_PRECISE_INTEREST_CALCULATION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean preciseInterestCalculation;
 
   public LoanOptions() {
   }
@@ -64,6 +70,25 @@ public class LoanOptions {
   }
 
 
+  public LoanOptions preciseInterestCalculation(Boolean preciseInterestCalculation) {
+    this.preciseInterestCalculation = preciseInterestCalculation;
+    return this;
+  }
+
+  /**
+   * If true, loan interest payments follow the principal that earned the interest. A principal repayment made  without interest holds back the interest that principal has earned in the current interest period, and that  interest is paid on the next scheduled interest date. A later repayment with interest, or a partial rollover  with interest, in the same period then pays interest only on the principal it repays. If false, interest is  calculated as before. Defaults to false.
+   * @return preciseInterestCalculation
+   */
+  @javax.annotation.Nullable
+  public Boolean getPreciseInterestCalculation() {
+    return preciseInterestCalculation;
+  }
+
+  public void setPreciseInterestCalculation(Boolean preciseInterestCalculation) {
+    this.preciseInterestCalculation = preciseInterestCalculation;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -73,12 +98,13 @@ public class LoanOptions {
       return false;
     }
     LoanOptions loanOptions = (LoanOptions) o;
-    return Objects.equals(this.enhancedRounding, loanOptions.enhancedRounding);
+    return Objects.equals(this.enhancedRounding, loanOptions.enhancedRounding) &&
+        Objects.equals(this.preciseInterestCalculation, loanOptions.preciseInterestCalculation);
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(enhancedRounding);
+    return Objects.hash(enhancedRounding, preciseInterestCalculation);
   }
 
   @Override
@@ -86,6 +112,7 @@ public class LoanOptions {
     StringBuilder sb = new StringBuilder();
     sb.append("class LoanOptions {\n");
     sb.append("    enhancedRounding: ").append(toIndentedString(enhancedRounding)).append("\n");
+    sb.append("    preciseInterestCalculation: ").append(toIndentedString(preciseInterestCalculation)).append("\n");
     sb.append("}");
     return sb.toString();
   }

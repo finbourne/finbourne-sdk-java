@@ -13,6 +13,7 @@
 package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.RecAgedResult;
+import com.finbourne.sdk.services.lusid.model.RecResultStreakComment;
 import com.finbourne.sdk.services.lusid.model.RecResultStreakPredecessor;
 import com.finbourne.sdk.services.lusid.model.RecResultSubStreak;
 import java.io.IOException;
@@ -41,7 +42,9 @@ import com.finbourne.sdk.JSON;
   RecResultStreak.JSON_PROPERTY_COUNT_INSTANCES,
   RecResultStreak.JSON_PROPERTY_START_RESULT,
   RecResultStreak.JSON_PROPERTY_DIFFERENCE_STREAK,
-  RecResultStreak.JSON_PROPERTY_OPEN_STREAK
+  RecResultStreak.JSON_PROPERTY_OPEN_STREAK,
+  RecResultStreak.JSON_PROPERTY_COUNT_COMMENTS,
+  RecResultStreak.JSON_PROPERTY_LATEST_COMMENT
 })
 
 public class RecResultStreak {
@@ -74,6 +77,16 @@ public class RecResultStreak {
   @JsonProperty(JSON_PROPERTY_OPEN_STREAK)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private RecResultSubStreak openStreak;
+
+  public static final String JSON_PROPERTY_COUNT_COMMENTS = "countComments";
+  @JsonProperty(JSON_PROPERTY_COUNT_COMMENTS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private Integer countComments;
+
+  public static final String JSON_PROPERTY_LATEST_COMMENT = "latestComment";
+  @JsonProperty(JSON_PROPERTY_LATEST_COMMENT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private RecResultStreakComment latestComment;
 
   public RecResultStreak() {
   }
@@ -192,6 +205,44 @@ public class RecResultStreak {
   }
 
 
+  public RecResultStreak countComments(Integer countComments) {
+    this.countComments = countComments;
+    return this;
+  }
+
+  /**
+   * The number of comments on all earlier members of the streak, open or closed, as they stood at this result&#39;s latest run. Comments on a member whose result has since been cleared are not counted. Read from the members&#39; current comments at the run, so a comment added, edited or deleted later shows when this instance is re-run.
+   * @return countComments
+   */
+  @javax.annotation.Nonnull
+  public Integer getCountComments() {
+    return countComments;
+  }
+
+  public void setCountComments(Integer countComments) {
+    this.countComments = countComments;
+  }
+
+
+  public RecResultStreak latestComment(RecResultStreakComment latestComment) {
+    this.latestComment = latestComment;
+    return this;
+  }
+
+  /**
+   * Get latestComment
+   * @return latestComment
+   */
+  @javax.annotation.Nullable
+  public RecResultStreakComment getLatestComment() {
+    return latestComment;
+  }
+
+  public void setLatestComment(RecResultStreakComment latestComment) {
+    this.latestComment = latestComment;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -206,12 +257,14 @@ public class RecResultStreak {
         Objects.equals(this.countInstances, recResultStreak.countInstances) &&
         Objects.equals(this.startResult, recResultStreak.startResult) &&
         Objects.equals(this.differenceStreak, recResultStreak.differenceStreak) &&
-        Objects.equals(this.openStreak, recResultStreak.openStreak);
+        Objects.equals(this.openStreak, recResultStreak.openStreak) &&
+        Objects.equals(this.countComments, recResultStreak.countComments) &&
+        Objects.equals(this.latestComment, recResultStreak.latestComment);
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(predecessor, age, countInstances, startResult, differenceStreak, openStreak);
+    return Objects.hash(predecessor, age, countInstances, startResult, differenceStreak, openStreak, countComments, latestComment);
   }
 
   @Override
@@ -224,6 +277,8 @@ public class RecResultStreak {
     sb.append("    startResult: ").append(toIndentedString(startResult)).append("\n");
     sb.append("    differenceStreak: ").append(toIndentedString(differenceStreak)).append("\n");
     sb.append("    openStreak: ").append(toIndentedString(openStreak)).append("\n");
+    sb.append("    countComments: ").append(toIndentedString(countComments)).append("\n");
+    sb.append("    latestComment: ").append(toIndentedString(latestComment)).append("\n");
     sb.append("}");
     return sb.toString();
   }

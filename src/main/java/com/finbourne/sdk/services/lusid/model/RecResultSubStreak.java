@@ -37,7 +37,8 @@ import com.finbourne.sdk.JSON;
 @JsonPropertyOrder({
   RecResultSubStreak.JSON_PROPERTY_AGE,
   RecResultSubStreak.JSON_PROPERTY_COUNT_INSTANCES,
-  RecResultSubStreak.JSON_PROPERTY_START_RESULT
+  RecResultSubStreak.JSON_PROPERTY_START_RESULT,
+  RecResultSubStreak.JSON_PROPERTY_COUNT_COMMENTS
 })
 
 public class RecResultSubStreak {
@@ -55,6 +56,11 @@ public class RecResultSubStreak {
   @JsonProperty(JSON_PROPERTY_START_RESULT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private RecAgedResult startResult;
+
+  public static final String JSON_PROPERTY_COUNT_COMMENTS = "countComments";
+  @JsonProperty(JSON_PROPERTY_COUNT_COMMENTS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private Integer countComments;
 
   public RecResultSubStreak() {
   }
@@ -116,6 +122,25 @@ public class RecResultSubStreak {
   }
 
 
+  public RecResultSubStreak countComments(Integer countComments) {
+    this.countComments = countComments;
+    return this;
+  }
+
+  /**
+   * The number of comments on the earlier members of the sub-streak, as they stood at this result&#39;s latest run. 0 when the predecessor does not extend the sub-streak.
+   * @return countComments
+   */
+  @javax.annotation.Nonnull
+  public Integer getCountComments() {
+    return countComments;
+  }
+
+  public void setCountComments(Integer countComments) {
+    this.countComments = countComments;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -127,7 +152,8 @@ public class RecResultSubStreak {
     RecResultSubStreak recResultSubStreak = (RecResultSubStreak) o;
     return Objects.equals(this.age, recResultSubStreak.age) &&
         Objects.equals(this.countInstances, recResultSubStreak.countInstances) &&
-        Objects.equals(this.startResult, recResultSubStreak.startResult);
+        Objects.equals(this.startResult, recResultSubStreak.startResult) &&
+        Objects.equals(this.countComments, recResultSubStreak.countComments);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -136,7 +162,7 @@ public class RecResultSubStreak {
 
   @Override
  public int hashCode() {
-    return Objects.hash(age, countInstances, startResult);
+    return Objects.hash(age, countInstances, startResult, countComments);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -153,6 +179,7 @@ public class RecResultSubStreak {
     sb.append("    age: ").append(toIndentedString(age)).append("\n");
     sb.append("    countInstances: ").append(toIndentedString(countInstances)).append("\n");
     sb.append("    startResult: ").append(toIndentedString(startResult)).append("\n");
+    sb.append("    countComments: ").append(toIndentedString(countComments)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -40,7 +40,8 @@ import com.finbourne.sdk.JSON;
   Compounding.JSON_PROPERTY_RESET_FREQUENCY,
   Compounding.JSON_PROPERTY_SHIFT,
   Compounding.JSON_PROPERTY_SPREAD_COMPOUNDING_METHOD,
-  Compounding.JSON_PROPERTY_ROUNDING_PRECISION
+  Compounding.JSON_PROPERTY_ROUNDING_PRECISION,
+  Compounding.JSON_PROPERTY_RESET_GRID_ANCHOR
 })
 
 public class Compounding {
@@ -78,6 +79,11 @@ public class Compounding {
   @JsonProperty(JSON_PROPERTY_ROUNDING_PRECISION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Integer roundingPrecision;
+
+  public static final String JSON_PROPERTY_RESET_GRID_ANCHOR = "resetGridAnchor";
+  @JsonProperty(JSON_PROPERTY_RESET_GRID_ANCHOR)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String resetGridAnchor;
 
   public Compounding() {
   }
@@ -215,6 +221,25 @@ public class Compounding {
   }
 
 
+  public Compounding resetGridAnchor(String resetGridAnchor) {
+    this.resetGridAnchor = resetGridAnchor;
+    return this;
+  }
+
+  /**
+   * Where the grid of reset dates starts when the reset frequency is longer than one day.  PaymentPeriodStart restarts the grid at each payment period. LegStart runs it on from the leg&#39;s start date  by whole multiples of the reset frequency, so a payment period&#39;s first and last reset periods can be  stubs of a grid period, each fixing on the grid date (for example weekly CNY FR007 resets).  LegStart cannot be used with CompoundingMethod &#39;CompoundedIndex&#39; or annualised direct rates.    Default value: PaymentPeriodStart. Available values: PaymentPeriodStart, LegStart.
+   * @return resetGridAnchor
+   */
+  @javax.annotation.Nullable
+  public String getResetGridAnchor() {
+    return resetGridAnchor;
+  }
+
+  public void setResetGridAnchor(String resetGridAnchor) {
+    this.resetGridAnchor = resetGridAnchor;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -230,7 +255,8 @@ public class Compounding {
         Objects.equals(this.resetFrequency, compounding.resetFrequency) &&
         Objects.equals(this.shift, compounding.shift) &&
         Objects.equals(this.spreadCompoundingMethod, compounding.spreadCompoundingMethod) &&
-        Objects.equals(this.roundingPrecision, compounding.roundingPrecision);
+        Objects.equals(this.roundingPrecision, compounding.roundingPrecision) &&
+        Objects.equals(this.resetGridAnchor, compounding.resetGridAnchor);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -239,7 +265,7 @@ public class Compounding {
 
   @Override
  public int hashCode() {
-    return Objects.hash(averagingMethod, calculationShiftMethod, compoundingMethod, resetFrequency, shift, spreadCompoundingMethod, roundingPrecision);
+    return Objects.hash(averagingMethod, calculationShiftMethod, compoundingMethod, resetFrequency, shift, spreadCompoundingMethod, roundingPrecision, resetGridAnchor);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -260,6 +286,7 @@ public class Compounding {
     sb.append("    shift: ").append(toIndentedString(shift)).append("\n");
     sb.append("    spreadCompoundingMethod: ").append(toIndentedString(spreadCompoundingMethod)).append("\n");
     sb.append("    roundingPrecision: ").append(toIndentedString(roundingPrecision)).append("\n");
+    sb.append("    resetGridAnchor: ").append(toIndentedString(resetGridAnchor)).append("\n");
     sb.append("}");
     return sb.toString();
   }

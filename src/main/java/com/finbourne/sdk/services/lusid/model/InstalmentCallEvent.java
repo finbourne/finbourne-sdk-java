@@ -53,7 +53,8 @@ import com.finbourne.sdk.JSON;
   InstalmentCallEvent.JSON_PROPERTY_OPTION_EXERCISE_ELECTIONS,
   InstalmentCallEvent.JSON_PROPERTY_LAPSE_ELECTIONS,
   InstalmentCallEvent.JSON_PROPERTY_FRACTIONAL_UNITS_ROUNDING_CONVENTION,
-  InstalmentCallEvent.JSON_PROPERTY_FRACTIONAL_UNITS_DECIMAL_PLACES
+  InstalmentCallEvent.JSON_PROPERTY_FRACTIONAL_UNITS_DECIMAL_PLACES,
+  InstalmentCallEvent.JSON_PROPERTY_PRORATION_RATE
 })
 
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(
@@ -122,6 +123,11 @@ public class InstalmentCallEvent extends InstrumentEvent {
   @JsonProperty(JSON_PROPERTY_FRACTIONAL_UNITS_DECIMAL_PLACES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Integer fractionalUnitsDecimalPlaces;
+
+  public static final String JSON_PROPERTY_PRORATION_RATE = "prorationRate";
+  @JsonProperty(JSON_PROPERTY_PRORATION_RATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal prorationRate = java.math.BigDecimal.valueOf(1d);
 
   public InstalmentCallEvent() {
   }
@@ -370,6 +376,25 @@ public class InstalmentCallEvent extends InstrumentEvent {
   }
 
 
+  public InstalmentCallEvent prorationRate(java.math.BigDecimal prorationRate) {
+    this.prorationRate = prorationRate;
+    return this;
+  }
+
+  /**
+   * The fraction of the instructed units that the issuer allocates. Defaults to 1, the whole instruction.  Must be greater than 0 and less than or equal to 1. The call acts on the instructed units multiplied by  this rate, rounded down to a whole unit when the rate is less than 1. The units removed, the cash paid,  the new units and the cost follow the accepted units. The units not accepted stay on the partly-paid  line at their own cost. Send the units that the holder instructed, not the units that the issuer allocated.
+   * @return prorationRate
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getProrationRate() {
+    return prorationRate;
+  }
+
+  public void setProrationRate(java.math.BigDecimal prorationRate) {
+    this.prorationRate = prorationRate;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -391,6 +416,7 @@ public class InstalmentCallEvent extends InstrumentEvent {
         Objects.equals(this.lapseElections, instalmentCallEvent.lapseElections) &&
         Objects.equals(this.fractionalUnitsRoundingConvention, instalmentCallEvent.fractionalUnitsRoundingConvention) &&
         Objects.equals(this.fractionalUnitsDecimalPlaces, instalmentCallEvent.fractionalUnitsDecimalPlaces) &&
+        (this.prorationRate == null ? instalmentCallEvent.prorationRate == null : (instalmentCallEvent.prorationRate != null && this.prorationRate.compareTo(instalmentCallEvent.getProrationRate()) == 0)) &&
         super.equals(o);
   }
 
@@ -400,7 +426,7 @@ public class InstalmentCallEvent extends InstrumentEvent {
 
   @Override
  public int hashCode() {
-    return Objects.hash(paymentDate, recordDate, responseDeadlineDate, marketDeadlineDate, newInstrument, unitsRatio, callPricePerUnit, callCurrency, optionExerciseElections, lapseElections, fractionalUnitsRoundingConvention, fractionalUnitsDecimalPlaces, super.hashCode());
+    return Objects.hash(paymentDate, recordDate, responseDeadlineDate, marketDeadlineDate, newInstrument, unitsRatio, callPricePerUnit, callCurrency, optionExerciseElections, lapseElections, fractionalUnitsRoundingConvention, fractionalUnitsDecimalPlaces, prorationRate, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -427,6 +453,7 @@ public class InstalmentCallEvent extends InstrumentEvent {
     sb.append("    lapseElections: ").append(toIndentedString(lapseElections)).append("\n");
     sb.append("    fractionalUnitsRoundingConvention: ").append(toIndentedString(fractionalUnitsRoundingConvention)).append("\n");
     sb.append("    fractionalUnitsDecimalPlaces: ").append(toIndentedString(fractionalUnitsDecimalPlaces)).append("\n");
+    sb.append("    prorationRate: ").append(toIndentedString(prorationRate)).append("\n");
     sb.append("}");
     return sb.toString();
   }
