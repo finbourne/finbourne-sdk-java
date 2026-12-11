@@ -14,6 +14,7 @@ package com.finbourne.sdk.services.lusid.model;
 
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -37,7 +38,8 @@ import com.finbourne.sdk.JSON;
   TransactionTypeAlias.JSON_PROPERTY_DESCRIPTION,
   TransactionTypeAlias.JSON_PROPERTY_TRANSACTION_CLASS,
   TransactionTypeAlias.JSON_PROPERTY_TRANSACTION_ROLES,
-  TransactionTypeAlias.JSON_PROPERTY_IS_DEFAULT
+  TransactionTypeAlias.JSON_PROPERTY_IS_DEFAULT,
+  TransactionTypeAlias.JSON_PROPERTY_NAME
 })
 
 public class TransactionTypeAlias {
@@ -65,6 +67,11 @@ public class TransactionTypeAlias {
   @JsonProperty(JSON_PROPERTY_IS_DEFAULT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean isDefault;
+
+  public static final String JSON_PROPERTY_NAME = "name";
+  @JsonProperty(JSON_PROPERTY_NAME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String name;
 
   public TransactionTypeAlias() {
   }
@@ -164,6 +171,25 @@ public class TransactionTypeAlias {
   }
 
 
+  public TransactionTypeAlias name(String name) {
+    this.name = name;
+    return this;
+  }
+
+  /**
+   * An optional readable name for the transaction type.
+   * @return name
+   */
+  @javax.annotation.Nullable
+  public String getName() {
+    return name;
+  }
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -177,12 +203,24 @@ public class TransactionTypeAlias {
         Objects.equals(this.description, transactionTypeAlias.description) &&
         Objects.equals(this.transactionClass, transactionTypeAlias.transactionClass) &&
         Objects.equals(this.transactionRoles, transactionTypeAlias.transactionRoles) &&
-        Objects.equals(this.isDefault, transactionTypeAlias.isDefault);
+        Objects.equals(this.isDefault, transactionTypeAlias.isDefault) &&
+        Objects.equals(this.name, transactionTypeAlias.name);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(type, description, transactionClass, transactionRoles, isDefault);
+    return Objects.hash(type, description, transactionClass, transactionRoles, isDefault, name);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -194,6 +232,7 @@ public class TransactionTypeAlias {
     sb.append("    transactionClass: ").append(toIndentedString(transactionClass)).append("\n");
     sb.append("    transactionRoles: ").append(toIndentedString(transactionRoles)).append("\n");
     sb.append("    isDefault: ").append(toIndentedString(isDefault)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("}");
     return sb.toString();
   }

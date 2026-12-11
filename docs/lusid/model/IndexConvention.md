@@ -12,6 +12,8 @@ Name | Type | Description | Notes
 **dayCountConvention** | **String** | when calculating the fraction of a year between two dates, what convention is used to represent the number of days in a year  and difference between them.  For more information on day counts, see [Day count conventions supported by LUSID](https://support.lusid.com/docs/day-count-conventions-supported-by-lusid)                Supported string (enumeration) values are: [Actual360, Act360, MoneyMarket, Actual365, Act365, Thirty360, ThirtyU360, Bond, ThirtyE360, EuroBond, ActualActual, ActAct, ActActIsda, ActActIcma, ActActIsma, OneOne, Act364, Act365F, Act365L, Act365_25, Act252, Bus252, NL360, NL365]. | [default to String]
 **currency** | **String** | Currency of the index convention. | [default to String]
 **indexName** | **String** | The name of the index for which this represents the conventions of.  For instance, \&quot;SOFR\&quot;, \&quot;LIBOR\&quot;, \&quot;EURIBOR\&quot;, etc.  Defaults to \&quot;INDEX\&quot; if not specified. | [optional] [default to String]
+**swapFixedLegPaymentTenor** | **String** | For a swap-rate (CMS) index, such as EURIBOR ICE Swap Rate, the payment tenor of the fixed leg of the swap  whose par rate the index quotes, e.g. \&quot;1Y\&quot;. When both this and SwapFixedLegDayCountConvention are set, unfixed  fixings of the index are projected as the forward par swap rate of PaymentTenor, rather than as a simple forward  rate over PaymentTenor. Optional: omit for any other index.  Defaults to null - not a swap-rate index - when not supplied.                For more information on tenors, see [Specifying tenors in LUSID](https://support.lusid.com/docs/specifying-tenors-in-lusid) | [optional] [default to String]
+**swapFixedLegDayCountConvention** | **String** | For a swap-rate (CMS) index, the day count convention of the fixed leg of the swap whose par rate the index  quotes, e.g. \&quot;ThirtyE360Isda\&quot;. See SwapFixedLegPaymentTenor. Optional: omit for any other index.  Defaults to null - not a swap-rate index - when not supplied.                Supported string (enumeration) values are: [Actual360, Act360, MoneyMarket, Actual365, Act365, Thirty360, ThirtyU360, Bond, ThirtyE360, EuroBond, ActualActual, ActAct, ActActIsda, ActActIcma, ActActIsma, OneOne, Act364, Act365F, Act365L, Act365_25, Act252, Bus252, NL360, NL365, ActActAFB, Act365Cad, ThirtyActIsda, Thirty365Isda, ThirtyEActIsda, ThirtyE360Isda, ThirtyE365Isda, ThirtyU360EOM]. | [optional] [default to String]
 **scope** | **String** | The scope used when updating or inserting the convention. | [optional] [default to String]
 **code** | **String** | The code of the convention. | [optional] [default to String]
 
@@ -27,6 +29,8 @@ String paymentTenor = "example paymentTenor";
 String dayCountConvention = "example dayCountConvention";
 String currency = "example currency";
 @javax.annotation.Nullable String indexName = "example indexName";
+@javax.annotation.Nullable String swapFixedLegPaymentTenor = "example swapFixedLegPaymentTenor";
+@javax.annotation.Nullable String swapFixedLegDayCountConvention = "example swapFixedLegDayCountConvention";
 @javax.annotation.Nullable String scope = "example scope";
 @javax.annotation.Nullable String code = "example code";
 
@@ -38,6 +42,8 @@ IndexConvention indexConventionInstance = new IndexConvention()
     .dayCountConvention(dayCountConvention)
     .currency(currency)
     .indexName(indexName)
+    .swapFixedLegPaymentTenor(swapFixedLegPaymentTenor)
+    .swapFixedLegDayCountConvention(swapFixedLegDayCountConvention)
     .scope(scope)
     .code(code);
 ```

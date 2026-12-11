@@ -60,6 +60,36 @@ public class DateRegularity extends AbstractOpenApiSchema {
             DateRegularity result = new DateRegularity();
             Object deserialized = null;
 
+            // use discriminator value for faster oneOf lookup
+            JsonNode discriminatorNode = node.get("type");
+            if (discriminatorNode != null && discriminatorNode.isTextual()) {
+                String discriminatorValue = discriminatorNode.asText();
+                switch (discriminatorValue) {
+                    case "Day":
+                        deserialized = JSON.getMapper().treeToValue(node, DayRegularity.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "RelativeMonth":
+                        deserialized = JSON.getMapper().treeToValue(node, RelativeMonthRegularity.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "SpecificMonth":
+                        deserialized = JSON.getMapper().treeToValue(node, SpecificMonthRegularity.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "Week":
+                        deserialized = JSON.getMapper().treeToValue(node, WeekRegularity.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "Year":
+                        deserialized = JSON.getMapper().treeToValue(node, YearRegularity.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    default:
+                        log.log(Level.WARNING, String.format("Failed to lookup discriminator value `%s` for DateRegularity. Possible values: Day RelativeMonth SpecificMonth Week Year", discriminatorValue));
+                }
+            }
+
             int match = 0;
             ArrayList<String> errorMessages = new ArrayList<>();
 

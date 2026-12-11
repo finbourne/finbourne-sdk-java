@@ -54,6 +54,24 @@ public class TimeOfDay extends AbstractOpenApiSchema {
             TimeOfDay result = new TimeOfDay();
             Object deserialized = null;
 
+            // use discriminator value for faster oneOf lookup
+            JsonNode discriminatorNode = node.get("type");
+            if (discriminatorNode != null && discriminatorNode.isTextual()) {
+                String discriminatorValue = discriminatorNode.asText();
+                switch (discriminatorValue) {
+                    case "CutLabel":
+                        deserialized = JSON.getMapper().treeToValue(node, CutLabelReference.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "Specified":
+                        deserialized = JSON.getMapper().treeToValue(node, SpecifiedTime.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    default:
+                        log.log(Level.WARNING, String.format("Failed to lookup discriminator value `%s` for TimeOfDay. Possible values: CutLabel Specified", discriminatorValue));
+                }
+            }
+
             int match = 0;
             ArrayList<String> errorMessages = new ArrayList<>();
 

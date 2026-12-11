@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **transactionClass** | **String** |  | [default to String]
 **transactionRole** | **String** | Available values: None, LongLonger, LongShorter, ShortShorter, Shorter, ShortLonger, Longer, AllRoles. | [default to String]
 **isDefault** | **Boolean** |  | [optional] [default to Boolean]
+**name** | **String** |  | [optional] [default to String]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.SetTransactionConfigurationAlias;
@@ -22,6 +23,7 @@ String description = "example description";
 String transactionClass = "example transactionClass";
 String transactionRole = "example transactionRole";
 Boolean isDefault = true;
+@javax.annotation.Nullable String name = "example name";
 
 
 SetTransactionConfigurationAlias setTransactionConfigurationAliasInstance = new SetTransactionConfigurationAlias()
@@ -29,7 +31,8 @@ SetTransactionConfigurationAlias setTransactionConfigurationAliasInstance = new 
     .description(description)
     .transactionClass(transactionClass)
     .transactionRole(transactionRole)
-    .isDefault(isDefault);
+    .isDefault(isDefault)
+    .name(name);
 ```
 
 

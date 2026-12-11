@@ -69,6 +69,36 @@ public class ActionDetails extends AbstractOpenApiSchema {
             ActionDetails result = new ActionDetails();
             Object deserialized = null;
 
+            // use discriminator value for faster oneOf lookup
+            JsonNode discriminatorNode = node.get("type");
+            if (discriminatorNode != null && discriminatorNode.isTextual()) {
+                String discriminatorValue = discriminatorNode.asText();
+                switch (discriminatorValue) {
+                    case "CreateChildTasks":
+                        deserialized = JSON.getMapper().treeToValue(node, CreateChildTasksAction.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "RunWorker":
+                        deserialized = JSON.getMapper().treeToValue(node, RunWorkerAction.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "TriggerChildTasks":
+                        deserialized = JSON.getMapper().treeToValue(node, TriggerChildTasksAction.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "TriggerNextTask":
+                        deserialized = JSON.getMapper().treeToValue(node, TriggerNextTaskAction.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "TriggerParentTask":
+                        deserialized = JSON.getMapper().treeToValue(node, TriggerParentTaskAction.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    default:
+                        log.log(Level.WARNING, String.format("Failed to lookup discriminator value `%s` for ActionDetails. Possible values: CreateChildTasks RunWorker TriggerChildTasks TriggerNextTask TriggerParentTask", discriminatorValue));
+                }
+            }
+
             int match = 0;
             ArrayList<String> errorMessages = new ArrayList<>();
 

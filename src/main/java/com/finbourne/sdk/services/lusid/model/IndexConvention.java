@@ -40,6 +40,8 @@ import com.finbourne.sdk.JSON;
   IndexConvention.JSON_PROPERTY_DAY_COUNT_CONVENTION,
   IndexConvention.JSON_PROPERTY_CURRENCY,
   IndexConvention.JSON_PROPERTY_INDEX_NAME,
+  IndexConvention.JSON_PROPERTY_SWAP_FIXED_LEG_PAYMENT_TENOR,
+  IndexConvention.JSON_PROPERTY_SWAP_FIXED_LEG_DAY_COUNT_CONVENTION,
   IndexConvention.JSON_PROPERTY_SCOPE,
   IndexConvention.JSON_PROPERTY_CODE
 })
@@ -74,6 +76,16 @@ public class IndexConvention {
   @JsonProperty(JSON_PROPERTY_INDEX_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String indexName;
+
+  public static final String JSON_PROPERTY_SWAP_FIXED_LEG_PAYMENT_TENOR = "swapFixedLegPaymentTenor";
+  @JsonProperty(JSON_PROPERTY_SWAP_FIXED_LEG_PAYMENT_TENOR)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String swapFixedLegPaymentTenor;
+
+  public static final String JSON_PROPERTY_SWAP_FIXED_LEG_DAY_COUNT_CONVENTION = "swapFixedLegDayCountConvention";
+  @JsonProperty(JSON_PROPERTY_SWAP_FIXED_LEG_DAY_COUNT_CONVENTION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String swapFixedLegDayCountConvention;
 
   public static final String JSON_PROPERTY_SCOPE = "scope";
   @JsonProperty(JSON_PROPERTY_SCOPE)
@@ -202,6 +214,44 @@ public class IndexConvention {
   }
 
 
+  public IndexConvention swapFixedLegPaymentTenor(String swapFixedLegPaymentTenor) {
+    this.swapFixedLegPaymentTenor = swapFixedLegPaymentTenor;
+    return this;
+  }
+
+  /**
+   * For a swap-rate (CMS) index, such as EURIBOR ICE Swap Rate, the payment tenor of the fixed leg of the swap  whose par rate the index quotes, e.g. \&quot;1Y\&quot;. When both this and SwapFixedLegDayCountConvention are set, unfixed  fixings of the index are projected as the forward par swap rate of PaymentTenor, rather than as a simple forward  rate over PaymentTenor. Optional: omit for any other index.  Defaults to null - not a swap-rate index - when not supplied.                For more information on tenors, see [Specifying tenors in LUSID](https://support.lusid.com/docs/specifying-tenors-in-lusid)
+   * @return swapFixedLegPaymentTenor
+   */
+  @javax.annotation.Nullable
+  public String getSwapFixedLegPaymentTenor() {
+    return swapFixedLegPaymentTenor;
+  }
+
+  public void setSwapFixedLegPaymentTenor(String swapFixedLegPaymentTenor) {
+    this.swapFixedLegPaymentTenor = swapFixedLegPaymentTenor;
+  }
+
+
+  public IndexConvention swapFixedLegDayCountConvention(String swapFixedLegDayCountConvention) {
+    this.swapFixedLegDayCountConvention = swapFixedLegDayCountConvention;
+    return this;
+  }
+
+  /**
+   * For a swap-rate (CMS) index, the day count convention of the fixed leg of the swap whose par rate the index  quotes, e.g. \&quot;ThirtyE360Isda\&quot;. See SwapFixedLegPaymentTenor. Optional: omit for any other index.  Defaults to null - not a swap-rate index - when not supplied.                Supported string (enumeration) values are: [Actual360, Act360, MoneyMarket, Actual365, Act365, Thirty360, ThirtyU360, Bond, ThirtyE360, EuroBond, ActualActual, ActAct, ActActIsda, ActActIcma, ActActIsma, OneOne, Act364, Act365F, Act365L, Act365_25, Act252, Bus252, NL360, NL365, ActActAFB, Act365Cad, ThirtyActIsda, Thirty365Isda, ThirtyEActIsda, ThirtyE360Isda, ThirtyE365Isda, ThirtyU360EOM].
+   * @return swapFixedLegDayCountConvention
+   */
+  @javax.annotation.Nullable
+  public String getSwapFixedLegDayCountConvention() {
+    return swapFixedLegDayCountConvention;
+  }
+
+  public void setSwapFixedLegDayCountConvention(String swapFixedLegDayCountConvention) {
+    this.swapFixedLegDayCountConvention = swapFixedLegDayCountConvention;
+  }
+
+
   public IndexConvention scope(String scope) {
     this.scope = scope;
     return this;
@@ -255,6 +305,8 @@ public class IndexConvention {
         Objects.equals(this.dayCountConvention, indexConvention.dayCountConvention) &&
         Objects.equals(this.currency, indexConvention.currency) &&
         Objects.equals(this.indexName, indexConvention.indexName) &&
+        Objects.equals(this.swapFixedLegPaymentTenor, indexConvention.swapFixedLegPaymentTenor) &&
+        Objects.equals(this.swapFixedLegDayCountConvention, indexConvention.swapFixedLegDayCountConvention) &&
         Objects.equals(this.scope, indexConvention.scope) &&
         Objects.equals(this.code, indexConvention.code);
   }
@@ -265,7 +317,7 @@ public class IndexConvention {
 
   @Override
  public int hashCode() {
-    return Objects.hash(fixingReference, publicationDayLag, paymentTenor, dayCountConvention, currency, indexName, scope, code);
+    return Objects.hash(fixingReference, publicationDayLag, paymentTenor, dayCountConvention, currency, indexName, swapFixedLegPaymentTenor, swapFixedLegDayCountConvention, scope, code);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -285,6 +337,8 @@ public class IndexConvention {
     sb.append("    dayCountConvention: ").append(toIndentedString(dayCountConvention)).append("\n");
     sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     sb.append("    indexName: ").append(toIndentedString(indexName)).append("\n");
+    sb.append("    swapFixedLegPaymentTenor: ").append(toIndentedString(swapFixedLegPaymentTenor)).append("\n");
+    sb.append("    swapFixedLegDayCountConvention: ").append(toIndentedString(swapFixedLegDayCountConvention)).append("\n");
     sb.append("    scope: ").append(toIndentedString(scope)).append("\n");
     sb.append("    code: ").append(toIndentedString(code)).append("\n");
     sb.append("}");

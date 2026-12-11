@@ -110,7 +110,7 @@ public class CollateralInstrument {
   }
 
   /**
-   * The date from which the instrument is held as collateral for this repurchase agreement.  Read only: an instrument upsert cannot set or change it. An existing value must be sent back unchanged.  When not set, the instrument is held from the StartDate of the FlexibleRepo.
+   * Deprecated. The date from which the instrument is held as collateral for this repurchase agreement. Not read:  the collateral timeline is derived from the FlexibleRepoCollateralSubstitutionEvents stored against the repo.
    * @return collateralStartDate
    */
   @javax.annotation.Nullable
@@ -129,7 +129,7 @@ public class CollateralInstrument {
   }
 
   /**
-   * The date on which the instrument stops being held as collateral for this repurchase agreement.  Read only: an instrument upsert cannot set or change it. An existing value must be sent back unchanged.  When not set, the instrument is held until the MaturityDate of the FlexibleRepo.
+   * Deprecated. The date on which the instrument stops being held as collateral for this repurchase agreement. Not  read: the collateral timeline is derived from the FlexibleRepoCollateralSubstitutionEvents stored against the  repo.
    * @return collateralEndDate
    */
   @javax.annotation.Nullable

@@ -69,6 +69,36 @@ public class ActionDetailsResponse extends AbstractOpenApiSchema {
             ActionDetailsResponse result = new ActionDetailsResponse();
             Object deserialized = null;
 
+            // use discriminator value for faster oneOf lookup
+            JsonNode discriminatorNode = node.get("type");
+            if (discriminatorNode != null && discriminatorNode.isTextual()) {
+                String discriminatorValue = discriminatorNode.asText();
+                switch (discriminatorValue) {
+                    case "CreateChildTasks":
+                        deserialized = JSON.getMapper().treeToValue(node, CreateChildTasksActionResponse.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "RunWorker":
+                        deserialized = JSON.getMapper().treeToValue(node, RunWorkerActionResponse.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "TriggerChildTasks":
+                        deserialized = JSON.getMapper().treeToValue(node, TriggerChildTasksActionResponse.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "TriggerNextTask":
+                        deserialized = JSON.getMapper().treeToValue(node, TriggerNextTaskActionResponse.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "TriggerParentTask":
+                        deserialized = JSON.getMapper().treeToValue(node, TriggerParentTaskActionResponse.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    default:
+                        log.log(Level.WARNING, String.format("Failed to lookup discriminator value `%s` for ActionDetailsResponse. Possible values: CreateChildTasks RunWorker TriggerChildTasks TriggerNextTask TriggerParentTask", discriminatorValue));
+                }
+            }
+
             int match = 0;
             ArrayList<String> errorMessages = new ArrayList<>();
 

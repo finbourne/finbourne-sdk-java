@@ -62,6 +62,24 @@ public class TaskActivity extends AbstractOpenApiSchema {
             TaskActivity result = new TaskActivity();
             Object deserialized = null;
 
+            // use discriminator value for faster oneOf lookup
+            JsonNode discriminatorNode = node.get("type");
+            if (discriminatorNode != null && discriminatorNode.isTextual()) {
+                String discriminatorValue = discriminatorNode.asText();
+                switch (discriminatorValue) {
+                    case "CreateNewTask":
+                        deserialized = JSON.getMapper().treeToValue(node, CreateNewTaskActivity.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "UpdateMatchingTasks":
+                        deserialized = JSON.getMapper().treeToValue(node, UpdateMatchingTasksActivity.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    default:
+                        log.log(Level.WARNING, String.format("Failed to lookup discriminator value `%s` for TaskActivity. Possible values: CreateNewTask UpdateMatchingTasks", discriminatorValue));
+                }
+            }
+
             int match = 0;
             ArrayList<String> errorMessages = new ArrayList<>();
 

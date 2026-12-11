@@ -70,6 +70,80 @@ public class WorkerConfigurationResponse extends AbstractOpenApiSchema {
             WorkerConfigurationResponse result = new WorkerConfigurationResponse();
             Object deserialized = null;
 
+            // use discriminator value for faster oneOf lookup
+            JsonNode discriminatorNode = node.get("type");
+            if (discriminatorNode != null && discriminatorNode.isTextual()) {
+                String discriminatorValue = discriminatorNode.asText();
+                switch (discriminatorValue) {
+                    case "CreateEstimateValuationPoint":
+                        deserialized = JSON.getMapper().treeToValue(node, CreateEstimateValuationPointResponse.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "Fail":
+                        deserialized = JSON.getMapper().treeToValue(node, FailResponse.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "GroupReconciliation":
+                        deserialized = JSON.getMapper().treeToValue(node, GroupReconciliationResponse.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "HealthCheck":
+                        deserialized = JSON.getMapper().treeToValue(node, HealthCheckResponse.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "HorizonIntegration":
+                        deserialized = JSON.getMapper().treeToValue(node, HorizonIntegrationResponse.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "InstantiateRec":
+                        deserialized = JSON.getMapper().treeToValue(node, InstantiateRecResponse.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "Library":
+                        deserialized = JSON.getMapper().treeToValue(node, LibraryResponse.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "LuminesceMultiQuery":
+                        deserialized = JSON.getMapper().treeToValue(node, LuminesceMultiQueryResponse.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "LuminesceView":
+                        deserialized = JSON.getMapper().treeToValue(node, LuminesceViewResponse.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "LusidEntityDataQualityCheck":
+                        deserialized = JSON.getMapper().treeToValue(node, LusidEntityDataQualityCheckResponse.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "PortfolioHoldingDataQualityCheck":
+                        deserialized = JSON.getMapper().treeToValue(node, PortfolioHoldingDataQualityCheckResponse.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "PortfolioTransactionDataQualityCheck":
+                        deserialized = JSON.getMapper().treeToValue(node, PortfolioTransactionDataQualityCheckResponse.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "ProcessingGroupMembersDue":
+                        deserialized = JSON.getMapper().treeToValue(node, ProcessingGroupMembersDueResponse.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "SchedulerJob":
+                        deserialized = JSON.getMapper().treeToValue(node, SchedulerJobResponse.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "Sleep":
+                        deserialized = JSON.getMapper().treeToValue(node, SleepResponse.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "StructuredResultDataQualityCheck":
+                        deserialized = JSON.getMapper().treeToValue(node, StructuredResultDataQualityCheckResponse.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    default:
+                        log.log(Level.WARNING, String.format("Failed to lookup discriminator value `%s` for WorkerConfigurationResponse. Possible values: CreateEstimateValuationPoint Fail GroupReconciliation HealthCheck HorizonIntegration InstantiateRec Library LuminesceMultiQuery LuminesceView LusidEntityDataQualityCheck PortfolioHoldingDataQualityCheck PortfolioTransactionDataQualityCheck ProcessingGroupMembersDue SchedulerJob Sleep StructuredResultDataQualityCheck", discriminatorValue));
+                }
+            }
+
             int match = 0;
             ArrayList<String> errorMessages = new ArrayList<>();
 

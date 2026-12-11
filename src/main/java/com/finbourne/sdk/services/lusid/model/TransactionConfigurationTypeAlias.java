@@ -40,7 +40,8 @@ import com.finbourne.sdk.JSON;
   TransactionConfigurationTypeAlias.JSON_PROPERTY_TRANSACTION_GROUP,
   TransactionConfigurationTypeAlias.JSON_PROPERTY_SOURCE,
   TransactionConfigurationTypeAlias.JSON_PROPERTY_TRANSACTION_ROLES,
-  TransactionConfigurationTypeAlias.JSON_PROPERTY_IS_DEFAULT
+  TransactionConfigurationTypeAlias.JSON_PROPERTY_IS_DEFAULT,
+  TransactionConfigurationTypeAlias.JSON_PROPERTY_NAME
 })
 
 public class TransactionConfigurationTypeAlias {
@@ -124,6 +125,11 @@ public class TransactionConfigurationTypeAlias {
   @JsonProperty(JSON_PROPERTY_IS_DEFAULT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean isDefault;
+
+  public static final String JSON_PROPERTY_NAME = "name";
+  @JsonProperty(JSON_PROPERTY_NAME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String name;
 
   public TransactionConfigurationTypeAlias() {
   }
@@ -261,6 +267,25 @@ public class TransactionConfigurationTypeAlias {
   }
 
 
+  public TransactionConfigurationTypeAlias name(String name) {
+    this.name = name;
+    return this;
+  }
+
+  /**
+   * An optional readable name for the transaction type.
+   * @return name
+   */
+  @javax.annotation.Nullable
+  public String getName() {
+    return name;
+  }
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -276,7 +301,8 @@ public class TransactionConfigurationTypeAlias {
         Objects.equals(this.transactionGroup, transactionConfigurationTypeAlias.transactionGroup) &&
         Objects.equals(this.source, transactionConfigurationTypeAlias.source) &&
         Objects.equals(this.transactionRoles, transactionConfigurationTypeAlias.transactionRoles) &&
-        Objects.equals(this.isDefault, transactionConfigurationTypeAlias.isDefault);
+        Objects.equals(this.isDefault, transactionConfigurationTypeAlias.isDefault) &&
+        Objects.equals(this.name, transactionConfigurationTypeAlias.name);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -285,7 +311,7 @@ public class TransactionConfigurationTypeAlias {
 
   @Override
  public int hashCode() {
-    return Objects.hash(type, description, transactionClass, transactionGroup, source, transactionRoles, isDefault);
+    return Objects.hash(type, description, transactionClass, transactionGroup, source, transactionRoles, isDefault, name);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -306,6 +332,7 @@ public class TransactionConfigurationTypeAlias {
     sb.append("    source: ").append(toIndentedString(source)).append("\n");
     sb.append("    transactionRoles: ").append(toIndentedString(transactionRoles)).append("\n");
     sb.append("    isDefault: ").append(toIndentedString(isDefault)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("}");
     return sb.toString();
   }

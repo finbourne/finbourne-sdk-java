@@ -40,7 +40,8 @@ import com.finbourne.sdk.JSON;
   BondLookupModelOptions.JSON_PROPERTY_SPREAD_ANCHOR_SOURCE,
   BondLookupModelOptions.JSON_PROPERTY_SPREAD_TERM_STRUCTURE,
   BondLookupModelOptions.JSON_PROPERTY_WORKOUT,
-  BondLookupModelOptions.JSON_PROPERTY_SET_ACCRUED_ZERO_IF_PRICED_DIRTY
+  BondLookupModelOptions.JSON_PROPERTY_SET_ACCRUED_ZERO_IF_PRICED_DIRTY,
+  BondLookupModelOptions.JSON_PROPERTY_PROJECT_UNFIXED_CASH_FLOWS
 })
 
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(
@@ -79,6 +80,11 @@ public class BondLookupModelOptions extends ModelOptions {
   @JsonProperty(JSON_PROPERTY_SET_ACCRUED_ZERO_IF_PRICED_DIRTY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean setAccruedZeroIfPricedDirty;
+
+  public static final String JSON_PROPERTY_PROJECT_UNFIXED_CASH_FLOWS = "projectUnfixedCashFlows";
+  @JsonProperty(JSON_PROPERTY_PROJECT_UNFIXED_CASH_FLOWS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean projectUnfixedCashFlows;
 
   public BondLookupModelOptions() {
   }
@@ -197,6 +203,25 @@ public class BondLookupModelOptions extends ModelOptions {
   }
 
 
+  public BondLookupModelOptions projectUnfixedCashFlows(Boolean projectUnfixedCashFlows) {
+    this.projectUnfixedCashFlows = projectUnfixedCashFlows;
+    return this;
+  }
+
+  /**
+   * When true, a floating ComplexBond&#39;s unfixed coupons are reported projected off the index projection curve,  or the discounting curve when the recipe resolves none, as the yield, duration and z-spread analytics project  them, instead of the last fixing carried flat. This applies to every floating index: an IBOR or RFR coupon is  projected as its forward, and a swap-rate (CMS) coupon as the forward par swap rate when its index convention  carries the swap&#39;s fixed leg.  Affects GetPortfolioCashFlows, GetPortfolioCashLadder, GetPortfolioCashStatement and GetBucketedCashFlows only.  GetUpsertableCashFlows, instrument events, and any transactions generated or booked from them keep the last  fixing carried flat.  Defaults to false - the last fixing carried flat - when not supplied.
+   * @return projectUnfixedCashFlows
+   */
+  @javax.annotation.Nullable
+  public Boolean getProjectUnfixedCashFlows() {
+    return projectUnfixedCashFlows;
+  }
+
+  public void setProjectUnfixedCashFlows(Boolean projectUnfixedCashFlows) {
+    this.projectUnfixedCashFlows = projectUnfixedCashFlows;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -212,6 +237,7 @@ public class BondLookupModelOptions extends ModelOptions {
         Objects.equals(this.spreadTermStructure, bondLookupModelOptions.spreadTermStructure) &&
         Objects.equals(this.workout, bondLookupModelOptions.workout) &&
         Objects.equals(this.setAccruedZeroIfPricedDirty, bondLookupModelOptions.setAccruedZeroIfPricedDirty) &&
+        Objects.equals(this.projectUnfixedCashFlows, bondLookupModelOptions.projectUnfixedCashFlows) &&
         super.equals(o);
   }
 
@@ -221,7 +247,7 @@ public class BondLookupModelOptions extends ModelOptions {
 
   @Override
  public int hashCode() {
-    return Objects.hash(spreadAnchoredRisk, cs01BumpWidth, spreadAnchorSource, spreadTermStructure, workout, setAccruedZeroIfPricedDirty, super.hashCode());
+    return Objects.hash(spreadAnchoredRisk, cs01BumpWidth, spreadAnchorSource, spreadTermStructure, workout, setAccruedZeroIfPricedDirty, projectUnfixedCashFlows, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -242,6 +268,7 @@ public class BondLookupModelOptions extends ModelOptions {
     sb.append("    spreadTermStructure: ").append(toIndentedString(spreadTermStructure)).append("\n");
     sb.append("    workout: ").append(toIndentedString(workout)).append("\n");
     sb.append("    setAccruedZeroIfPricedDirty: ").append(toIndentedString(setAccruedZeroIfPricedDirty)).append("\n");
+    sb.append("    projectUnfixedCashFlows: ").append(toIndentedString(projectUnfixedCashFlows)).append("\n");
     sb.append("}");
     return sb.toString();
   }

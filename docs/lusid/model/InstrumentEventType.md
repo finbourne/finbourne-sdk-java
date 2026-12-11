@@ -153,6 +153,7 @@ InstrumentEventType method = InstrumentEventType.FULL_CALL_EVENT;
 InstrumentEventType method = InstrumentEventType.PARTIAL_CALL_EVENT;
 InstrumentEventType method = InstrumentEventType.CASH_ON_ACCOUNT_EVENT;
 InstrumentEventType method = InstrumentEventType.INFORMATION_NOTICE_EVENT;
+InstrumentEventType method = InstrumentEventType.MBS_MATURITY_EVENT;
 ```
 
 

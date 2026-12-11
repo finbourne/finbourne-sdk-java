@@ -65,6 +65,24 @@ public class LauncherDetails extends AbstractOpenApiSchema {
             LauncherDetails result = new LauncherDetails();
             Object deserialized = null;
 
+            // use discriminator value for faster oneOf lookup
+            JsonNode discriminatorNode = node.get("launcherType");
+            if (discriminatorNode != null && discriminatorNode.isTextual()) {
+                String discriminatorValue = discriminatorNode.asText();
+                switch (discriminatorValue) {
+                    case "Event":
+                        deserialized = JSON.getMapper().treeToValue(node, EventLauncherDetails.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    case "Schedule":
+                        deserialized = JSON.getMapper().treeToValue(node, ScheduleLauncherDetails.class);
+                        result.setActualInstance(deserialized);
+                        return result;
+                    default:
+                        log.log(Level.WARNING, String.format("Failed to lookup discriminator value `%s` for LauncherDetails. Possible values: Event Schedule", discriminatorValue));
+                }
+            }
+
             int match = 0;
             ArrayList<String> errorMessages = new ArrayList<>();
 
