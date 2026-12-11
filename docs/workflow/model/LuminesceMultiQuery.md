@@ -15,6 +15,11 @@ Name | Type | Description | Notes
 **dateTimeFormat** | **String** | The format to write DateTime values in, Luminesce&#39;s default (&#x60;yyyy-MM-dd HH:mm:ss.fff&#x60;) when not given. | [optional] [default to String]
 **whenSomeFail** | **Boolean** | Whether the results of the queries that succeeded are still saved when others did not, the worker then completing with the status PartiallyCompleted. False by default, the worker then failing with nothing saved. | [optional] [default to Boolean]
 **keepForSeconds** | **Integer** | How long Luminesce keeps the results once done, e.g. to look into a run or save them again: 2 hours by default, at most 31 days. | [optional] [default to Integer]
+**ignoreLastSavedValues** | **Boolean** | Whether the values saved with the multi-query when it was last used are ignored: its scalar parameter values, so that one a task does not give takes its default in the SQL, and its export settings, so that one not set here takes Luminesce&#39;s default. False by default, when what a task or this configuration does not give is taken from those saved values. | [optional] [default to Boolean]
+**includeFormatting** | **Boolean** | Whether each result is saved formatted as the grid shows it: as its query&#39;s &#x60;gridState&#x60; says, else as that of its Saved Query. False by default. An excel export may not both be formatted and start from a &#x60;driveTemplateLocation&#x60;. | [optional] [default to Boolean]
+**features** | **String** | Which ways each formatted result is shaped, separated by commas: none, sort, filter, links, textAndNumeric, fullColumnAggregations, grouping, columnProperties or colors. Luminesce applies only those the format supports, and shapes it as it always has when not given. Only used with &#x60;includeFormatting&#x60;. | [optional] [default to String]
+**timezone** | **String** | The IANA time zone the date and time columns of each formatted result are shown in, e.g. &#x60;Europe/London&#x60;: UTC when not given. Only used with &#x60;includeFormatting&#x60;. | [optional] [default to String]
+**locale** | **String** | The BCP-47 locale the numbers of each formatted result are shown in, e.g. &#x60;en-GB&#x60;: invariant when not given. Only used with &#x60;includeFormatting&#x60;. | [optional] [default to String]
 
 ```java
 import com.finbourne.sdk.services.workflow.model.LuminesceMultiQuery;
@@ -31,6 +36,11 @@ String driveLocationAndFileName = "example driveLocationAndFileName";
 @javax.annotation.Nullable String dateTimeFormat = "example dateTimeFormat";
 @javax.annotation.Nullable Boolean whenSomeFail = true;
 @javax.annotation.Nullable Integer keepForSeconds = new Integer("100.00");
+@javax.annotation.Nullable Boolean ignoreLastSavedValues = true;
+@javax.annotation.Nullable Boolean includeFormatting = true;
+@javax.annotation.Nullable String features = "example features";
+@javax.annotation.Nullable String timezone = "example timezone";
+@javax.annotation.Nullable String locale = "example locale";
 
 
 LuminesceMultiQuery luminesceMultiQueryInstance = new LuminesceMultiQuery()
@@ -42,7 +52,12 @@ LuminesceMultiQuery luminesceMultiQueryInstance = new LuminesceMultiQuery()
     .driveTemplateLocation(driveTemplateLocation)
     .dateTimeFormat(dateTimeFormat)
     .whenSomeFail(whenSomeFail)
-    .keepForSeconds(keepForSeconds);
+    .keepForSeconds(keepForSeconds)
+    .ignoreLastSavedValues(ignoreLastSavedValues)
+    .includeFormatting(includeFormatting)
+    .features(features)
+    .timezone(timezone)
+    .locale(locale);
 ```
 
 

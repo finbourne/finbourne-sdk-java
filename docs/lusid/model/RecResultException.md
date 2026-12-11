@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **closureType** | **String** | How the exception was closed. Non-null only when status is Closed. Available values: Cleared, Accepted, ForceMatched. | [optional] [default to String]
 **asAtClosed** | [**OffsetDateTime**](OffsetDateTime.md) | The asAt of the transaction that closed the exception. Non-null only when status is Closed. | [optional] [default to OffsetDateTime]
 **asAtClosureInvalidated** | [**OffsetDateTime**](OffsetDateTime.md) | First-failure bookmark: the asAt at which a judgement closure&#39;s validity condition first failed against the latest run&#39;s data. The closure stays until a reviewer clears the decision, which dissolves the group. The run sets the review status to Required. You cannot affirm the decision while the condition fails. | [optional] [default to OffsetDateTime]
+**instanceNextAbsent** | [**RecInstanceNextAbsent**](RecInstanceNextAbsent.md) |  | [optional] [default to RecInstanceNextAbsent]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.RecResultException;
@@ -21,13 +22,15 @@ String status = "example status";
 @javax.annotation.Nullable String closureType = "example closureType";
 @javax.annotation.Nullable OffsetDateTime asAtClosed = OffsetDateTime.now();
 @javax.annotation.Nullable OffsetDateTime asAtClosureInvalidated = OffsetDateTime.now();
+RecInstanceNextAbsent instanceNextAbsent = new RecInstanceNextAbsent();
 
 
 RecResultException recResultExceptionInstance = new RecResultException()
     .status(status)
     .closureType(closureType)
     .asAtClosed(asAtClosed)
-    .asAtClosureInvalidated(asAtClosureInvalidated);
+    .asAtClosureInvalidated(asAtClosureInvalidated)
+    .instanceNextAbsent(instanceNextAbsent);
 ```
 
 

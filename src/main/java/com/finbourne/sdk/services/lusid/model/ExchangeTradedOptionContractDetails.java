@@ -53,7 +53,8 @@ import com.finbourne.sdk.JSON;
   ExchangeTradedOptionContractDetails.JSON_PROPERTY_UNDERLYING_CODE,
   ExchangeTradedOptionContractDetails.JSON_PROPERTY_DELIVERY_DAYS,
   ExchangeTradedOptionContractDetails.JSON_PROPERTY_BUSINESS_DAY_CONVENTION,
-  ExchangeTradedOptionContractDetails.JSON_PROPERTY_SETTLEMENT_CALENDARS
+  ExchangeTradedOptionContractDetails.JSON_PROPERTY_SETTLEMENT_CALENDARS,
+  ExchangeTradedOptionContractDetails.JSON_PROPERTY_UNDERLYING_FUTURE_POINT_VALUE
 })
 
 public class ExchangeTradedOptionContractDetails {
@@ -136,6 +137,11 @@ public class ExchangeTradedOptionContractDetails {
   @JsonProperty(JSON_PROPERTY_SETTLEMENT_CALENDARS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<String> settlementCalendars;
+
+  public static final String JSON_PROPERTY_UNDERLYING_FUTURE_POINT_VALUE = "underlyingFuturePointValue";
+  @JsonProperty(JSON_PROPERTY_UNDERLYING_FUTURE_POINT_VALUE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal underlyingFuturePointValue;
 
   public ExchangeTradedOptionContractDetails() {
   }
@@ -452,6 +458,25 @@ public class ExchangeTradedOptionContractDetails {
   }
 
 
+  public ExchangeTradedOptionContractDetails underlyingFuturePointValue(java.math.BigDecimal underlyingFuturePointValue) {
+    this.underlyingFuturePointValue = underlyingFuturePointValue;
+    return this;
+  }
+
+  /**
+   * The value of one point of the underlying future&#39;s quoted price, per contract of the future, in the option&#39;s currency. Optional.  The option&#39;s contract size counts futures, so a point of the option&#39;s price is only an amount of money once it is multiplied by this.  If set, PV, gross trade amount and exposure are scaled by it as well as by the contract size.  If omitted, the option&#39;s own contract size alone scales its price. Set it only on an option whose underlying is a future.
+   * @return underlyingFuturePointValue
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getUnderlyingFuturePointValue() {
+    return underlyingFuturePointValue;
+  }
+
+  public void setUnderlyingFuturePointValue(java.math.BigDecimal underlyingFuturePointValue) {
+    this.underlyingFuturePointValue = underlyingFuturePointValue;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -476,7 +501,8 @@ public class ExchangeTradedOptionContractDetails {
         Objects.equals(this.underlyingCode, exchangeTradedOptionContractDetails.underlyingCode) &&
         Objects.equals(this.deliveryDays, exchangeTradedOptionContractDetails.deliveryDays) &&
         Objects.equals(this.businessDayConvention, exchangeTradedOptionContractDetails.businessDayConvention) &&
-        Objects.equals(this.settlementCalendars, exchangeTradedOptionContractDetails.settlementCalendars);
+        Objects.equals(this.settlementCalendars, exchangeTradedOptionContractDetails.settlementCalendars) &&
+        (this.underlyingFuturePointValue == null ? exchangeTradedOptionContractDetails.underlyingFuturePointValue == null : (exchangeTradedOptionContractDetails.underlyingFuturePointValue != null && this.underlyingFuturePointValue.compareTo(exchangeTradedOptionContractDetails.getUnderlyingFuturePointValue()) == 0));
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -485,7 +511,7 @@ public class ExchangeTradedOptionContractDetails {
 
   @Override
  public int hashCode() {
-    return Objects.hash(domCcy, strike, contractSize, country, deliveryType, description, exchangeCode, exerciseDate, exerciseType, optionCode, optionType, underlying, underlyingCode, deliveryDays, businessDayConvention, settlementCalendars);
+    return Objects.hash(domCcy, strike, contractSize, country, deliveryType, description, exchangeCode, exerciseDate, exerciseType, optionCode, optionType, underlying, underlyingCode, deliveryDays, businessDayConvention, settlementCalendars, underlyingFuturePointValue);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -515,6 +541,7 @@ public class ExchangeTradedOptionContractDetails {
     sb.append("    deliveryDays: ").append(toIndentedString(deliveryDays)).append("\n");
     sb.append("    businessDayConvention: ").append(toIndentedString(businessDayConvention)).append("\n");
     sb.append("    settlementCalendars: ").append(toIndentedString(settlementCalendars)).append("\n");
+    sb.append("    underlyingFuturePointValue: ").append(toIndentedString(underlyingFuturePointValue)).append("\n");
     sb.append("}");
     return sb.toString();
   }

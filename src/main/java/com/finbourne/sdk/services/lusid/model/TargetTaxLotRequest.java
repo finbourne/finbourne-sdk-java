@@ -48,7 +48,9 @@ import com.finbourne.sdk.JSON;
   TargetTaxLotRequest.JSON_PROPERTY_VARIATION_MARGIN_PORTFOLIO_CCY,
   TargetTaxLotRequest.JSON_PROPERTY_AMORTISED_COST,
   TargetTaxLotRequest.JSON_PROPERTY_CURRENT_FACE,
-  TargetTaxLotRequest.JSON_PROPERTY_CHARGEABLE_GAINS_TAKE_ON
+  TargetTaxLotRequest.JSON_PROPERTY_CHARGEABLE_GAINS_TAKE_ON,
+  TargetTaxLotRequest.JSON_PROPERTY_VARIATION_MARGIN_ACCRUED,
+  TargetTaxLotRequest.JSON_PROPERTY_VARIATION_MARGIN_ACCRUED_PORTFOLIO_CCY
 })
 
 public class TargetTaxLotRequest {
@@ -111,6 +113,16 @@ public class TargetTaxLotRequest {
   @JsonProperty(JSON_PROPERTY_CHARGEABLE_GAINS_TAKE_ON)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ChargeableGainsTakeOn chargeableGainsTakeOn;
+
+  public static final String JSON_PROPERTY_VARIATION_MARGIN_ACCRUED = "variationMarginAccrued";
+  @JsonProperty(JSON_PROPERTY_VARIATION_MARGIN_ACCRUED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal variationMarginAccrued;
+
+  public static final String JSON_PROPERTY_VARIATION_MARGIN_ACCRUED_PORTFOLIO_CCY = "variationMarginAccruedPortfolioCcy";
+  @JsonProperty(JSON_PROPERTY_VARIATION_MARGIN_ACCRUED_PORTFOLIO_CCY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal variationMarginAccruedPortfolioCcy;
 
   public TargetTaxLotRequest() {
   }
@@ -343,6 +355,44 @@ public class TargetTaxLotRequest {
   }
 
 
+  public TargetTaxLotRequest variationMarginAccrued(java.math.BigDecimal variationMarginAccrued) {
+    this.variationMarginAccrued = variationMarginAccrued;
+    return this;
+  }
+
+  /**
+   * The accrued interest already settled through variation margin on the tax-lot, in the settlement currency.
+   * @return variationMarginAccrued
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getVariationMarginAccrued() {
+    return variationMarginAccrued;
+  }
+
+  public void setVariationMarginAccrued(java.math.BigDecimal variationMarginAccrued) {
+    this.variationMarginAccrued = variationMarginAccrued;
+  }
+
+
+  public TargetTaxLotRequest variationMarginAccruedPortfolioCcy(java.math.BigDecimal variationMarginAccruedPortfolioCcy) {
+    this.variationMarginAccruedPortfolioCcy = variationMarginAccruedPortfolioCcy;
+    return this;
+  }
+
+  /**
+   * The accrued interest already settled through variation margin on the tax-lot, in the portfolio currency.
+   * @return variationMarginAccruedPortfolioCcy
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getVariationMarginAccruedPortfolioCcy() {
+    return variationMarginAccruedPortfolioCcy;
+  }
+
+  public void setVariationMarginAccruedPortfolioCcy(java.math.BigDecimal variationMarginAccruedPortfolioCcy) {
+    this.variationMarginAccruedPortfolioCcy = variationMarginAccruedPortfolioCcy;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -363,7 +413,9 @@ public class TargetTaxLotRequest {
         (this.variationMarginPortfolioCcy == null ? targetTaxLotRequest.variationMarginPortfolioCcy == null : (targetTaxLotRequest.variationMarginPortfolioCcy != null && this.variationMarginPortfolioCcy.compareTo(targetTaxLotRequest.getVariationMarginPortfolioCcy()) == 0)) &&
         (this.amortisedCost == null ? targetTaxLotRequest.amortisedCost == null : (targetTaxLotRequest.amortisedCost != null && this.amortisedCost.compareTo(targetTaxLotRequest.getAmortisedCost()) == 0)) &&
         (this.currentFace == null ? targetTaxLotRequest.currentFace == null : (targetTaxLotRequest.currentFace != null && this.currentFace.compareTo(targetTaxLotRequest.getCurrentFace()) == 0)) &&
-        Objects.equals(this.chargeableGainsTakeOn, targetTaxLotRequest.chargeableGainsTakeOn);
+        Objects.equals(this.chargeableGainsTakeOn, targetTaxLotRequest.chargeableGainsTakeOn) &&
+        (this.variationMarginAccrued == null ? targetTaxLotRequest.variationMarginAccrued == null : (targetTaxLotRequest.variationMarginAccrued != null && this.variationMarginAccrued.compareTo(targetTaxLotRequest.getVariationMarginAccrued()) == 0)) &&
+        (this.variationMarginAccruedPortfolioCcy == null ? targetTaxLotRequest.variationMarginAccruedPortfolioCcy == null : (targetTaxLotRequest.variationMarginAccruedPortfolioCcy != null && this.variationMarginAccruedPortfolioCcy.compareTo(targetTaxLotRequest.getVariationMarginAccruedPortfolioCcy()) == 0));
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -372,7 +424,7 @@ public class TargetTaxLotRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(units, cost, portfolioCost, price, purchaseDate, settlementDate, notionalCost, variationMargin, variationMarginPortfolioCcy, amortisedCost, currentFace, chargeableGainsTakeOn);
+    return Objects.hash(units, cost, portfolioCost, price, purchaseDate, settlementDate, notionalCost, variationMargin, variationMarginPortfolioCcy, amortisedCost, currentFace, chargeableGainsTakeOn, variationMarginAccrued, variationMarginAccruedPortfolioCcy);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -398,6 +450,8 @@ public class TargetTaxLotRequest {
     sb.append("    amortisedCost: ").append(toIndentedString(amortisedCost)).append("\n");
     sb.append("    currentFace: ").append(toIndentedString(currentFace)).append("\n");
     sb.append("    chargeableGainsTakeOn: ").append(toIndentedString(chargeableGainsTakeOn)).append("\n");
+    sb.append("    variationMarginAccrued: ").append(toIndentedString(variationMarginAccrued)).append("\n");
+    sb.append("    variationMarginAccruedPortfolioCcy: ").append(toIndentedString(variationMarginAccruedPortfolioCcy)).append("\n");
     sb.append("}");
     return sb.toString();
   }

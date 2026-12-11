@@ -12,6 +12,7 @@
 
 package com.finbourne.sdk.services.workflow.model;
 
+import com.finbourne.sdk.services.workflow.model.CreateEstimateValuationPoint;
 import com.finbourne.sdk.services.workflow.model.Fail;
 import com.finbourne.sdk.services.workflow.model.GroupReconciliation;
 import com.finbourne.sdk.services.workflow.model.HealthCheck;
@@ -22,6 +23,7 @@ import com.finbourne.sdk.services.workflow.model.LuminesceView;
 import com.finbourne.sdk.services.workflow.model.LusidEntityDataQualityCheck;
 import com.finbourne.sdk.services.workflow.model.PortfolioHoldingDataQualityCheck;
 import com.finbourne.sdk.services.workflow.model.PortfolioTransactionDataQualityCheck;
+import com.finbourne.sdk.services.workflow.model.ProcessingGroupMembersDue;
 import com.finbourne.sdk.services.workflow.model.ResourceId;
 import com.finbourne.sdk.services.workflow.model.SchedulerJob;
 import com.finbourne.sdk.services.workflow.model.Sleep;
@@ -79,6 +81,16 @@ public class WorkerConfiguration extends AbstractOpenApiSchema {
             // contract on each variant disambiguate the union.
             com.fasterxml.jackson.databind.ObjectMapper _strictMapper = JSON.getMapper().copy()
                     .configure(com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, true);
+            // deserialize CreateEstimateValuationPoint
+            try {
+                deserialized = _strictMapper.treeToValue(node, CreateEstimateValuationPoint.class);
+                match++;
+                log.log(Level.FINER, "Input data matches schema 'CreateEstimateValuationPoint'");
+                result.setActualInstance(deserialized);
+            } catch (Exception e) {
+                errorMessages.add(String.format("Deserialization for CreateEstimateValuationPoint failed with `%s`.", e.getMessage()));
+                log.log(Level.FINER, "Input data does not match schema 'CreateEstimateValuationPoint'", e);
+            }
             // deserialize Fail
             try {
                 deserialized = _strictMapper.treeToValue(node, Fail.class);
@@ -179,6 +191,16 @@ public class WorkerConfiguration extends AbstractOpenApiSchema {
                 errorMessages.add(String.format("Deserialization for PortfolioTransactionDataQualityCheck failed with `%s`.", e.getMessage()));
                 log.log(Level.FINER, "Input data does not match schema 'PortfolioTransactionDataQualityCheck'", e);
             }
+            // deserialize ProcessingGroupMembersDue
+            try {
+                deserialized = _strictMapper.treeToValue(node, ProcessingGroupMembersDue.class);
+                match++;
+                log.log(Level.FINER, "Input data matches schema 'ProcessingGroupMembersDue'");
+                result.setActualInstance(deserialized);
+            } catch (Exception e) {
+                errorMessages.add(String.format("Deserialization for ProcessingGroupMembersDue failed with `%s`.", e.getMessage()));
+                log.log(Level.FINER, "Input data does not match schema 'ProcessingGroupMembersDue'", e);
+            }
             // deserialize SchedulerJob
             try {
                 deserialized = _strictMapper.treeToValue(node, SchedulerJob.class);
@@ -231,6 +253,7 @@ public class WorkerConfiguration extends AbstractOpenApiSchema {
     }
 
     static {
+        schemas.put("CreateEstimateValuationPoint", CreateEstimateValuationPoint.class);
         schemas.put("Fail", Fail.class);
         schemas.put("GroupReconciliation", GroupReconciliation.class);
         schemas.put("HealthCheck", HealthCheck.class);
@@ -241,6 +264,7 @@ public class WorkerConfiguration extends AbstractOpenApiSchema {
         schemas.put("LusidEntityDataQualityCheck", LusidEntityDataQualityCheck.class);
         schemas.put("PortfolioHoldingDataQualityCheck", PortfolioHoldingDataQualityCheck.class);
         schemas.put("PortfolioTransactionDataQualityCheck", PortfolioTransactionDataQualityCheck.class);
+        schemas.put("ProcessingGroupMembersDue", ProcessingGroupMembersDue.class);
         schemas.put("SchedulerJob", SchedulerJob.class);
         schemas.put("Sleep", Sleep.class);
         schemas.put("StructuredResultDataQualityCheck", StructuredResultDataQualityCheck.class);
@@ -254,12 +278,17 @@ public class WorkerConfiguration extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * Fail, GroupReconciliation, HealthCheck, HorizonIntegration, InstantiateRec, LuminesceMultiQuery, LuminesceView, LusidEntityDataQualityCheck, PortfolioHoldingDataQualityCheck, PortfolioTransactionDataQualityCheck, SchedulerJob, Sleep, StructuredResultDataQualityCheck
+     * CreateEstimateValuationPoint, Fail, GroupReconciliation, HealthCheck, HorizonIntegration, InstantiateRec, LuminesceMultiQuery, LuminesceView, LusidEntityDataQualityCheck, PortfolioHoldingDataQualityCheck, PortfolioTransactionDataQualityCheck, ProcessingGroupMembersDue, SchedulerJob, Sleep, StructuredResultDataQualityCheck
      *
      * It could be an instance of the 'oneOf' schemas.
      */
     @Override
     public void setActualInstance(Object instance) {
+        if (instance instanceof CreateEstimateValuationPoint) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         if (instance instanceof Fail) {
             super.setActualInstance(instance);
             return;
@@ -310,6 +339,11 @@ public class WorkerConfiguration extends AbstractOpenApiSchema {
             return;
         }
 
+        if (instance instanceof ProcessingGroupMembersDue) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         if (instance instanceof SchedulerJob) {
             super.setActualInstance(instance);
             return;
@@ -325,14 +359,14 @@ public class WorkerConfiguration extends AbstractOpenApiSchema {
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be Fail, GroupReconciliation, HealthCheck, HorizonIntegration, InstantiateRec, LuminesceMultiQuery, LuminesceView, LusidEntityDataQualityCheck, PortfolioHoldingDataQualityCheck, PortfolioTransactionDataQualityCheck, SchedulerJob, Sleep, StructuredResultDataQualityCheck");
+        throw new RuntimeException("Invalid instance type. Must be CreateEstimateValuationPoint, Fail, GroupReconciliation, HealthCheck, HorizonIntegration, InstantiateRec, LuminesceMultiQuery, LuminesceView, LusidEntityDataQualityCheck, PortfolioHoldingDataQualityCheck, PortfolioTransactionDataQualityCheck, ProcessingGroupMembersDue, SchedulerJob, Sleep, StructuredResultDataQualityCheck");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * Fail, GroupReconciliation, HealthCheck, HorizonIntegration, InstantiateRec, LuminesceMultiQuery, LuminesceView, LusidEntityDataQualityCheck, PortfolioHoldingDataQualityCheck, PortfolioTransactionDataQualityCheck, SchedulerJob, Sleep, StructuredResultDataQualityCheck
+     * CreateEstimateValuationPoint, Fail, GroupReconciliation, HealthCheck, HorizonIntegration, InstantiateRec, LuminesceMultiQuery, LuminesceView, LusidEntityDataQualityCheck, PortfolioHoldingDataQualityCheck, PortfolioTransactionDataQualityCheck, ProcessingGroupMembersDue, SchedulerJob, Sleep, StructuredResultDataQualityCheck
      *
-     * @return The actual instance (Fail, GroupReconciliation, HealthCheck, HorizonIntegration, InstantiateRec, LuminesceMultiQuery, LuminesceView, LusidEntityDataQualityCheck, PortfolioHoldingDataQualityCheck, PortfolioTransactionDataQualityCheck, SchedulerJob, Sleep, StructuredResultDataQualityCheck)
+     * @return The actual instance (CreateEstimateValuationPoint, Fail, GroupReconciliation, HealthCheck, HorizonIntegration, InstantiateRec, LuminesceMultiQuery, LuminesceView, LusidEntityDataQualityCheck, PortfolioHoldingDataQualityCheck, PortfolioTransactionDataQualityCheck, ProcessingGroupMembersDue, SchedulerJob, Sleep, StructuredResultDataQualityCheck)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -340,6 +374,16 @@ public class WorkerConfiguration extends AbstractOpenApiSchema {
         return super.getActualInstance();
     }
 
+    /**
+     * Get the actual instance of `CreateEstimateValuationPoint`. If the actual instance is not `CreateEstimateValuationPoint`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CreateEstimateValuationPoint`
+     * @throws ClassCastException if the instance is not `CreateEstimateValuationPoint`
+     */
+    public CreateEstimateValuationPoint getCreateEstimateValuationPoint() throws ClassCastException {
+        return (CreateEstimateValuationPoint)super.getActualInstance();
+    }
     /**
      * Get the actual instance of `Fail`. If the actual instance is not `Fail`,
      * the ClassCastException will be thrown.
@@ -439,6 +483,16 @@ public class WorkerConfiguration extends AbstractOpenApiSchema {
      */
     public PortfolioTransactionDataQualityCheck getPortfolioTransactionDataQualityCheck() throws ClassCastException {
         return (PortfolioTransactionDataQualityCheck)super.getActualInstance();
+    }
+    /**
+     * Get the actual instance of `ProcessingGroupMembersDue`. If the actual instance is not `ProcessingGroupMembersDue`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ProcessingGroupMembersDue`
+     * @throws ClassCastException if the instance is not `ProcessingGroupMembersDue`
+     */
+    public ProcessingGroupMembersDue getProcessingGroupMembersDue() throws ClassCastException {
+        return (ProcessingGroupMembersDue)super.getActualInstance();
     }
     /**
      * Get the actual instance of `SchedulerJob`. If the actual instance is not `SchedulerJob`,

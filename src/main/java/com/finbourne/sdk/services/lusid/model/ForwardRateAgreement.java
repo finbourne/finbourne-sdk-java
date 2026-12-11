@@ -15,6 +15,7 @@ package com.finbourne.sdk.services.lusid.model;
 import com.finbourne.sdk.services.lusid.model.IndexConvention;
 import com.finbourne.sdk.services.lusid.model.LusidInstrument;
 import com.finbourne.sdk.services.lusid.model.TimeZoneConventions;
+import com.finbourne.sdk.services.lusid.model.TradingConventions;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
@@ -44,7 +45,8 @@ import com.finbourne.sdk.JSON;
   ForwardRateAgreement.JSON_PROPERTY_FRA_RATE,
   ForwardRateAgreement.JSON_PROPERTY_NOTIONAL,
   ForwardRateAgreement.JSON_PROPERTY_INDEX_CONVENTION,
-  ForwardRateAgreement.JSON_PROPERTY_TIME_ZONE_CONVENTIONS
+  ForwardRateAgreement.JSON_PROPERTY_TIME_ZONE_CONVENTIONS,
+  ForwardRateAgreement.JSON_PROPERTY_TRADING_CONVENTIONS
 })
 
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(
@@ -93,6 +95,11 @@ public class ForwardRateAgreement extends LusidInstrument {
   @JsonProperty(JSON_PROPERTY_TIME_ZONE_CONVENTIONS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private TimeZoneConventions timeZoneConventions;
+
+  public static final String JSON_PROPERTY_TRADING_CONVENTIONS = "tradingConventions";
+  @JsonProperty(JSON_PROPERTY_TRADING_CONVENTIONS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private TradingConventions tradingConventions;
 
   public ForwardRateAgreement() {
   }
@@ -249,6 +256,25 @@ public class ForwardRateAgreement extends LusidInstrument {
   }
 
 
+  public ForwardRateAgreement tradingConventions(TradingConventions tradingConventions) {
+    this.tradingConventions = tradingConventions;
+    return this;
+  }
+
+  /**
+   * Get tradingConventions
+   * @return tradingConventions
+   */
+  @javax.annotation.Nullable
+  public TradingConventions getTradingConventions() {
+    return tradingConventions;
+  }
+
+  public void setTradingConventions(TradingConventions tradingConventions) {
+    this.tradingConventions = tradingConventions;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -266,12 +292,13 @@ public class ForwardRateAgreement extends LusidInstrument {
         (this.notional == null ? forwardRateAgreement.notional == null : (forwardRateAgreement.notional != null && this.notional.compareTo(forwardRateAgreement.getNotional()) == 0)) &&
         Objects.equals(this.indexConvention, forwardRateAgreement.indexConvention) &&
         Objects.equals(this.timeZoneConventions, forwardRateAgreement.timeZoneConventions) &&
+        Objects.equals(this.tradingConventions, forwardRateAgreement.tradingConventions) &&
         super.equals(o);
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(startDate, maturityDate, domCcy, fixingDate, fraRate, notional, indexConvention, timeZoneConventions, super.hashCode());
+    return Objects.hash(startDate, maturityDate, domCcy, fixingDate, fraRate, notional, indexConvention, timeZoneConventions, tradingConventions, super.hashCode());
   }
 
   @Override
@@ -287,6 +314,7 @@ public class ForwardRateAgreement extends LusidInstrument {
     sb.append("    notional: ").append(toIndentedString(notional)).append("\n");
     sb.append("    indexConvention: ").append(toIndentedString(indexConvention)).append("\n");
     sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
+    sb.append("    tradingConventions: ").append(toIndentedString(tradingConventions)).append("\n");
     sb.append("}");
     return sb.toString();
   }

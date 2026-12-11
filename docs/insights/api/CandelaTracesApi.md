@@ -163,11 +163,11 @@ public class CandelaTracesApiExample {
 
 ## listTraceEventLogs
 
-> ResourceListOfTraceEventLog listTraceEventLogs(traceId, page)
+> ResourceListOfTraceEventLog listTraceEventLogs(traceId, page, lookback)
 
 [EARLY ACCESS] ListTraceEventLogs: Get the trace event logs for a specific trace.
 
-A page can hold fewer than 10,000 events while more follow; keep following &#x60;nextPage&#x60; until it is absent. When a page cannot be returned, the response&#39;s &#x60;name&#x60; and HTTP status say what the caller should do: - 400 &#x60;InvalidParameterValue&#x60;: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 &#x60;InvalidRequestFailure&#x60;, with an entry for &#x60;page&#x60; in &#x60;errors&#x60;: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 &#x60;SearchFailed&#x60;: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 &#x60;LogNotFound&#x60;: the trace does not exist, or the caller may not view trace logs.
+A page can hold fewer than 10,000 events while more follow; keep following &#x60;nextPage&#x60; until it is absent. When a page cannot be returned, the response&#39;s &#x60;name&#x60; and HTTP status say what the caller should do: - 400 &#x60;InvalidParameterValue&#x60;: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 &#x60;InvalidRequestFailure&#x60;, with an entry for &#x60;page&#x60; in &#x60;errors&#x60;: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 with an entry for &#x60;lookback&#x60;: the lookback is not a duration from &#x60;PT0S&#x60; up to 3 years, or was supplied with &#x60;page&#x60;. - 400 &#x60;SearchFailed&#x60;: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 &#x60;LogNotFound&#x60;: the trace does not exist, or the caller may not view trace logs.
 
 ### Example
 
@@ -196,11 +196,12 @@ public class CandelaTracesApiExample {
         CandelaTracesApi apiInstance = apiFactory.build(CandelaTracesApi.class);
         String traceId = "traceId_example"; // String | The identifier of the request to obtain the log for.
         String page = "page_example"; // String | The page token returned as `nextPage` or `previousPage` by an earlier call for the same trace.
+        String lookback = "lookback_example"; // String | Optional. Widens the search for the trace when its id does not start with the hour it was created in (`yyyyMMddHH`), as an ISO 8601 duration of whole units from `PT0S` up to 3 years (for example `PT24H`, `P30D` or `P3Y`; a year counts as 365 days and a month as 30 days). Defaults to 24 hours. Such a trace is looked for over the last 180 days and the lookback before them, and a trace created earlier than that is not found, so widen the lookback to see the recent events of a chat resumed long after it started. A trace whose id starts with its hour is looked for from that hour, whatever the lookback. Events are returned from an hour before the trace was created, over at most the last 180 days. Do not supply it with `page`: the page token keeps where the first page found the trace. Only applies when trace events are read directly from Trino; otherwise it is accepted and ignored.
         try {
             // uncomment the below to set overrides at the request level
-            // ResourceListOfTraceEventLog result = apiInstance.listTraceEventLogs(traceId, page).execute(opts);
+            // ResourceListOfTraceEventLog result = apiInstance.listTraceEventLogs(traceId, page, lookback).execute(opts);
 
-            ResourceListOfTraceEventLog result = apiInstance.listTraceEventLogs(traceId, page).execute();
+            ResourceListOfTraceEventLog result = apiInstance.listTraceEventLogs(traceId, page, lookback).execute();
             System.out.println(result.toJson());
         } catch (ApiException e) {
             System.err.println("Exception when calling CandelaTracesApi#listTraceEventLogs");
@@ -218,6 +219,7 @@ public class CandelaTracesApiExample {
 |------------- | ------------- | ------------- | -------------|
 | **traceId** | **String**| The identifier of the request to obtain the log for. | |
 | **page** | **String**| The page token returned as &#x60;nextPage&#x60; or &#x60;previousPage&#x60; by an earlier call for the same trace. | [optional] |
+| **lookback** | **String**| Optional. Widens the search for the trace when its id does not start with the hour it was created in (&#x60;yyyyMMddHH&#x60;), as an ISO 8601 duration of whole units from &#x60;PT0S&#x60; up to 3 years (for example &#x60;PT24H&#x60;, &#x60;P30D&#x60; or &#x60;P3Y&#x60;; a year counts as 365 days and a month as 30 days). Defaults to 24 hours. Such a trace is looked for over the last 180 days and the lookback before them, and a trace created earlier than that is not found, so widen the lookback to see the recent events of a chat resumed long after it started. A trace whose id starts with its hour is looked for from that hour, whatever the lookback. Events are returned from an hour before the trace was created, over at most the last 180 days. Do not supply it with &#x60;page&#x60;: the page token keeps where the first page found the trace. Only applies when trace events are read directly from Trino; otherwise it is accepted and ignored. | [optional] |
 
 ### Return type
 

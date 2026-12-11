@@ -7257,6 +7257,7 @@ public class InstrumentsApi {
      * Build call for queryInstrumentCapabilities
      * @param lusidInstrument The definition of the instrument. (required)
      * @param model A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided. (optional)
+     * @param instrumentScope The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is &#39;default&#39;. (optional, default to default)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -7268,14 +7269,15 @@ public class InstrumentsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private HttpRequest queryInstrumentCapabilitiesCall(LusidInstrument lusidInstrument, String model, final ApiCallback _callback) throws ApiException {
-        return queryInstrumentCapabilitiesCall(lusidInstrument, model,  _callback, new ConfigurationOptions());
+    private HttpRequest queryInstrumentCapabilitiesCall(LusidInstrument lusidInstrument, String model, String instrumentScope, final ApiCallback _callback) throws ApiException {
+        return queryInstrumentCapabilitiesCall(lusidInstrument, model, instrumentScope,  _callback, new ConfigurationOptions());
     }
 
     /**
      * Build call for queryInstrumentCapabilities. Use any specified configuration options to override any other configuration for this request only.
      * @param lusidInstrument The definition of the instrument. (required). Use any specified configuration options to override any other configuration for this request only.
-     * @param model A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided. (optional)
+     * @param model A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param instrumentScope The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is &#39;default&#39;. (optional, default to default)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -7287,7 +7289,7 @@ public class InstrumentsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private HttpRequest queryInstrumentCapabilitiesCall(LusidInstrument lusidInstrument, String model, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private HttpRequest queryInstrumentCapabilitiesCall(LusidInstrument lusidInstrument, String model, String instrumentScope, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -7316,6 +7318,10 @@ public class InstrumentsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("model", model));
         }
 
+        if (instrumentScope != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("instrumentScope", instrumentScope));
+        }
+
         final String[] localVarAccepts = {
             "text/plain",
             "application/json",
@@ -7342,13 +7348,13 @@ public class InstrumentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private HttpRequest queryInstrumentCapabilitiesValidateBeforeCall(LusidInstrument lusidInstrument, String model, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private HttpRequest queryInstrumentCapabilitiesValidateBeforeCall(LusidInstrument lusidInstrument, String model, String instrumentScope, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         // verify the required parameter 'lusidInstrument' is set
         if (lusidInstrument == null) {
             throw new ApiException("Missing the required parameter 'lusidInstrument' when calling queryInstrumentCapabilities(Async)");
         }
 
-        return queryInstrumentCapabilitiesCall(lusidInstrument, model, _callback, opts);
+        return queryInstrumentCapabilitiesCall(lusidInstrument, model, instrumentScope, _callback, opts);
 
     }
 
@@ -7357,6 +7363,7 @@ public class InstrumentsApi {
      * Returns instrument capabilities containing useful information about the instrument and the model. This includes  - features corresponding to the instrument e.g. Optionality:American, Other:InflationLinked  - supported addresses (if model provided) e.g. Valuation/Pv, Valuation/DirtyPriceKey, Valuation/Accrued  - economic dependencies (if model provided) e.g. Cash:USD, Fx:GBP.USD, Rates:GBP.GBPOIS
      * @param lusidInstrument The definition of the instrument. (required)
      * @param model A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided. (optional)
+     * @param instrumentScope The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is &#39;default&#39;. (optional, default to default)
      * @return ApiResponse&lt;InstrumentCapabilities&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -7367,8 +7374,8 @@ public class InstrumentsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<InstrumentCapabilities> queryInstrumentCapabilitiesWithHttpInfo(LusidInstrument lusidInstrument, String model) throws ApiException {
-        HttpRequest localVarCall = queryInstrumentCapabilitiesValidateBeforeCall(lusidInstrument, model, null, new ConfigurationOptions());
+    private ApiResponse<InstrumentCapabilities> queryInstrumentCapabilitiesWithHttpInfo(LusidInstrument lusidInstrument, String model, String instrumentScope) throws ApiException {
+        HttpRequest localVarCall = queryInstrumentCapabilitiesValidateBeforeCall(lusidInstrument, model, instrumentScope, null, new ConfigurationOptions());
         Type localVarReturnType = new TypeReference<InstrumentCapabilities>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -7378,6 +7385,7 @@ public class InstrumentsApi {
      * Returns instrument capabilities containing useful information about the instrument and the model. This includes  - features corresponding to the instrument e.g. Optionality:American, Other:InflationLinked  - supported addresses (if model provided) e.g. Valuation/Pv, Valuation/DirtyPriceKey, Valuation/Accrued  - economic dependencies (if model provided) e.g. Cash:USD, Fx:GBP.USD, Rates:GBP.GBPOISUse any specified configuration options to override any other configuration for this request only
      * @param lusidInstrument The definition of the instrument. (required)
      * @param model A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided. (optional)
+     * @param instrumentScope The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is &#39;default&#39;. (optional, default to default)
      * @return ApiResponse&lt;InstrumentCapabilities&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -7388,8 +7396,8 @@ public class InstrumentsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<InstrumentCapabilities> queryInstrumentCapabilitiesWithHttpInfo(LusidInstrument lusidInstrument, String model, ConfigurationOptions opts) throws ApiException {
-        HttpRequest localVarCall = queryInstrumentCapabilitiesValidateBeforeCall(lusidInstrument, model, null, opts);
+    private ApiResponse<InstrumentCapabilities> queryInstrumentCapabilitiesWithHttpInfo(LusidInstrument lusidInstrument, String model, String instrumentScope, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = queryInstrumentCapabilitiesValidateBeforeCall(lusidInstrument, model, instrumentScope, null, opts);
         Type localVarReturnType = new TypeReference<InstrumentCapabilities>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -7399,6 +7407,7 @@ public class InstrumentsApi {
      * Returns instrument capabilities containing useful information about the instrument and the model. This includes  - features corresponding to the instrument e.g. Optionality:American, Other:InflationLinked  - supported addresses (if model provided) e.g. Valuation/Pv, Valuation/DirtyPriceKey, Valuation/Accrued  - economic dependencies (if model provided) e.g. Cash:USD, Fx:GBP.USD, Rates:GBP.GBPOIS
      * @param lusidInstrument The definition of the instrument. (required)
      * @param model A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided. (optional)
+     * @param instrumentScope The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is &#39;default&#39;. (optional, default to default)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -7409,9 +7418,9 @@ public class InstrumentsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private void queryInstrumentCapabilitiesAsync(LusidInstrument lusidInstrument, String model, final ApiCallback<InstrumentCapabilities> _callback) throws ApiException {
+    private void queryInstrumentCapabilitiesAsync(LusidInstrument lusidInstrument, String model, String instrumentScope, final ApiCallback<InstrumentCapabilities> _callback) throws ApiException {
 
-        HttpRequest localVarCall = queryInstrumentCapabilitiesValidateBeforeCall(lusidInstrument, model, _callback, new ConfigurationOptions());
+        HttpRequest localVarCall = queryInstrumentCapabilitiesValidateBeforeCall(lusidInstrument, model, instrumentScope, _callback, new ConfigurationOptions());
         Type localVarReturnType = new TypeReference<InstrumentCapabilities>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
@@ -7421,6 +7430,7 @@ public class InstrumentsApi {
      * Returns instrument capabilities containing useful information about the instrument and the model. This includes  - features corresponding to the instrument e.g. Optionality:American, Other:InflationLinked  - supported addresses (if model provided) e.g. Valuation/Pv, Valuation/DirtyPriceKey, Valuation/Accrued  - economic dependencies (if model provided) e.g. Cash:USD, Fx:GBP.USD, Rates:GBP.GBPOISUse any specified configuration options to override any other configuration for this request only
      * @param lusidInstrument The definition of the instrument. (required)
      * @param model A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided. (optional)
+     * @param instrumentScope The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is &#39;default&#39;. (optional, default to default)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -7431,9 +7441,9 @@ public class InstrumentsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private void queryInstrumentCapabilitiesAsync(LusidInstrument lusidInstrument, String model, final ApiCallback<InstrumentCapabilities> _callback, ConfigurationOptions opts) throws ApiException {
+    private void queryInstrumentCapabilitiesAsync(LusidInstrument lusidInstrument, String model, String instrumentScope, final ApiCallback<InstrumentCapabilities> _callback, ConfigurationOptions opts) throws ApiException {
 
-        HttpRequest localVarCall = queryInstrumentCapabilitiesValidateBeforeCall(lusidInstrument, model, _callback, opts);
+        HttpRequest localVarCall = queryInstrumentCapabilitiesValidateBeforeCall(lusidInstrument, model, instrumentScope, _callback, opts);
         Type localVarReturnType = new TypeReference<InstrumentCapabilities>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
@@ -7441,6 +7451,7 @@ public class InstrumentsApi {
     public class APIqueryInstrumentCapabilitiesRequest {
         private final LusidInstrument lusidInstrument;
         private String model;
+        private String instrumentScope;
 
         private APIqueryInstrumentCapabilitiesRequest(LusidInstrument lusidInstrument) {
             this.lusidInstrument = lusidInstrument;
@@ -7453,6 +7464,16 @@ public class InstrumentsApi {
          */
         public APIqueryInstrumentCapabilitiesRequest model(String model) {
             this.model = model;
+            return this;
+        }
+
+        /**
+         * Set instrumentScope
+         * @param instrumentScope The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is &#39;default&#39;. (optional, default to default)
+         * @return APIqueryInstrumentCapabilitiesRequest
+         */
+        public APIqueryInstrumentCapabilitiesRequest instrumentScope(String instrumentScope) {
+            this.instrumentScope = instrumentScope;
             return this;
         }
 
@@ -7470,7 +7491,7 @@ public class InstrumentsApi {
          </table>
          */
         public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
-            return queryInstrumentCapabilitiesCall(lusidInstrument, model, _callback);
+            return queryInstrumentCapabilitiesCall(lusidInstrument, model, instrumentScope, _callback);
         }
 
         /**
@@ -7486,7 +7507,7 @@ public class InstrumentsApi {
          </table>
          */
         public InstrumentCapabilities execute() throws ApiException {
-            ApiResponse<InstrumentCapabilities> localVarResp = queryInstrumentCapabilitiesWithHttpInfo(lusidInstrument, model);
+            ApiResponse<InstrumentCapabilities> localVarResp = queryInstrumentCapabilitiesWithHttpInfo(lusidInstrument, model, instrumentScope);
             return localVarResp.getData();
         }
 
@@ -7503,7 +7524,7 @@ public class InstrumentsApi {
          </table>
          */
         public InstrumentCapabilities execute(ConfigurationOptions opts) throws ApiException {
-            ApiResponse<InstrumentCapabilities> localVarResp = queryInstrumentCapabilitiesWithHttpInfo(lusidInstrument, model, opts);
+            ApiResponse<InstrumentCapabilities> localVarResp = queryInstrumentCapabilitiesWithHttpInfo(lusidInstrument, model, instrumentScope, opts);
             return localVarResp.getData();
         }
 
@@ -7520,7 +7541,7 @@ public class InstrumentsApi {
          </table>
          */
         public ApiResponse<InstrumentCapabilities> executeWithHttpInfo() throws ApiException {
-            return queryInstrumentCapabilitiesWithHttpInfo(lusidInstrument, model);
+            return queryInstrumentCapabilitiesWithHttpInfo(lusidInstrument, model, instrumentScope);
         }
 
         /**
@@ -7536,7 +7557,7 @@ public class InstrumentsApi {
          </table>
          */
         public ApiResponse<InstrumentCapabilities> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
-            return queryInstrumentCapabilitiesWithHttpInfo(lusidInstrument, model, opts);
+            return queryInstrumentCapabilitiesWithHttpInfo(lusidInstrument, model, instrumentScope, opts);
         }
 
         /**
@@ -7552,7 +7573,7 @@ public class InstrumentsApi {
          </table>
          */
         public void executeAsync(final ApiCallback<InstrumentCapabilities> _callback) throws ApiException {
-            queryInstrumentCapabilitiesAsync(lusidInstrument, model, _callback);
+            queryInstrumentCapabilitiesAsync(lusidInstrument, model, instrumentScope, _callback);
         }
 
         /**
@@ -7568,7 +7589,7 @@ public class InstrumentsApi {
          </table>
          */
         public void executeAsync(final ApiCallback<InstrumentCapabilities> _callback, ConfigurationOptions opts) throws ApiException {
-            queryInstrumentCapabilitiesAsync(lusidInstrument, model, _callback, opts);
+            queryInstrumentCapabilitiesAsync(lusidInstrument, model, instrumentScope, _callback, opts);
         }
     }
 

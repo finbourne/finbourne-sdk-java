@@ -12,6 +12,7 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.RecInstanceNextAbsent;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
@@ -38,7 +39,8 @@ import com.finbourne.sdk.JSON;
   RecResultException.JSON_PROPERTY_STATUS,
   RecResultException.JSON_PROPERTY_CLOSURE_TYPE,
   RecResultException.JSON_PROPERTY_AS_AT_CLOSED,
-  RecResultException.JSON_PROPERTY_AS_AT_CLOSURE_INVALIDATED
+  RecResultException.JSON_PROPERTY_AS_AT_CLOSURE_INVALIDATED,
+  RecResultException.JSON_PROPERTY_INSTANCE_NEXT_ABSENT
 })
 
 public class RecResultException {
@@ -61,6 +63,11 @@ public class RecResultException {
   @JsonProperty(JSON_PROPERTY_AS_AT_CLOSURE_INVALIDATED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private OffsetDateTime asAtClosureInvalidated;
+
+  public static final String JSON_PROPERTY_INSTANCE_NEXT_ABSENT = "instanceNextAbsent";
+  @JsonProperty(JSON_PROPERTY_INSTANCE_NEXT_ABSENT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private RecInstanceNextAbsent instanceNextAbsent;
 
   public RecResultException() {
   }
@@ -141,6 +148,25 @@ public class RecResultException {
   }
 
 
+  public RecResultException instanceNextAbsent(RecInstanceNextAbsent instanceNextAbsent) {
+    this.instanceNextAbsent = instanceNextAbsent;
+    return this;
+  }
+
+  /**
+   * Get instanceNextAbsent
+   * @return instanceNextAbsent
+   */
+  @javax.annotation.Nullable
+  public RecInstanceNextAbsent getInstanceNextAbsent() {
+    return instanceNextAbsent;
+  }
+
+  public void setInstanceNextAbsent(RecInstanceNextAbsent instanceNextAbsent) {
+    this.instanceNextAbsent = instanceNextAbsent;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -153,7 +179,8 @@ public class RecResultException {
     return Objects.equals(this.status, recResultException.status) &&
         Objects.equals(this.closureType, recResultException.closureType) &&
         Objects.equals(this.asAtClosed, recResultException.asAtClosed) &&
-        Objects.equals(this.asAtClosureInvalidated, recResultException.asAtClosureInvalidated);
+        Objects.equals(this.asAtClosureInvalidated, recResultException.asAtClosureInvalidated) &&
+        Objects.equals(this.instanceNextAbsent, recResultException.instanceNextAbsent);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -162,7 +189,7 @@ public class RecResultException {
 
   @Override
  public int hashCode() {
-    return Objects.hash(status, closureType, asAtClosed, asAtClosureInvalidated);
+    return Objects.hash(status, closureType, asAtClosed, asAtClosureInvalidated, instanceNextAbsent);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -180,6 +207,7 @@ public class RecResultException {
     sb.append("    closureType: ").append(toIndentedString(closureType)).append("\n");
     sb.append("    asAtClosed: ").append(toIndentedString(asAtClosed)).append("\n");
     sb.append("    asAtClosureInvalidated: ").append(toIndentedString(asAtClosureInvalidated)).append("\n");
+    sb.append("    instanceNextAbsent: ").append(toIndentedString(instanceNextAbsent)).append("\n");
     sb.append("}");
     return sb.toString();
   }

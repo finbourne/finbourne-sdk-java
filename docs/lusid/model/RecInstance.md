@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **datesLocked** | [**RecDatesReconciled**](RecDatesReconciled.md) |  | [optional] [default to RecDatesReconciled]
 **closedPeriods** | [**RecClosedPeriods**](RecClosedPeriods.md) |  | [optional] [default to RecClosedPeriods]
 **runLogs** | [**Map&lt;String, RecRunLog&gt;**](RecRunLog.md) | The instance&#39;s run history, keyed by rec type. Contains an entry for each rec type that has produced a result set, so a run appears only once it has completed or failed. Empty while the instance&#39;s first run is still in flight. | [default to Map<String, RecRunLog>]
+**currentUserCapabilities** | [**Map&lt;String, RecCapability&gt;**](RecCapability.md) | The lifecycle transitions that the calling user can try on the instance, keyed by name: reRun, lock and unlock. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. The transition endpoint checks the gates again. | [default to Map<String, RecCapability>]
 **href** | [**URI**](URI.md) | The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime. | [optional] [default to URI]
 **version** | [**Version**](Version.md) |  | [optional] [default to Version]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]
@@ -34,6 +35,7 @@ String status = "example status";
 RecDatesReconciled datesLocked = new RecDatesReconciled();
 RecClosedPeriods closedPeriods = new RecClosedPeriods();
 Map<String, RecRunLog> runLogs = new Map<String, RecRunLog>();
+Map<String, RecCapability> currentUserCapabilities = new Map<String, RecCapability>();
 @javax.annotation.Nullable URI href = URI.create("http://example.com/href");
 Version version = new Version();
 @javax.annotation.Nullable List<Link> links = new List<Link>();
@@ -49,6 +51,7 @@ RecInstance recInstanceInstance = new RecInstance()
     .datesLocked(datesLocked)
     .closedPeriods(closedPeriods)
     .runLogs(runLogs)
+    .currentUserCapabilities(currentUserCapabilities)
     .href(href)
     .version(version)
     .links(links);

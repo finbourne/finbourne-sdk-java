@@ -12,6 +12,7 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.RecReviewPreviousInstances;
 import com.finbourne.sdk.services.lusid.model.RecReviewRequiredApproval;
 import com.finbourne.sdk.services.lusid.model.RecReviewRequirementRule;
 import java.io.IOException;
@@ -41,6 +42,7 @@ import com.finbourne.sdk.JSON;
   RecReviewConfiguration.JSON_PROPERTY_OPEN_EXCEPTIONS,
   RecReviewConfiguration.JSON_PROPERTY_CLOSED_EXCEPTIONS,
   RecReviewConfiguration.JSON_PROPERTY_MATCHES,
+  RecReviewConfiguration.JSON_PROPERTY_PREVIOUS_INSTANCES,
   RecReviewConfiguration.JSON_PROPERTY_REQUIRED_APPROVALS
 })
 
@@ -59,6 +61,11 @@ public class RecReviewConfiguration {
   @JsonProperty(JSON_PROPERTY_MATCHES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private RecReviewRequirementRule matches;
+
+  public static final String JSON_PROPERTY_PREVIOUS_INSTANCES = "previousInstances";
+  @JsonProperty(JSON_PROPERTY_PREVIOUS_INSTANCES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private RecReviewPreviousInstances previousInstances;
 
   public static final String JSON_PROPERTY_REQUIRED_APPROVALS = "requiredApprovals";
   @JsonProperty(JSON_PROPERTY_REQUIRED_APPROVALS)
@@ -125,6 +132,25 @@ public class RecReviewConfiguration {
   }
 
 
+  public RecReviewConfiguration previousInstances(RecReviewPreviousInstances previousInstances) {
+    this.previousInstances = previousInstances;
+    return this;
+  }
+
+  /**
+   * Get previousInstances
+   * @return previousInstances
+   */
+  @javax.annotation.Nullable
+  public RecReviewPreviousInstances getPreviousInstances() {
+    return previousInstances;
+  }
+
+  public void setPreviousInstances(RecReviewPreviousInstances previousInstances) {
+    this.previousInstances = previousInstances;
+  }
+
+
   public RecReviewConfiguration requiredApprovals(List<RecReviewRequiredApproval> requiredApprovals) {
     this.requiredApprovals = requiredApprovals;
     return this;
@@ -164,6 +190,7 @@ public class RecReviewConfiguration {
     return Objects.equals(this.openExceptions, recReviewConfiguration.openExceptions) &&
         Objects.equals(this.closedExceptions, recReviewConfiguration.closedExceptions) &&
         Objects.equals(this.matches, recReviewConfiguration.matches) &&
+        Objects.equals(this.previousInstances, recReviewConfiguration.previousInstances) &&
         Objects.equals(this.requiredApprovals, recReviewConfiguration.requiredApprovals);
   }
 
@@ -173,7 +200,7 @@ public class RecReviewConfiguration {
 
   @Override
  public int hashCode() {
-    return Objects.hash(openExceptions, closedExceptions, matches, requiredApprovals);
+    return Objects.hash(openExceptions, closedExceptions, matches, previousInstances, requiredApprovals);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -190,6 +217,7 @@ public class RecReviewConfiguration {
     sb.append("    openExceptions: ").append(toIndentedString(openExceptions)).append("\n");
     sb.append("    closedExceptions: ").append(toIndentedString(closedExceptions)).append("\n");
     sb.append("    matches: ").append(toIndentedString(matches)).append("\n");
+    sb.append("    previousInstances: ").append(toIndentedString(previousInstances)).append("\n");
     sb.append("    requiredApprovals: ").append(toIndentedString(requiredApprovals)).append("\n");
     sb.append("}");
     return sb.toString();

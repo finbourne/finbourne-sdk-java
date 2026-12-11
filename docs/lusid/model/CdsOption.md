@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **optionType** | **String** | The direction of the credit option: Payer or Receiver.                Supported string (enumeration) values are: [Payer, Receiver]. Available values: Payer, Receiver. | [default to String]
 **premium** | [**Premium**](Premium.md) |  | [optional] [default to Premium]
 **settlementCalendars** | **List&lt;String&gt;** | Holiday calendars for the maturity-to-settlement date calculation. | [optional] [default to List<String>]
+**tradingConventions** | [**TradingConventions**](TradingConventions.md) |  | [optional] [default to TradingConventions]
 **underlying** | [**MasteredInstrument**](MasteredInstrument.md) |  | [optional] [default to MasteredInstrument]
 **underlyingVersion** | [**OffsetDateTime**](OffsetDateTime.md) | The AsAt timestamp of the underlying&#39;s definition at the time this option was written, pinning  lookups of the underlying&#39;s composition and terms independently of subsequent index rolls or re-upserts. | [default to OffsetDateTime]
 
@@ -42,6 +43,7 @@ OffsetDateTime optionMaturityDate = OffsetDateTime.now();
 String optionType = "example optionType";
 Premium premium = new Premium();
 @javax.annotation.Nullable List<String> settlementCalendars = new List<String>();
+TradingConventions tradingConventions = new TradingConventions();
 MasteredInstrument underlying = new MasteredInstrument();
 OffsetDateTime underlyingVersion = OffsetDateTime.now();
 
@@ -60,6 +62,7 @@ CdsOption cdsOptionInstance = new CdsOption()
     .optionType(optionType)
     .premium(premium)
     .settlementCalendars(settlementCalendars)
+    .tradingConventions(tradingConventions)
     .underlying(underlying)
     .underlyingVersion(underlyingVersion);
 ```

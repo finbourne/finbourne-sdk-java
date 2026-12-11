@@ -67,7 +67,9 @@ public enum MovementType {
   
   DEFERRED("Deferred"),
   
-  CASH_DEFERRED("CashDeferred");
+  CASH_DEFERRED("CashDeferred"),
+  
+  VARIATION_MARGIN_ACCRUED("VariationMarginAccrued");
 
   private String value;
 

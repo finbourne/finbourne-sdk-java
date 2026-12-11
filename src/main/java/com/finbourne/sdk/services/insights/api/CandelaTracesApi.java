@@ -703,6 +703,7 @@ public class CandelaTracesApi {
      * Build call for listTraceEventLogs
      * @param traceId The identifier of the request to obtain the log for. (required)
      * @param page The page token returned as &#x60;nextPage&#x60; or &#x60;previousPage&#x60; by an earlier call for the same trace. (optional)
+     * @param lookback Optional. Widens the search for the trace when its id does not start with the hour it was created in (&#x60;yyyyMMddHH&#x60;), as an ISO 8601 duration of whole units from &#x60;PT0S&#x60; up to 3 years (for example &#x60;PT24H&#x60;, &#x60;P30D&#x60; or &#x60;P3Y&#x60;; a year counts as 365 days and a month as 30 days). Defaults to 24 hours. Such a trace is looked for over the last 180 days and the lookback before them, and a trace created earlier than that is not found, so widen the lookback to see the recent events of a chat resumed long after it started. A trace whose id starts with its hour is looked for from that hour, whatever the lookback. Events are returned from an hour before the trace was created, over at most the last 180 days. Do not supply it with &#x60;page&#x60;: the page token keeps where the first page found the trace. Only applies when trace events are read directly from Trino; otherwise it is accepted and ignored. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -714,14 +715,15 @@ public class CandelaTracesApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private HttpRequest listTraceEventLogsCall(String traceId, String page, final ApiCallback _callback) throws ApiException {
-        return listTraceEventLogsCall(traceId, page,  _callback, new ConfigurationOptions());
+    private HttpRequest listTraceEventLogsCall(String traceId, String page, String lookback, final ApiCallback _callback) throws ApiException {
+        return listTraceEventLogsCall(traceId, page, lookback,  _callback, new ConfigurationOptions());
     }
 
     /**
      * Build call for listTraceEventLogs. Use any specified configuration options to override any other configuration for this request only.
      * @param traceId The identifier of the request to obtain the log for. (required). Use any specified configuration options to override any other configuration for this request only.
-     * @param page The page token returned as &#x60;nextPage&#x60; or &#x60;previousPage&#x60; by an earlier call for the same trace. (optional)
+     * @param page The page token returned as &#x60;nextPage&#x60; or &#x60;previousPage&#x60; by an earlier call for the same trace. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param lookback Optional. Widens the search for the trace when its id does not start with the hour it was created in (&#x60;yyyyMMddHH&#x60;), as an ISO 8601 duration of whole units from &#x60;PT0S&#x60; up to 3 years (for example &#x60;PT24H&#x60;, &#x60;P30D&#x60; or &#x60;P3Y&#x60;; a year counts as 365 days and a month as 30 days). Defaults to 24 hours. Such a trace is looked for over the last 180 days and the lookback before them, and a trace created earlier than that is not found, so widen the lookback to see the recent events of a chat resumed long after it started. A trace whose id starts with its hour is looked for from that hour, whatever the lookback. Events are returned from an hour before the trace was created, over at most the last 180 days. Do not supply it with &#x60;page&#x60;: the page token keeps where the first page found the trace. Only applies when trace events are read directly from Trino; otherwise it is accepted and ignored. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -733,7 +735,7 @@ public class CandelaTracesApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private HttpRequest listTraceEventLogsCall(String traceId, String page, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private HttpRequest listTraceEventLogsCall(String traceId, String page, String lookback, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -763,6 +765,10 @@ public class CandelaTracesApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
         }
 
+        if (lookback != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("lookback", lookback));
+        }
+
         final String[] localVarAccepts = {
             "text/plain",
             "application/json",
@@ -785,21 +791,22 @@ public class CandelaTracesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private HttpRequest listTraceEventLogsValidateBeforeCall(String traceId, String page, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private HttpRequest listTraceEventLogsValidateBeforeCall(String traceId, String page, String lookback, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         // verify the required parameter 'traceId' is set
         if (traceId == null) {
             throw new ApiException("Missing the required parameter 'traceId' when calling listTraceEventLogs(Async)");
         }
 
-        return listTraceEventLogsCall(traceId, page, _callback, opts);
+        return listTraceEventLogsCall(traceId, page, lookback, _callback, opts);
 
     }
 
     /**
      * [EARLY ACCESS] ListTraceEventLogs: Get the trace event logs for a specific trace.
-     * A page can hold fewer than 10,000 events while more follow; keep following &#x60;nextPage&#x60; until it is absent. When a page cannot be returned, the response&#39;s &#x60;name&#x60; and HTTP status say what the caller should do: - 400 &#x60;InvalidParameterValue&#x60;: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 &#x60;InvalidRequestFailure&#x60;, with an entry for &#x60;page&#x60; in &#x60;errors&#x60;: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 &#x60;SearchFailed&#x60;: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 &#x60;LogNotFound&#x60;: the trace does not exist, or the caller may not view trace logs.
+     * A page can hold fewer than 10,000 events while more follow; keep following &#x60;nextPage&#x60; until it is absent. When a page cannot be returned, the response&#39;s &#x60;name&#x60; and HTTP status say what the caller should do: - 400 &#x60;InvalidParameterValue&#x60;: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 &#x60;InvalidRequestFailure&#x60;, with an entry for &#x60;page&#x60; in &#x60;errors&#x60;: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 with an entry for &#x60;lookback&#x60;: the lookback is not a duration from &#x60;PT0S&#x60; up to 3 years, or was supplied with &#x60;page&#x60;. - 400 &#x60;SearchFailed&#x60;: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 &#x60;LogNotFound&#x60;: the trace does not exist, or the caller may not view trace logs.
      * @param traceId The identifier of the request to obtain the log for. (required)
      * @param page The page token returned as &#x60;nextPage&#x60; or &#x60;previousPage&#x60; by an earlier call for the same trace. (optional)
+     * @param lookback Optional. Widens the search for the trace when its id does not start with the hour it was created in (&#x60;yyyyMMddHH&#x60;), as an ISO 8601 duration of whole units from &#x60;PT0S&#x60; up to 3 years (for example &#x60;PT24H&#x60;, &#x60;P30D&#x60; or &#x60;P3Y&#x60;; a year counts as 365 days and a month as 30 days). Defaults to 24 hours. Such a trace is looked for over the last 180 days and the lookback before them, and a trace created earlier than that is not found, so widen the lookback to see the recent events of a chat resumed long after it started. A trace whose id starts with its hour is looked for from that hour, whatever the lookback. Events are returned from an hour before the trace was created, over at most the last 180 days. Do not supply it with &#x60;page&#x60;: the page token keeps where the first page found the trace. Only applies when trace events are read directly from Trino; otherwise it is accepted and ignored. (optional)
      * @return ApiResponse&lt;ResourceListOfTraceEventLog&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -810,17 +817,18 @@ public class CandelaTracesApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<ResourceListOfTraceEventLog> listTraceEventLogsWithHttpInfo(String traceId, String page) throws ApiException {
-        HttpRequest localVarCall = listTraceEventLogsValidateBeforeCall(traceId, page, null, new ConfigurationOptions());
+    private ApiResponse<ResourceListOfTraceEventLog> listTraceEventLogsWithHttpInfo(String traceId, String page, String lookback) throws ApiException {
+        HttpRequest localVarCall = listTraceEventLogsValidateBeforeCall(traceId, page, lookback, null, new ConfigurationOptions());
         Type localVarReturnType = new TypeReference<ResourceListOfTraceEventLog>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * [EARLY ACCESS] ListTraceEventLogs: Get the trace event logs for a specific trace.
-     * A page can hold fewer than 10,000 events while more follow; keep following &#x60;nextPage&#x60; until it is absent. When a page cannot be returned, the response&#39;s &#x60;name&#x60; and HTTP status say what the caller should do: - 400 &#x60;InvalidParameterValue&#x60;: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 &#x60;InvalidRequestFailure&#x60;, with an entry for &#x60;page&#x60; in &#x60;errors&#x60;: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 &#x60;SearchFailed&#x60;: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 &#x60;LogNotFound&#x60;: the trace does not exist, or the caller may not view trace logs.Use any specified configuration options to override any other configuration for this request only
+     * A page can hold fewer than 10,000 events while more follow; keep following &#x60;nextPage&#x60; until it is absent. When a page cannot be returned, the response&#39;s &#x60;name&#x60; and HTTP status say what the caller should do: - 400 &#x60;InvalidParameterValue&#x60;: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 &#x60;InvalidRequestFailure&#x60;, with an entry for &#x60;page&#x60; in &#x60;errors&#x60;: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 with an entry for &#x60;lookback&#x60;: the lookback is not a duration from &#x60;PT0S&#x60; up to 3 years, or was supplied with &#x60;page&#x60;. - 400 &#x60;SearchFailed&#x60;: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 &#x60;LogNotFound&#x60;: the trace does not exist, or the caller may not view trace logs.Use any specified configuration options to override any other configuration for this request only
      * @param traceId The identifier of the request to obtain the log for. (required)
      * @param page The page token returned as &#x60;nextPage&#x60; or &#x60;previousPage&#x60; by an earlier call for the same trace. (optional)
+     * @param lookback Optional. Widens the search for the trace when its id does not start with the hour it was created in (&#x60;yyyyMMddHH&#x60;), as an ISO 8601 duration of whole units from &#x60;PT0S&#x60; up to 3 years (for example &#x60;PT24H&#x60;, &#x60;P30D&#x60; or &#x60;P3Y&#x60;; a year counts as 365 days and a month as 30 days). Defaults to 24 hours. Such a trace is looked for over the last 180 days and the lookback before them, and a trace created earlier than that is not found, so widen the lookback to see the recent events of a chat resumed long after it started. A trace whose id starts with its hour is looked for from that hour, whatever the lookback. Events are returned from an hour before the trace was created, over at most the last 180 days. Do not supply it with &#x60;page&#x60;: the page token keeps where the first page found the trace. Only applies when trace events are read directly from Trino; otherwise it is accepted and ignored. (optional)
      * @return ApiResponse&lt;ResourceListOfTraceEventLog&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -831,17 +839,18 @@ public class CandelaTracesApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<ResourceListOfTraceEventLog> listTraceEventLogsWithHttpInfo(String traceId, String page, ConfigurationOptions opts) throws ApiException {
-        HttpRequest localVarCall = listTraceEventLogsValidateBeforeCall(traceId, page, null, opts);
+    private ApiResponse<ResourceListOfTraceEventLog> listTraceEventLogsWithHttpInfo(String traceId, String page, String lookback, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = listTraceEventLogsValidateBeforeCall(traceId, page, lookback, null, opts);
         Type localVarReturnType = new TypeReference<ResourceListOfTraceEventLog>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * [EARLY ACCESS] ListTraceEventLogs: Get the trace event logs for a specific trace. (asynchronously)
-     * A page can hold fewer than 10,000 events while more follow; keep following &#x60;nextPage&#x60; until it is absent. When a page cannot be returned, the response&#39;s &#x60;name&#x60; and HTTP status say what the caller should do: - 400 &#x60;InvalidParameterValue&#x60;: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 &#x60;InvalidRequestFailure&#x60;, with an entry for &#x60;page&#x60; in &#x60;errors&#x60;: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 &#x60;SearchFailed&#x60;: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 &#x60;LogNotFound&#x60;: the trace does not exist, or the caller may not view trace logs.
+     * A page can hold fewer than 10,000 events while more follow; keep following &#x60;nextPage&#x60; until it is absent. When a page cannot be returned, the response&#39;s &#x60;name&#x60; and HTTP status say what the caller should do: - 400 &#x60;InvalidParameterValue&#x60;: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 &#x60;InvalidRequestFailure&#x60;, with an entry for &#x60;page&#x60; in &#x60;errors&#x60;: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 with an entry for &#x60;lookback&#x60;: the lookback is not a duration from &#x60;PT0S&#x60; up to 3 years, or was supplied with &#x60;page&#x60;. - 400 &#x60;SearchFailed&#x60;: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 &#x60;LogNotFound&#x60;: the trace does not exist, or the caller may not view trace logs.
      * @param traceId The identifier of the request to obtain the log for. (required)
      * @param page The page token returned as &#x60;nextPage&#x60; or &#x60;previousPage&#x60; by an earlier call for the same trace. (optional)
+     * @param lookback Optional. Widens the search for the trace when its id does not start with the hour it was created in (&#x60;yyyyMMddHH&#x60;), as an ISO 8601 duration of whole units from &#x60;PT0S&#x60; up to 3 years (for example &#x60;PT24H&#x60;, &#x60;P30D&#x60; or &#x60;P3Y&#x60;; a year counts as 365 days and a month as 30 days). Defaults to 24 hours. Such a trace is looked for over the last 180 days and the lookback before them, and a trace created earlier than that is not found, so widen the lookback to see the recent events of a chat resumed long after it started. A trace whose id starts with its hour is looked for from that hour, whatever the lookback. Events are returned from an hour before the trace was created, over at most the last 180 days. Do not supply it with &#x60;page&#x60;: the page token keeps where the first page found the trace. Only applies when trace events are read directly from Trino; otherwise it is accepted and ignored. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -852,18 +861,19 @@ public class CandelaTracesApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private void listTraceEventLogsAsync(String traceId, String page, final ApiCallback<ResourceListOfTraceEventLog> _callback) throws ApiException {
+    private void listTraceEventLogsAsync(String traceId, String page, String lookback, final ApiCallback<ResourceListOfTraceEventLog> _callback) throws ApiException {
 
-        HttpRequest localVarCall = listTraceEventLogsValidateBeforeCall(traceId, page, _callback, new ConfigurationOptions());
+        HttpRequest localVarCall = listTraceEventLogsValidateBeforeCall(traceId, page, lookback, _callback, new ConfigurationOptions());
         Type localVarReturnType = new TypeReference<ResourceListOfTraceEventLog>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
 
     /**
      * [EARLY ACCESS] ListTraceEventLogs: Get the trace event logs for a specific trace. (asynchronously)
-     * A page can hold fewer than 10,000 events while more follow; keep following &#x60;nextPage&#x60; until it is absent. When a page cannot be returned, the response&#39;s &#x60;name&#x60; and HTTP status say what the caller should do: - 400 &#x60;InvalidParameterValue&#x60;: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 &#x60;InvalidRequestFailure&#x60;, with an entry for &#x60;page&#x60; in &#x60;errors&#x60;: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 &#x60;SearchFailed&#x60;: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 &#x60;LogNotFound&#x60;: the trace does not exist, or the caller may not view trace logs.Use any specified configuration options to override any other configuration for this request only
+     * A page can hold fewer than 10,000 events while more follow; keep following &#x60;nextPage&#x60; until it is absent. When a page cannot be returned, the response&#39;s &#x60;name&#x60; and HTTP status say what the caller should do: - 400 &#x60;InvalidParameterValue&#x60;: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 &#x60;InvalidRequestFailure&#x60;, with an entry for &#x60;page&#x60; in &#x60;errors&#x60;: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 with an entry for &#x60;lookback&#x60;: the lookback is not a duration from &#x60;PT0S&#x60; up to 3 years, or was supplied with &#x60;page&#x60;. - 400 &#x60;SearchFailed&#x60;: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 &#x60;LogNotFound&#x60;: the trace does not exist, or the caller may not view trace logs.Use any specified configuration options to override any other configuration for this request only
      * @param traceId The identifier of the request to obtain the log for. (required)
      * @param page The page token returned as &#x60;nextPage&#x60; or &#x60;previousPage&#x60; by an earlier call for the same trace. (optional)
+     * @param lookback Optional. Widens the search for the trace when its id does not start with the hour it was created in (&#x60;yyyyMMddHH&#x60;), as an ISO 8601 duration of whole units from &#x60;PT0S&#x60; up to 3 years (for example &#x60;PT24H&#x60;, &#x60;P30D&#x60; or &#x60;P3Y&#x60;; a year counts as 365 days and a month as 30 days). Defaults to 24 hours. Such a trace is looked for over the last 180 days and the lookback before them, and a trace created earlier than that is not found, so widen the lookback to see the recent events of a chat resumed long after it started. A trace whose id starts with its hour is looked for from that hour, whatever the lookback. Events are returned from an hour before the trace was created, over at most the last 180 days. Do not supply it with &#x60;page&#x60;: the page token keeps where the first page found the trace. Only applies when trace events are read directly from Trino; otherwise it is accepted and ignored. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -874,9 +884,9 @@ public class CandelaTracesApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private void listTraceEventLogsAsync(String traceId, String page, final ApiCallback<ResourceListOfTraceEventLog> _callback, ConfigurationOptions opts) throws ApiException {
+    private void listTraceEventLogsAsync(String traceId, String page, String lookback, final ApiCallback<ResourceListOfTraceEventLog> _callback, ConfigurationOptions opts) throws ApiException {
 
-        HttpRequest localVarCall = listTraceEventLogsValidateBeforeCall(traceId, page, _callback, opts);
+        HttpRequest localVarCall = listTraceEventLogsValidateBeforeCall(traceId, page, lookback, _callback, opts);
         Type localVarReturnType = new TypeReference<ResourceListOfTraceEventLog>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
@@ -884,6 +894,7 @@ public class CandelaTracesApi {
     public class APIlistTraceEventLogsRequest {
         private final String traceId;
         private String page;
+        private String lookback;
 
         private APIlistTraceEventLogsRequest(String traceId) {
             this.traceId = traceId;
@@ -896,6 +907,16 @@ public class CandelaTracesApi {
          */
         public APIlistTraceEventLogsRequest page(String page) {
             this.page = page;
+            return this;
+        }
+
+        /**
+         * Set lookback
+         * @param lookback Optional. Widens the search for the trace when its id does not start with the hour it was created in (&#x60;yyyyMMddHH&#x60;), as an ISO 8601 duration of whole units from &#x60;PT0S&#x60; up to 3 years (for example &#x60;PT24H&#x60;, &#x60;P30D&#x60; or &#x60;P3Y&#x60;; a year counts as 365 days and a month as 30 days). Defaults to 24 hours. Such a trace is looked for over the last 180 days and the lookback before them, and a trace created earlier than that is not found, so widen the lookback to see the recent events of a chat resumed long after it started. A trace whose id starts with its hour is looked for from that hour, whatever the lookback. Events are returned from an hour before the trace was created, over at most the last 180 days. Do not supply it with &#x60;page&#x60;: the page token keeps where the first page found the trace. Only applies when trace events are read directly from Trino; otherwise it is accepted and ignored. (optional)
+         * @return APIlistTraceEventLogsRequest
+         */
+        public APIlistTraceEventLogsRequest lookback(String lookback) {
+            this.lookback = lookback;
             return this;
         }
 
@@ -913,7 +934,7 @@ public class CandelaTracesApi {
          </table>
          */
         public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
-            return listTraceEventLogsCall(traceId, page, _callback);
+            return listTraceEventLogsCall(traceId, page, lookback, _callback);
         }
 
         /**
@@ -929,7 +950,7 @@ public class CandelaTracesApi {
          </table>
          */
         public ResourceListOfTraceEventLog execute() throws ApiException {
-            ApiResponse<ResourceListOfTraceEventLog> localVarResp = listTraceEventLogsWithHttpInfo(traceId, page);
+            ApiResponse<ResourceListOfTraceEventLog> localVarResp = listTraceEventLogsWithHttpInfo(traceId, page, lookback);
             return localVarResp.getData();
         }
 
@@ -946,7 +967,7 @@ public class CandelaTracesApi {
          </table>
          */
         public ResourceListOfTraceEventLog execute(ConfigurationOptions opts) throws ApiException {
-            ApiResponse<ResourceListOfTraceEventLog> localVarResp = listTraceEventLogsWithHttpInfo(traceId, page, opts);
+            ApiResponse<ResourceListOfTraceEventLog> localVarResp = listTraceEventLogsWithHttpInfo(traceId, page, lookback, opts);
             return localVarResp.getData();
         }
 
@@ -963,7 +984,7 @@ public class CandelaTracesApi {
          </table>
          */
         public ApiResponse<ResourceListOfTraceEventLog> executeWithHttpInfo() throws ApiException {
-            return listTraceEventLogsWithHttpInfo(traceId, page);
+            return listTraceEventLogsWithHttpInfo(traceId, page, lookback);
         }
 
         /**
@@ -979,7 +1000,7 @@ public class CandelaTracesApi {
          </table>
          */
         public ApiResponse<ResourceListOfTraceEventLog> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
-            return listTraceEventLogsWithHttpInfo(traceId, page, opts);
+            return listTraceEventLogsWithHttpInfo(traceId, page, lookback, opts);
         }
 
         /**
@@ -995,7 +1016,7 @@ public class CandelaTracesApi {
          </table>
          */
         public void executeAsync(final ApiCallback<ResourceListOfTraceEventLog> _callback) throws ApiException {
-            listTraceEventLogsAsync(traceId, page, _callback);
+            listTraceEventLogsAsync(traceId, page, lookback, _callback);
         }
 
         /**
@@ -1011,13 +1032,13 @@ public class CandelaTracesApi {
          </table>
          */
         public void executeAsync(final ApiCallback<ResourceListOfTraceEventLog> _callback, ConfigurationOptions opts) throws ApiException {
-            listTraceEventLogsAsync(traceId, page, _callback, opts);
+            listTraceEventLogsAsync(traceId, page, lookback, _callback, opts);
         }
     }
 
     /**
      * [EARLY ACCESS] ListTraceEventLogs: Get the trace event logs for a specific trace.
-     * A page can hold fewer than 10,000 events while more follow; keep following &#x60;nextPage&#x60; until it is absent. When a page cannot be returned, the response&#39;s &#x60;name&#x60; and HTTP status say what the caller should do: - 400 &#x60;InvalidParameterValue&#x60;: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 &#x60;InvalidRequestFailure&#x60;, with an entry for &#x60;page&#x60; in &#x60;errors&#x60;: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 &#x60;SearchFailed&#x60;: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 &#x60;LogNotFound&#x60;: the trace does not exist, or the caller may not view trace logs.
+     * A page can hold fewer than 10,000 events while more follow; keep following &#x60;nextPage&#x60; until it is absent. When a page cannot be returned, the response&#39;s &#x60;name&#x60; and HTTP status say what the caller should do: - 400 &#x60;InvalidParameterValue&#x60;: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 &#x60;InvalidRequestFailure&#x60;, with an entry for &#x60;page&#x60; in &#x60;errors&#x60;: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 with an entry for &#x60;lookback&#x60;: the lookback is not a duration from &#x60;PT0S&#x60; up to 3 years, or was supplied with &#x60;page&#x60;. - 400 &#x60;SearchFailed&#x60;: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 &#x60;LogNotFound&#x60;: the trace does not exist, or the caller may not view trace logs.
      * @param traceId The identifier of the request to obtain the log for. (required)
      * @return APIlistTraceEventLogsRequest
      * @http.response.details

@@ -12,6 +12,7 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.RecAdoptedResultCounts;
 import com.finbourne.sdk.services.lusid.model.RecClosedExceptionCounts;
 import com.finbourne.sdk.services.lusid.model.RecMatchCounts;
 import com.finbourne.sdk.services.lusid.model.RecOpenExceptionCounts;
@@ -39,7 +40,8 @@ import com.finbourne.sdk.JSON;
   RecResultCounts.JSON_PROPERTY_TOTAL,
   RecResultCounts.JSON_PROPERTY_OPEN_EXCEPTIONS,
   RecResultCounts.JSON_PROPERTY_CLOSED_EXCEPTIONS,
-  RecResultCounts.JSON_PROPERTY_MATCHES
+  RecResultCounts.JSON_PROPERTY_MATCHES,
+  RecResultCounts.JSON_PROPERTY_ADOPTED
 })
 
 public class RecResultCounts {
@@ -62,6 +64,11 @@ public class RecResultCounts {
   @JsonProperty(JSON_PROPERTY_MATCHES)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private RecMatchCounts matches;
+
+  public static final String JSON_PROPERTY_ADOPTED = "adopted";
+  @JsonProperty(JSON_PROPERTY_ADOPTED)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private RecAdoptedResultCounts adopted;
 
   public RecResultCounts() {
   }
@@ -142,6 +149,25 @@ public class RecResultCounts {
   }
 
 
+  public RecResultCounts adopted(RecAdoptedResultCounts adopted) {
+    this.adopted = adopted;
+    return this;
+  }
+
+  /**
+   * Get adopted
+   * @return adopted
+   */
+  @javax.annotation.Nonnull
+  public RecAdoptedResultCounts getAdopted() {
+    return adopted;
+  }
+
+  public void setAdopted(RecAdoptedResultCounts adopted) {
+    this.adopted = adopted;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -154,12 +180,13 @@ public class RecResultCounts {
     return Objects.equals(this.total, recResultCounts.total) &&
         Objects.equals(this.openExceptions, recResultCounts.openExceptions) &&
         Objects.equals(this.closedExceptions, recResultCounts.closedExceptions) &&
-        Objects.equals(this.matches, recResultCounts.matches);
+        Objects.equals(this.matches, recResultCounts.matches) &&
+        Objects.equals(this.adopted, recResultCounts.adopted);
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(total, openExceptions, closedExceptions, matches);
+    return Objects.hash(total, openExceptions, closedExceptions, matches, adopted);
   }
 
   @Override
@@ -170,6 +197,7 @@ public class RecResultCounts {
     sb.append("    openExceptions: ").append(toIndentedString(openExceptions)).append("\n");
     sb.append("    closedExceptions: ").append(toIndentedString(closedExceptions)).append("\n");
     sb.append("    matches: ").append(toIndentedString(matches)).append("\n");
+    sb.append("    adopted: ").append(toIndentedString(adopted)).append("\n");
     sb.append("}");
     return sb.toString();
   }

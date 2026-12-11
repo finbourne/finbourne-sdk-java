@@ -20795,7 +20795,7 @@ public class FundsApi {
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
-     * @param auditMode When true, returns the stored valuation address keys instead of running the full aggregation engine, and returns no data if none are stored for the valuation point. Defaults to false. (optional, default to false)
+     * @param auditMode When true, builds the valuation from the values stored for the valuation point and does not run the valuation engine. The stored values are aggregated as the request specifies. Returns no data if none are stored, and fails if a requested metric is not among the stored values. Defaults to false. (optional, default to false)
      * @param fundValuationRequest The request specifying the dates (or DiaryEntry) on which to calculate a set of valuation metrics. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -20817,7 +20817,7 @@ public class FundsApi {
      * @param scope The scope of the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional). Use any specified configuration options to override any other configuration for this request only.
-     * @param auditMode When true, returns the stored valuation address keys instead of running the full aggregation engine, and returns no data if none are stored for the valuation point. Defaults to false. (optional, default to false). Use any specified configuration options to override any other configuration for this request only.
+     * @param auditMode When true, builds the valuation from the values stored for the valuation point and does not run the valuation engine. The stored values are aggregated as the request specifies. Returns no data if none are stored, and fails if a requested metric is not among the stored values. Defaults to false. (optional, default to false). Use any specified configuration options to override any other configuration for this request only.
      * @param fundValuationRequest The request specifying the dates (or DiaryEntry) on which to calculate a set of valuation metrics. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -20912,7 +20912,7 @@ public class FundsApi {
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
-     * @param auditMode When true, returns the stored valuation address keys instead of running the full aggregation engine, and returns no data if none are stored for the valuation point. Defaults to false. (optional, default to false)
+     * @param auditMode When true, builds the valuation from the values stored for the valuation point and does not run the valuation engine. The stored values are aggregated as the request specifies. Returns no data if none are stored, and fails if a requested metric is not among the stored values. Defaults to false. (optional, default to false)
      * @param fundValuationRequest The request specifying the dates (or DiaryEntry) on which to calculate a set of valuation metrics. (optional)
      * @return ApiResponse&lt;ListAggregationResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -20936,7 +20936,7 @@ public class FundsApi {
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
-     * @param auditMode When true, returns the stored valuation address keys instead of running the full aggregation engine, and returns no data if none are stored for the valuation point. Defaults to false. (optional, default to false)
+     * @param auditMode When true, builds the valuation from the values stored for the valuation point and does not run the valuation engine. The stored values are aggregated as the request specifies. Returns no data if none are stored, and fails if a requested metric is not among the stored values. Defaults to false. (optional, default to false)
      * @param fundValuationRequest The request specifying the dates (or DiaryEntry) on which to calculate a set of valuation metrics. (optional)
      * @return ApiResponse&lt;ListAggregationResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -20960,7 +20960,7 @@ public class FundsApi {
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
-     * @param auditMode When true, returns the stored valuation address keys instead of running the full aggregation engine, and returns no data if none are stored for the valuation point. Defaults to false. (optional, default to false)
+     * @param auditMode When true, builds the valuation from the values stored for the valuation point and does not run the valuation engine. The stored values are aggregated as the request specifies. Returns no data if none are stored, and fails if a requested metric is not among the stored values. Defaults to false. (optional, default to false)
      * @param fundValuationRequest The request specifying the dates (or DiaryEntry) on which to calculate a set of valuation metrics. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -20985,7 +20985,7 @@ public class FundsApi {
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
-     * @param auditMode When true, returns the stored valuation address keys instead of running the full aggregation engine, and returns no data if none are stored for the valuation point. Defaults to false. (optional, default to false)
+     * @param auditMode When true, builds the valuation from the values stored for the valuation point and does not run the valuation engine. The stored values are aggregated as the request specifies. Returns no data if none are stored, and fails if a requested metric is not among the stored values. Defaults to false. (optional, default to false)
      * @param fundValuationRequest The request specifying the dates (or DiaryEntry) on which to calculate a set of valuation metrics. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -21028,7 +21028,7 @@ public class FundsApi {
 
         /**
          * Set auditMode
-         * @param auditMode When true, returns the stored valuation address keys instead of running the full aggregation engine, and returns no data if none are stored for the valuation point. Defaults to false. (optional, default to false)
+         * @param auditMode When true, builds the valuation from the values stored for the valuation point and does not run the valuation engine. The stored values are aggregated as the request specifies. Returns no data if none are stored, and fails if a requested metric is not among the stored values. Defaults to false. (optional, default to false)
          * @return APIgetValuationForFundRequest
          */
         public APIgetValuationForFundRequest auditMode(Boolean auditMode) {

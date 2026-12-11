@@ -33,7 +33,7 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * One compliance run that saw a breach: the run, the instant it evaluated at, and the result it had for the breach&#39;s  rule and portfolio.
+ * One compliance run that saw a breach: the run, the instant it evaluated at, and the result it had for the breach&#39;s  rule, portfolio and group.
  */
 @JsonPropertyOrder({
   ComplianceBreachV3RunResponse.JSON_PROPERTY_RUN_ID,

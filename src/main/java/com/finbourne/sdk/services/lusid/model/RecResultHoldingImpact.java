@@ -31,11 +31,12 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * One holding, and where known the tax lot within it, that a transaction or settlement activity item impacted.  Also holds the display names of the holding&#39;s instrument.
+ * One holding, and where known the tax lot within it, that a transaction or settlement activity item impacted.  Also holds the holding type of the impacted holding and the display names of the holding&#39;s instrument.
  */
 @JsonPropertyOrder({
   RecResultHoldingImpact.JSON_PROPERTY_HOLDING_ID,
   RecResultHoldingImpact.JSON_PROPERTY_TAX_LOT_ID,
+  RecResultHoldingImpact.JSON_PROPERTY_HOLDING_TYPE,
   RecResultHoldingImpact.JSON_PROPERTY_HOLDING_INSTRUMENT_SCOPE,
   RecResultHoldingImpact.JSON_PROPERTY_HOLDING_LUSID_INSTRUMENT_ID,
   RecResultHoldingImpact.JSON_PROPERTY_HOLDING_INSTRUMENT_NAME
@@ -51,6 +52,11 @@ public class RecResultHoldingImpact {
   @JsonProperty(JSON_PROPERTY_TAX_LOT_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String taxLotId;
+
+  public static final String JSON_PROPERTY_HOLDING_TYPE = "holdingType";
+  @JsonProperty(JSON_PROPERTY_HOLDING_TYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String holdingType;
 
   public static final String JSON_PROPERTY_HOLDING_INSTRUMENT_SCOPE = "holdingInstrumentScope";
   @JsonProperty(JSON_PROPERTY_HOLDING_INSTRUMENT_SCOPE)
@@ -105,6 +111,25 @@ public class RecResultHoldingImpact {
 
   public void setTaxLotId(String taxLotId) {
     this.taxLotId = taxLotId;
+  }
+
+
+  public RecResultHoldingImpact holdingType(String holdingType) {
+    this.holdingType = holdingType;
+    return this;
+  }
+
+  /**
+   * The holding type code of the impacted holding, for example B for a cash balance and C for a cash commitment. Null on a settlement activity item, and where the impact is known at holding level only.
+   * @return holdingType
+   */
+  @javax.annotation.Nullable
+  public String getHoldingType() {
+    return holdingType;
+  }
+
+  public void setHoldingType(String holdingType) {
+    this.holdingType = holdingType;
   }
 
 
@@ -176,6 +201,7 @@ public class RecResultHoldingImpact {
     RecResultHoldingImpact recResultHoldingImpact = (RecResultHoldingImpact) o;
     return Objects.equals(this.holdingId, recResultHoldingImpact.holdingId) &&
         Objects.equals(this.taxLotId, recResultHoldingImpact.taxLotId) &&
+        Objects.equals(this.holdingType, recResultHoldingImpact.holdingType) &&
         Objects.equals(this.holdingInstrumentScope, recResultHoldingImpact.holdingInstrumentScope) &&
         Objects.equals(this.holdingLusidInstrumentId, recResultHoldingImpact.holdingLusidInstrumentId) &&
         Objects.equals(this.holdingInstrumentName, recResultHoldingImpact.holdingInstrumentName);
@@ -187,7 +213,7 @@ public class RecResultHoldingImpact {
 
   @Override
  public int hashCode() {
-    return Objects.hash(holdingId, taxLotId, holdingInstrumentScope, holdingLusidInstrumentId, holdingInstrumentName);
+    return Objects.hash(holdingId, taxLotId, holdingType, holdingInstrumentScope, holdingLusidInstrumentId, holdingInstrumentName);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -203,6 +229,7 @@ public class RecResultHoldingImpact {
     sb.append("class RecResultHoldingImpact {\n");
     sb.append("    holdingId: ").append(toIndentedString(holdingId)).append("\n");
     sb.append("    taxLotId: ").append(toIndentedString(taxLotId)).append("\n");
+    sb.append("    holdingType: ").append(toIndentedString(holdingType)).append("\n");
     sb.append("    holdingInstrumentScope: ").append(toIndentedString(holdingInstrumentScope)).append("\n");
     sb.append("    holdingLusidInstrumentId: ").append(toIndentedString(holdingLusidInstrumentId)).append("\n");
     sb.append("    holdingInstrumentName: ").append(toIndentedString(holdingInstrumentName)).append("\n");

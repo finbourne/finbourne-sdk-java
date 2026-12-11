@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **additionalPayments** | [**List&lt;AdditionalPayment&gt;**](AdditionalPayment.md) | Optional additional payments at a given date e.g. to level off an uneven fixed-floating swap.  The dates must be distinct and either all payments are Pay or all payments are Receive. | [optional] [default to List<AdditionalPayment>]
 **timeZoneConventions** | [**TimeZoneConventions**](TimeZoneConventions.md) |  | [optional] [default to TimeZoneConventions]
 **cancelSchedule** | [**CancelSchedule**](CancelSchedule.md) |  | [optional] [default to CancelSchedule]
+**tradingConventions** | [**TradingConventions**](TradingConventions.md) |  | [optional] [default to TradingConventions]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.InterestRateSwap;
@@ -30,6 +31,7 @@ List<InstrumentLeg> legs = new List<InstrumentLeg>();
 @javax.annotation.Nullable List<AdditionalPayment> additionalPayments = new List<AdditionalPayment>();
 TimeZoneConventions timeZoneConventions = new TimeZoneConventions();
 CancelSchedule cancelSchedule = new CancelSchedule();
+TradingConventions tradingConventions = new TradingConventions();
 
 
 InterestRateSwap interestRateSwapInstance = new InterestRateSwap()
@@ -40,7 +42,8 @@ InterestRateSwap interestRateSwapInstance = new InterestRateSwap()
     .settlementCcy(settlementCcy)
     .additionalPayments(additionalPayments)
     .timeZoneConventions(timeZoneConventions)
-    .cancelSchedule(cancelSchedule);
+    .cancelSchedule(cancelSchedule)
+    .tradingConventions(tradingConventions);
 ```
 
 

@@ -44,6 +44,7 @@ import com.finbourne.sdk.JSON;
   RecResultHoldingItem.JSON_PROPERTY_PORTFOLIO_DISPLAY_NAME,
   RecResultHoldingItem.JSON_PROPERTY_HOLDING_ID,
   RecResultHoldingItem.JSON_PROPERTY_TAX_LOT_ID,
+  RecResultHoldingItem.JSON_PROPERTY_HOLDING_TYPE,
   RecResultHoldingItem.JSON_PROPERTY_HOLDING_INSTRUMENT_SCOPE,
   RecResultHoldingItem.JSON_PROPERTY_HOLDING_LUSID_INSTRUMENT_ID,
   RecResultHoldingItem.JSON_PROPERTY_HOLDING_INSTRUMENT_NAME,
@@ -72,6 +73,11 @@ public class RecResultHoldingItem {
   @JsonProperty(JSON_PROPERTY_TAX_LOT_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String taxLotId;
+
+  public static final String JSON_PROPERTY_HOLDING_TYPE = "holdingType";
+  @JsonProperty(JSON_PROPERTY_HOLDING_TYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String holdingType;
 
   public static final String JSON_PROPERTY_HOLDING_INSTRUMENT_SCOPE = "holdingInstrumentScope";
   @JsonProperty(JSON_PROPERTY_HOLDING_INSTRUMENT_SCOPE)
@@ -186,6 +192,25 @@ public class RecResultHoldingItem {
 
   public void setTaxLotId(String taxLotId) {
     this.taxLotId = taxLotId;
+  }
+
+
+  public RecResultHoldingItem holdingType(String holdingType) {
+    this.holdingType = holdingType;
+    return this;
+  }
+
+  /**
+   * The holding type code of the source row, for example P for a position, B for a cash balance and C for a cash commitment. Null where the source row does not state one.
+   * @return holdingType
+   */
+  @javax.annotation.Nullable
+  public String getHoldingType() {
+    return holdingType;
+  }
+
+  public void setHoldingType(String holdingType) {
+    this.holdingType = holdingType;
   }
 
 
@@ -316,6 +341,7 @@ public class RecResultHoldingItem {
         Objects.equals(this.portfolioDisplayName, recResultHoldingItem.portfolioDisplayName) &&
         Objects.equals(this.holdingId, recResultHoldingItem.holdingId) &&
         Objects.equals(this.taxLotId, recResultHoldingItem.taxLotId) &&
+        Objects.equals(this.holdingType, recResultHoldingItem.holdingType) &&
         Objects.equals(this.holdingInstrumentScope, recResultHoldingItem.holdingInstrumentScope) &&
         Objects.equals(this.holdingLusidInstrumentId, recResultHoldingItem.holdingLusidInstrumentId) &&
         Objects.equals(this.holdingInstrumentName, recResultHoldingItem.holdingInstrumentName) &&
@@ -330,7 +356,7 @@ public class RecResultHoldingItem {
 
   @Override
  public int hashCode() {
-    return Objects.hash(portfolioId, portfolioDisplayName, holdingId, taxLotId, holdingInstrumentScope, holdingLusidInstrumentId, holdingInstrumentName, itemType, ruleAndAttributeValues, writebackSuggestions);
+    return Objects.hash(portfolioId, portfolioDisplayName, holdingId, taxLotId, holdingType, holdingInstrumentScope, holdingLusidInstrumentId, holdingInstrumentName, itemType, ruleAndAttributeValues, writebackSuggestions);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -348,6 +374,7 @@ public class RecResultHoldingItem {
     sb.append("    portfolioDisplayName: ").append(toIndentedString(portfolioDisplayName)).append("\n");
     sb.append("    holdingId: ").append(toIndentedString(holdingId)).append("\n");
     sb.append("    taxLotId: ").append(toIndentedString(taxLotId)).append("\n");
+    sb.append("    holdingType: ").append(toIndentedString(holdingType)).append("\n");
     sb.append("    holdingInstrumentScope: ").append(toIndentedString(holdingInstrumentScope)).append("\n");
     sb.append("    holdingLusidInstrumentId: ").append(toIndentedString(holdingLusidInstrumentId)).append("\n");
     sb.append("    holdingInstrumentName: ").append(toIndentedString(holdingInstrumentName)).append("\n");

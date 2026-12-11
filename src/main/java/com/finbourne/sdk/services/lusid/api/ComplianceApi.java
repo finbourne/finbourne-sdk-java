@@ -42,6 +42,8 @@ import com.finbourne.sdk.services.lusid.model.ComplianceRunInfoV2;
 import com.finbourne.sdk.services.lusid.model.ComplianceRunV3Info;
 import com.finbourne.sdk.services.lusid.model.ComplianceRunV3PortfolioResultInfo;
 import com.finbourne.sdk.services.lusid.model.ComplianceTemplate;
+import com.finbourne.sdk.services.lusid.model.ComplianceV3PortfolioAssignmentResponse;
+import com.finbourne.sdk.services.lusid.model.ComplianceV3ResolvedPortfolioRulesResponse;
 import com.finbourne.sdk.services.lusid.model.CreateComplianceTemplateRequest;
 import com.finbourne.sdk.services.lusid.model.DecoratedComplianceRunSummary;
 import com.finbourne.sdk.services.lusid.model.DecoratedComplianceRunSummaryRequest;
@@ -59,6 +61,8 @@ import com.finbourne.sdk.services.lusid.model.PagedResourceListOfComplianceRunV3
 import com.finbourne.sdk.services.lusid.model.PagedResourceListOfComplianceTemplate;
 import com.finbourne.sdk.services.lusid.model.PagedResourceListOfOrderBreachHistory;
 import com.finbourne.sdk.services.lusid.model.RunComplianceV3Request;
+import com.finbourne.sdk.services.lusid.model.RunStandardComplianceV3Request;
+import com.finbourne.sdk.services.lusid.model.SetComplianceV3PortfolioAssignmentRequest;
 import com.finbourne.sdk.services.lusid.model.UpdateComplianceTemplateRequest;
 import com.finbourne.sdk.services.lusid.model.UpsertComplianceRuleGroupV3Request;
 import com.finbourne.sdk.services.lusid.model.UpsertComplianceRuleRequest;
@@ -5240,6 +5244,353 @@ public class ComplianceApi {
         return new APIgetComplianceTemplateRequest(scope, code);
     }
     /**
+     * Build call for getComplianceV3PortfolioAssignment
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the attached rules. Default: latest. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The V3 compliance rules attached to the portfolio. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getComplianceV3PortfolioAssignmentCall(String portfolioScope, String portfolioCode, OffsetDateTime asAt, final ApiCallback _callback) throws ApiException {
+        return getComplianceV3PortfolioAssignmentCall(portfolioScope, portfolioCode, asAt,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for getComplianceV3PortfolioAssignment. Use any specified configuration options to override any other configuration for this request only.
+     * @param portfolioScope The portfolio&#39;s scope. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param portfolioCode The portfolio&#39;s code. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param asAt Optional. The asAt datetime at which to retrieve the attached rules. Default: latest. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The V3 compliance rules attached to the portfolio. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getComplianceV3PortfolioAssignmentCall(String portfolioScope, String portfolioCode, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode}"
+            .replace("{" + "portfolioScope" + "}", localVarApiClient.escapeString(portfolioScope.toString()))
+            .replace("{" + "portfolioCode" + "}", localVarApiClient.escapeString(portfolioCode.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest getComplianceV3PortfolioAssignmentValidateBeforeCall(String portfolioScope, String portfolioCode, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'portfolioScope' is set
+        if (portfolioScope == null) {
+            throw new ApiException("Missing the required parameter 'portfolioScope' when calling getComplianceV3PortfolioAssignment(Async)");
+        }
+
+        // verify the required parameter 'portfolioCode' is set
+        if (portfolioCode == null) {
+            throw new ApiException("Missing the required parameter 'portfolioCode' when calling getComplianceV3PortfolioAssignment(Async)");
+        }
+
+        return getComplianceV3PortfolioAssignmentCall(portfolioScope, portfolioCode, asAt, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] GetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Get the V3 compliance rules attached to a portfolio.
+     * Use this endpoint to retrieve the ids of the V3 compliance rules attached to a portfolio. The caller must be  entitled to read the portfolio.
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the attached rules. Default: latest. (optional)
+     * @return ApiResponse&lt;ComplianceV3PortfolioAssignmentResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The V3 compliance rules attached to the portfolio. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ComplianceV3PortfolioAssignmentResponse> getComplianceV3PortfolioAssignmentWithHttpInfo(String portfolioScope, String portfolioCode, OffsetDateTime asAt) throws ApiException {
+        HttpRequest localVarCall = getComplianceV3PortfolioAssignmentValidateBeforeCall(portfolioScope, portfolioCode, asAt, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ComplianceV3PortfolioAssignmentResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] GetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Get the V3 compliance rules attached to a portfolio.
+     * Use this endpoint to retrieve the ids of the V3 compliance rules attached to a portfolio. The caller must be  entitled to read the portfolio.Use any specified configuration options to override any other configuration for this request only
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the attached rules. Default: latest. (optional)
+     * @return ApiResponse&lt;ComplianceV3PortfolioAssignmentResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The V3 compliance rules attached to the portfolio. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ComplianceV3PortfolioAssignmentResponse> getComplianceV3PortfolioAssignmentWithHttpInfo(String portfolioScope, String portfolioCode, OffsetDateTime asAt, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = getComplianceV3PortfolioAssignmentValidateBeforeCall(portfolioScope, portfolioCode, asAt, null, opts);
+        Type localVarReturnType = new TypeReference<ComplianceV3PortfolioAssignmentResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] GetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Get the V3 compliance rules attached to a portfolio. (asynchronously)
+     * Use this endpoint to retrieve the ids of the V3 compliance rules attached to a portfolio. The caller must be  entitled to read the portfolio.
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the attached rules. Default: latest. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The V3 compliance rules attached to the portfolio. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getComplianceV3PortfolioAssignmentAsync(String portfolioScope, String portfolioCode, OffsetDateTime asAt, final ApiCallback<ComplianceV3PortfolioAssignmentResponse> _callback) throws ApiException {
+
+        HttpRequest localVarCall = getComplianceV3PortfolioAssignmentValidateBeforeCall(portfolioScope, portfolioCode, asAt, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ComplianceV3PortfolioAssignmentResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] GetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Get the V3 compliance rules attached to a portfolio. (asynchronously)
+     * Use this endpoint to retrieve the ids of the V3 compliance rules attached to a portfolio. The caller must be  entitled to read the portfolio.Use any specified configuration options to override any other configuration for this request only
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to retrieve the attached rules. Default: latest. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The V3 compliance rules attached to the portfolio. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getComplianceV3PortfolioAssignmentAsync(String portfolioScope, String portfolioCode, OffsetDateTime asAt, final ApiCallback<ComplianceV3PortfolioAssignmentResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = getComplianceV3PortfolioAssignmentValidateBeforeCall(portfolioScope, portfolioCode, asAt, _callback, opts);
+        Type localVarReturnType = new TypeReference<ComplianceV3PortfolioAssignmentResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIgetComplianceV3PortfolioAssignmentRequest {
+        private final String portfolioScope;
+        private final String portfolioCode;
+        private OffsetDateTime asAt;
+
+        private APIgetComplianceV3PortfolioAssignmentRequest(String portfolioScope, String portfolioCode) {
+            this.portfolioScope = portfolioScope;
+            this.portfolioCode = portfolioCode;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt Optional. The asAt datetime at which to retrieve the attached rules. Default: latest. (optional)
+         * @return APIgetComplianceV3PortfolioAssignmentRequest
+         */
+        public APIgetComplianceV3PortfolioAssignmentRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Build call for getComplianceV3PortfolioAssignment
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return getComplianceV3PortfolioAssignmentCall(portfolioScope, portfolioCode, asAt, _callback);
+        }
+
+        /**
+         * Execute getComplianceV3PortfolioAssignment request
+         * @return ComplianceV3PortfolioAssignmentResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceV3PortfolioAssignmentResponse execute() throws ApiException {
+            ApiResponse<ComplianceV3PortfolioAssignmentResponse> localVarResp = getComplianceV3PortfolioAssignmentWithHttpInfo(portfolioScope, portfolioCode, asAt);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getComplianceV3PortfolioAssignment request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ComplianceV3PortfolioAssignmentResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceV3PortfolioAssignmentResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ComplianceV3PortfolioAssignmentResponse> localVarResp = getComplianceV3PortfolioAssignmentWithHttpInfo(portfolioScope, portfolioCode, asAt, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getComplianceV3PortfolioAssignment request with HTTP info returned
+         * @return ApiResponse&lt;ComplianceV3PortfolioAssignmentResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceV3PortfolioAssignmentResponse> executeWithHttpInfo() throws ApiException {
+            return getComplianceV3PortfolioAssignmentWithHttpInfo(portfolioScope, portfolioCode, asAt);
+        }
+
+        /**
+         * Execute getComplianceV3PortfolioAssignment request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ComplianceV3PortfolioAssignmentResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceV3PortfolioAssignmentResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return getComplianceV3PortfolioAssignmentWithHttpInfo(portfolioScope, portfolioCode, asAt, opts);
+        }
+
+        /**
+         * Execute getComplianceV3PortfolioAssignment request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ComplianceV3PortfolioAssignmentResponse> _callback) throws ApiException {
+            getComplianceV3PortfolioAssignmentAsync(portfolioScope, portfolioCode, asAt, _callback);
+        }
+
+        /**
+         * Execute getComplianceV3PortfolioAssignment request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ComplianceV3PortfolioAssignmentResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            getComplianceV3PortfolioAssignmentAsync(portfolioScope, portfolioCode, asAt, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] GetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Get the V3 compliance rules attached to a portfolio.
+     * Use this endpoint to retrieve the ids of the V3 compliance rules attached to a portfolio. The caller must be  entitled to read the portfolio.
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @return APIgetComplianceV3PortfolioAssignmentRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The V3 compliance rules attached to the portfolio. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetComplianceV3PortfolioAssignmentRequest getComplianceV3PortfolioAssignment(String portfolioScope, String portfolioCode) {
+        return new APIgetComplianceV3PortfolioAssignmentRequest(portfolioScope, portfolioCode);
+    }
+    /**
      * Build call for getDecoratedComplianceRunSummary
      * @param scope Required: Run Scope. (required)
      * @param code Required: Run Code. (required)
@@ -9950,6 +10301,353 @@ public class ComplianceApi {
         return new APImarkComplianceRunV3IncompleteRequest(scope, code, markComplianceRunV3IncompleteRequest);
     }
     /**
+     * Build call for resolveComplianceV3PortfolioRules
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to resolve the rules. Default: latest. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The V3 compliance rules that apply to the portfolio. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest resolveComplianceV3PortfolioRulesCall(String portfolioScope, String portfolioCode, OffsetDateTime asAt, final ApiCallback _callback) throws ApiException {
+        return resolveComplianceV3PortfolioRulesCall(portfolioScope, portfolioCode, asAt,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for resolveComplianceV3PortfolioRules. Use any specified configuration options to override any other configuration for this request only.
+     * @param portfolioScope The portfolio&#39;s scope. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param portfolioCode The portfolio&#39;s code. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param asAt Optional. The asAt datetime at which to resolve the rules. Default: latest. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The V3 compliance rules that apply to the portfolio. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest resolveComplianceV3PortfolioRulesCall(String portfolioScope, String portfolioCode, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode}/$resolve"
+            .replace("{" + "portfolioScope" + "}", localVarApiClient.escapeString(portfolioScope.toString()))
+            .replace("{" + "portfolioCode" + "}", localVarApiClient.escapeString(portfolioCode.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest resolveComplianceV3PortfolioRulesValidateBeforeCall(String portfolioScope, String portfolioCode, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'portfolioScope' is set
+        if (portfolioScope == null) {
+            throw new ApiException("Missing the required parameter 'portfolioScope' when calling resolveComplianceV3PortfolioRules(Async)");
+        }
+
+        // verify the required parameter 'portfolioCode' is set
+        if (portfolioCode == null) {
+            throw new ApiException("Missing the required parameter 'portfolioCode' when calling resolveComplianceV3PortfolioRules(Async)");
+        }
+
+        return resolveComplianceV3PortfolioRulesCall(portfolioScope, portfolioCode, asAt, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] ResolveComplianceV3PortfolioRules: [EXPERIMENTAL] Resolve the V3 compliance rules that apply to a portfolio.
+     * Use this endpoint to retrieve each V3 compliance rule that applies to a portfolio, once, with its definition and  how it came to apply. A rule attached to the portfolio that no longer exists is left out. The caller must be  entitled to read the portfolio.
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to resolve the rules. Default: latest. (optional)
+     * @return ApiResponse&lt;ComplianceV3ResolvedPortfolioRulesResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The V3 compliance rules that apply to the portfolio. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ComplianceV3ResolvedPortfolioRulesResponse> resolveComplianceV3PortfolioRulesWithHttpInfo(String portfolioScope, String portfolioCode, OffsetDateTime asAt) throws ApiException {
+        HttpRequest localVarCall = resolveComplianceV3PortfolioRulesValidateBeforeCall(portfolioScope, portfolioCode, asAt, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ComplianceV3ResolvedPortfolioRulesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] ResolveComplianceV3PortfolioRules: [EXPERIMENTAL] Resolve the V3 compliance rules that apply to a portfolio.
+     * Use this endpoint to retrieve each V3 compliance rule that applies to a portfolio, once, with its definition and  how it came to apply. A rule attached to the portfolio that no longer exists is left out. The caller must be  entitled to read the portfolio.Use any specified configuration options to override any other configuration for this request only
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to resolve the rules. Default: latest. (optional)
+     * @return ApiResponse&lt;ComplianceV3ResolvedPortfolioRulesResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The V3 compliance rules that apply to the portfolio. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ComplianceV3ResolvedPortfolioRulesResponse> resolveComplianceV3PortfolioRulesWithHttpInfo(String portfolioScope, String portfolioCode, OffsetDateTime asAt, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = resolveComplianceV3PortfolioRulesValidateBeforeCall(portfolioScope, portfolioCode, asAt, null, opts);
+        Type localVarReturnType = new TypeReference<ComplianceV3ResolvedPortfolioRulesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] ResolveComplianceV3PortfolioRules: [EXPERIMENTAL] Resolve the V3 compliance rules that apply to a portfolio. (asynchronously)
+     * Use this endpoint to retrieve each V3 compliance rule that applies to a portfolio, once, with its definition and  how it came to apply. A rule attached to the portfolio that no longer exists is left out. The caller must be  entitled to read the portfolio.
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to resolve the rules. Default: latest. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The V3 compliance rules that apply to the portfolio. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void resolveComplianceV3PortfolioRulesAsync(String portfolioScope, String portfolioCode, OffsetDateTime asAt, final ApiCallback<ComplianceV3ResolvedPortfolioRulesResponse> _callback) throws ApiException {
+
+        HttpRequest localVarCall = resolveComplianceV3PortfolioRulesValidateBeforeCall(portfolioScope, portfolioCode, asAt, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ComplianceV3ResolvedPortfolioRulesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] ResolveComplianceV3PortfolioRules: [EXPERIMENTAL] Resolve the V3 compliance rules that apply to a portfolio. (asynchronously)
+     * Use this endpoint to retrieve each V3 compliance rule that applies to a portfolio, once, with its definition and  how it came to apply. A rule attached to the portfolio that no longer exists is left out. The caller must be  entitled to read the portfolio.Use any specified configuration options to override any other configuration for this request only
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @param asAt Optional. The asAt datetime at which to resolve the rules. Default: latest. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The V3 compliance rules that apply to the portfolio. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void resolveComplianceV3PortfolioRulesAsync(String portfolioScope, String portfolioCode, OffsetDateTime asAt, final ApiCallback<ComplianceV3ResolvedPortfolioRulesResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = resolveComplianceV3PortfolioRulesValidateBeforeCall(portfolioScope, portfolioCode, asAt, _callback, opts);
+        Type localVarReturnType = new TypeReference<ComplianceV3ResolvedPortfolioRulesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIresolveComplianceV3PortfolioRulesRequest {
+        private final String portfolioScope;
+        private final String portfolioCode;
+        private OffsetDateTime asAt;
+
+        private APIresolveComplianceV3PortfolioRulesRequest(String portfolioScope, String portfolioCode) {
+            this.portfolioScope = portfolioScope;
+            this.portfolioCode = portfolioCode;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt Optional. The asAt datetime at which to resolve the rules. Default: latest. (optional)
+         * @return APIresolveComplianceV3PortfolioRulesRequest
+         */
+        public APIresolveComplianceV3PortfolioRulesRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Build call for resolveComplianceV3PortfolioRules
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules that apply to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return resolveComplianceV3PortfolioRulesCall(portfolioScope, portfolioCode, asAt, _callback);
+        }
+
+        /**
+         * Execute resolveComplianceV3PortfolioRules request
+         * @return ComplianceV3ResolvedPortfolioRulesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules that apply to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceV3ResolvedPortfolioRulesResponse execute() throws ApiException {
+            ApiResponse<ComplianceV3ResolvedPortfolioRulesResponse> localVarResp = resolveComplianceV3PortfolioRulesWithHttpInfo(portfolioScope, portfolioCode, asAt);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute resolveComplianceV3PortfolioRules request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ComplianceV3ResolvedPortfolioRulesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules that apply to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceV3ResolvedPortfolioRulesResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ComplianceV3ResolvedPortfolioRulesResponse> localVarResp = resolveComplianceV3PortfolioRulesWithHttpInfo(portfolioScope, portfolioCode, asAt, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute resolveComplianceV3PortfolioRules request with HTTP info returned
+         * @return ApiResponse&lt;ComplianceV3ResolvedPortfolioRulesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules that apply to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceV3ResolvedPortfolioRulesResponse> executeWithHttpInfo() throws ApiException {
+            return resolveComplianceV3PortfolioRulesWithHttpInfo(portfolioScope, portfolioCode, asAt);
+        }
+
+        /**
+         * Execute resolveComplianceV3PortfolioRules request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ComplianceV3ResolvedPortfolioRulesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules that apply to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceV3ResolvedPortfolioRulesResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return resolveComplianceV3PortfolioRulesWithHttpInfo(portfolioScope, portfolioCode, asAt, opts);
+        }
+
+        /**
+         * Execute resolveComplianceV3PortfolioRules request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules that apply to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ComplianceV3ResolvedPortfolioRulesResponse> _callback) throws ApiException {
+            resolveComplianceV3PortfolioRulesAsync(portfolioScope, portfolioCode, asAt, _callback);
+        }
+
+        /**
+         * Execute resolveComplianceV3PortfolioRules request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules that apply to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ComplianceV3ResolvedPortfolioRulesResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            resolveComplianceV3PortfolioRulesAsync(portfolioScope, portfolioCode, asAt, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] ResolveComplianceV3PortfolioRules: [EXPERIMENTAL] Resolve the V3 compliance rules that apply to a portfolio.
+     * Use this endpoint to retrieve each V3 compliance rule that applies to a portfolio, once, with its definition and  how it came to apply. A rule attached to the portfolio that no longer exists is left out. The caller must be  entitled to read the portfolio.
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @return APIresolveComplianceV3PortfolioRulesRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The V3 compliance rules that apply to the portfolio. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIresolveComplianceV3PortfolioRulesRequest resolveComplianceV3PortfolioRules(String portfolioScope, String portfolioCode) {
+        return new APIresolveComplianceV3PortfolioRulesRequest(portfolioScope, portfolioCode);
+    }
+    /**
      * Build call for runCompliance
      * @param runScope Required: Scope to save the run results in. (required)
      * @param ruleScope Required: Scope from which to select rules to be run. (required)
@@ -10725,6 +11423,320 @@ public class ComplianceApi {
         return new APIrunCompliancePreviewRequest(runScope, ruleScope, recipeIdScope, recipeIdCode);
     }
     /**
+     * Build call for runComplianceV3Standard
+     * @param runStandardComplianceV3Request The portfolios to run, the recipe, the schedule, and optionally the run&#39;s scope and the              datetimes to evaluate at. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest runComplianceV3StandardCall(RunStandardComplianceV3Request runStandardComplianceV3Request, final ApiCallback _callback) throws ApiException {
+        return runComplianceV3StandardCall(runStandardComplianceV3Request,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for runComplianceV3Standard. Use any specified configuration options to override any other configuration for this request only.
+     * @param runStandardComplianceV3Request The portfolios to run, the recipe, the schedule, and optionally the run&#39;s scope and the              datetimes to evaluate at. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest runComplianceV3StandardCall(RunStandardComplianceV3Request runStandardComplianceV3Request, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = runStandardComplianceV3Request;
+
+        // create path and map variables
+        String localVarPath = "/api/api/compliance/v3/runs/$standard";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest runComplianceV3StandardValidateBeforeCall(RunStandardComplianceV3Request runStandardComplianceV3Request, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'runStandardComplianceV3Request' is set
+        if (runStandardComplianceV3Request == null) {
+            throw new ApiException("Missing the required parameter 'runStandardComplianceV3Request' when calling runComplianceV3Standard(Async)");
+        }
+
+        return runComplianceV3StandardCall(runStandardComplianceV3Request, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] RunComplianceV3Standard: [EXPERIMENTAL] Start a Standard run of one or more individual portfolios against the V3 compliance rules  attached to each.
+     * Use this endpoint to evaluate each of one or more individual portfolios on its own against the V3 compliance  rules attached to it at the evaluation asAt, valuing holdings with the supplied recipe. The Schedule picks a  pre-trade run, which includes each portfolio&#39;s live order flow, or a post-trade run, and only the rules whose  schedule includes it are evaluated. An attached rule that is not active is skipped. A portfolio with no rules  attached gets a Success result with no rule results. The run is saved Pending and evaluated in the background:  poll GetComplianceRunV3 for its progress, and list each portfolio&#39;s result with  ListComplianceRunV3PortfolioResults as it is saved. A portfolio whose attached rules cannot be read gets an  Errored result and the others carry on. A post-trade run with neither EvaluationEffectiveAt nor EvaluationAsAt  given raises and updates the portfolios&#39; breaches; any other run leaves them as they are.
+     * @param runStandardComplianceV3Request The portfolios to run, the recipe, the schedule, and optionally the run&#39;s scope and the              datetimes to evaluate at. (required)
+     * @return ApiResponse&lt;ComplianceRunV3Info&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ComplianceRunV3Info> runComplianceV3StandardWithHttpInfo(RunStandardComplianceV3Request runStandardComplianceV3Request) throws ApiException {
+        HttpRequest localVarCall = runComplianceV3StandardValidateBeforeCall(runStandardComplianceV3Request, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ComplianceRunV3Info>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] RunComplianceV3Standard: [EXPERIMENTAL] Start a Standard run of one or more individual portfolios against the V3 compliance rules  attached to each.
+     * Use this endpoint to evaluate each of one or more individual portfolios on its own against the V3 compliance  rules attached to it at the evaluation asAt, valuing holdings with the supplied recipe. The Schedule picks a  pre-trade run, which includes each portfolio&#39;s live order flow, or a post-trade run, and only the rules whose  schedule includes it are evaluated. An attached rule that is not active is skipped. A portfolio with no rules  attached gets a Success result with no rule results. The run is saved Pending and evaluated in the background:  poll GetComplianceRunV3 for its progress, and list each portfolio&#39;s result with  ListComplianceRunV3PortfolioResults as it is saved. A portfolio whose attached rules cannot be read gets an  Errored result and the others carry on. A post-trade run with neither EvaluationEffectiveAt nor EvaluationAsAt  given raises and updates the portfolios&#39; breaches; any other run leaves them as they are.Use any specified configuration options to override any other configuration for this request only
+     * @param runStandardComplianceV3Request The portfolios to run, the recipe, the schedule, and optionally the run&#39;s scope and the              datetimes to evaluate at. (required)
+     * @return ApiResponse&lt;ComplianceRunV3Info&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ComplianceRunV3Info> runComplianceV3StandardWithHttpInfo(RunStandardComplianceV3Request runStandardComplianceV3Request, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = runComplianceV3StandardValidateBeforeCall(runStandardComplianceV3Request, null, opts);
+        Type localVarReturnType = new TypeReference<ComplianceRunV3Info>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] RunComplianceV3Standard: [EXPERIMENTAL] Start a Standard run of one or more individual portfolios against the V3 compliance rules  attached to each. (asynchronously)
+     * Use this endpoint to evaluate each of one or more individual portfolios on its own against the V3 compliance  rules attached to it at the evaluation asAt, valuing holdings with the supplied recipe. The Schedule picks a  pre-trade run, which includes each portfolio&#39;s live order flow, or a post-trade run, and only the rules whose  schedule includes it are evaluated. An attached rule that is not active is skipped. A portfolio with no rules  attached gets a Success result with no rule results. The run is saved Pending and evaluated in the background:  poll GetComplianceRunV3 for its progress, and list each portfolio&#39;s result with  ListComplianceRunV3PortfolioResults as it is saved. A portfolio whose attached rules cannot be read gets an  Errored result and the others carry on. A post-trade run with neither EvaluationEffectiveAt nor EvaluationAsAt  given raises and updates the portfolios&#39; breaches; any other run leaves them as they are.
+     * @param runStandardComplianceV3Request The portfolios to run, the recipe, the schedule, and optionally the run&#39;s scope and the              datetimes to evaluate at. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void runComplianceV3StandardAsync(RunStandardComplianceV3Request runStandardComplianceV3Request, final ApiCallback<ComplianceRunV3Info> _callback) throws ApiException {
+
+        HttpRequest localVarCall = runComplianceV3StandardValidateBeforeCall(runStandardComplianceV3Request, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ComplianceRunV3Info>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] RunComplianceV3Standard: [EXPERIMENTAL] Start a Standard run of one or more individual portfolios against the V3 compliance rules  attached to each. (asynchronously)
+     * Use this endpoint to evaluate each of one or more individual portfolios on its own against the V3 compliance  rules attached to it at the evaluation asAt, valuing holdings with the supplied recipe. The Schedule picks a  pre-trade run, which includes each portfolio&#39;s live order flow, or a post-trade run, and only the rules whose  schedule includes it are evaluated. An attached rule that is not active is skipped. A portfolio with no rules  attached gets a Success result with no rule results. The run is saved Pending and evaluated in the background:  poll GetComplianceRunV3 for its progress, and list each portfolio&#39;s result with  ListComplianceRunV3PortfolioResults as it is saved. A portfolio whose attached rules cannot be read gets an  Errored result and the others carry on. A post-trade run with neither EvaluationEffectiveAt nor EvaluationAsAt  given raises and updates the portfolios&#39; breaches; any other run leaves them as they are.Use any specified configuration options to override any other configuration for this request only
+     * @param runStandardComplianceV3Request The portfolios to run, the recipe, the schedule, and optionally the run&#39;s scope and the              datetimes to evaluate at. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void runComplianceV3StandardAsync(RunStandardComplianceV3Request runStandardComplianceV3Request, final ApiCallback<ComplianceRunV3Info> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = runComplianceV3StandardValidateBeforeCall(runStandardComplianceV3Request, _callback, opts);
+        Type localVarReturnType = new TypeReference<ComplianceRunV3Info>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIrunComplianceV3StandardRequest {
+        private final RunStandardComplianceV3Request runStandardComplianceV3Request;
+
+        private APIrunComplianceV3StandardRequest(RunStandardComplianceV3Request runStandardComplianceV3Request) {
+            this.runStandardComplianceV3Request = runStandardComplianceV3Request;
+        }
+
+        /**
+         * Build call for runComplianceV3Standard
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return runComplianceV3StandardCall(runStandardComplianceV3Request, _callback);
+        }
+
+        /**
+         * Execute runComplianceV3Standard request
+         * @return ComplianceRunV3Info
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceRunV3Info execute() throws ApiException {
+            ApiResponse<ComplianceRunV3Info> localVarResp = runComplianceV3StandardWithHttpInfo(runStandardComplianceV3Request);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute runComplianceV3Standard request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ComplianceRunV3Info
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceRunV3Info execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ComplianceRunV3Info> localVarResp = runComplianceV3StandardWithHttpInfo(runStandardComplianceV3Request, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute runComplianceV3Standard request with HTTP info returned
+         * @return ApiResponse&lt;ComplianceRunV3Info&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceRunV3Info> executeWithHttpInfo() throws ApiException {
+            return runComplianceV3StandardWithHttpInfo(runStandardComplianceV3Request);
+        }
+
+        /**
+         * Execute runComplianceV3Standard request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ComplianceRunV3Info&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceRunV3Info> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return runComplianceV3StandardWithHttpInfo(runStandardComplianceV3Request, opts);
+        }
+
+        /**
+         * Execute runComplianceV3Standard request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ComplianceRunV3Info> _callback) throws ApiException {
+            runComplianceV3StandardAsync(runStandardComplianceV3Request, _callback);
+        }
+
+        /**
+         * Execute runComplianceV3Standard request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ComplianceRunV3Info> _callback, ConfigurationOptions opts) throws ApiException {
+            runComplianceV3StandardAsync(runStandardComplianceV3Request, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] RunComplianceV3Standard: [EXPERIMENTAL] Start a Standard run of one or more individual portfolios against the V3 compliance rules  attached to each.
+     * Use this endpoint to evaluate each of one or more individual portfolios on its own against the V3 compliance  rules attached to it at the evaluation asAt, valuing holdings with the supplied recipe. The Schedule picks a  pre-trade run, which includes each portfolio&#39;s live order flow, or a post-trade run, and only the rules whose  schedule includes it are evaluated. An attached rule that is not active is skipped. A portfolio with no rules  attached gets a Success result with no rule results. The run is saved Pending and evaluated in the background:  poll GetComplianceRunV3 for its progress, and list each portfolio&#39;s result with  ListComplianceRunV3PortfolioResults as it is saved. A portfolio whose attached rules cannot be read gets an  Errored result and the others carry on. A post-trade run with neither EvaluationEffectiveAt nor EvaluationAsAt  given raises and updates the portfolios&#39; breaches; any other run leaves them as they are.
+     * @param runStandardComplianceV3Request The portfolios to run, the recipe, the schedule, and optionally the run&#39;s scope and the              datetimes to evaluate at. (required)
+     * @return APIrunComplianceV3StandardRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIrunComplianceV3StandardRequest runComplianceV3Standard(RunStandardComplianceV3Request runStandardComplianceV3Request) {
+        return new APIrunComplianceV3StandardRequest(runStandardComplianceV3Request);
+    }
+    /**
      * Build call for runComplianceV3Test
      * @param runComplianceV3Request The rules and portfolios to run, the recipe, the schedule, and optionally the run&#39;s scope              and the datetimes to evaluate at. (required)
      * @param _callback Callback for upload/download progress
@@ -11037,6 +12049,350 @@ public class ComplianceApi {
      */
     public APIrunComplianceV3TestRequest runComplianceV3Test(RunComplianceV3Request runComplianceV3Request) {
         return new APIrunComplianceV3TestRequest(runComplianceV3Request);
+    }
+    /**
+     * Build call for setComplianceV3PortfolioAssignment
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @param setComplianceV3PortfolioAssignmentRequest The rules to attach to the portfolio. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The V3 compliance rules now attached to the portfolio. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest setComplianceV3PortfolioAssignmentCall(String portfolioScope, String portfolioCode, SetComplianceV3PortfolioAssignmentRequest setComplianceV3PortfolioAssignmentRequest, final ApiCallback _callback) throws ApiException {
+        return setComplianceV3PortfolioAssignmentCall(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for setComplianceV3PortfolioAssignment. Use any specified configuration options to override any other configuration for this request only.
+     * @param portfolioScope The portfolio&#39;s scope. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param portfolioCode The portfolio&#39;s code. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param setComplianceV3PortfolioAssignmentRequest The rules to attach to the portfolio. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The V3 compliance rules now attached to the portfolio. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest setComplianceV3PortfolioAssignmentCall(String portfolioScope, String portfolioCode, SetComplianceV3PortfolioAssignmentRequest setComplianceV3PortfolioAssignmentRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = setComplianceV3PortfolioAssignmentRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode}"
+            .replace("{" + "portfolioScope" + "}", localVarApiClient.escapeString(portfolioScope.toString()))
+            .replace("{" + "portfolioCode" + "}", localVarApiClient.escapeString(portfolioCode.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest setComplianceV3PortfolioAssignmentValidateBeforeCall(String portfolioScope, String portfolioCode, SetComplianceV3PortfolioAssignmentRequest setComplianceV3PortfolioAssignmentRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'portfolioScope' is set
+        if (portfolioScope == null) {
+            throw new ApiException("Missing the required parameter 'portfolioScope' when calling setComplianceV3PortfolioAssignment(Async)");
+        }
+
+        // verify the required parameter 'portfolioCode' is set
+        if (portfolioCode == null) {
+            throw new ApiException("Missing the required parameter 'portfolioCode' when calling setComplianceV3PortfolioAssignment(Async)");
+        }
+
+        // verify the required parameter 'setComplianceV3PortfolioAssignmentRequest' is set
+        if (setComplianceV3PortfolioAssignmentRequest == null) {
+            throw new ApiException("Missing the required parameter 'setComplianceV3PortfolioAssignmentRequest' when calling setComplianceV3PortfolioAssignment(Async)");
+        }
+
+        return setComplianceV3PortfolioAssignmentCall(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] SetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Set the V3 compliance rules attached to a portfolio.
+     * Use this endpoint to replace the V3 compliance rules attached to a portfolio with the rules given. An empty list  detaches them all. Every rule must exist. The caller must be entitled to update the portfolio.
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @param setComplianceV3PortfolioAssignmentRequest The rules to attach to the portfolio. (required)
+     * @return ApiResponse&lt;ComplianceV3PortfolioAssignmentResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The V3 compliance rules now attached to the portfolio. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ComplianceV3PortfolioAssignmentResponse> setComplianceV3PortfolioAssignmentWithHttpInfo(String portfolioScope, String portfolioCode, SetComplianceV3PortfolioAssignmentRequest setComplianceV3PortfolioAssignmentRequest) throws ApiException {
+        HttpRequest localVarCall = setComplianceV3PortfolioAssignmentValidateBeforeCall(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ComplianceV3PortfolioAssignmentResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] SetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Set the V3 compliance rules attached to a portfolio.
+     * Use this endpoint to replace the V3 compliance rules attached to a portfolio with the rules given. An empty list  detaches them all. Every rule must exist. The caller must be entitled to update the portfolio.Use any specified configuration options to override any other configuration for this request only
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @param setComplianceV3PortfolioAssignmentRequest The rules to attach to the portfolio. (required)
+     * @return ApiResponse&lt;ComplianceV3PortfolioAssignmentResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The V3 compliance rules now attached to the portfolio. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ComplianceV3PortfolioAssignmentResponse> setComplianceV3PortfolioAssignmentWithHttpInfo(String portfolioScope, String portfolioCode, SetComplianceV3PortfolioAssignmentRequest setComplianceV3PortfolioAssignmentRequest, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = setComplianceV3PortfolioAssignmentValidateBeforeCall(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest, null, opts);
+        Type localVarReturnType = new TypeReference<ComplianceV3PortfolioAssignmentResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] SetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Set the V3 compliance rules attached to a portfolio. (asynchronously)
+     * Use this endpoint to replace the V3 compliance rules attached to a portfolio with the rules given. An empty list  detaches them all. Every rule must exist. The caller must be entitled to update the portfolio.
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @param setComplianceV3PortfolioAssignmentRequest The rules to attach to the portfolio. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The V3 compliance rules now attached to the portfolio. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void setComplianceV3PortfolioAssignmentAsync(String portfolioScope, String portfolioCode, SetComplianceV3PortfolioAssignmentRequest setComplianceV3PortfolioAssignmentRequest, final ApiCallback<ComplianceV3PortfolioAssignmentResponse> _callback) throws ApiException {
+
+        HttpRequest localVarCall = setComplianceV3PortfolioAssignmentValidateBeforeCall(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ComplianceV3PortfolioAssignmentResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] SetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Set the V3 compliance rules attached to a portfolio. (asynchronously)
+     * Use this endpoint to replace the V3 compliance rules attached to a portfolio with the rules given. An empty list  detaches them all. Every rule must exist. The caller must be entitled to update the portfolio.Use any specified configuration options to override any other configuration for this request only
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @param setComplianceV3PortfolioAssignmentRequest The rules to attach to the portfolio. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The V3 compliance rules now attached to the portfolio. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void setComplianceV3PortfolioAssignmentAsync(String portfolioScope, String portfolioCode, SetComplianceV3PortfolioAssignmentRequest setComplianceV3PortfolioAssignmentRequest, final ApiCallback<ComplianceV3PortfolioAssignmentResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = setComplianceV3PortfolioAssignmentValidateBeforeCall(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest, _callback, opts);
+        Type localVarReturnType = new TypeReference<ComplianceV3PortfolioAssignmentResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIsetComplianceV3PortfolioAssignmentRequest {
+        private final String portfolioScope;
+        private final String portfolioCode;
+        private final SetComplianceV3PortfolioAssignmentRequest setComplianceV3PortfolioAssignmentRequest;
+
+        private APIsetComplianceV3PortfolioAssignmentRequest(String portfolioScope, String portfolioCode, SetComplianceV3PortfolioAssignmentRequest setComplianceV3PortfolioAssignmentRequest) {
+            this.portfolioScope = portfolioScope;
+            this.portfolioCode = portfolioCode;
+            this.setComplianceV3PortfolioAssignmentRequest = setComplianceV3PortfolioAssignmentRequest;
+        }
+
+        /**
+         * Build call for setComplianceV3PortfolioAssignment
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules now attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return setComplianceV3PortfolioAssignmentCall(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest, _callback);
+        }
+
+        /**
+         * Execute setComplianceV3PortfolioAssignment request
+         * @return ComplianceV3PortfolioAssignmentResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules now attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceV3PortfolioAssignmentResponse execute() throws ApiException {
+            ApiResponse<ComplianceV3PortfolioAssignmentResponse> localVarResp = setComplianceV3PortfolioAssignmentWithHttpInfo(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute setComplianceV3PortfolioAssignment request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ComplianceV3PortfolioAssignmentResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules now attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceV3PortfolioAssignmentResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ComplianceV3PortfolioAssignmentResponse> localVarResp = setComplianceV3PortfolioAssignmentWithHttpInfo(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute setComplianceV3PortfolioAssignment request with HTTP info returned
+         * @return ApiResponse&lt;ComplianceV3PortfolioAssignmentResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules now attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceV3PortfolioAssignmentResponse> executeWithHttpInfo() throws ApiException {
+            return setComplianceV3PortfolioAssignmentWithHttpInfo(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest);
+        }
+
+        /**
+         * Execute setComplianceV3PortfolioAssignment request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ComplianceV3PortfolioAssignmentResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules now attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceV3PortfolioAssignmentResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return setComplianceV3PortfolioAssignmentWithHttpInfo(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest, opts);
+        }
+
+        /**
+         * Execute setComplianceV3PortfolioAssignment request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules now attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ComplianceV3PortfolioAssignmentResponse> _callback) throws ApiException {
+            setComplianceV3PortfolioAssignmentAsync(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest, _callback);
+        }
+
+        /**
+         * Execute setComplianceV3PortfolioAssignment request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules now attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ComplianceV3PortfolioAssignmentResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            setComplianceV3PortfolioAssignmentAsync(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] SetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Set the V3 compliance rules attached to a portfolio.
+     * Use this endpoint to replace the V3 compliance rules attached to a portfolio with the rules given. An empty list  detaches them all. Every rule must exist. The caller must be entitled to update the portfolio.
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @param setComplianceV3PortfolioAssignmentRequest The rules to attach to the portfolio. (required)
+     * @return APIsetComplianceV3PortfolioAssignmentRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The V3 compliance rules now attached to the portfolio. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIsetComplianceV3PortfolioAssignmentRequest setComplianceV3PortfolioAssignment(String portfolioScope, String portfolioCode, SetComplianceV3PortfolioAssignmentRequest setComplianceV3PortfolioAssignmentRequest) {
+        return new APIsetComplianceV3PortfolioAssignmentRequest(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest);
     }
     /**
      * Build call for updateComplianceTemplate

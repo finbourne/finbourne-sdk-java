@@ -20,6 +20,7 @@ import com.finbourne.sdk.services.lusid.model.Link;
 import com.finbourne.sdk.services.lusid.model.ResourceId;
 import com.finbourne.sdk.services.lusid.model.Version;
 import java.io.IOException;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -54,6 +55,8 @@ import com.finbourne.sdk.JSON;
   ComplianceRuleV3Response.JSON_PROPERTY_CHECK,
   ComplianceRuleV3Response.JSON_PROPERTY_COMPUTED_FILTER,
   ComplianceRuleV3Response.JSON_PROPERTY_SCHEDULE,
+  ComplianceRuleV3Response.JSON_PROPERTY_EFFECTIVE_FROM,
+  ComplianceRuleV3Response.JSON_PROPERTY_EFFECTIVE_UNTIL,
   ComplianceRuleV3Response.JSON_PROPERTY_VERSION,
   ComplianceRuleV3Response.JSON_PROPERTY_PLAIN_ENGLISH,
   ComplianceRuleV3Response.JSON_PROPERTY_LINKS
@@ -114,6 +117,16 @@ public class ComplianceRuleV3Response {
   @JsonProperty(JSON_PROPERTY_SCHEDULE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String schedule;
+
+  public static final String JSON_PROPERTY_EFFECTIVE_FROM = "effectiveFrom";
+  @JsonProperty(JSON_PROPERTY_EFFECTIVE_FROM)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OffsetDateTime effectiveFrom;
+
+  public static final String JSON_PROPERTY_EFFECTIVE_UNTIL = "effectiveUntil";
+  @JsonProperty(JSON_PROPERTY_EFFECTIVE_UNTIL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OffsetDateTime effectiveUntil;
 
   public static final String JSON_PROPERTY_VERSION = "version";
   @JsonProperty(JSON_PROPERTY_VERSION)
@@ -350,6 +363,44 @@ public class ComplianceRuleV3Response {
   }
 
 
+  public ComplianceRuleV3Response effectiveFrom(OffsetDateTime effectiveFrom) {
+    this.effectiveFrom = effectiveFrom;
+    return this;
+  }
+
+  /**
+   * Get effectiveFrom
+   * @return effectiveFrom
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getEffectiveFrom() {
+    return effectiveFrom;
+  }
+
+  public void setEffectiveFrom(OffsetDateTime effectiveFrom) {
+    this.effectiveFrom = effectiveFrom;
+  }
+
+
+  public ComplianceRuleV3Response effectiveUntil(OffsetDateTime effectiveUntil) {
+    this.effectiveUntil = effectiveUntil;
+    return this;
+  }
+
+  /**
+   * Get effectiveUntil
+   * @return effectiveUntil
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getEffectiveUntil() {
+    return effectiveUntil;
+  }
+
+  public void setEffectiveUntil(OffsetDateTime effectiveUntil) {
+    this.effectiveUntil = effectiveUntil;
+  }
+
+
   public ComplianceRuleV3Response version(Version version) {
     this.version = version;
     return this;
@@ -435,6 +486,8 @@ public class ComplianceRuleV3Response {
         Objects.equals(this.check, complianceRuleV3Response.check) &&
         Objects.equals(this.computedFilter, complianceRuleV3Response.computedFilter) &&
         Objects.equals(this.schedule, complianceRuleV3Response.schedule) &&
+        Objects.equals(this.effectiveFrom, complianceRuleV3Response.effectiveFrom) &&
+        Objects.equals(this.effectiveUntil, complianceRuleV3Response.effectiveUntil) &&
         Objects.equals(this.version, complianceRuleV3Response.version) &&
         Objects.equals(this.plainEnglish, complianceRuleV3Response.plainEnglish) &&
         Objects.equals(this.links, complianceRuleV3Response.links);
@@ -446,7 +499,7 @@ public class ComplianceRuleV3Response {
 
   @Override
  public int hashCode() {
-    return Objects.hash(id, name, description, active, subject, filter, groupBy, measure, check, computedFilter, schedule, version, plainEnglish, links);
+    return Objects.hash(id, name, description, active, subject, filter, groupBy, measure, check, computedFilter, schedule, effectiveFrom, effectiveUntil, version, plainEnglish, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -471,6 +524,8 @@ public class ComplianceRuleV3Response {
     sb.append("    check: ").append(toIndentedString(check)).append("\n");
     sb.append("    computedFilter: ").append(toIndentedString(computedFilter)).append("\n");
     sb.append("    schedule: ").append(toIndentedString(schedule)).append("\n");
+    sb.append("    effectiveFrom: ").append(toIndentedString(effectiveFrom)).append("\n");
+    sb.append("    effectiveUntil: ").append(toIndentedString(effectiveUntil)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    plainEnglish: ").append(toIndentedString(plainEnglish)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");

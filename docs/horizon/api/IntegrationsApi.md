@@ -187,7 +187,7 @@ null (empty response body)
 
 [EXPERIMENTAL] ExecuteInstance: Execute an integration instance.
 
-Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration.
+Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.
 
 ### Example
 
@@ -265,7 +265,7 @@ public class IntegrationsApiExample {
 
 [EXPERIMENTAL] ExecuteInstanceWithParams: Execute an integration instance with runtime parameters
 
-Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration.
+Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user&#39;s domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.
 
 ### Example
 

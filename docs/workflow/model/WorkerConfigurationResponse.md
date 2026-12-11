@@ -17,6 +17,11 @@ Name | Type | Description | Notes
 **dateTimeFormat** | **String** | The format DateTime values are written in | [optional] [default to String]
 **whenSomeFail** | **Boolean** | Whether the results of the queries that succeeded are still saved when others did not | [optional] [default to Boolean]
 **keepForSeconds** | **Integer** | How long Luminesce keeps the results once done, in seconds | [optional] [default to Integer]
+**ignoreLastSavedValues** | **Boolean** | Whether the scalar parameter values and export settings saved with the multi-query when it was last used are ignored | [optional] [default to Boolean]
+**includeFormatting** | **Boolean** | Whether each result is saved formatted as the grid shows it | [optional] [default to Boolean]
+**features** | **String** | Which ways each formatted result is shaped, separated by commas | [optional] [default to String]
+**timezone** | **String** | The IANA time zone the date and time columns of each formatted result are shown in | [optional] [default to String]
+**locale** | **String** | The BCP-47 locale the numbers of each formatted result are shown in | [optional] [default to String]
 **name** | **String** | Name of the view in Luminesce | [optional] [default to String]
 **jobId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 
@@ -26,13 +31,15 @@ import java.util.*;
 import java.lang.System;
 import java.net.URI;
 
-// Example with FailResponse WorkerConfigurationResponse
-FailResponse workerConfigurationResponse = new FailResponse();
-workerConfigurationResponse.setType(FailResponse.TypeEnum.FAILRESPONSE);
+// Example with CreateEstimateValuationPointResponse WorkerConfigurationResponse
+CreateEstimateValuationPointResponse workerConfigurationResponse = new CreateEstimateValuationPointResponse();
+workerConfigurationResponse.setType(CreateEstimateValuationPointResponse.TypeEnum.CREATEESTIMATEVALUATIONPOINTRESPONSE);
 WorkerConfigurationResponse config = new WorkerConfigurationResponse(workerConfigurationResponse);
 
 ```
  See all compatible oneOf types with WorkerConfigurationResponse
+* [CreateEstimateValuationPointResponse](./CreateEstimateValuationPointResponse.md)
+
 * [FailResponse](./FailResponse.md)
 
 * [GroupReconciliationResponse](./GroupReconciliationResponse.md)
@@ -54,6 +61,8 @@ WorkerConfigurationResponse config = new WorkerConfigurationResponse(workerConfi
 * [PortfolioHoldingDataQualityCheckResponse](./PortfolioHoldingDataQualityCheckResponse.md)
 
 * [PortfolioTransactionDataQualityCheckResponse](./PortfolioTransactionDataQualityCheckResponse.md)
+
+* [ProcessingGroupMembersDueResponse](./ProcessingGroupMembersDueResponse.md)
 
 * [SchedulerJobResponse](./SchedulerJobResponse.md)
 

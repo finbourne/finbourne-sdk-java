@@ -1,6 +1,6 @@
 # com.finbourne.sdk.services.lusid.model.ComplianceBreachV3Response
 classname ComplianceBreachV3Response
-A post-trade compliance breach as returned by the API: one episode of a V3 compliance rule breaching for one  portfolio, from the instant it was first raised, with every run that has seen it, oldest first.
+A post-trade compliance breach as returned by the API: one episode of a V3 compliance rule breaching for one  portfolio and one group of the rule's grouping, from the instant it was first raised, with every run that has seen it, oldest first.
 
 ## Properties
 
@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **id** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 **ruleId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 **portfolioId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
+**group** | **String** |  | [optional] [default to String]
 **type** | **String** | Available values: Warning, Failure. | [optional] [default to String]
 **status** | **String** | Available values: Open, Resolved, Closed. | [optional] [default to String]
 **effectiveAt** | [**OffsetDateTime**](OffsetDateTime.md) |  | [optional] [default to OffsetDateTime]
@@ -32,6 +33,7 @@ import java.net.URI;
 ResourceId id = new ResourceId();
 ResourceId ruleId = new ResourceId();
 ResourceId portfolioId = new ResourceId();
+@javax.annotation.Nullable String group = "example group";
 @javax.annotation.Nullable String type = "example type";
 @javax.annotation.Nullable String status = "example status";
 OffsetDateTime effectiveAt = OffsetDateTime.now();
@@ -51,6 +53,7 @@ ComplianceBreachV3Response complianceBreachV3ResponseInstance = new ComplianceBr
     .id(id)
     .ruleId(ruleId)
     .portfolioId(portfolioId)
+    .group(group)
     .type(type)
     .status(status)
     .effectiveAt(effectiveAt)

@@ -37,6 +37,7 @@ MovementType method = MovementType.LIMIT_ADJUSTMENT;
 MovementType method = MovementType.BALANCE_ADJUSTMENT;
 MovementType method = MovementType.DEFERRED;
 MovementType method = MovementType.CASH_DEFERRED;
+MovementType method = MovementType.VARIATION_MARGIN_ACCRUED;
 ```
 
 

@@ -41,12 +41,13 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * A post-trade compliance breach as returned by the API: one episode of a V3 compliance rule breaching for one  portfolio, from the instant it was first raised, with every run that has seen it, oldest first.
+ * A post-trade compliance breach as returned by the API: one episode of a V3 compliance rule breaching for one  portfolio and one group of the rule&#39;s grouping, from the instant it was first raised, with every run that has seen it, oldest first.
  */
 @JsonPropertyOrder({
   ComplianceBreachV3Response.JSON_PROPERTY_ID,
   ComplianceBreachV3Response.JSON_PROPERTY_RULE_ID,
   ComplianceBreachV3Response.JSON_PROPERTY_PORTFOLIO_ID,
+  ComplianceBreachV3Response.JSON_PROPERTY_GROUP,
   ComplianceBreachV3Response.JSON_PROPERTY_TYPE,
   ComplianceBreachV3Response.JSON_PROPERTY_STATUS,
   ComplianceBreachV3Response.JSON_PROPERTY_EFFECTIVE_AT,
@@ -77,6 +78,11 @@ public class ComplianceBreachV3Response {
   @JsonProperty(JSON_PROPERTY_PORTFOLIO_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ResourceId portfolioId;
+
+  public static final String JSON_PROPERTY_GROUP = "group";
+  @JsonProperty(JSON_PROPERTY_GROUP)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String group;
 
   public static final String JSON_PROPERTY_TYPE = "type";
   @JsonProperty(JSON_PROPERTY_TYPE)
@@ -200,6 +206,25 @@ public class ComplianceBreachV3Response {
 
   public void setPortfolioId(ResourceId portfolioId) {
     this.portfolioId = portfolioId;
+  }
+
+
+  public ComplianceBreachV3Response group(String group) {
+    this.group = group;
+    return this;
+  }
+
+  /**
+   * Get group
+   * @return group
+   */
+  @javax.annotation.Nullable
+  public String getGroup() {
+    return group;
+  }
+
+  public void setGroup(String group) {
+    this.group = group;
   }
 
 
@@ -486,6 +511,7 @@ public class ComplianceBreachV3Response {
     return Objects.equals(this.id, complianceBreachV3Response.id) &&
         Objects.equals(this.ruleId, complianceBreachV3Response.ruleId) &&
         Objects.equals(this.portfolioId, complianceBreachV3Response.portfolioId) &&
+        Objects.equals(this.group, complianceBreachV3Response.group) &&
         Objects.equals(this.type, complianceBreachV3Response.type) &&
         Objects.equals(this.status, complianceBreachV3Response.status) &&
         Objects.equals(this.effectiveAt, complianceBreachV3Response.effectiveAt) &&
@@ -507,7 +533,7 @@ public class ComplianceBreachV3Response {
 
   @Override
  public int hashCode() {
-    return Objects.hash(id, ruleId, portfolioId, type, status, effectiveAt, asAt, runs, closedAt, closeReason, description, workflowTaskDefinitionId, workflowTaskId, properties, version, links);
+    return Objects.hash(id, ruleId, portfolioId, group, type, status, effectiveAt, asAt, runs, closedAt, closeReason, description, workflowTaskDefinitionId, workflowTaskId, properties, version, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -524,6 +550,7 @@ public class ComplianceBreachV3Response {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    ruleId: ").append(toIndentedString(ruleId)).append("\n");
     sb.append("    portfolioId: ").append(toIndentedString(portfolioId)).append("\n");
+    sb.append("    group: ").append(toIndentedString(group)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    effectiveAt: ").append(toIndentedString(effectiveAt)).append("\n");

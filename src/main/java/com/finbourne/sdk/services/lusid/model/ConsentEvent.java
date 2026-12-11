@@ -18,6 +18,8 @@ import com.finbourne.sdk.services.lusid.model.ConsentDeniedElection;
 import com.finbourne.sdk.services.lusid.model.ConsentGrantedElection;
 import com.finbourne.sdk.services.lusid.model.InstrumentEvent;
 import com.finbourne.sdk.services.lusid.model.LapseElection;
+import com.finbourne.sdk.services.lusid.model.NewInstrument;
+import com.finbourne.sdk.services.lusid.model.SecurityOfferElection;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -53,7 +55,13 @@ import com.finbourne.sdk.JSON;
   ConsentEvent.JSON_PROPERTY_LAPSE_ELECTIONS,
   ConsentEvent.JSON_PROPERTY_CONSENT_GRANTED_ELECTIONS,
   ConsentEvent.JSON_PROPERTY_CONSENT_DENIED_ELECTIONS,
-  ConsentEvent.JSON_PROPERTY_ABSTAIN_ELECTIONS
+  ConsentEvent.JSON_PROPERTY_ABSTAIN_ELECTIONS,
+  ConsentEvent.JSON_PROPERTY_SECURITY_OFFER_ELECTIONS,
+  ConsentEvent.JSON_PROPERTY_NEW_INSTRUMENT,
+  ConsentEvent.JSON_PROPERTY_FRACTIONAL_UNITS_CASH_PRICE,
+  ConsentEvent.JSON_PROPERTY_FRACTIONAL_UNITS_CASH_CURRENCY,
+  ConsentEvent.JSON_PROPERTY_FRACTIONAL_UNITS_ROUNDING_CONVENTION,
+  ConsentEvent.JSON_PROPERTY_FRACTIONAL_UNITS_DECIMAL_PLACES
 })
 
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(
@@ -117,6 +125,36 @@ public class ConsentEvent extends InstrumentEvent {
   @JsonProperty(JSON_PROPERTY_ABSTAIN_ELECTIONS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<AbstainElection> abstainElections;
+
+  public static final String JSON_PROPERTY_SECURITY_OFFER_ELECTIONS = "securityOfferElections";
+  @JsonProperty(JSON_PROPERTY_SECURITY_OFFER_ELECTIONS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<SecurityOfferElection> securityOfferElections;
+
+  public static final String JSON_PROPERTY_NEW_INSTRUMENT = "newInstrument";
+  @JsonProperty(JSON_PROPERTY_NEW_INSTRUMENT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private NewInstrument newInstrument;
+
+  public static final String JSON_PROPERTY_FRACTIONAL_UNITS_CASH_PRICE = "fractionalUnitsCashPrice";
+  @JsonProperty(JSON_PROPERTY_FRACTIONAL_UNITS_CASH_PRICE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal fractionalUnitsCashPrice;
+
+  public static final String JSON_PROPERTY_FRACTIONAL_UNITS_CASH_CURRENCY = "fractionalUnitsCashCurrency";
+  @JsonProperty(JSON_PROPERTY_FRACTIONAL_UNITS_CASH_CURRENCY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String fractionalUnitsCashCurrency;
+
+  public static final String JSON_PROPERTY_FRACTIONAL_UNITS_ROUNDING_CONVENTION = "fractionalUnitsRoundingConvention";
+  @JsonProperty(JSON_PROPERTY_FRACTIONAL_UNITS_ROUNDING_CONVENTION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String fractionalUnitsRoundingConvention;
+
+  public static final String JSON_PROPERTY_FRACTIONAL_UNITS_DECIMAL_PLACES = "fractionalUnitsDecimalPlaces";
+  @JsonProperty(JSON_PROPERTY_FRACTIONAL_UNITS_DECIMAL_PLACES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Integer fractionalUnitsDecimalPlaces;
 
   public ConsentEvent() {
   }
@@ -222,7 +260,7 @@ public class ConsentEvent extends InstrumentEvent {
   }
 
   /**
-   * Date on which the fee is paid. Required when a CashOfferElection or a fee-bearing ConsentGrantedElection is offered; otherwise must be null.
+   * Date on which the fee is paid. Required when a CashOfferElection, a SecurityOfferElection or a fee-bearing ConsentGrantedElection is offered; otherwise must be null.
    * @return paymentDate
    */
   @javax.annotation.Nullable
@@ -370,6 +408,128 @@ public class ConsentEvent extends InstrumentEvent {
   }
 
 
+  public ConsentEvent securityOfferElections(List<SecurityOfferElection> securityOfferElections) {
+    this.securityOfferElections = securityOfferElections;
+    return this;
+  }
+
+  public ConsentEvent addSecurityOfferElectionsItem(SecurityOfferElection securityOfferElectionsItem) {
+    if (this.securityOfferElections == null) {
+      this.securityOfferElections = new ArrayList<>();
+    }
+    this.securityOfferElections.add(securityOfferElectionsItem);
+    return this;
+  }
+
+  /**
+   * Options that pay units of the NewInstrument to the holder who chooses them, whatever the vote: for example a consent fee paid only in additional notes. Keys are free-form and unique across all election lists. The UnitsRatio gives the new units per unit held (UnitScaleType must be NEWO or absent). Voluntary events only; a Voluntary event still needs at least one lapse election.
+   * @return securityOfferElections
+   */
+  @javax.annotation.Nullable
+  public List<SecurityOfferElection> getSecurityOfferElections() {
+    return securityOfferElections;
+  }
+
+  public void setSecurityOfferElections(List<SecurityOfferElection> securityOfferElections) {
+    this.securityOfferElections = securityOfferElections;
+  }
+
+
+  public ConsentEvent newInstrument(NewInstrument newInstrument) {
+    this.newInstrument = newInstrument;
+    return this;
+  }
+
+  /**
+   * Get newInstrument
+   * @return newInstrument
+   */
+  @javax.annotation.Nullable
+  public NewInstrument getNewInstrument() {
+    return newInstrument;
+  }
+
+  public void setNewInstrument(NewInstrument newInstrument) {
+    this.newInstrument = newInstrument;
+  }
+
+
+  public ConsentEvent fractionalUnitsCashPrice(java.math.BigDecimal fractionalUnitsCashPrice) {
+    this.fractionalUnitsCashPrice = fractionalUnitsCashPrice;
+    return this;
+  }
+
+  /**
+   * Optional. The cash price per unit paid in lieu of the fractional units of the NewInstrument.
+   * @return fractionalUnitsCashPrice
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getFractionalUnitsCashPrice() {
+    return fractionalUnitsCashPrice;
+  }
+
+  public void setFractionalUnitsCashPrice(java.math.BigDecimal fractionalUnitsCashPrice) {
+    this.fractionalUnitsCashPrice = fractionalUnitsCashPrice;
+  }
+
+
+  public ConsentEvent fractionalUnitsCashCurrency(String fractionalUnitsCashCurrency) {
+    this.fractionalUnitsCashCurrency = fractionalUnitsCashCurrency;
+    return this;
+  }
+
+  /**
+   * Optional. The currency of the cash paid in lieu of fractional units of the NewInstrument.
+   * @return fractionalUnitsCashCurrency
+   */
+  @javax.annotation.Nullable
+  public String getFractionalUnitsCashCurrency() {
+    return fractionalUnitsCashCurrency;
+  }
+
+  public void setFractionalUnitsCashCurrency(String fractionalUnitsCashCurrency) {
+    this.fractionalUnitsCashCurrency = fractionalUnitsCashCurrency;
+  }
+
+
+  public ConsentEvent fractionalUnitsRoundingConvention(String fractionalUnitsRoundingConvention) {
+    this.fractionalUnitsRoundingConvention = fractionalUnitsRoundingConvention;
+    return this;
+  }
+
+  /**
+   * The convention used to round the fractional units entitlement. Null defaults to Floor. BuyUp is not supported on this event. Available values: Floor, Ceiling, RoundHalfUp, RoundHalfDown, RoundToDecimalPlaces, BuyUp, BankerRounding.
+   * @return fractionalUnitsRoundingConvention
+   */
+  @javax.annotation.Nullable
+  public String getFractionalUnitsRoundingConvention() {
+    return fractionalUnitsRoundingConvention;
+  }
+
+  public void setFractionalUnitsRoundingConvention(String fractionalUnitsRoundingConvention) {
+    this.fractionalUnitsRoundingConvention = fractionalUnitsRoundingConvention;
+  }
+
+
+  public ConsentEvent fractionalUnitsDecimalPlaces(Integer fractionalUnitsDecimalPlaces) {
+    this.fractionalUnitsDecimalPlaces = fractionalUnitsDecimalPlaces;
+    return this;
+  }
+
+  /**
+   * The number of decimal places to round to when FractionalUnitsRoundingConvention is RoundToDecimalPlaces.
+   * @return fractionalUnitsDecimalPlaces
+   */
+  @javax.annotation.Nullable
+  public Integer getFractionalUnitsDecimalPlaces() {
+    return fractionalUnitsDecimalPlaces;
+  }
+
+  public void setFractionalUnitsDecimalPlaces(Integer fractionalUnitsDecimalPlaces) {
+    this.fractionalUnitsDecimalPlaces = fractionalUnitsDecimalPlaces;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -390,6 +550,12 @@ public class ConsentEvent extends InstrumentEvent {
         Objects.equals(this.consentGrantedElections, consentEvent.consentGrantedElections) &&
         Objects.equals(this.consentDeniedElections, consentEvent.consentDeniedElections) &&
         Objects.equals(this.abstainElections, consentEvent.abstainElections) &&
+        Objects.equals(this.securityOfferElections, consentEvent.securityOfferElections) &&
+        Objects.equals(this.newInstrument, consentEvent.newInstrument) &&
+        (this.fractionalUnitsCashPrice == null ? consentEvent.fractionalUnitsCashPrice == null : (consentEvent.fractionalUnitsCashPrice != null && this.fractionalUnitsCashPrice.compareTo(consentEvent.getFractionalUnitsCashPrice()) == 0)) &&
+        Objects.equals(this.fractionalUnitsCashCurrency, consentEvent.fractionalUnitsCashCurrency) &&
+        Objects.equals(this.fractionalUnitsRoundingConvention, consentEvent.fractionalUnitsRoundingConvention) &&
+        Objects.equals(this.fractionalUnitsDecimalPlaces, consentEvent.fractionalUnitsDecimalPlaces) &&
         super.equals(o);
   }
 
@@ -399,7 +565,7 @@ public class ConsentEvent extends InstrumentEvent {
 
   @Override
  public int hashCode() {
-    return Objects.hash(consentType, recordDate, responseDeadline, marketDeadline, earlyResponseDeadline, paymentDate, cashOfferElections, lapseElections, consentGrantedElections, consentDeniedElections, abstainElections, super.hashCode());
+    return Objects.hash(consentType, recordDate, responseDeadline, marketDeadline, earlyResponseDeadline, paymentDate, cashOfferElections, lapseElections, consentGrantedElections, consentDeniedElections, abstainElections, securityOfferElections, newInstrument, fractionalUnitsCashPrice, fractionalUnitsCashCurrency, fractionalUnitsRoundingConvention, fractionalUnitsDecimalPlaces, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -425,6 +591,12 @@ public class ConsentEvent extends InstrumentEvent {
     sb.append("    consentGrantedElections: ").append(toIndentedString(consentGrantedElections)).append("\n");
     sb.append("    consentDeniedElections: ").append(toIndentedString(consentDeniedElections)).append("\n");
     sb.append("    abstainElections: ").append(toIndentedString(abstainElections)).append("\n");
+    sb.append("    securityOfferElections: ").append(toIndentedString(securityOfferElections)).append("\n");
+    sb.append("    newInstrument: ").append(toIndentedString(newInstrument)).append("\n");
+    sb.append("    fractionalUnitsCashPrice: ").append(toIndentedString(fractionalUnitsCashPrice)).append("\n");
+    sb.append("    fractionalUnitsCashCurrency: ").append(toIndentedString(fractionalUnitsCashCurrency)).append("\n");
+    sb.append("    fractionalUnitsRoundingConvention: ").append(toIndentedString(fractionalUnitsRoundingConvention)).append("\n");
+    sb.append("    fractionalUnitsDecimalPlaces: ").append(toIndentedString(fractionalUnitsDecimalPlaces)).append("\n");
     sb.append("}");
     return sb.toString();
   }

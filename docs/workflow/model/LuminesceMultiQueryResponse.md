@@ -15,6 +15,11 @@ Name | Type | Description | Notes
 **dateTimeFormat** | **String** | The format DateTime values are written in | [optional] [default to String]
 **whenSomeFail** | **Boolean** | Whether the results of the queries that succeeded are still saved when others did not | [optional] [default to Boolean]
 **keepForSeconds** | **Integer** | How long Luminesce keeps the results once done, in seconds | [optional] [default to Integer]
+**ignoreLastSavedValues** | **Boolean** | Whether the scalar parameter values and export settings saved with the multi-query when it was last used are ignored | [optional] [default to Boolean]
+**includeFormatting** | **Boolean** | Whether each result is saved formatted as the grid shows it | [optional] [default to Boolean]
+**features** | **String** | Which ways each formatted result is shaped, separated by commas | [optional] [default to String]
+**timezone** | **String** | The IANA time zone the date and time columns of each formatted result are shown in | [optional] [default to String]
+**locale** | **String** | The BCP-47 locale the numbers of each formatted result are shown in | [optional] [default to String]
 
 ```java
 import com.finbourne.sdk.services.workflow.model.LuminesceMultiQueryResponse;
@@ -31,6 +36,11 @@ import java.net.URI;
 @javax.annotation.Nullable String dateTimeFormat = "example dateTimeFormat";
 @javax.annotation.Nullable Boolean whenSomeFail = true;
 Integer keepForSeconds = new Integer("100.00");
+@javax.annotation.Nullable Boolean ignoreLastSavedValues = true;
+@javax.annotation.Nullable Boolean includeFormatting = true;
+@javax.annotation.Nullable String features = "example features";
+@javax.annotation.Nullable String timezone = "example timezone";
+@javax.annotation.Nullable String locale = "example locale";
 
 
 LuminesceMultiQueryResponse luminesceMultiQueryResponseInstance = new LuminesceMultiQueryResponse()
@@ -42,7 +52,12 @@ LuminesceMultiQueryResponse luminesceMultiQueryResponseInstance = new LuminesceM
     .driveTemplateLocation(driveTemplateLocation)
     .dateTimeFormat(dateTimeFormat)
     .whenSomeFail(whenSomeFail)
-    .keepForSeconds(keepForSeconds);
+    .keepForSeconds(keepForSeconds)
+    .ignoreLastSavedValues(ignoreLastSavedValues)
+    .includeFormatting(includeFormatting)
+    .features(features)
+    .timezone(timezone)
+    .locale(locale);
 ```
 
 

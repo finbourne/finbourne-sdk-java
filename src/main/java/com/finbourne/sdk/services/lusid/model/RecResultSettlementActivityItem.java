@@ -367,7 +367,7 @@ public class RecResultSettlementActivityItem {
   }
 
   /**
-   * The holdings, and where the source states them the tax lots, the item impacted. A distinct set ordered by holdingId then taxLotId; may be empty. An input transaction has not run the movements engine and impacts nothing yet.
+   * The holdings, and where the source states them the tax lots, the item impacted. A distinct set ordered by holdingId, then taxLotId, then holdingType; may be empty. An input transaction has not run the movements engine and impacts nothing yet.
    * @return holdingImpacts
    */
   @javax.annotation.Nonnull

@@ -19,6 +19,7 @@ All URIs are relative to *http://localhost*
 | [**getComplianceRuleV3**](ComplianceApi.md#getComplianceRuleV3) | **GET** /api/api/compliance/v3/rules/{scope}/{code} | [EXPERIMENTAL] GetComplianceRuleV3: [EXPERIMENTAL] Get a V3 compliance rule. |
 | [**getComplianceRunV3**](ComplianceApi.md#getComplianceRunV3) | **GET** /api/api/compliance/v3/runs/{scope}/{code} | [EXPERIMENTAL] GetComplianceRunV3: [EXPERIMENTAL] Get a saved V3 compliance run. |
 | [**getComplianceTemplate**](ComplianceApi.md#getComplianceTemplate) | **GET** /api/api/compliance/templates/{scope}/{code} | [EARLY ACCESS] GetComplianceTemplate: Get the requested compliance template. |
+| [**getComplianceV3PortfolioAssignment**](ComplianceApi.md#getComplianceV3PortfolioAssignment) | **GET** /api/api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode} | [EXPERIMENTAL] GetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Get the V3 compliance rules attached to a portfolio. |
 | [**getDecoratedComplianceRunSummary**](ComplianceApi.md#getDecoratedComplianceRunSummary) | **GET** /api/api/compliance/runs/summary/{scope}/{code}/$decorate | [EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run. |
 | [**getFilteredDecoratedComplianceRunSummary**](ComplianceApi.md#getFilteredDecoratedComplianceRunSummary) | **POST** /api/api/compliance/runs/summary/$decorate | [EARLY ACCESS] GetFilteredDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run, optionally restricted to a set of portfolios or portfolio groups. |
 | [**getLatestComplianceRunV3PortfolioResult**](ComplianceApi.md#getLatestComplianceRunV3PortfolioResult) | **GET** /api/api/compliance/v3/runs/portfolioresults/{portfolioScope}/{portfolioCode}/$latest | [EXPERIMENTAL] GetLatestComplianceRunV3PortfolioResult: [EXPERIMENTAL] Get the latest Standard pre-trade V3 compliance result for a portfolio. |
@@ -31,9 +32,12 @@ All URIs are relative to *http://localhost*
 | [**listComplianceTemplates**](ComplianceApi.md#listComplianceTemplates) | **GET** /api/api/compliance/templates | [EARLY ACCESS] ListComplianceTemplates: List compliance templates. |
 | [**listOrderBreachHistory**](ComplianceApi.md#listOrderBreachHistory) | **GET** /api/api/compliance/runs/breaches | [EARLY ACCESS] ListOrderBreachHistory: List Historical Order Breaches. |
 | [**markComplianceRunV3Incomplete**](ComplianceApi.md#markComplianceRunV3Incomplete) | **POST** /api/api/compliance/v3/runs/{scope}/{code}/$markincomplete | [EXPERIMENTAL] MarkComplianceRunV3Incomplete: [EXPERIMENTAL] Mark a stalled V3 compliance run Incomplete. |
+| [**resolveComplianceV3PortfolioRules**](ComplianceApi.md#resolveComplianceV3PortfolioRules) | **GET** /api/api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode}/$resolve | [EXPERIMENTAL] ResolveComplianceV3PortfolioRules: [EXPERIMENTAL] Resolve the V3 compliance rules that apply to a portfolio. |
 | [**runCompliance**](ComplianceApi.md#runCompliance) | **POST** /api/api/compliance/runs | [EARLY ACCESS] RunCompliance: Run a compliance check. |
 | [**runCompliancePreview**](ComplianceApi.md#runCompliancePreview) | **POST** /api/api/compliance/preview/runs | [EARLY ACCESS] RunCompliancePreview: Run a compliance check. |
+| [**runComplianceV3Standard**](ComplianceApi.md#runComplianceV3Standard) | **POST** /api/api/compliance/v3/runs/$standard | [EXPERIMENTAL] RunComplianceV3Standard: [EXPERIMENTAL] Start a Standard run of one or more individual portfolios against the V3 compliance rules  attached to each. |
 | [**runComplianceV3Test**](ComplianceApi.md#runComplianceV3Test) | **POST** /api/api/compliance/v3/runs/$test | [EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios. |
+| [**setComplianceV3PortfolioAssignment**](ComplianceApi.md#setComplianceV3PortfolioAssignment) | **PUT** /api/api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode} | [EXPERIMENTAL] SetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Set the V3 compliance rules attached to a portfolio. |
 | [**updateComplianceTemplate**](ComplianceApi.md#updateComplianceTemplate) | **PUT** /api/api/compliance/templates/{scope}/{code} | [EARLY ACCESS] UpdateComplianceTemplate: Update a ComplianceRuleTemplate |
 | [**upsertComplianceRule**](ComplianceApi.md#upsertComplianceRule) | **POST** /api/api/compliance/rules | [EARLY ACCESS] UpsertComplianceRule: Upsert a compliance rule. |
 | [**upsertComplianceRuleGroupV3**](ComplianceApi.md#upsertComplianceRuleGroupV3) | **POST** /api/api/compliance/v3/rulegroups | [EXPERIMENTAL] UpsertComplianceRuleGroupV3: [EXPERIMENTAL] Upsert a V3 compliance rule group. |
@@ -1252,6 +1256,87 @@ public class ComplianceApiExample {
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
 
 
+## getComplianceV3PortfolioAssignment
+
+> ComplianceV3PortfolioAssignmentResponse getComplianceV3PortfolioAssignment(portfolioScope, portfolioCode, asAt)
+
+[EXPERIMENTAL] GetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Get the V3 compliance rules attached to a portfolio.
+
+Use this endpoint to retrieve the ids of the V3 compliance rules attached to a portfolio. The caller must be  entitled to read the portfolio.
+
+### Example
+
+```java
+import com.finbourne.sdk.services.lusid.model.*;
+import com.finbourne.sdk.services.lusid.api.ComplianceApi;
+import com.finbourne.sdk.core.config.ApiConfigurationException;
+import com.finbourne.sdk.extensions.ApiFactoryBuilder;
+import com.finbourne.sdk.core.auth.FinbourneTokenException;
+
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.io.UnsupportedEncodingException;
+
+public class ComplianceApiExample {
+
+    public static void main(String[] args) throws FileNotFoundException, UnsupportedEncodingException, ApiConfigurationException, FinbourneTokenException {
+        
+        // uncomment the below to use configuration overrides
+        // ConfigurationOptions opts = new ConfigurationOptions();
+        // opts.setTotalTimeoutMs(2000);
+        
+        // uncomment the below to use an api factory with overrides
+        ApiFactory apiFactory = new ApiFactoryBuilder().build();
+        
+        ComplianceApi apiInstance = apiFactory.build(ComplianceApi.class);
+        String portfolioScope = "portfolioScope_example"; // String | The portfolio's scope.
+        String portfolioCode = "portfolioCode_example"; // String | The portfolio's code.
+        OffsetDateTime asAt = OffsetDateTime.now(); // OffsetDateTime | Optional. The asAt datetime at which to retrieve the attached rules. Default: latest.
+        try {
+            // uncomment the below to set overrides at the request level
+            // ComplianceV3PortfolioAssignmentResponse result = apiInstance.getComplianceV3PortfolioAssignment(portfolioScope, portfolioCode, asAt).execute(opts);
+
+            ComplianceV3PortfolioAssignmentResponse result = apiInstance.getComplianceV3PortfolioAssignment(portfolioScope, portfolioCode, asAt).execute();
+            System.out.println(result.toJson());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ComplianceApi#getComplianceV3PortfolioAssignment");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **portfolioScope** | **String**| The portfolio&#39;s scope. | |
+| **portfolioCode** | **String**| The portfolio&#39;s code. | |
+| **asAt** | **OffsetDateTime**| Optional. The asAt datetime at which to retrieve the attached rules. Default: latest. | [optional] |
+
+### Return type
+
+[**ComplianceV3PortfolioAssignmentResponse**](../model/ComplianceV3PortfolioAssignmentResponse.md)
+
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The V3 compliance rules attached to the portfolio. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+
 ## getDecoratedComplianceRunSummary
 
 > DecoratedComplianceRunSummary getDecoratedComplianceRunSummary(scope, code, propertyKeys)
@@ -2266,6 +2351,87 @@ public class ComplianceApiExample {
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
 
 
+## resolveComplianceV3PortfolioRules
+
+> ComplianceV3ResolvedPortfolioRulesResponse resolveComplianceV3PortfolioRules(portfolioScope, portfolioCode, asAt)
+
+[EXPERIMENTAL] ResolveComplianceV3PortfolioRules: [EXPERIMENTAL] Resolve the V3 compliance rules that apply to a portfolio.
+
+Use this endpoint to retrieve each V3 compliance rule that applies to a portfolio, once, with its definition and  how it came to apply. A rule attached to the portfolio that no longer exists is left out. The caller must be  entitled to read the portfolio.
+
+### Example
+
+```java
+import com.finbourne.sdk.services.lusid.model.*;
+import com.finbourne.sdk.services.lusid.api.ComplianceApi;
+import com.finbourne.sdk.core.config.ApiConfigurationException;
+import com.finbourne.sdk.extensions.ApiFactoryBuilder;
+import com.finbourne.sdk.core.auth.FinbourneTokenException;
+
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.io.UnsupportedEncodingException;
+
+public class ComplianceApiExample {
+
+    public static void main(String[] args) throws FileNotFoundException, UnsupportedEncodingException, ApiConfigurationException, FinbourneTokenException {
+        
+        // uncomment the below to use configuration overrides
+        // ConfigurationOptions opts = new ConfigurationOptions();
+        // opts.setTotalTimeoutMs(2000);
+        
+        // uncomment the below to use an api factory with overrides
+        ApiFactory apiFactory = new ApiFactoryBuilder().build();
+        
+        ComplianceApi apiInstance = apiFactory.build(ComplianceApi.class);
+        String portfolioScope = "portfolioScope_example"; // String | The portfolio's scope.
+        String portfolioCode = "portfolioCode_example"; // String | The portfolio's code.
+        OffsetDateTime asAt = OffsetDateTime.now(); // OffsetDateTime | Optional. The asAt datetime at which to resolve the rules. Default: latest.
+        try {
+            // uncomment the below to set overrides at the request level
+            // ComplianceV3ResolvedPortfolioRulesResponse result = apiInstance.resolveComplianceV3PortfolioRules(portfolioScope, portfolioCode, asAt).execute(opts);
+
+            ComplianceV3ResolvedPortfolioRulesResponse result = apiInstance.resolveComplianceV3PortfolioRules(portfolioScope, portfolioCode, asAt).execute();
+            System.out.println(result.toJson());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ComplianceApi#resolveComplianceV3PortfolioRules");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **portfolioScope** | **String**| The portfolio&#39;s scope. | |
+| **portfolioCode** | **String**| The portfolio&#39;s code. | |
+| **asAt** | **OffsetDateTime**| Optional. The asAt datetime at which to resolve the rules. Default: latest. | [optional] |
+
+### Return type
+
+[**ComplianceV3ResolvedPortfolioRulesResponse**](../model/ComplianceV3ResolvedPortfolioRulesResponse.md)
+
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The V3 compliance rules that apply to the portfolio. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+
 ## runCompliance
 
 > ComplianceRunInfoV2 runCompliance(runScope, ruleScope, isPreTrade, recipeIdScope, recipeIdCode)
@@ -2436,6 +2602,83 @@ public class ComplianceApiExample {
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
 
 
+## runComplianceV3Standard
+
+> ComplianceRunV3Info runComplianceV3Standard(runStandardComplianceV3Request)
+
+[EXPERIMENTAL] RunComplianceV3Standard: [EXPERIMENTAL] Start a Standard run of one or more individual portfolios against the V3 compliance rules  attached to each.
+
+Use this endpoint to evaluate each of one or more individual portfolios on its own against the V3 compliance  rules attached to it at the evaluation asAt, valuing holdings with the supplied recipe. The Schedule picks a  pre-trade run, which includes each portfolio&#39;s live order flow, or a post-trade run, and only the rules whose  schedule includes it are evaluated. An attached rule that is not active is skipped. A portfolio with no rules  attached gets a Success result with no rule results. The run is saved Pending and evaluated in the background:  poll GetComplianceRunV3 for its progress, and list each portfolio&#39;s result with  ListComplianceRunV3PortfolioResults as it is saved. A portfolio whose attached rules cannot be read gets an  Errored result and the others carry on. A post-trade run with neither EvaluationEffectiveAt nor EvaluationAsAt  given raises and updates the portfolios&#39; breaches; any other run leaves them as they are.
+
+### Example
+
+```java
+import com.finbourne.sdk.services.lusid.model.*;
+import com.finbourne.sdk.services.lusid.api.ComplianceApi;
+import com.finbourne.sdk.core.config.ApiConfigurationException;
+import com.finbourne.sdk.extensions.ApiFactoryBuilder;
+import com.finbourne.sdk.core.auth.FinbourneTokenException;
+
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.io.UnsupportedEncodingException;
+
+public class ComplianceApiExample {
+
+    public static void main(String[] args) throws FileNotFoundException, UnsupportedEncodingException, ApiConfigurationException, FinbourneTokenException {
+        
+        // uncomment the below to use configuration overrides
+        // ConfigurationOptions opts = new ConfigurationOptions();
+        // opts.setTotalTimeoutMs(2000);
+        
+        // uncomment the below to use an api factory with overrides
+        ApiFactory apiFactory = new ApiFactoryBuilder().build();
+        
+        ComplianceApi apiInstance = apiFactory.build(ComplianceApi.class);
+        RunStandardComplianceV3Request runStandardComplianceV3Request = new RunStandardComplianceV3Request(); // RunStandardComplianceV3Request | The portfolios to run, the recipe, the schedule, and optionally the run's scope and the              datetimes to evaluate at.
+        try {
+            // uncomment the below to set overrides at the request level
+            // ComplianceRunV3Info result = apiInstance.runComplianceV3Standard(runStandardComplianceV3Request).execute(opts);
+
+            ComplianceRunV3Info result = apiInstance.runComplianceV3Standard(runStandardComplianceV3Request).execute();
+            System.out.println(result.toJson());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ComplianceApi#runComplianceV3Standard");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **runStandardComplianceV3Request** | [**RunStandardComplianceV3Request**](../model/RunStandardComplianceV3Request.md)| The portfolios to run, the recipe, the schedule, and optionally the run&#39;s scope and the              datetimes to evaluate at. | |
+
+### Return type
+
+[**ComplianceRunV3Info**](../model/ComplianceRunV3Info.md)
+
+
+### HTTP request headers
+
+- **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+- **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | The run as created, Pending. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+
 ## runComplianceV3Test
 
 > ComplianceRunV3Info runComplianceV3Test(runComplianceV3Request)
@@ -2507,6 +2750,87 @@ public class ComplianceApiExample {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **202** | The run as created, Pending. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+
+## setComplianceV3PortfolioAssignment
+
+> ComplianceV3PortfolioAssignmentResponse setComplianceV3PortfolioAssignment(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest)
+
+[EXPERIMENTAL] SetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Set the V3 compliance rules attached to a portfolio.
+
+Use this endpoint to replace the V3 compliance rules attached to a portfolio with the rules given. An empty list  detaches them all. Every rule must exist. The caller must be entitled to update the portfolio.
+
+### Example
+
+```java
+import com.finbourne.sdk.services.lusid.model.*;
+import com.finbourne.sdk.services.lusid.api.ComplianceApi;
+import com.finbourne.sdk.core.config.ApiConfigurationException;
+import com.finbourne.sdk.extensions.ApiFactoryBuilder;
+import com.finbourne.sdk.core.auth.FinbourneTokenException;
+
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.io.UnsupportedEncodingException;
+
+public class ComplianceApiExample {
+
+    public static void main(String[] args) throws FileNotFoundException, UnsupportedEncodingException, ApiConfigurationException, FinbourneTokenException {
+        
+        // uncomment the below to use configuration overrides
+        // ConfigurationOptions opts = new ConfigurationOptions();
+        // opts.setTotalTimeoutMs(2000);
+        
+        // uncomment the below to use an api factory with overrides
+        ApiFactory apiFactory = new ApiFactoryBuilder().build();
+        
+        ComplianceApi apiInstance = apiFactory.build(ComplianceApi.class);
+        String portfolioScope = "portfolioScope_example"; // String | The portfolio's scope.
+        String portfolioCode = "portfolioCode_example"; // String | The portfolio's code.
+        SetComplianceV3PortfolioAssignmentRequest setComplianceV3PortfolioAssignmentRequest = new SetComplianceV3PortfolioAssignmentRequest(); // SetComplianceV3PortfolioAssignmentRequest | The rules to attach to the portfolio.
+        try {
+            // uncomment the below to set overrides at the request level
+            // ComplianceV3PortfolioAssignmentResponse result = apiInstance.setComplianceV3PortfolioAssignment(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest).execute(opts);
+
+            ComplianceV3PortfolioAssignmentResponse result = apiInstance.setComplianceV3PortfolioAssignment(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest).execute();
+            System.out.println(result.toJson());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ComplianceApi#setComplianceV3PortfolioAssignment");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **portfolioScope** | **String**| The portfolio&#39;s scope. | |
+| **portfolioCode** | **String**| The portfolio&#39;s code. | |
+| **setComplianceV3PortfolioAssignmentRequest** | [**SetComplianceV3PortfolioAssignmentRequest**](../model/SetComplianceV3PortfolioAssignmentRequest.md)| The rules to attach to the portfolio. | |
+
+### Return type
+
+[**ComplianceV3PortfolioAssignmentResponse**](../model/ComplianceV3PortfolioAssignmentResponse.md)
+
+
+### HTTP request headers
+
+- **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+- **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The V3 compliance rules now attached to the portfolio. |  -  |
 | **400** | The details of the input related failure |  -  |
 | **0** | Error response |  -  |
 

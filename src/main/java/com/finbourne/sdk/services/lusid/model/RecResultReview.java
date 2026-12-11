@@ -12,6 +12,7 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.RecResultAdoptedBy;
 import com.finbourne.sdk.services.lusid.model.RecResultDecisionGroup;
 import java.io.IOException;
 import java.time.OffsetDateTime;
@@ -41,7 +42,8 @@ import com.finbourne.sdk.JSON;
   RecResultReview.JSON_PROPERTY_DECISION_GROUP,
   RecResultReview.JSON_PROPERTY_AS_AT_DECIDED,
   RecResultReview.JSON_PROPERTY_PROPAGATE_UNTIL,
-  RecResultReview.JSON_PROPERTY_PROPAGATED
+  RecResultReview.JSON_PROPERTY_PROPAGATED,
+  RecResultReview.JSON_PROPERTY_ADOPTED_BY
 })
 
 public class RecResultReview {
@@ -74,6 +76,11 @@ public class RecResultReview {
   @JsonProperty(JSON_PROPERTY_PROPAGATED)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private Boolean propagated;
+
+  public static final String JSON_PROPERTY_ADOPTED_BY = "adoptedBy";
+  @JsonProperty(JSON_PROPERTY_ADOPTED_BY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private RecResultAdoptedBy adoptedBy;
 
   public RecResultReview() {
   }
@@ -192,6 +199,25 @@ public class RecResultReview {
   }
 
 
+  public RecResultReview adoptedBy(RecResultAdoptedBy adoptedBy) {
+    this.adoptedBy = adoptedBy;
+    return this;
+  }
+
+  /**
+   * Get adoptedBy
+   * @return adoptedBy
+   */
+  @javax.annotation.Nullable
+  public RecResultAdoptedBy getAdoptedBy() {
+    return adoptedBy;
+  }
+
+  public void setAdoptedBy(RecResultAdoptedBy adoptedBy) {
+    this.adoptedBy = adoptedBy;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -206,7 +232,8 @@ public class RecResultReview {
         Objects.equals(this.decisionGroup, recResultReview.decisionGroup) &&
         Objects.equals(this.asAtDecided, recResultReview.asAtDecided) &&
         Objects.equals(this.propagateUntil, recResultReview.propagateUntil) &&
-        Objects.equals(this.propagated, recResultReview.propagated);
+        Objects.equals(this.propagated, recResultReview.propagated) &&
+        Objects.equals(this.adoptedBy, recResultReview.adoptedBy);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -215,7 +242,7 @@ public class RecResultReview {
 
   @Override
  public int hashCode() {
-    return Objects.hash(status, decision, decisionGroup, asAtDecided, propagateUntil, propagated);
+    return Objects.hash(status, decision, decisionGroup, asAtDecided, propagateUntil, propagated, adoptedBy);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -235,6 +262,7 @@ public class RecResultReview {
     sb.append("    asAtDecided: ").append(toIndentedString(asAtDecided)).append("\n");
     sb.append("    propagateUntil: ").append(toIndentedString(propagateUntil)).append("\n");
     sb.append("    propagated: ").append(toIndentedString(propagated)).append("\n");
+    sb.append("    adoptedBy: ").append(toIndentedString(adoptedBy)).append("\n");
     sb.append("}");
     return sb.toString();
   }

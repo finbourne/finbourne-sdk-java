@@ -17,6 +17,11 @@ Name | Type | Description | Notes
 **dateTimeFormat** | **String** | The format to write DateTime values in, Luminesce&#39;s default (&#x60;yyyy-MM-dd HH:mm:ss.fff&#x60;) when not given. | [optional] [default to String]
 **whenSomeFail** | **Boolean** | Whether the results of the queries that succeeded are still saved when others did not, the worker then completing with the status PartiallyCompleted. False by default, the worker then failing with nothing saved. | [optional] [default to Boolean]
 **keepForSeconds** | **Integer** | How long Luminesce keeps the results once done, e.g. to look into a run or save them again: 2 hours by default, at most 31 days. | [optional] [default to Integer]
+**ignoreLastSavedValues** | **Boolean** | Whether the values saved with the multi-query when it was last used are ignored: its scalar parameter values, so that one a task does not give takes its default in the SQL, and its export settings, so that one not set here takes Luminesce&#39;s default. False by default, when what a task or this configuration does not give is taken from those saved values. | [optional] [default to Boolean]
+**includeFormatting** | **Boolean** | Whether each result is saved formatted as the grid shows it: as its query&#39;s &#x60;gridState&#x60; says, else as that of its Saved Query. False by default. An excel export may not both be formatted and start from a &#x60;driveTemplateLocation&#x60;. | [optional] [default to Boolean]
+**features** | **String** | Which ways each formatted result is shaped, separated by commas: none, sort, filter, links, textAndNumeric, fullColumnAggregations, grouping, columnProperties or colors. Luminesce applies only those the format supports, and shapes it as it always has when not given. Only used with &#x60;includeFormatting&#x60;. | [optional] [default to String]
+**timezone** | **String** | The IANA time zone the date and time columns of each formatted result are shown in, e.g. &#x60;Europe/London&#x60;: UTC when not given. Only used with &#x60;includeFormatting&#x60;. | [optional] [default to String]
+**locale** | **String** | The BCP-47 locale the numbers of each formatted result are shown in, e.g. &#x60;en-GB&#x60;: invariant when not given. Only used with &#x60;includeFormatting&#x60;. | [optional] [default to String]
 **name** | **String** | Name of the view in Luminesce | [default to String]
 **jobId** | [**ResourceId**](ResourceId.md) |  | [default to ResourceId]
 
@@ -26,13 +31,15 @@ import java.util.*;
 import java.lang.System;
 import java.net.URI;
 
-// Example with Fail WorkerConfiguration
-Fail workerConfiguration = new Fail();
-workerConfiguration.setType(Fail.TypeEnum.FAIL);
+// Example with CreateEstimateValuationPoint WorkerConfiguration
+CreateEstimateValuationPoint workerConfiguration = new CreateEstimateValuationPoint();
+workerConfiguration.setType(CreateEstimateValuationPoint.TypeEnum.CREATEESTIMATEVALUATIONPOINT);
 WorkerConfiguration config = new WorkerConfiguration(workerConfiguration);
 
 ```
  See all compatible oneOf types with WorkerConfiguration
+* [CreateEstimateValuationPoint](./CreateEstimateValuationPoint.md)
+
 * [Fail](./Fail.md)
 
 * [GroupReconciliation](./GroupReconciliation.md)
@@ -52,6 +59,8 @@ WorkerConfiguration config = new WorkerConfiguration(workerConfiguration);
 * [PortfolioHoldingDataQualityCheck](./PortfolioHoldingDataQualityCheck.md)
 
 * [PortfolioTransactionDataQualityCheck](./PortfolioTransactionDataQualityCheck.md)
+
+* [ProcessingGroupMembersDue](./ProcessingGroupMembersDue.md)
 
 * [SchedulerJob](./SchedulerJob.md)
 

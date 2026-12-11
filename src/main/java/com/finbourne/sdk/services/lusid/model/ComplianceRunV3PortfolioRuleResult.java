@@ -42,7 +42,8 @@ import com.finbourne.sdk.JSON;
   ComplianceRunV3PortfolioRuleResult.JSON_PROPERTY_ERROR_REASON,
   ComplianceRunV3PortfolioRuleResult.JSON_PROPERTY_SUCCESSFUL_GROUP_COUNT,
   ComplianceRunV3PortfolioRuleResult.JSON_PROPERTY_DESCRIPTION,
-  ComplianceRunV3PortfolioRuleResult.JSON_PROPERTY_GROUP_RESULTS
+  ComplianceRunV3PortfolioRuleResult.JSON_PROPERTY_GROUP_RESULTS,
+  ComplianceRunV3PortfolioRuleResult.JSON_PROPERTY_ATTACHED_DIRECTLY
 })
 
 public class ComplianceRunV3PortfolioRuleResult {
@@ -70,6 +71,11 @@ public class ComplianceRunV3PortfolioRuleResult {
   @JsonProperty(JSON_PROPERTY_GROUP_RESULTS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<ComplianceRunV3PortfolioGroupResult> groupResults;
+
+  public static final String JSON_PROPERTY_ATTACHED_DIRECTLY = "attachedDirectly";
+  @JsonProperty(JSON_PROPERTY_ATTACHED_DIRECTLY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean attachedDirectly;
 
   public ComplianceRunV3PortfolioRuleResult() {
   }
@@ -177,6 +183,25 @@ public class ComplianceRunV3PortfolioRuleResult {
   }
 
 
+  public ComplianceRunV3PortfolioRuleResult attachedDirectly(Boolean attachedDirectly) {
+    this.attachedDirectly = attachedDirectly;
+    return this;
+  }
+
+  /**
+   * Get attachedDirectly
+   * @return attachedDirectly
+   */
+  @javax.annotation.Nullable
+  public Boolean getAttachedDirectly() {
+    return attachedDirectly;
+  }
+
+  public void setAttachedDirectly(Boolean attachedDirectly) {
+    this.attachedDirectly = attachedDirectly;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -190,7 +215,8 @@ public class ComplianceRunV3PortfolioRuleResult {
         Objects.equals(this.errorReason, complianceRunV3PortfolioRuleResult.errorReason) &&
         Objects.equals(this.successfulGroupCount, complianceRunV3PortfolioRuleResult.successfulGroupCount) &&
         Objects.equals(this.description, complianceRunV3PortfolioRuleResult.description) &&
-        Objects.equals(this.groupResults, complianceRunV3PortfolioRuleResult.groupResults);
+        Objects.equals(this.groupResults, complianceRunV3PortfolioRuleResult.groupResults) &&
+        Objects.equals(this.attachedDirectly, complianceRunV3PortfolioRuleResult.attachedDirectly);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -199,7 +225,7 @@ public class ComplianceRunV3PortfolioRuleResult {
 
   @Override
  public int hashCode() {
-    return Objects.hash(ruleId, errorReason, successfulGroupCount, description, groupResults);
+    return Objects.hash(ruleId, errorReason, successfulGroupCount, description, groupResults, attachedDirectly);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -218,6 +244,7 @@ public class ComplianceRunV3PortfolioRuleResult {
     sb.append("    successfulGroupCount: ").append(toIndentedString(successfulGroupCount)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    groupResults: ").append(toIndentedString(groupResults)).append("\n");
+    sb.append("    attachedDirectly: ").append(toIndentedString(attachedDirectly)).append("\n");
     sb.append("}");
     return sb.toString();
   }

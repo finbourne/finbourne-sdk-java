@@ -42,7 +42,12 @@ import com.finbourne.sdk.JSON;
   LuminesceMultiQuery.JSON_PROPERTY_DRIVE_TEMPLATE_LOCATION,
   LuminesceMultiQuery.JSON_PROPERTY_DATE_TIME_FORMAT,
   LuminesceMultiQuery.JSON_PROPERTY_WHEN_SOME_FAIL,
-  LuminesceMultiQuery.JSON_PROPERTY_KEEP_FOR_SECONDS
+  LuminesceMultiQuery.JSON_PROPERTY_KEEP_FOR_SECONDS,
+  LuminesceMultiQuery.JSON_PROPERTY_IGNORE_LAST_SAVED_VALUES,
+  LuminesceMultiQuery.JSON_PROPERTY_INCLUDE_FORMATTING,
+  LuminesceMultiQuery.JSON_PROPERTY_FEATURES,
+  LuminesceMultiQuery.JSON_PROPERTY_TIMEZONE,
+  LuminesceMultiQuery.JSON_PROPERTY_LOCALE
 })
 
 public class LuminesceMultiQuery {
@@ -122,6 +127,31 @@ public class LuminesceMultiQuery {
   @JsonProperty(JSON_PROPERTY_KEEP_FOR_SECONDS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Integer keepForSeconds;
+
+  public static final String JSON_PROPERTY_IGNORE_LAST_SAVED_VALUES = "ignoreLastSavedValues";
+  @JsonProperty(JSON_PROPERTY_IGNORE_LAST_SAVED_VALUES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean ignoreLastSavedValues;
+
+  public static final String JSON_PROPERTY_INCLUDE_FORMATTING = "includeFormatting";
+  @JsonProperty(JSON_PROPERTY_INCLUDE_FORMATTING)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean includeFormatting;
+
+  public static final String JSON_PROPERTY_FEATURES = "features";
+  @JsonProperty(JSON_PROPERTY_FEATURES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String features;
+
+  public static final String JSON_PROPERTY_TIMEZONE = "timezone";
+  @JsonProperty(JSON_PROPERTY_TIMEZONE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String timezone;
+
+  public static final String JSON_PROPERTY_LOCALE = "locale";
+  @JsonProperty(JSON_PROPERTY_LOCALE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String locale;
 
   public LuminesceMultiQuery() {
   }
@@ -297,6 +327,101 @@ public class LuminesceMultiQuery {
   }
 
 
+  public LuminesceMultiQuery ignoreLastSavedValues(Boolean ignoreLastSavedValues) {
+    this.ignoreLastSavedValues = ignoreLastSavedValues;
+    return this;
+  }
+
+  /**
+   * Whether the values saved with the multi-query when it was last used are ignored: its scalar parameter values, so that one a task does not give takes its default in the SQL, and its export settings, so that one not set here takes Luminesce&#39;s default. False by default, when what a task or this configuration does not give is taken from those saved values.
+   * @return ignoreLastSavedValues
+   */
+  @javax.annotation.Nullable
+  public Boolean getIgnoreLastSavedValues() {
+    return ignoreLastSavedValues;
+  }
+
+  public void setIgnoreLastSavedValues(Boolean ignoreLastSavedValues) {
+    this.ignoreLastSavedValues = ignoreLastSavedValues;
+  }
+
+
+  public LuminesceMultiQuery includeFormatting(Boolean includeFormatting) {
+    this.includeFormatting = includeFormatting;
+    return this;
+  }
+
+  /**
+   * Whether each result is saved formatted as the grid shows it: as its query&#39;s &#x60;gridState&#x60; says, else as that of its Saved Query. False by default. An excel export may not both be formatted and start from a &#x60;driveTemplateLocation&#x60;.
+   * @return includeFormatting
+   */
+  @javax.annotation.Nullable
+  public Boolean getIncludeFormatting() {
+    return includeFormatting;
+  }
+
+  public void setIncludeFormatting(Boolean includeFormatting) {
+    this.includeFormatting = includeFormatting;
+  }
+
+
+  public LuminesceMultiQuery features(String features) {
+    this.features = features;
+    return this;
+  }
+
+  /**
+   * Which ways each formatted result is shaped, separated by commas: none, sort, filter, links, textAndNumeric, fullColumnAggregations, grouping, columnProperties or colors. Luminesce applies only those the format supports, and shapes it as it always has when not given. Only used with &#x60;includeFormatting&#x60;.
+   * @return features
+   */
+  @javax.annotation.Nullable
+  public String getFeatures() {
+    return features;
+  }
+
+  public void setFeatures(String features) {
+    this.features = features;
+  }
+
+
+  public LuminesceMultiQuery timezone(String timezone) {
+    this.timezone = timezone;
+    return this;
+  }
+
+  /**
+   * The IANA time zone the date and time columns of each formatted result are shown in, e.g. &#x60;Europe/London&#x60;: UTC when not given. Only used with &#x60;includeFormatting&#x60;.
+   * @return timezone
+   */
+  @javax.annotation.Nullable
+  public String getTimezone() {
+    return timezone;
+  }
+
+  public void setTimezone(String timezone) {
+    this.timezone = timezone;
+  }
+
+
+  public LuminesceMultiQuery locale(String locale) {
+    this.locale = locale;
+    return this;
+  }
+
+  /**
+   * The BCP-47 locale the numbers of each formatted result are shown in, e.g. &#x60;en-GB&#x60;: invariant when not given. Only used with &#x60;includeFormatting&#x60;.
+   * @return locale
+   */
+  @javax.annotation.Nullable
+  public String getLocale() {
+    return locale;
+  }
+
+  public void setLocale(String locale) {
+    this.locale = locale;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -314,7 +439,12 @@ public class LuminesceMultiQuery {
         Objects.equals(this.driveTemplateLocation, luminesceMultiQuery.driveTemplateLocation) &&
         Objects.equals(this.dateTimeFormat, luminesceMultiQuery.dateTimeFormat) &&
         Objects.equals(this.whenSomeFail, luminesceMultiQuery.whenSomeFail) &&
-        Objects.equals(this.keepForSeconds, luminesceMultiQuery.keepForSeconds);
+        Objects.equals(this.keepForSeconds, luminesceMultiQuery.keepForSeconds) &&
+        Objects.equals(this.ignoreLastSavedValues, luminesceMultiQuery.ignoreLastSavedValues) &&
+        Objects.equals(this.includeFormatting, luminesceMultiQuery.includeFormatting) &&
+        Objects.equals(this.features, luminesceMultiQuery.features) &&
+        Objects.equals(this.timezone, luminesceMultiQuery.timezone) &&
+        Objects.equals(this.locale, luminesceMultiQuery.locale);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -323,7 +453,7 @@ public class LuminesceMultiQuery {
 
   @Override
  public int hashCode() {
-    return Objects.hash(type, workspaceKey, driveLocationAndFileName, format, mayOverwrite, driveTemplateLocation, dateTimeFormat, whenSomeFail, keepForSeconds);
+    return Objects.hash(type, workspaceKey, driveLocationAndFileName, format, mayOverwrite, driveTemplateLocation, dateTimeFormat, whenSomeFail, keepForSeconds, ignoreLastSavedValues, includeFormatting, features, timezone, locale);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -346,6 +476,11 @@ public class LuminesceMultiQuery {
     sb.append("    dateTimeFormat: ").append(toIndentedString(dateTimeFormat)).append("\n");
     sb.append("    whenSomeFail: ").append(toIndentedString(whenSomeFail)).append("\n");
     sb.append("    keepForSeconds: ").append(toIndentedString(keepForSeconds)).append("\n");
+    sb.append("    ignoreLastSavedValues: ").append(toIndentedString(ignoreLastSavedValues)).append("\n");
+    sb.append("    includeFormatting: ").append(toIndentedString(includeFormatting)).append("\n");
+    sb.append("    features: ").append(toIndentedString(features)).append("\n");
+    sb.append("    timezone: ").append(toIndentedString(timezone)).append("\n");
+    sb.append("    locale: ").append(toIndentedString(locale)).append("\n");
     sb.append("}");
     return sb.toString();
   }

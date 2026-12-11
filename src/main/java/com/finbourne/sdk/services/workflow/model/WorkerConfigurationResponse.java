@@ -12,6 +12,7 @@
 
 package com.finbourne.sdk.services.workflow.model;
 
+import com.finbourne.sdk.services.workflow.model.CreateEstimateValuationPointResponse;
 import com.finbourne.sdk.services.workflow.model.FailResponse;
 import com.finbourne.sdk.services.workflow.model.GroupReconciliationResponse;
 import com.finbourne.sdk.services.workflow.model.HealthCheckResponse;
@@ -23,6 +24,7 @@ import com.finbourne.sdk.services.workflow.model.LuminesceViewResponse;
 import com.finbourne.sdk.services.workflow.model.LusidEntityDataQualityCheckResponse;
 import com.finbourne.sdk.services.workflow.model.PortfolioHoldingDataQualityCheckResponse;
 import com.finbourne.sdk.services.workflow.model.PortfolioTransactionDataQualityCheckResponse;
+import com.finbourne.sdk.services.workflow.model.ProcessingGroupMembersDueResponse;
 import com.finbourne.sdk.services.workflow.model.ResourceId;
 import com.finbourne.sdk.services.workflow.model.SchedulerJobResponse;
 import com.finbourne.sdk.services.workflow.model.SleepResponse;
@@ -79,6 +81,16 @@ public class WorkerConfigurationResponse extends AbstractOpenApiSchema {
             // contract on each variant disambiguate the union.
             com.fasterxml.jackson.databind.ObjectMapper _strictMapper = JSON.getMapper().copy()
                     .configure(com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, true);
+            // deserialize CreateEstimateValuationPointResponse
+            try {
+                deserialized = _strictMapper.treeToValue(node, CreateEstimateValuationPointResponse.class);
+                match++;
+                log.log(Level.FINER, "Input data matches schema 'CreateEstimateValuationPointResponse'");
+                result.setActualInstance(deserialized);
+            } catch (Exception e) {
+                errorMessages.add(String.format("Deserialization for CreateEstimateValuationPointResponse failed with `%s`.", e.getMessage()));
+                log.log(Level.FINER, "Input data does not match schema 'CreateEstimateValuationPointResponse'", e);
+            }
             // deserialize FailResponse
             try {
                 deserialized = _strictMapper.treeToValue(node, FailResponse.class);
@@ -189,6 +201,16 @@ public class WorkerConfigurationResponse extends AbstractOpenApiSchema {
                 errorMessages.add(String.format("Deserialization for PortfolioTransactionDataQualityCheckResponse failed with `%s`.", e.getMessage()));
                 log.log(Level.FINER, "Input data does not match schema 'PortfolioTransactionDataQualityCheckResponse'", e);
             }
+            // deserialize ProcessingGroupMembersDueResponse
+            try {
+                deserialized = _strictMapper.treeToValue(node, ProcessingGroupMembersDueResponse.class);
+                match++;
+                log.log(Level.FINER, "Input data matches schema 'ProcessingGroupMembersDueResponse'");
+                result.setActualInstance(deserialized);
+            } catch (Exception e) {
+                errorMessages.add(String.format("Deserialization for ProcessingGroupMembersDueResponse failed with `%s`.", e.getMessage()));
+                log.log(Level.FINER, "Input data does not match schema 'ProcessingGroupMembersDueResponse'", e);
+            }
             // deserialize SchedulerJobResponse
             try {
                 deserialized = _strictMapper.treeToValue(node, SchedulerJobResponse.class);
@@ -241,6 +263,7 @@ public class WorkerConfigurationResponse extends AbstractOpenApiSchema {
     }
 
     static {
+        schemas.put("CreateEstimateValuationPointResponse", CreateEstimateValuationPointResponse.class);
         schemas.put("FailResponse", FailResponse.class);
         schemas.put("GroupReconciliationResponse", GroupReconciliationResponse.class);
         schemas.put("HealthCheckResponse", HealthCheckResponse.class);
@@ -252,6 +275,7 @@ public class WorkerConfigurationResponse extends AbstractOpenApiSchema {
         schemas.put("LusidEntityDataQualityCheckResponse", LusidEntityDataQualityCheckResponse.class);
         schemas.put("PortfolioHoldingDataQualityCheckResponse", PortfolioHoldingDataQualityCheckResponse.class);
         schemas.put("PortfolioTransactionDataQualityCheckResponse", PortfolioTransactionDataQualityCheckResponse.class);
+        schemas.put("ProcessingGroupMembersDueResponse", ProcessingGroupMembersDueResponse.class);
         schemas.put("SchedulerJobResponse", SchedulerJobResponse.class);
         schemas.put("SleepResponse", SleepResponse.class);
         schemas.put("StructuredResultDataQualityCheckResponse", StructuredResultDataQualityCheckResponse.class);
@@ -265,12 +289,17 @@ public class WorkerConfigurationResponse extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * FailResponse, GroupReconciliationResponse, HealthCheckResponse, HorizonIntegrationResponse, InstantiateRecResponse, LibraryResponse, LuminesceMultiQueryResponse, LuminesceViewResponse, LusidEntityDataQualityCheckResponse, PortfolioHoldingDataQualityCheckResponse, PortfolioTransactionDataQualityCheckResponse, SchedulerJobResponse, SleepResponse, StructuredResultDataQualityCheckResponse
+     * CreateEstimateValuationPointResponse, FailResponse, GroupReconciliationResponse, HealthCheckResponse, HorizonIntegrationResponse, InstantiateRecResponse, LibraryResponse, LuminesceMultiQueryResponse, LuminesceViewResponse, LusidEntityDataQualityCheckResponse, PortfolioHoldingDataQualityCheckResponse, PortfolioTransactionDataQualityCheckResponse, ProcessingGroupMembersDueResponse, SchedulerJobResponse, SleepResponse, StructuredResultDataQualityCheckResponse
      *
      * It could be an instance of the 'oneOf' schemas.
      */
     @Override
     public void setActualInstance(Object instance) {
+        if (instance instanceof CreateEstimateValuationPointResponse) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         if (instance instanceof FailResponse) {
             super.setActualInstance(instance);
             return;
@@ -326,6 +355,11 @@ public class WorkerConfigurationResponse extends AbstractOpenApiSchema {
             return;
         }
 
+        if (instance instanceof ProcessingGroupMembersDueResponse) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         if (instance instanceof SchedulerJobResponse) {
             super.setActualInstance(instance);
             return;
@@ -341,14 +375,14 @@ public class WorkerConfigurationResponse extends AbstractOpenApiSchema {
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be FailResponse, GroupReconciliationResponse, HealthCheckResponse, HorizonIntegrationResponse, InstantiateRecResponse, LibraryResponse, LuminesceMultiQueryResponse, LuminesceViewResponse, LusidEntityDataQualityCheckResponse, PortfolioHoldingDataQualityCheckResponse, PortfolioTransactionDataQualityCheckResponse, SchedulerJobResponse, SleepResponse, StructuredResultDataQualityCheckResponse");
+        throw new RuntimeException("Invalid instance type. Must be CreateEstimateValuationPointResponse, FailResponse, GroupReconciliationResponse, HealthCheckResponse, HorizonIntegrationResponse, InstantiateRecResponse, LibraryResponse, LuminesceMultiQueryResponse, LuminesceViewResponse, LusidEntityDataQualityCheckResponse, PortfolioHoldingDataQualityCheckResponse, PortfolioTransactionDataQualityCheckResponse, ProcessingGroupMembersDueResponse, SchedulerJobResponse, SleepResponse, StructuredResultDataQualityCheckResponse");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * FailResponse, GroupReconciliationResponse, HealthCheckResponse, HorizonIntegrationResponse, InstantiateRecResponse, LibraryResponse, LuminesceMultiQueryResponse, LuminesceViewResponse, LusidEntityDataQualityCheckResponse, PortfolioHoldingDataQualityCheckResponse, PortfolioTransactionDataQualityCheckResponse, SchedulerJobResponse, SleepResponse, StructuredResultDataQualityCheckResponse
+     * CreateEstimateValuationPointResponse, FailResponse, GroupReconciliationResponse, HealthCheckResponse, HorizonIntegrationResponse, InstantiateRecResponse, LibraryResponse, LuminesceMultiQueryResponse, LuminesceViewResponse, LusidEntityDataQualityCheckResponse, PortfolioHoldingDataQualityCheckResponse, PortfolioTransactionDataQualityCheckResponse, ProcessingGroupMembersDueResponse, SchedulerJobResponse, SleepResponse, StructuredResultDataQualityCheckResponse
      *
-     * @return The actual instance (FailResponse, GroupReconciliationResponse, HealthCheckResponse, HorizonIntegrationResponse, InstantiateRecResponse, LibraryResponse, LuminesceMultiQueryResponse, LuminesceViewResponse, LusidEntityDataQualityCheckResponse, PortfolioHoldingDataQualityCheckResponse, PortfolioTransactionDataQualityCheckResponse, SchedulerJobResponse, SleepResponse, StructuredResultDataQualityCheckResponse)
+     * @return The actual instance (CreateEstimateValuationPointResponse, FailResponse, GroupReconciliationResponse, HealthCheckResponse, HorizonIntegrationResponse, InstantiateRecResponse, LibraryResponse, LuminesceMultiQueryResponse, LuminesceViewResponse, LusidEntityDataQualityCheckResponse, PortfolioHoldingDataQualityCheckResponse, PortfolioTransactionDataQualityCheckResponse, ProcessingGroupMembersDueResponse, SchedulerJobResponse, SleepResponse, StructuredResultDataQualityCheckResponse)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -356,6 +390,16 @@ public class WorkerConfigurationResponse extends AbstractOpenApiSchema {
         return super.getActualInstance();
     }
 
+    /**
+     * Get the actual instance of `CreateEstimateValuationPointResponse`. If the actual instance is not `CreateEstimateValuationPointResponse`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CreateEstimateValuationPointResponse`
+     * @throws ClassCastException if the instance is not `CreateEstimateValuationPointResponse`
+     */
+    public CreateEstimateValuationPointResponse getCreateEstimateValuationPointResponse() throws ClassCastException {
+        return (CreateEstimateValuationPointResponse)super.getActualInstance();
+    }
     /**
      * Get the actual instance of `FailResponse`. If the actual instance is not `FailResponse`,
      * the ClassCastException will be thrown.
@@ -465,6 +509,16 @@ public class WorkerConfigurationResponse extends AbstractOpenApiSchema {
      */
     public PortfolioTransactionDataQualityCheckResponse getPortfolioTransactionDataQualityCheckResponse() throws ClassCastException {
         return (PortfolioTransactionDataQualityCheckResponse)super.getActualInstance();
+    }
+    /**
+     * Get the actual instance of `ProcessingGroupMembersDueResponse`. If the actual instance is not `ProcessingGroupMembersDueResponse`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ProcessingGroupMembersDueResponse`
+     * @throws ClassCastException if the instance is not `ProcessingGroupMembersDueResponse`
+     */
+    public ProcessingGroupMembersDueResponse getProcessingGroupMembersDueResponse() throws ClassCastException {
+        return (ProcessingGroupMembersDueResponse)super.getActualInstance();
     }
     /**
      * Get the actual instance of `SchedulerJobResponse`. If the actual instance is not `SchedulerJobResponse`,

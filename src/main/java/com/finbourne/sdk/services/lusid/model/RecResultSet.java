@@ -14,6 +14,7 @@ package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.Link;
 import com.finbourne.sdk.services.lusid.model.RecApprovalDecision;
+import com.finbourne.sdk.services.lusid.model.RecCapability;
 import com.finbourne.sdk.services.lusid.model.RecDatesReconciled;
 import com.finbourne.sdk.services.lusid.model.RecExecution;
 import com.finbourne.sdk.services.lusid.model.RecInstanceSummary;
@@ -28,7 +29,9 @@ import java.net.URI;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
@@ -64,6 +67,7 @@ import com.finbourne.sdk.JSON;
   RecResultSet.JSON_PROPERTY_SUBMISSIONS,
   RecResultSet.JSON_PROPERTY_DECISIONS,
   RecResultSet.JSON_PROPERTY_PREVIOUS_RUNS,
+  RecResultSet.JSON_PROPERTY_CURRENT_USER_CAPABILITIES,
   RecResultSet.JSON_PROPERTY_HREF,
   RecResultSet.JSON_PROPERTY_VERSION,
   RecResultSet.JSON_PROPERTY_LINKS
@@ -144,6 +148,11 @@ public class RecResultSet {
   @JsonProperty(JSON_PROPERTY_PREVIOUS_RUNS)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private List<RecSupersededRun> previousRuns = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_CURRENT_USER_CAPABILITIES = "currentUserCapabilities";
+  @JsonProperty(JSON_PROPERTY_CURRENT_USER_CAPABILITIES)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private Map<String, RecCapability> currentUserCapabilities = new HashMap<>();
 
   public static final String JSON_PROPERTY_HREF = "href";
   @JsonProperty(JSON_PROPERTY_HREF)
@@ -480,6 +489,33 @@ public class RecResultSet {
   }
 
 
+  public RecResultSet currentUserCapabilities(Map<String, RecCapability> currentUserCapabilities) {
+    this.currentUserCapabilities = currentUserCapabilities;
+    return this;
+  }
+
+  public RecResultSet putCurrentUserCapabilitiesItem(String key, RecCapability currentUserCapabilitiesItem) {
+    if (this.currentUserCapabilities == null) {
+      this.currentUserCapabilities = new HashMap<>();
+    }
+    this.currentUserCapabilities.put(key, currentUserCapabilitiesItem);
+    return this;
+  }
+
+  /**
+   * The approval operations that the calling user can try on the result set, keyed by name: submitForApproval and provideApprovalDecision. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. A client must also check currentUserCanDecide of the approval slot before it offers a decision. The endpoint for each operation checks its gates again.
+   * @return currentUserCapabilities
+   */
+  @javax.annotation.Nonnull
+  public Map<String, RecCapability> getCurrentUserCapabilities() {
+    return currentUserCapabilities;
+  }
+
+  public void setCurrentUserCapabilities(Map<String, RecCapability> currentUserCapabilities) {
+    this.currentUserCapabilities = currentUserCapabilities;
+  }
+
+
   public RecResultSet href(URI href) {
     this.href = href;
     return this;
@@ -569,6 +605,7 @@ public class RecResultSet {
         Objects.equals(this.submissions, recResultSet.submissions) &&
         Objects.equals(this.decisions, recResultSet.decisions) &&
         Objects.equals(this.previousRuns, recResultSet.previousRuns) &&
+        Objects.equals(this.currentUserCapabilities, recResultSet.currentUserCapabilities) &&
         Objects.equals(this.href, recResultSet.href) &&
         Objects.equals(this.version, recResultSet.version) &&
         Objects.equals(this.links, recResultSet.links);
@@ -580,7 +617,7 @@ public class RecResultSet {
 
   @Override
  public int hashCode() {
-    return Objects.hash(recType, externalRecTypeName, customEntityType, recInstance, runNumber, runAsAt, execution, datesReconciled, resultCounts, review, approvalStatus, requiredApprovals, submissions, decisions, previousRuns, href, version, links);
+    return Objects.hash(recType, externalRecTypeName, customEntityType, recInstance, runNumber, runAsAt, execution, datesReconciled, resultCounts, review, approvalStatus, requiredApprovals, submissions, decisions, previousRuns, currentUserCapabilities, href, version, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -609,6 +646,7 @@ public class RecResultSet {
     sb.append("    submissions: ").append(toIndentedString(submissions)).append("\n");
     sb.append("    decisions: ").append(toIndentedString(decisions)).append("\n");
     sb.append("    previousRuns: ").append(toIndentedString(previousRuns)).append("\n");
+    sb.append("    currentUserCapabilities: ").append(toIndentedString(currentUserCapabilities)).append("\n");
     sb.append("    href: ").append(toIndentedString(href)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");

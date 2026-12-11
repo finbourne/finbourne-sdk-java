@@ -17,6 +17,8 @@ Name | Type | Description | Notes
 **check** | [**ComplianceRuleV3Check**](ComplianceRuleV3Check.md) |  | [default to ComplianceRuleV3Check]
 **computedFilter** | [**ComplianceRuleV3ComputedFilter**](ComplianceRuleV3ComputedFilter.md) |  | [optional] [default to ComplianceRuleV3ComputedFilter]
 **schedule** | **String** | Available values: PreTrade, PostTrade, PreAndPostTrade. | [optional] [default to String]
+**effectiveFrom** | [**OffsetDateTime**](OffsetDateTime.md) |  | [optional] [default to OffsetDateTime]
+**effectiveUntil** | [**OffsetDateTime**](OffsetDateTime.md) |  | [optional] [default to OffsetDateTime]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.UpsertComplianceRuleV3Request;
@@ -35,6 +37,8 @@ ComplianceRuleV3Measure measure = new ComplianceRuleV3Measure();
 ComplianceRuleV3Check check = new ComplianceRuleV3Check();
 ComplianceRuleV3ComputedFilter computedFilter = new ComplianceRuleV3ComputedFilter();
 @javax.annotation.Nullable String schedule = "example schedule";
+@javax.annotation.Nullable OffsetDateTime effectiveFrom = OffsetDateTime.now();
+@javax.annotation.Nullable OffsetDateTime effectiveUntil = OffsetDateTime.now();
 
 
 UpsertComplianceRuleV3Request upsertComplianceRuleV3RequestInstance = new UpsertComplianceRuleV3Request()
@@ -48,7 +52,9 @@ UpsertComplianceRuleV3Request upsertComplianceRuleV3RequestInstance = new Upsert
     .measure(measure)
     .check(check)
     .computedFilter(computedFilter)
-    .schedule(schedule);
+    .schedule(schedule)
+    .effectiveFrom(effectiveFrom)
+    .effectiveUntil(effectiveUntil);
 ```
 
 

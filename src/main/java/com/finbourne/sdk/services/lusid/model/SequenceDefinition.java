@@ -46,6 +46,7 @@ import com.finbourne.sdk.JSON;
   SequenceDefinition.JSON_PROPERTY_VALUE,
   SequenceDefinition.JSON_PROPERTY_CYCLE,
   SequenceDefinition.JSON_PROPERTY_PATTERN,
+  SequenceDefinition.JSON_PROPERTY_PURPOSE,
   SequenceDefinition.JSON_PROPERTY_LINKS
 })
 
@@ -89,6 +90,11 @@ public class SequenceDefinition {
   @JsonProperty(JSON_PROPERTY_PATTERN)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String pattern;
+
+  public static final String JSON_PROPERTY_PURPOSE = "purpose";
+  @JsonProperty(JSON_PROPERTY_PURPOSE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String purpose;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -250,6 +256,25 @@ public class SequenceDefinition {
   }
 
 
+  public SequenceDefinition purpose(String purpose) {
+    this.purpose = purpose;
+    return this;
+  }
+
+  /**
+   * What the values of the sequence are intended to be used for. Null if the sequence has no purpose. Available values: TransactionId, SettlementInstructionId, OrderId, BlockId, PlacementId, ExecutionId, AllocationId, PaymentInstructionId, PaymentRecordId.
+   * @return purpose
+   */
+  @javax.annotation.Nullable
+  public String getPurpose() {
+    return purpose;
+  }
+
+  public void setPurpose(String purpose) {
+    this.purpose = purpose;
+  }
+
+
   public SequenceDefinition links(List<Link> links) {
     this.links = links;
     return this;
@@ -294,6 +319,7 @@ public class SequenceDefinition {
         Objects.equals(this.value, sequenceDefinition.value) &&
         Objects.equals(this.cycle, sequenceDefinition.cycle) &&
         Objects.equals(this.pattern, sequenceDefinition.pattern) &&
+        Objects.equals(this.purpose, sequenceDefinition.purpose) &&
         Objects.equals(this.links, sequenceDefinition.links);
   }
 
@@ -303,7 +329,7 @@ public class SequenceDefinition {
 
   @Override
  public int hashCode() {
-    return Objects.hash(id, increment, minValue, maxValue, start, value, cycle, pattern, links);
+    return Objects.hash(id, increment, minValue, maxValue, start, value, cycle, pattern, purpose, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -325,6 +351,7 @@ public class SequenceDefinition {
     sb.append("    value: ").append(toIndentedString(value)).append("\n");
     sb.append("    cycle: ").append(toIndentedString(cycle)).append("\n");
     sb.append("    pattern: ").append(toIndentedString(pattern)).append("\n");
+    sb.append("    purpose: ").append(toIndentedString(purpose)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

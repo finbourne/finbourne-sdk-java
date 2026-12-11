@@ -51,7 +51,7 @@ import com.finbourne.sdk.JSON;
 
 public class TransactionConfigurationMovementData {
   /**
-   * Movement types determine the impact of the movement on the holdings. Available values: Settlement, Traded, StockMovement, FutureCash, Commitment, Receivable, CashSettlement, CashForward, CashCommitment, CashReceivable, Accrual, CashAccrual, ForwardFx, CashFxForward, Carry, CarryAsPnl, VariationMargin, Capital, Fee, LimitAdjustment, BalanceAdjustment, Deferred, CashDeferred.
+   * Movement types determine the impact of the movement on the holdings. Available values: Settlement, Traded, StockMovement, FutureCash, Commitment, Receivable, CashSettlement, CashForward, CashCommitment, CashReceivable, Accrual, CashAccrual, ForwardFx, CashFxForward, Carry, CarryAsPnl, VariationMargin, Capital, Fee, LimitAdjustment, BalanceAdjustment, Deferred, CashDeferred, VariationMarginAccrued.
    */
   public enum MovementTypesEnum {
     SETTLEMENT("Settlement"),
@@ -98,7 +98,9 @@ public class TransactionConfigurationMovementData {
     
     DEFERRED("Deferred"),
     
-    CASH_DEFERRED("CashDeferred");
+    CASH_DEFERRED("CashDeferred"),
+    
+    VARIATION_MARGIN_ACCRUED("VariationMarginAccrued");
 
     private String value;
 
@@ -170,7 +172,7 @@ public class TransactionConfigurationMovementData {
   }
 
   /**
-   * Movement types determine the impact of the movement on the holdings. Available values: Settlement, Traded, StockMovement, FutureCash, Commitment, Receivable, CashSettlement, CashForward, CashCommitment, CashReceivable, Accrual, CashAccrual, ForwardFx, CashFxForward, Carry, CarryAsPnl, VariationMargin, Capital, Fee, LimitAdjustment, BalanceAdjustment, Deferred, CashDeferred.
+   * Movement types determine the impact of the movement on the holdings. Available values: Settlement, Traded, StockMovement, FutureCash, Commitment, Receivable, CashSettlement, CashForward, CashCommitment, CashReceivable, Accrual, CashAccrual, ForwardFx, CashFxForward, Carry, CarryAsPnl, VariationMargin, Capital, Fee, LimitAdjustment, BalanceAdjustment, Deferred, CashDeferred, VariationMarginAccrued.
    * @return movementTypes
    */
   @javax.annotation.Nonnull

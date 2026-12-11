@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **openExceptions** | [**RecOpenExceptionCounts**](RecOpenExceptionCounts.md) |  | [default to RecOpenExceptionCounts]
 **closedExceptions** | [**RecClosedExceptionCounts**](RecClosedExceptionCounts.md) |  | [default to RecClosedExceptionCounts]
 **matches** | [**RecMatchCounts**](RecMatchCounts.md) |  | [default to RecMatchCounts]
+**adopted** | [**RecAdoptedResultCounts**](RecAdoptedResultCounts.md) |  | [default to RecAdoptedResultCounts]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.RecResultCounts;
@@ -21,13 +22,15 @@ Integer total = new Integer("100.00");
 RecOpenExceptionCounts openExceptions = new RecOpenExceptionCounts();
 RecClosedExceptionCounts closedExceptions = new RecClosedExceptionCounts();
 RecMatchCounts matches = new RecMatchCounts();
+RecAdoptedResultCounts adopted = new RecAdoptedResultCounts();
 
 
 RecResultCounts recResultCountsInstance = new RecResultCounts()
     .total(total)
     .openExceptions(openExceptions)
     .closedExceptions(closedExceptions)
-    .matches(matches);
+    .matches(matches)
+    .adopted(adopted);
 ```
 
 

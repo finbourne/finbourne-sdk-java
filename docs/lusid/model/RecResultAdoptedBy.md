@@ -1,0 +1,37 @@
+# com.finbourne.sdk.services.lusid.model.RecResultAdoptedBy
+classname RecResultAdoptedBy
+The later instance that has taken over the review of an open exception, and its latest run that holds it.
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**instanceId** | [**RecInstanceId**](RecInstanceId.md) |  | [default to RecInstanceId]
+**asAtInstantiated** | [**OffsetDateTime**](OffsetDateTime.md) | The asAtInstantiated of the instance that adopted the result. | [default to OffsetDateTime]
+**runNumber** | **Integer** | The latest run of the adopting instance that holds the result. | [default to Integer]
+**runAsAt** | [**OffsetDateTime**](OffsetDateTime.md) | The asAt of that run. | [default to OffsetDateTime]
+**carriedForwardDuration** | **String** | runAsAt minus this result&#39;s own runAsAt, as an ISO 8601 duration. Added to streak.openStreak.age, it gives how long the exception has been outstanding. | [default to String]
+
+```java
+import com.finbourne.sdk.services.lusid.model.RecResultAdoptedBy;
+import java.util.*;
+import java.lang.System;
+import java.net.URI;
+
+RecInstanceId instanceId = new RecInstanceId();
+OffsetDateTime asAtInstantiated = OffsetDateTime.now();
+Integer runNumber = new Integer("100.00");
+OffsetDateTime runAsAt = OffsetDateTime.now();
+String carriedForwardDuration = "example carriedForwardDuration";
+
+
+RecResultAdoptedBy recResultAdoptedByInstance = new RecResultAdoptedBy()
+    .instanceId(instanceId)
+    .asAtInstantiated(asAtInstantiated)
+    .runNumber(runNumber)
+    .runAsAt(runAsAt)
+    .carriedForwardDuration(carriedForwardDuration);
+```
+
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

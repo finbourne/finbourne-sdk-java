@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **portfolioDisplayName** | **String** | The display name of the item&#39;s portfolio, as it stood at the asAt the run read its data. Null where the run did not read it. | [optional] [default to String]
 **holdingId** | **String** | The holding identifier, at holding level: the same id whichever granularity the holding was read at, so that items of different rec types over one holding name it alike. | [optional] [default to String]
 **taxLotId** | **String** | The tax lot the item is, where the source row was a single lot: a lot of a position read by tax lot, or a cash commitment. Null for an aggregated position and for a cash balance. Opaque: compare it whole, do not parse it. | [optional] [default to String]
+**holdingType** | **String** | The holding type code of the source row, for example P for a position, B for a cash balance and C for a cash commitment. Null where the source row does not state one. | [optional] [default to String]
 **holdingInstrumentScope** | **String** | The scope of the holding&#39;s instrument. Null where the source does not state one. | [optional] [default to String]
 **holdingLusidInstrumentId** | **String** | The LUID of the holding&#39;s instrument. Null where the source does not state it. | [optional] [default to String]
 **holdingInstrumentName** | **String** | The name of the holding&#39;s instrument, as it stood at the asAt the run read its data. Null where the run did not resolve it. | [optional] [default to String]
@@ -27,6 +28,7 @@ ResourceId portfolioId = new ResourceId();
 @javax.annotation.Nullable String portfolioDisplayName = "example portfolioDisplayName";
 @javax.annotation.Nullable String holdingId = "example holdingId";
 @javax.annotation.Nullable String taxLotId = "example taxLotId";
+@javax.annotation.Nullable String holdingType = "example holdingType";
 @javax.annotation.Nullable String holdingInstrumentScope = "example holdingInstrumentScope";
 @javax.annotation.Nullable String holdingLusidInstrumentId = "example holdingLusidInstrumentId";
 @javax.annotation.Nullable String holdingInstrumentName = "example holdingInstrumentName";
@@ -40,6 +42,7 @@ RecResultHoldingItem recResultHoldingItemInstance = new RecResultHoldingItem()
     .portfolioDisplayName(portfolioDisplayName)
     .holdingId(holdingId)
     .taxLotId(taxLotId)
+    .holdingType(holdingType)
     .holdingInstrumentScope(holdingInstrumentScope)
     .holdingLusidInstrumentId(holdingLusidInstrumentId)
     .holdingInstrumentName(holdingInstrumentName)

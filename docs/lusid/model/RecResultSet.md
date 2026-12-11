@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **submissions** | [**List&lt;RecSubmission&gt;**](RecSubmission.md) | An append-only log of review submissions. May be empty. | [default to List<RecSubmission>]
 **decisions** | [**List&lt;RecApprovalDecision&gt;**](RecApprovalDecision.md) | An append-only log of approver decisions. May be empty. | [default to List<RecApprovalDecision>]
 **previousRuns** | [**List&lt;RecSupersededRun&gt;**](RecSupersededRun.md) | Prior run snapshots, each frozen at the point of re-run. Populated only when includePreviousRuns is true. | [default to List<RecSupersededRun>]
+**currentUserCapabilities** | [**Map&lt;String, RecCapability&gt;**](RecCapability.md) | The approval operations that the calling user can try on the result set, keyed by name: submitForApproval and provideApprovalDecision. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. A client must also check currentUserCanDecide of the approval slot before it offers a decision. The endpoint for each operation checks its gates again. | [default to Map<String, RecCapability>]
 **href** | [**URI**](URI.md) | The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime. | [optional] [default to URI]
 **version** | [**Version**](Version.md) |  | [optional] [default to Version]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]
@@ -46,6 +47,7 @@ List<RecRequiredApproval> requiredApprovals = new List<RecRequiredApproval>();
 List<RecSubmission> submissions = new List<RecSubmission>();
 List<RecApprovalDecision> decisions = new List<RecApprovalDecision>();
 List<RecSupersededRun> previousRuns = new List<RecSupersededRun>();
+Map<String, RecCapability> currentUserCapabilities = new Map<String, RecCapability>();
 @javax.annotation.Nullable URI href = URI.create("http://example.com/href");
 Version version = new Version();
 @javax.annotation.Nullable List<Link> links = new List<Link>();
@@ -67,6 +69,7 @@ RecResultSet recResultSetInstance = new RecResultSet()
     .submissions(submissions)
     .decisions(decisions)
     .previousRuns(previousRuns)
+    .currentUserCapabilities(currentUserCapabilities)
     .href(href)
     .version(version)
     .links(links);

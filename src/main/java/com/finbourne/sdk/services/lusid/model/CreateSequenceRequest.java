@@ -40,7 +40,8 @@ import com.finbourne.sdk.JSON;
   CreateSequenceRequest.JSON_PROPERTY_MAX_VALUE,
   CreateSequenceRequest.JSON_PROPERTY_START,
   CreateSequenceRequest.JSON_PROPERTY_CYCLE,
-  CreateSequenceRequest.JSON_PROPERTY_PATTERN
+  CreateSequenceRequest.JSON_PROPERTY_PATTERN,
+  CreateSequenceRequest.JSON_PROPERTY_PURPOSE
 })
 
 public class CreateSequenceRequest {
@@ -78,6 +79,11 @@ public class CreateSequenceRequest {
   @JsonProperty(JSON_PROPERTY_PATTERN)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String pattern;
+
+  public static final String JSON_PROPERTY_PURPOSE = "purpose";
+  @JsonProperty(JSON_PROPERTY_PURPOSE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String purpose;
 
   public CreateSequenceRequest() {
   }
@@ -215,6 +221,25 @@ public class CreateSequenceRequest {
   }
 
 
+  public CreateSequenceRequest purpose(String purpose) {
+    this.purpose = purpose;
+    return this;
+  }
+
+  /**
+   * What the values of the sequence are intended to be used for. The purpose is descriptive and does not restrict where the sequence can be used. Defaults to null if not provided. Available values: TransactionId, SettlementInstructionId, OrderId, BlockId, PlacementId, ExecutionId, AllocationId, PaymentInstructionId, PaymentRecordId.
+   * @return purpose
+   */
+  @javax.annotation.Nullable
+  public String getPurpose() {
+    return purpose;
+  }
+
+  public void setPurpose(String purpose) {
+    this.purpose = purpose;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -230,7 +255,8 @@ public class CreateSequenceRequest {
         Objects.equals(this.maxValue, createSequenceRequest.maxValue) &&
         Objects.equals(this.start, createSequenceRequest.start) &&
         Objects.equals(this.cycle, createSequenceRequest.cycle) &&
-        Objects.equals(this.pattern, createSequenceRequest.pattern);
+        Objects.equals(this.pattern, createSequenceRequest.pattern) &&
+        Objects.equals(this.purpose, createSequenceRequest.purpose);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -239,7 +265,7 @@ public class CreateSequenceRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(code, increment, minValue, maxValue, start, cycle, pattern);
+    return Objects.hash(code, increment, minValue, maxValue, start, cycle, pattern, purpose);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -260,6 +286,7 @@ public class CreateSequenceRequest {
     sb.append("    start: ").append(toIndentedString(start)).append("\n");
     sb.append("    cycle: ").append(toIndentedString(cycle)).append("\n");
     sb.append("    pattern: ").append(toIndentedString(pattern)).append("\n");
+    sb.append("    purpose: ").append(toIndentedString(purpose)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -13,6 +13,7 @@
 package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.Link;
+import com.finbourne.sdk.services.lusid.model.RecCapability;
 import com.finbourne.sdk.services.lusid.model.RecClosedPeriods;
 import com.finbourne.sdk.services.lusid.model.RecDatesReconciled;
 import com.finbourne.sdk.services.lusid.model.RecInstanceId;
@@ -56,6 +57,7 @@ import com.finbourne.sdk.JSON;
   RecInstance.JSON_PROPERTY_DATES_LOCKED,
   RecInstance.JSON_PROPERTY_CLOSED_PERIODS,
   RecInstance.JSON_PROPERTY_RUN_LOGS,
+  RecInstance.JSON_PROPERTY_CURRENT_USER_CAPABILITIES,
   RecInstance.JSON_PROPERTY_HREF,
   RecInstance.JSON_PROPERTY_VERSION,
   RecInstance.JSON_PROPERTY_LINKS
@@ -106,6 +108,11 @@ public class RecInstance {
   @JsonProperty(JSON_PROPERTY_RUN_LOGS)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private Map<String, RecRunLog> runLogs = new HashMap<>();
+
+  public static final String JSON_PROPERTY_CURRENT_USER_CAPABILITIES = "currentUserCapabilities";
+  @JsonProperty(JSON_PROPERTY_CURRENT_USER_CAPABILITIES)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private Map<String, RecCapability> currentUserCapabilities = new HashMap<>();
 
   public static final String JSON_PROPERTY_HREF = "href";
   @JsonProperty(JSON_PROPERTY_HREF)
@@ -304,6 +311,33 @@ public class RecInstance {
   }
 
 
+  public RecInstance currentUserCapabilities(Map<String, RecCapability> currentUserCapabilities) {
+    this.currentUserCapabilities = currentUserCapabilities;
+    return this;
+  }
+
+  public RecInstance putCurrentUserCapabilitiesItem(String key, RecCapability currentUserCapabilitiesItem) {
+    if (this.currentUserCapabilities == null) {
+      this.currentUserCapabilities = new HashMap<>();
+    }
+    this.currentUserCapabilities.put(key, currentUserCapabilitiesItem);
+    return this;
+  }
+
+  /**
+   * The lifecycle transitions that the calling user can try on the instance, keyed by name: reRun, lock and unlock. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. The transition endpoint checks the gates again.
+   * @return currentUserCapabilities
+   */
+  @javax.annotation.Nonnull
+  public Map<String, RecCapability> getCurrentUserCapabilities() {
+    return currentUserCapabilities;
+  }
+
+  public void setCurrentUserCapabilities(Map<String, RecCapability> currentUserCapabilities) {
+    this.currentUserCapabilities = currentUserCapabilities;
+  }
+
+
   public RecInstance href(URI href) {
     this.href = href;
     return this;
@@ -387,6 +421,7 @@ public class RecInstance {
         Objects.equals(this.datesLocked, recInstance.datesLocked) &&
         Objects.equals(this.closedPeriods, recInstance.closedPeriods) &&
         Objects.equals(this.runLogs, recInstance.runLogs) &&
+        Objects.equals(this.currentUserCapabilities, recInstance.currentUserCapabilities) &&
         Objects.equals(this.href, recInstance.href) &&
         Objects.equals(this.version, recInstance.version) &&
         Objects.equals(this.links, recInstance.links);
@@ -398,7 +433,7 @@ public class RecInstance {
 
   @Override
  public int hashCode() {
-    return Objects.hash(id, recDefinitionId, recDefinitionDisplayName, asAtInstantiated, status, asAtLocked, datesLocked, closedPeriods, runLogs, href, version, links);
+    return Objects.hash(id, recDefinitionId, recDefinitionDisplayName, asAtInstantiated, status, asAtLocked, datesLocked, closedPeriods, runLogs, currentUserCapabilities, href, version, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -421,6 +456,7 @@ public class RecInstance {
     sb.append("    datesLocked: ").append(toIndentedString(datesLocked)).append("\n");
     sb.append("    closedPeriods: ").append(toIndentedString(closedPeriods)).append("\n");
     sb.append("    runLogs: ").append(toIndentedString(runLogs)).append("\n");
+    sb.append("    currentUserCapabilities: ").append(toIndentedString(currentUserCapabilities)).append("\n");
     sb.append("    href: ").append(toIndentedString(href)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");

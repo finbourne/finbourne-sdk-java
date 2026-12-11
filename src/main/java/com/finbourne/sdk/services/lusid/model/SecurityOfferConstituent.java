@@ -41,7 +41,8 @@ import com.finbourne.sdk.JSON;
   SecurityOfferConstituent.JSON_PROPERTY_UNITS_RATIO,
   SecurityOfferConstituent.JSON_PROPERTY_SETTLEMENT_DATE,
   SecurityOfferConstituent.JSON_PROPERTY_MIN_PIECE_SIZE,
-  SecurityOfferConstituent.JSON_PROPERTY_MIN_INCREMENT
+  SecurityOfferConstituent.JSON_PROPERTY_MIN_INCREMENT,
+  SecurityOfferConstituent.JSON_PROPERTY_COST_ALLOCATION_FACTOR
 })
 
 public class SecurityOfferConstituent {
@@ -69,6 +70,11 @@ public class SecurityOfferConstituent {
   @JsonProperty(JSON_PROPERTY_MIN_INCREMENT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal minIncrement;
+
+  public static final String JSON_PROPERTY_COST_ALLOCATION_FACTOR = "costAllocationFactor";
+  @JsonProperty(JSON_PROPERTY_COST_ALLOCATION_FACTOR)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal costAllocationFactor;
 
   public SecurityOfferConstituent() {
   }
@@ -168,6 +174,25 @@ public class SecurityOfferConstituent {
   }
 
 
+  public SecurityOfferConstituent costAllocationFactor(java.math.BigDecimal costAllocationFactor) {
+    this.costAllocationFactor = costAllocationFactor;
+    return this;
+  }
+
+  /**
+   * Optional. The share of the cost of the old holding that is carried to this constituent, from 0 to 1. Only supported on a BankruptcyEvent. Supply it on every security constituent of the election or on none. Without a cash constituent the factors must add up to 1 (within 0.000001). With a cash constituent the cash share of the cost is 1 minus the sum of the factors. Without it the cost is split by the units each constituent delivers.
+   * @return costAllocationFactor
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getCostAllocationFactor() {
+    return costAllocationFactor;
+  }
+
+  public void setCostAllocationFactor(java.math.BigDecimal costAllocationFactor) {
+    this.costAllocationFactor = costAllocationFactor;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -181,7 +206,8 @@ public class SecurityOfferConstituent {
         Objects.equals(this.unitsRatio, securityOfferConstituent.unitsRatio) &&
         Objects.equals(this.settlementDate, securityOfferConstituent.settlementDate) &&
         (this.minPieceSize == null ? securityOfferConstituent.minPieceSize == null : (securityOfferConstituent.minPieceSize != null && this.minPieceSize.compareTo(securityOfferConstituent.getMinPieceSize()) == 0)) &&
-        (this.minIncrement == null ? securityOfferConstituent.minIncrement == null : (securityOfferConstituent.minIncrement != null && this.minIncrement.compareTo(securityOfferConstituent.getMinIncrement()) == 0));
+        (this.minIncrement == null ? securityOfferConstituent.minIncrement == null : (securityOfferConstituent.minIncrement != null && this.minIncrement.compareTo(securityOfferConstituent.getMinIncrement()) == 0)) &&
+        (this.costAllocationFactor == null ? securityOfferConstituent.costAllocationFactor == null : (securityOfferConstituent.costAllocationFactor != null && this.costAllocationFactor.compareTo(securityOfferConstituent.getCostAllocationFactor()) == 0));
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -190,7 +216,7 @@ public class SecurityOfferConstituent {
 
   @Override
  public int hashCode() {
-    return Objects.hash(newInstrument, unitsRatio, settlementDate, minPieceSize, minIncrement);
+    return Objects.hash(newInstrument, unitsRatio, settlementDate, minPieceSize, minIncrement, costAllocationFactor);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -209,6 +235,7 @@ public class SecurityOfferConstituent {
     sb.append("    settlementDate: ").append(toIndentedString(settlementDate)).append("\n");
     sb.append("    minPieceSize: ").append(toIndentedString(minPieceSize)).append("\n");
     sb.append("    minIncrement: ").append(toIndentedString(minIncrement)).append("\n");
+    sb.append("    costAllocationFactor: ").append(toIndentedString(costAllocationFactor)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -17,6 +17,7 @@ import com.finbourne.sdk.services.lusid.model.CancelSchedule;
 import com.finbourne.sdk.services.lusid.model.InstrumentLeg;
 import com.finbourne.sdk.services.lusid.model.LusidInstrument;
 import com.finbourne.sdk.services.lusid.model.TimeZoneConventions;
+import com.finbourne.sdk.services.lusid.model.TradingConventions;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -49,7 +50,8 @@ import com.finbourne.sdk.JSON;
   InterestRateSwap.JSON_PROPERTY_SETTLEMENT_CCY,
   InterestRateSwap.JSON_PROPERTY_ADDITIONAL_PAYMENTS,
   InterestRateSwap.JSON_PROPERTY_TIME_ZONE_CONVENTIONS,
-  InterestRateSwap.JSON_PROPERTY_CANCEL_SCHEDULE
+  InterestRateSwap.JSON_PROPERTY_CANCEL_SCHEDULE,
+  InterestRateSwap.JSON_PROPERTY_TRADING_CONVENTIONS
 })
 
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(
@@ -98,6 +100,11 @@ public class InterestRateSwap extends LusidInstrument {
   @JsonProperty(JSON_PROPERTY_CANCEL_SCHEDULE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private CancelSchedule cancelSchedule;
+
+  public static final String JSON_PROPERTY_TRADING_CONVENTIONS = "tradingConventions";
+  @JsonProperty(JSON_PROPERTY_TRADING_CONVENTIONS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private TradingConventions tradingConventions;
 
   public InterestRateSwap() {
   }
@@ -270,6 +277,25 @@ public class InterestRateSwap extends LusidInstrument {
   }
 
 
+  public InterestRateSwap tradingConventions(TradingConventions tradingConventions) {
+    this.tradingConventions = tradingConventions;
+    return this;
+  }
+
+  /**
+   * Get tradingConventions
+   * @return tradingConventions
+   */
+  @javax.annotation.Nullable
+  public TradingConventions getTradingConventions() {
+    return tradingConventions;
+  }
+
+  public void setTradingConventions(TradingConventions tradingConventions) {
+    this.tradingConventions = tradingConventions;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -287,6 +313,7 @@ public class InterestRateSwap extends LusidInstrument {
         Objects.equals(this.additionalPayments, interestRateSwap.additionalPayments) &&
         Objects.equals(this.timeZoneConventions, interestRateSwap.timeZoneConventions) &&
         Objects.equals(this.cancelSchedule, interestRateSwap.cancelSchedule) &&
+        Objects.equals(this.tradingConventions, interestRateSwap.tradingConventions) &&
         super.equals(o);
   }
 
@@ -296,7 +323,7 @@ public class InterestRateSwap extends LusidInstrument {
 
   @Override
  public int hashCode() {
-    return Objects.hash(startDate, maturityDate, isNonDeliverable, legs, settlementCcy, additionalPayments, timeZoneConventions, cancelSchedule, super.hashCode());
+    return Objects.hash(startDate, maturityDate, isNonDeliverable, legs, settlementCcy, additionalPayments, timeZoneConventions, cancelSchedule, tradingConventions, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -319,6 +346,7 @@ public class InterestRateSwap extends LusidInstrument {
     sb.append("    additionalPayments: ").append(toIndentedString(additionalPayments)).append("\n");
     sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
     sb.append("    cancelSchedule: ").append(toIndentedString(cancelSchedule)).append("\n");
+    sb.append("    tradingConventions: ").append(toIndentedString(tradingConventions)).append("\n");
     sb.append("}");
     return sb.toString();
   }
