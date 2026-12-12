@@ -100,7 +100,7 @@ public class QueryWithholdingTaxClaimsRequest {
   }
 
   /**
-   * The earliest dividend trade date to list claims for, as a datetime or cut label. Defaults to the claims of every dividend up to tradeDateTo.
+   * The earliest dividend trade date to list closed claims for, as a datetime or cut label. A claim that still owes money or holds cash at the effective datetime is listed even when its trade date is earlier. Defaults to the claims of every dividend up to tradeDateTo.
    * @return tradeDateFrom
    */
   @javax.annotation.Nullable
@@ -119,7 +119,7 @@ public class QueryWithholdingTaxClaimsRequest {
   }
 
   /**
-   * The latest dividend trade date to list claims for, as a datetime or cut label. Defaults to the effective datetime, and a later date also lists up to the effective datetime.
+   * The latest dividend trade date to list claims for, as a datetime or cut label. Defaults to the effective datetime, and a later date also lists up to the effective datetime. A claim is listed by the earliest trade date of its dividends, so a listed claim also shows its dividends that trade after this date.
    * @return tradeDateTo
    */
   @javax.annotation.Nullable

@@ -51,7 +51,7 @@ public class UnitisationData {
 
   public static final String JSON_PROPERTY_UNIT_PRICE = "unitPrice";
   @JsonProperty(JSON_PROPERTY_UNIT_PRICE)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal unitPrice;
 
   public static final String JSON_PROPERTY_NET_DEALING_UNITS = "netDealingUnits";
@@ -107,10 +107,10 @@ public class UnitisationData {
   }
 
   /**
-   * The price of one unit of the share class at a valuation point.
+   * The price of one unit of the share class at a valuation point. May be absent: a share class with no units in issue has no unit price.
    * @return unitPrice
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public java.math.BigDecimal getUnitPrice() {
     return unitPrice;
   }

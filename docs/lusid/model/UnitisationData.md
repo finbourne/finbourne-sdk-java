@@ -6,7 +6,7 @@ classname UnitisationData
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **sharesInIssue** | **java.math.BigDecimal** | The number of shares in issue at a valuation point. | [default to java.math.BigDecimal]
-**unitPrice** | **java.math.BigDecimal** | The price of one unit of the share class at a valuation point. | [default to java.math.BigDecimal]
+**unitPrice** | **java.math.BigDecimal** | The price of one unit of the share class at a valuation point. May be absent: a share class with no units in issue has no unit price. | [optional] [default to java.math.BigDecimal]
 **netDealingUnits** | **java.math.BigDecimal** | The net dealing in units for the share class at a valuation point. This could be the sum of negative redemptions (in units) and positive subscriptions (in units). | [default to java.math.BigDecimal]
 **bidPrice** | **java.math.BigDecimal** | The price of one unit of the share class on the bid side at a valuation point: the class&#39;s NAV with the fund&#39;s holdings marked at their bid prices. Equal to the unit price when the fund is struck on the bid. Absent when a holding&#39;s bid could not be priced. | [optional] [default to java.math.BigDecimal]
 **offerPrice** | **java.math.BigDecimal** | The price of one unit of the share class on the offer side at a valuation point: the class&#39;s NAV with the fund&#39;s holdings marked at their ask prices. Equal to the unit price when the fund is struck on the ask. Absent when a holding&#39;s ask could not be priced. | [optional] [default to java.math.BigDecimal]
@@ -20,7 +20,7 @@ import java.lang.System;
 import java.net.URI;
 
 java.math.BigDecimal sharesInIssue = new java.math.BigDecimal("100.00");
-java.math.BigDecimal unitPrice = new java.math.BigDecimal("100.00");
+@javax.annotation.Nullable java.math.BigDecimal unitPrice = new java.math.BigDecimal("100.00");
 java.math.BigDecimal netDealingUnits = new java.math.BigDecimal("100.00");
 @javax.annotation.Nullable java.math.BigDecimal bidPrice = new java.math.BigDecimal("100.00");
 @javax.annotation.Nullable java.math.BigDecimal offerPrice = new java.math.BigDecimal("100.00");

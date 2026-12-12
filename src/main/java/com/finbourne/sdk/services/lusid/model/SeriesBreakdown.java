@@ -14,6 +14,7 @@ package com.finbourne.sdk.services.lusid.model;
 
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -60,7 +61,7 @@ public class SeriesBreakdown {
 
   public static final String JSON_PROPERTY_NAV_PER_UNIT = "navPerUnit";
   @JsonProperty(JSON_PROPERTY_NAV_PER_UNIT)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal navPerUnit;
 
   public static final String JSON_PROPERTY_CAPITAL_RATIO = "capitalRatio";
@@ -144,10 +145,10 @@ public class SeriesBreakdown {
   }
 
   /**
-   * The series NAV per unit in the share class currency, rounded as the share class unit price is.
+   * The series NAV per unit in the share class currency, rounded as the share class unit price is. May be absent: a series with no units in issue has no NAV per unit.
    * @return navPerUnit
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public java.math.BigDecimal getNavPerUnit() {
     return navPerUnit;
   }
@@ -232,9 +233,20 @@ public class SeriesBreakdown {
         (this.previousNav == null ? seriesBreakdown.previousNav == null : (seriesBreakdown.previousNav != null && this.previousNav.compareTo(seriesBreakdown.getPreviousNav()) == 0));
   }
 
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+  }
+
   @Override
  public int hashCode() {
     return Objects.hash(seriesIdentifier, units, nav, navPerUnit, capitalRatio, pnl, previousNav);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
