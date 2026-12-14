@@ -30,7 +30,7 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * Request body for setting the Attaching Key on a child cell. The three values together identify the parent admin domain, the parent&#39;s cell database row, and the PAT used to authenticate the attachment handshake.
+ * Request body for setting the Attaching Key on a child cell. Together the values identify the parent admin domain, this cell as the parent knows it, and the key used to authenticate the attachment.
  */
 @JsonPropertyOrder({
   SetAttachingKeyRequest.JSON_PROPERTY_PAT,
@@ -63,7 +63,7 @@ public class SetAttachingKeyRequest {
   }
 
   /**
-   * Attaching Key PAT issued by the parent admin portal&#39;s &#x60;BeginCellRegistration&#x60; endpoint. Length bounds match admin-ui&#39;s &#x60;RegisterDomainPatRequest&#x60;. We apply &#x60;StringSecurityCheck&#x60; (the Finbourne.Validation catch-all that the recorded baseline tolerates for opaque strings) AND a stricter regex restricting the value to the opaque-token character set so the request body cannot smuggle in HTML/SQL/ script content even if the catch-all is later relaxed.
+   * The Attaching Key issued by the parent admin portal when the cell was registered there.
    * @return pat
    */
   @javax.annotation.Nonnull
@@ -82,7 +82,7 @@ public class SetAttachingKeyRequest {
   }
 
   /**
-   * Parent admin domain name (as entered alongside the Attaching Key by the user). Used only as the initial proposal value; the admin domain stored in the DB is the source of truth for all later operations (anti-redirection).
+   * The parent admin domain that issued the Attaching Key. Once set, the parent admin domain cannot be changed by later calls.
    * @return parentDomainName
    */
   @javax.annotation.Nonnull
@@ -101,7 +101,7 @@ public class SetAttachingKeyRequest {
   }
 
   /**
-   * Database identifier of this cell in the parent admin-ui&#39;s &#x60;cell&#x60; table. Returned alongside the Attaching Key by the parent&#39;s &#x60;BeginCellRegistration&#x60; response and required to call &#x60;POST /admin-ui/api/domains/{cellId}/register&#x60; during the Finbourne.Lydia.Postgres.Database.DTO.RegistrationStep.PatPushed step.
+   * The identifier the parent admin portal assigned to this cell, shown alongside the Attaching Key.
    * @return parentAssignedCellId
    */
   @javax.annotation.Nullable

@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **holdingsAsAtOverride** | [**OffsetDateTime**](OffsetDateTime.md) | The optional AsAt Override to use for building holdings in the Valuation Point. Defaults to QueryAsAt. | [optional] [default to OffsetDateTime]
 **valuationsAsAtOverride** | [**OffsetDateTime**](OffsetDateTime.md) | The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt. | [optional] [default to OffsetDateTime]
 **dateOfLastPcaScan** | [**OffsetDateTime**](OffsetDateTime.md) | The last date a PCA scan was conducted for a Valuation Point | [optional] [default to OffsetDateTime]
-**applyDeemedDisposals** | [**List&lt;ResourceId&gt;**](ResourceId.md) | The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none. | [optional] [default to List<ResourceId>]
+**applyDeemedDisposals** | [**List&lt;DeemedDisposalSelection&gt;**](DeemedDisposalSelection.md) | The deemed disposal definitions the Valuation Point applies, in the order they run, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none. | [optional] [default to List<DeemedDisposalSelection>]
 **properties** | [**Map&lt;String, Property&gt;**](Property.md) | The properties for the Calendar Entry. These will be from the &#39;ClosedPeriod&#39; domain. | [optional] [default to Map<String, Property>]
 **version** | [**Version**](Version.md) |  | [default to Version]
 
@@ -29,7 +29,7 @@ OffsetDateTime asAt = OffsetDateTime.now();
 @javax.annotation.Nullable OffsetDateTime holdingsAsAtOverride = OffsetDateTime.now();
 @javax.annotation.Nullable OffsetDateTime valuationsAsAtOverride = OffsetDateTime.now();
 @javax.annotation.Nullable OffsetDateTime dateOfLastPcaScan = OffsetDateTime.now();
-@javax.annotation.Nullable List<ResourceId> applyDeemedDisposals = new List<ResourceId>();
+@javax.annotation.Nullable List<DeemedDisposalSelection> applyDeemedDisposals = new List<DeemedDisposalSelection>();
 @javax.annotation.Nullable Map<String, Property> properties = new Map<String, Property>();
 Version version = new Version();
 

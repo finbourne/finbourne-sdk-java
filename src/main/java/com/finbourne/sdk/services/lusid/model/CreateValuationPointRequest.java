@@ -13,8 +13,8 @@
 package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.BucketSetSeedRequest;
+import com.finbourne.sdk.services.lusid.model.DeemedDisposalSelection;
 import com.finbourne.sdk.services.lusid.model.Property;
-import com.finbourne.sdk.services.lusid.model.ResourceId;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -115,7 +115,7 @@ public class CreateValuationPointRequest {
   public static final String JSON_PROPERTY_APPLY_DEEMED_DISPOSALS = "applyDeemedDisposals";
   @JsonProperty(JSON_PROPERTY_APPLY_DEEMED_DISPOSALS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private List<ResourceId> applyDeemedDisposals;
+  private List<DeemedDisposalSelection> applyDeemedDisposals;
 
   public CreateValuationPointRequest() {
   }
@@ -345,12 +345,12 @@ public class CreateValuationPointRequest {
   }
 
 
-  public CreateValuationPointRequest applyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+  public CreateValuationPointRequest applyDeemedDisposals(List<DeemedDisposalSelection> applyDeemedDisposals) {
     this.applyDeemedDisposals = applyDeemedDisposals;
     return this;
   }
 
-  public CreateValuationPointRequest addApplyDeemedDisposalsItem(ResourceId applyDeemedDisposalsItem) {
+  public CreateValuationPointRequest addApplyDeemedDisposalsItem(DeemedDisposalSelection applyDeemedDisposalsItem) {
     if (this.applyDeemedDisposals == null) {
       this.applyDeemedDisposals = new ArrayList<>();
     }
@@ -359,15 +359,15 @@ public class CreateValuationPointRequest {
   }
 
   /**
-   * Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once. Each estimate variant carries its own selection.
+   * Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once. Each may carry a mode, &#39;Recalculate&#39; or &#39;Fixed&#39;; one given without a mode is &#39;Recalculate&#39;. Each estimate variant carries its own selection.
    * @return applyDeemedDisposals
    */
   @javax.annotation.Nullable
-  public List<ResourceId> getApplyDeemedDisposals() {
+  public List<DeemedDisposalSelection> getApplyDeemedDisposals() {
     return applyDeemedDisposals;
   }
 
-  public void setApplyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+  public void setApplyDeemedDisposals(List<DeemedDisposalSelection> applyDeemedDisposals) {
     this.applyDeemedDisposals = applyDeemedDisposals;
   }
 

@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **postProcessTasks** | [**List&lt;PostProcessTask&gt;**](PostProcessTask.md) | The post process tasks associated with the integration instance. | [default to List<PostProcessTask>]
 **alertRules** | [**List&lt;AlertRule&gt;**](AlertRule.md) | The alert rules configured on the integration instance. | [default to List<AlertRule>]
 **calendars** | [**List&lt;DataflowCalendarId&gt;**](DataflowCalendarId.md) | The LUSID business calendars declared on the integration instance. | [default to List<DataflowCalendarId>]
+**monitoringPausedSince** | [**OffsetDateTime**](OffsetDateTime.md) | Set when the alert monitoring service has missed several passes, from when its silence should not be read as all clear. Null while monitoring is running normally. | [optional] [default to OffsetDateTime]
 
 ```java
 import com.finbourne.sdk.services.horizon.model.IntegrationInstanceResponse;
@@ -32,6 +33,7 @@ List<Trigger> triggers = new List<Trigger>();
 Object List<PostProcessTask> postProcessTasks = new List<PostProcessTask>();
 List<AlertRule> alertRules = new List<AlertRule>();
 List<DataflowCalendarId> calendars = new List<DataflowCalendarId>();
+@javax.annotation.Nullable OffsetDateTime monitoringPausedSince = OffsetDateTime.now();
 
 
 IntegrationInstanceResponse integrationInstanceResponseInstance = new IntegrationInstanceResponse()
@@ -44,7 +46,8 @@ IntegrationInstanceResponse integrationInstanceResponseInstance = new Integratio
     .details(details)
     .postProcessTasks(postProcessTasks)
     .alertRules(alertRules)
-    .calendars(calendars);
+    .calendars(calendars)
+    .monitoringPausedSince(monitoringPausedSince);
 ```
 
 

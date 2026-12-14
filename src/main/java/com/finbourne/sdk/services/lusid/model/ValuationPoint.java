@@ -13,10 +13,10 @@
 package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.BucketSetSeed;
+import com.finbourne.sdk.services.lusid.model.DeemedDisposalSelection;
 import com.finbourne.sdk.services.lusid.model.Link;
 import com.finbourne.sdk.services.lusid.model.PreviousValuationPoint;
 import com.finbourne.sdk.services.lusid.model.Property;
-import com.finbourne.sdk.services.lusid.model.ResourceId;
 import com.finbourne.sdk.services.lusid.model.StagedModificationsInfo;
 import com.finbourne.sdk.services.lusid.model.Version;
 import java.io.IOException;
@@ -145,7 +145,7 @@ public class ValuationPoint {
   public static final String JSON_PROPERTY_APPLY_DEEMED_DISPOSALS = "applyDeemedDisposals";
   @JsonProperty(JSON_PROPERTY_APPLY_DEEMED_DISPOSALS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private List<ResourceId> applyDeemedDisposals;
+  private List<DeemedDisposalSelection> applyDeemedDisposals;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -456,12 +456,12 @@ public class ValuationPoint {
   }
 
 
-  public ValuationPoint applyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+  public ValuationPoint applyDeemedDisposals(List<DeemedDisposalSelection> applyDeemedDisposals) {
     this.applyDeemedDisposals = applyDeemedDisposals;
     return this;
   }
 
-  public ValuationPoint addApplyDeemedDisposalsItem(ResourceId applyDeemedDisposalsItem) {
+  public ValuationPoint addApplyDeemedDisposalsItem(DeemedDisposalSelection applyDeemedDisposalsItem) {
     if (this.applyDeemedDisposals == null) {
       this.applyDeemedDisposals = new ArrayList<>();
     }
@@ -470,15 +470,15 @@ public class ValuationPoint {
   }
 
   /**
-   * The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.
+   * The deemed disposal definitions this variant of the Valuation Point applies, in the order they run, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none.
    * @return applyDeemedDisposals
    */
   @javax.annotation.Nullable
-  public List<ResourceId> getApplyDeemedDisposals() {
+  public List<DeemedDisposalSelection> getApplyDeemedDisposals() {
     return applyDeemedDisposals;
   }
 
-  public void setApplyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+  public void setApplyDeemedDisposals(List<DeemedDisposalSelection> applyDeemedDisposals) {
     this.applyDeemedDisposals = applyDeemedDisposals;
   }
 

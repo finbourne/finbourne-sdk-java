@@ -29,6 +29,7 @@ import java.io.IOException;
 
 import com.finbourne.sdk.services.identity.model.AddSamlConfigurationRequest;
 import com.finbourne.sdk.services.identity.model.AddScimResponse;
+import com.finbourne.sdk.services.identity.model.CustomerSsoLinks;
 import com.finbourne.sdk.services.identity.model.LusidProblemDetails;
 import com.finbourne.sdk.services.identity.model.LusidValidationProblemDetails;
 import java.time.OffsetDateTime;
@@ -168,7 +169,7 @@ public class IdentityProviderApi {
 
     /**
      * [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration
-     * Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured. When updating, omit the certificate to keep the current one, or provide a different certificate to rotate it. The previous certificate is deleted once the new one is in use
+     * Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider&#39;s own values, and when they replace placeholder values (Connect), where it must be the identity provider&#39;s own certificate rather than the one saved with the placeholder values. When updating the identity provider&#39;s own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider&#39;s own values. The previous certificate is deleted once the new one is in use
      * @param addSamlConfigurationRequest The SAML configuration (optional)
      * @return ApiResponse&lt;SamlConfigurationResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -188,7 +189,7 @@ public class IdentityProviderApi {
 
     /**
      * [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration
-     * Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured. When updating, omit the certificate to keep the current one, or provide a different certificate to rotate it. The previous certificate is deleted once the new one is in useUse any specified configuration options to override any other configuration for this request only
+     * Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider&#39;s own values, and when they replace placeholder values (Connect), where it must be the identity provider&#39;s own certificate rather than the one saved with the placeholder values. When updating the identity provider&#39;s own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider&#39;s own values. The previous certificate is deleted once the new one is in useUse any specified configuration options to override any other configuration for this request only
      * @param addSamlConfigurationRequest The SAML configuration (optional)
      * @return ApiResponse&lt;SamlConfigurationResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -208,7 +209,7 @@ public class IdentityProviderApi {
 
     /**
      * [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration (asynchronously)
-     * Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured. When updating, omit the certificate to keep the current one, or provide a different certificate to rotate it. The previous certificate is deleted once the new one is in use
+     * Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider&#39;s own values, and when they replace placeholder values (Connect), where it must be the identity provider&#39;s own certificate rather than the one saved with the placeholder values. When updating the identity provider&#39;s own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider&#39;s own values. The previous certificate is deleted once the new one is in use
      * @param addSamlConfigurationRequest The SAML configuration (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -229,7 +230,7 @@ public class IdentityProviderApi {
 
     /**
      * [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration (asynchronously)
-     * Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured. When updating, omit the certificate to keep the current one, or provide a different certificate to rotate it. The previous certificate is deleted once the new one is in useUse any specified configuration options to override any other configuration for this request only
+     * Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider&#39;s own values, and when they replace placeholder values (Connect), where it must be the identity provider&#39;s own certificate rather than the one saved with the placeholder values. When updating the identity provider&#39;s own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider&#39;s own values. The previous certificate is deleted once the new one is in useUse any specified configuration options to override any other configuration for this request only
      * @param addSamlConfigurationRequest The SAML configuration (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -382,7 +383,7 @@ public class IdentityProviderApi {
 
     /**
      * [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration
-     * Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured. When updating, omit the certificate to keep the current one, or provide a different certificate to rotate it. The previous certificate is deleted once the new one is in use
+     * Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider&#39;s own values, and when they replace placeholder values (Connect), where it must be the identity provider&#39;s own certificate rather than the one saved with the placeholder values. When updating the identity provider&#39;s own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider&#39;s own values. The previous certificate is deleted once the new one is in use
      * @return APIaddSamlConfigurationRequest
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -1870,5 +1871,287 @@ public class IdentityProviderApi {
      */
     public APIremoveScimRequest removeScim() {
         return new APIremoveScimRequest();
+    }
+    /**
+     * Build call for startSamlConfiguration
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The details of LUSID to enter into the identity provider </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest startSamlConfigurationCall(final ApiCallback _callback) throws ApiException {
+        return startSamlConfigurationCall( _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for startSamlConfiguration
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The details of LUSID to enter into the identity provider </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest startSamlConfigurationCall(final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/identity/api/identityprovider/saml/$start";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest startSamlConfigurationValidateBeforeCall(final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        return startSamlConfigurationCall(_callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration
+     * Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider&#39;s own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configuration
+     * @return ApiResponse&lt;CustomerSsoLinks&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The details of LUSID to enter into the identity provider </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<CustomerSsoLinks> startSamlConfigurationWithHttpInfo() throws ApiException {
+        HttpRequest localVarCall = startSamlConfigurationValidateBeforeCall(null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<CustomerSsoLinks>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration
+     * Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider&#39;s own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configurationUse any specified configuration options to override any other configuration for this request only
+     * @return ApiResponse&lt;CustomerSsoLinks&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The details of LUSID to enter into the identity provider </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<CustomerSsoLinks> startSamlConfigurationWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = startSamlConfigurationValidateBeforeCall(null, opts);
+        Type localVarReturnType = new TypeReference<CustomerSsoLinks>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration (asynchronously)
+     * Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider&#39;s own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configuration
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The details of LUSID to enter into the identity provider </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void startSamlConfigurationAsync(final ApiCallback<CustomerSsoLinks> _callback) throws ApiException {
+
+        HttpRequest localVarCall = startSamlConfigurationValidateBeforeCall(_callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<CustomerSsoLinks>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration (asynchronously)
+     * Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider&#39;s own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configurationUse any specified configuration options to override any other configuration for this request only
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The details of LUSID to enter into the identity provider </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void startSamlConfigurationAsync(final ApiCallback<CustomerSsoLinks> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = startSamlConfigurationValidateBeforeCall(_callback, opts);
+        Type localVarReturnType = new TypeReference<CustomerSsoLinks>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIstartSamlConfigurationRequest {
+
+        private APIstartSamlConfigurationRequest() {
+        }
+
+        /**
+         * Build call for startSamlConfiguration
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The details of LUSID to enter into the identity provider </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return startSamlConfigurationCall(_callback);
+        }
+
+        /**
+         * Execute startSamlConfiguration request
+         * @return CustomerSsoLinks
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The details of LUSID to enter into the identity provider </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public CustomerSsoLinks execute() throws ApiException {
+            ApiResponse<CustomerSsoLinks> localVarResp = startSamlConfigurationWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute startSamlConfiguration request. Use any specified configuration options to override any other configuration for this request only.
+         * @return CustomerSsoLinks
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The details of LUSID to enter into the identity provider </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public CustomerSsoLinks execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<CustomerSsoLinks> localVarResp = startSamlConfigurationWithHttpInfo(opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute startSamlConfiguration request with HTTP info returned
+         * @return ApiResponse&lt;CustomerSsoLinks&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The details of LUSID to enter into the identity provider </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CustomerSsoLinks> executeWithHttpInfo() throws ApiException {
+            return startSamlConfigurationWithHttpInfo();
+        }
+
+        /**
+         * Execute startSamlConfiguration request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;CustomerSsoLinks&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The details of LUSID to enter into the identity provider </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CustomerSsoLinks> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return startSamlConfigurationWithHttpInfo(opts);
+        }
+
+        /**
+         * Execute startSamlConfiguration request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The details of LUSID to enter into the identity provider </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<CustomerSsoLinks> _callback) throws ApiException {
+            startSamlConfigurationAsync(_callback);
+        }
+
+        /**
+         * Execute startSamlConfiguration request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The details of LUSID to enter into the identity provider </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<CustomerSsoLinks> _callback, ConfigurationOptions opts) throws ApiException {
+            startSamlConfigurationAsync(_callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration
+     * Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider&#39;s own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configuration
+     * @return APIstartSamlConfigurationRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The details of LUSID to enter into the identity provider </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIstartSamlConfigurationRequest startSamlConfiguration() {
+        return new APIstartSamlConfigurationRequest();
     }
 }

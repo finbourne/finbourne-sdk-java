@@ -10,7 +10,7 @@ All URIs are relative to *http://localhost*
 | [**refuseCellAttachment**](CellManagementApi.md#refuseCellAttachment) | **POST** /identity/api/cellmanagement/refuseattachment | [EARLY ACCESS] RefuseCellAttachment: Refuse a Proposed cell attachment |
 | [**removePrimaryDomain**](CellManagementApi.md#removePrimaryDomain) | **DELETE** /identity/api/cellmanagement/primarydomain | [EARLY ACCESS] RemovePrimaryDomain: Remove primary domain |
 | [**rotateAttachingKey**](CellManagementApi.md#rotateAttachingKey) | **PUT** /identity/api/cellmanagement/attachingkey/rotate | [EARLY ACCESS] RotateAttachingKey: Rotate the stored Attaching Key on an Attached cell |
-| [**rotateDomainKeys**](CellManagementApi.md#rotateDomainKeys) | **POST** /identity/api/cellmanagement/rotatedomainkeys | [EARLY ACCESS] RotateDomainKeys: Force a sweep-rotation of every parent-cell service-user PAT on this cell |
+| [**rotateDomainKeys**](CellManagementApi.md#rotateDomainKeys) | **POST** /identity/api/cellmanagement/rotatedomainkeys | [EARLY ACCESS] RotateDomainKeys: Rotate the keys this cell&#39;s domains use with the parent admin portal |
 | [**setAttachingKey**](CellManagementApi.md#setAttachingKey) | **PUT** /identity/api/cellmanagement/attachingkey | [EARLY ACCESS] SetAttachingKey: Store the Attaching Key pasted from the parent admin portal |
 | [**setParentCell**](CellManagementApi.md#setParentCell) | **PUT** /identity/api/cellmanagement/parentcell | [EARLY ACCESS] SetParentCell: Set parent cell |
 | [**setPrimaryDomain**](CellManagementApi.md#setPrimaryDomain) | **PUT** /identity/api/cellmanagement/primarydomain | [EARLY ACCESS] SetPrimaryDomain: Set primary domain |
@@ -23,7 +23,7 @@ All URIs are relative to *http://localhost*
 
 [EARLY ACCESS] AcceptCellAttachment: Accept (or retry) a cell attachment
 
-Confirms a Proposed attachment, or retries one that previously failed: transitions the cell to Attaching and runs the shared registration service to provision the parent-cell service user, mint a PAT, and push it to the parent admin domain. Accepted starting states are &#x60;Proposed&#x60; (the normal first confirm — anti-circumvention is enforced by requiring a prior &#x60;SetAttachingKey&#x60;) and &#x60;Failed&#x60; (recovery from a previous failed attempt). The registration service is idempotent and resumes from the persisted &#x60;RegistrationStep&#x60; checkpoint, so this is safe to call any number of times after a failure. To abandon a failed attempt instead of retrying, call &#x60;Detach&#x60;. Only the designated primary domain may call this. Requires JWT authentication.
+Confirms a Proposed attachment, or retries one that previously failed, and registers the cell with the parent admin domain. The cell must be &#x60;Proposed&#x60; (with an Attaching Key already set through &#x60;SetAttachingKey&#x60;) or &#x60;Failed&#x60;. A retry resumes from the last completed registration step, so it is safe to call repeatedly after a failure. To abandon a failed attempt instead, call &#x60;DetachParentCell&#x60;. Only the designated primary domain may call this. Requires JWT authentication.
 
 ### Example
 
@@ -95,7 +95,7 @@ This endpoint does not need any parameter.
 
 [EARLY ACCESS] DetachParentCell: Detach this cell from its parent
 
-Double-invoke pattern. First call with &#x60;Confirm&#x3D;false&#x60; transitions the cell into Detaching; second call with &#x60;Confirm&#x3D;true&#x60; executes: deactivates the parent-cell service user, deletes the Attaching Key from ParameterStore, and best-effort notifies the parent admin domain. Accepts &#x60;Attached&#x60;, &#x60;Attaching&#x60;, &#x60;Failed&#x60;, and &#x60;Detaching&#x60; as valid starting states (call &#x60;AcceptAttachment&#x60; instead if you&#39;d rather retry a Failed cell than abandon it). Only the designated primary domain may call this. Requires JWT authentication.
+Double-invoke pattern. The first call with &#x60;Confirm&#x3D;false&#x60; moves the cell to Detaching; the second call with &#x60;Confirm&#x3D;true&#x60; detaches it: the parent admin domain&#39;s access to this cell is revoked, the stored Attaching Key is deleted, and the parent admin domain is notified where possible. The cell must be &#x60;Attached&#x60;, &#x60;Attaching&#x60;, &#x60;Failed&#x60; or &#x60;Detaching&#x60;. To retry a Failed attachment instead of abandoning it, call &#x60;AcceptCellAttachment&#x60;. Only the designated primary domain may call this. Requires JWT authentication.
 
 ### Example
 
@@ -244,7 +244,7 @@ This endpoint does not need any parameter.
 
 [EARLY ACCESS] RefuseCellAttachment: Refuse a Proposed cell attachment
 
-Rejects a Proposed attachment, deletes the Attaching Key from ParameterStore, and returns the cell to Standalone. Only the designated primary domain may call this. Requires JWT authentication.
+Rejects a Proposed attachment, deletes the stored Attaching Key, and returns the cell to Standalone. Only the designated primary domain may call this. Requires JWT authentication.
 
 ### Example
 
@@ -388,7 +388,7 @@ This endpoint does not need any parameter.
 
 [EARLY ACCESS] RotateAttachingKey: Rotate the stored Attaching Key on an Attached cell
 
-Upserts a new Attaching Key PAT into the cell&#39;s ParameterStore / Azure Key Vault at the canonical per-cell path (&#x60;Lydia/CellManagement/{primaryDomain}/AttachingKey&#x60;) and re-stamps the path on the &#x60;cell_status&#x60; row. Does not require a prior key to exist in the secret store, and does not change the cell&#39;s attachment status or the recorded parent identity. Intended for two callers: the parent admin portal pushing a freshly-rotated PAT, and manual operator use (e.g. to migrate an existing cell onto the per-primary-domain path layout). Requires the cell to be currently &#x60;Attached&#x60; to a parent admin domain. Only the designated primary domain may call this. Requires JWT authentication (PAT tokens are rejected).
+Replaces the stored Attaching Key with a new one issued by the parent admin portal, for example after the key has been refreshed there. The cell&#39;s attachment status and parent admin domain are unchanged. The cell must currently be &#x60;Attached&#x60;. Only the designated primary domain may call this. Requires JWT authentication (PAT tokens are rejected).
 
 ### Example
 
@@ -463,9 +463,9 @@ public class CellManagementApiExample {
 
 > CellParentStatusResponse rotateDomainKeys()
 
-[EARLY ACCESS] RotateDomainKeys: Force a sweep-rotation of every parent-cell service-user PAT on this cell
+[EARLY ACCESS] RotateDomainKeys: Rotate the keys this cell&#39;s domains use with the parent admin portal
 
-Stamps the per-cell rotation cutoff to \&quot;now\&quot;. On its next tick (and any subsequent tick until every provisioned PAT has been refreshed past the cutoff), the steady-state AdminCellSync job force-rotates any provisioned parent-cell PAT whose &#x60;CreatedDate&#x60; is strictly before the cutoff, regardless of the normal expiry-based window. Used to rapidly invalidate suspected-compromised PATs and to recover a cell whose recent rotations failed to be pushed to the parent admin portal. The cutoff is sticky: re-calling moves it forward, and new PATs naturally have &#x60;CreatedDate &gt; cutoff&#x60; so subsequent ticks pass the check without further intervention. Only the designated primary domain may call this. Requires JWT authentication (PAT tokens are rejected). Cell must currently be &#x60;Attached&#x60;.
+Schedules every key that this cell&#39;s domains use to authenticate with the parent admin portal for replacement, whatever its expiry date. Replacement happens asynchronously, within about an hour of the call, and each new key is sent to the parent admin portal. Use this when a key may have been compromised, or when the parent admin portal no longer holds a domain&#39;s current key. The cell must currently be &#x60;Attached&#x60;. Only the designated primary domain may call this. Requires JWT authentication (PAT tokens are rejected).
 
 ### Example
 
@@ -525,7 +525,7 @@ This endpoint does not need any parameter.
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | The cell parent status after stamping the cutoff |  -  |
+| **200** | The cell parent status |  -  |
 | **0** | Error response |  -  |
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
@@ -537,7 +537,7 @@ This endpoint does not need any parameter.
 
 [EARLY ACCESS] SetAttachingKey: Store the Attaching Key pasted from the parent admin portal
 
-Persists the Attaching Key PAT to the cell&#39;s ParameterStore / Azure Key Vault and records a Proposed attachment against the provided parent admin domain. Only the designated primary domain may call this. Requires JWT authentication (PAT tokens are rejected).
+Stores the Attaching Key issued by the parent admin portal and records a Proposed attachment to the given parent admin domain. Only the designated primary domain may call this. Requires JWT authentication (PAT tokens are rejected).
 
 ### Example
 

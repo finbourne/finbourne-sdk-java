@@ -30,7 +30,7 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * Request body for rotating the Attaching Key on a cell that is already Attached to a parent admin domain. Carries only the new PAT value — the parent identity is already pinned on the cell from the original &#x60;SetAttachingKey&#x60; handshake and the source of truth for all later operations.
+ * Request body for replacing the Attaching Key on a cell that is already Attached to a parent admin domain. The parent admin domain is unchanged.
  */
 @JsonPropertyOrder({
   RotateAttachingKeyRequest.JSON_PROPERTY_PAT
@@ -51,7 +51,7 @@ public class RotateAttachingKeyRequest {
   }
 
   /**
-   * New Attaching Key PAT to persist. Same length / content constraints as the original Finbourne.Lydia.WebApi.Dtos.CellManagement.SetAttachingKeyRequest.Pat: a &#x60;StringSecurityCheck&#x60; catch-all plus a strict opaque-token character set so the request body cannot smuggle in HTML / SQL / script content.
+   * The new Attaching Key issued by the parent admin portal.
    * @return pat
    */
   @javax.annotation.Nonnull

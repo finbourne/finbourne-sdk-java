@@ -17,9 +17,11 @@ import com.finbourne.sdk.services.horizon.model.DataflowCalendarId;
 import com.finbourne.sdk.services.horizon.model.PostProcessTask;
 import com.finbourne.sdk.services.horizon.model.Trigger;
 import java.io.IOException;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -48,7 +50,8 @@ import com.finbourne.sdk.JSON;
   IntegrationInstanceResponse.JSON_PROPERTY_DETAILS,
   IntegrationInstanceResponse.JSON_PROPERTY_POST_PROCESS_TASKS,
   IntegrationInstanceResponse.JSON_PROPERTY_ALERT_RULES,
-  IntegrationInstanceResponse.JSON_PROPERTY_CALENDARS
+  IntegrationInstanceResponse.JSON_PROPERTY_CALENDARS,
+  IntegrationInstanceResponse.JSON_PROPERTY_MONITORING_PAUSED_SINCE
 })
 
 public class IntegrationInstanceResponse {
@@ -101,6 +104,11 @@ public class IntegrationInstanceResponse {
   @JsonProperty(JSON_PROPERTY_CALENDARS)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private List<DataflowCalendarId> calendars = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_MONITORING_PAUSED_SINCE = "monitoringPausedSince";
+  @JsonProperty(JSON_PROPERTY_MONITORING_PAUSED_SINCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OffsetDateTime monitoringPausedSince;
 
   public IntegrationInstanceResponse() {
   }
@@ -327,6 +335,25 @@ public class IntegrationInstanceResponse {
   }
 
 
+  public IntegrationInstanceResponse monitoringPausedSince(OffsetDateTime monitoringPausedSince) {
+    this.monitoringPausedSince = monitoringPausedSince;
+    return this;
+  }
+
+  /**
+   * Set when the alert monitoring service has missed several passes, from when its silence should not be read as all clear. Null while monitoring is running normally.
+   * @return monitoringPausedSince
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getMonitoringPausedSince() {
+    return monitoringPausedSince;
+  }
+
+  public void setMonitoringPausedSince(OffsetDateTime monitoringPausedSince) {
+    this.monitoringPausedSince = monitoringPausedSince;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -345,12 +372,24 @@ public class IntegrationInstanceResponse {
         Objects.equals(this.details, integrationInstanceResponse.details) &&
         Objects.equals(this.postProcessTasks, integrationInstanceResponse.postProcessTasks) &&
         Objects.equals(this.alertRules, integrationInstanceResponse.alertRules) &&
-        Objects.equals(this.calendars, integrationInstanceResponse.calendars);
+        Objects.equals(this.calendars, integrationInstanceResponse.calendars) &&
+        Objects.equals(this.monitoringPausedSince, integrationInstanceResponse.monitoringPausedSince);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(id, integrationType, name, description, enabled, triggers, details, postProcessTasks, alertRules, calendars);
+    return Objects.hash(id, integrationType, name, description, enabled, triggers, details, postProcessTasks, alertRules, calendars, monitoringPausedSince);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -367,6 +406,7 @@ public class IntegrationInstanceResponse {
     sb.append("    postProcessTasks: ").append(toIndentedString(postProcessTasks)).append("\n");
     sb.append("    alertRules: ").append(toIndentedString(alertRules)).append("\n");
     sb.append("    calendars: ").append(toIndentedString(calendars)).append("\n");
+    sb.append("    monitoringPausedSince: ").append(toIndentedString(monitoringPausedSince)).append("\n");
     sb.append("}");
     return sb.toString();
   }

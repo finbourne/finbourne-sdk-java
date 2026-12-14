@@ -15,11 +15,11 @@ package com.finbourne.sdk.services.lusid.model;
 import com.finbourne.sdk.services.lusid.model.ApportionmentBreakdown;
 import com.finbourne.sdk.services.lusid.model.BucketSetResult;
 import com.finbourne.sdk.services.lusid.model.BucketSetSeed;
+import com.finbourne.sdk.services.lusid.model.DeemedDisposalSelection;
 import com.finbourne.sdk.services.lusid.model.FundDetails;
 import com.finbourne.sdk.services.lusid.model.FundValuationPointData;
 import com.finbourne.sdk.services.lusid.model.Link;
 import com.finbourne.sdk.services.lusid.model.PartnerInterestShare;
-import com.finbourne.sdk.services.lusid.model.ResourceId;
 import com.finbourne.sdk.services.lusid.model.ShareClassData;
 import com.finbourne.sdk.services.lusid.model.StagedModificationsInfo;
 import com.finbourne.sdk.services.lusid.model.ValuationPointDiagnostic;
@@ -152,7 +152,7 @@ public class ValuationPointDataResponse {
   public static final String JSON_PROPERTY_APPLY_DEEMED_DISPOSALS = "applyDeemedDisposals";
   @JsonProperty(JSON_PROPERTY_APPLY_DEEMED_DISPOSALS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private List<ResourceId> applyDeemedDisposals;
+  private List<DeemedDisposalSelection> applyDeemedDisposals;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -514,12 +514,12 @@ public class ValuationPointDataResponse {
   }
 
 
-  public ValuationPointDataResponse applyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+  public ValuationPointDataResponse applyDeemedDisposals(List<DeemedDisposalSelection> applyDeemedDisposals) {
     this.applyDeemedDisposals = applyDeemedDisposals;
     return this;
   }
 
-  public ValuationPointDataResponse addApplyDeemedDisposalsItem(ResourceId applyDeemedDisposalsItem) {
+  public ValuationPointDataResponse addApplyDeemedDisposalsItem(DeemedDisposalSelection applyDeemedDisposalsItem) {
     if (this.applyDeemedDisposals == null) {
       this.applyDeemedDisposals = new ArrayList<>();
     }
@@ -528,15 +528,15 @@ public class ValuationPointDataResponse {
   }
 
   /**
-   * The deemed disposal definitions the Valuation Point applies, in the order they run, when the request resolved to the Valuation Point itself. Empty when it applies none.
+   * The deemed disposal definitions the Valuation Point applies, in the order they run, when the request resolved to the Valuation Point itself, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none.
    * @return applyDeemedDisposals
    */
   @javax.annotation.Nullable
-  public List<ResourceId> getApplyDeemedDisposals() {
+  public List<DeemedDisposalSelection> getApplyDeemedDisposals() {
     return applyDeemedDisposals;
   }
 
-  public void setApplyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+  public void setApplyDeemedDisposals(List<DeemedDisposalSelection> applyDeemedDisposals) {
     this.applyDeemedDisposals = applyDeemedDisposals;
   }
 

@@ -16,6 +16,7 @@ import com.finbourne.sdk.services.lusid.model.InstrumentEvent;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -39,7 +40,8 @@ import com.finbourne.sdk.JSON;
   InflationIndexationEvent.JSON_PROPERTY_EVENT_DATE,
   InflationIndexationEvent.JSON_PROPERTY_INDEX_RATIO_AFTER,
   InflationIndexationEvent.JSON_PROPERTY_INDEX_RATIO_BEFORE,
-  InflationIndexationEvent.JSON_PROPERTY_INDEXED_FACE_CHANGE_PER_UNIT
+  InflationIndexationEvent.JSON_PROPERTY_INDEXED_FACE_CHANGE_PER_UNIT,
+  InflationIndexationEvent.JSON_PROPERTY_SETTLEMENT_DATE
 })
 
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(
@@ -73,6 +75,11 @@ public class InflationIndexationEvent extends InstrumentEvent {
   @JsonProperty(JSON_PROPERTY_INDEXED_FACE_CHANGE_PER_UNIT)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private java.math.BigDecimal indexedFaceChangePerUnit;
+
+  public static final String JSON_PROPERTY_SETTLEMENT_DATE = "settlementDate";
+  @JsonProperty(JSON_PROPERTY_SETTLEMENT_DATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OffsetDateTime settlementDate;
 
   public InflationIndexationEvent() {
   }
@@ -172,6 +179,25 @@ public class InflationIndexationEvent extends InstrumentEvent {
   }
 
 
+  public InflationIndexationEvent settlementDate(OffsetDateTime settlementDate) {
+    this.settlementDate = settlementDate;
+    return this;
+  }
+
+  /**
+   * The date the indexation settles. LUSID sets it on the events it generates when the recipe&#39;s bond lookup pricer  reads the index ratio a number of business days after the valuation date  (InflationIndexRatioBusinessDayOffset): it is then the date whose ratio the event books. When not set, the  indexation settles on the event date. An upserted event may give it with any offset; it is normalised to UTC  when stored.
+   * @return settlementDate
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getSettlementDate() {
+    return settlementDate;
+  }
+
+  public void setSettlementDate(OffsetDateTime settlementDate) {
+    this.settlementDate = settlementDate;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -186,12 +212,24 @@ public class InflationIndexationEvent extends InstrumentEvent {
         (this.indexRatioAfter == null ? inflationIndexationEvent.indexRatioAfter == null : (inflationIndexationEvent.indexRatioAfter != null && this.indexRatioAfter.compareTo(inflationIndexationEvent.getIndexRatioAfter()) == 0)) &&
         (this.indexRatioBefore == null ? inflationIndexationEvent.indexRatioBefore == null : (inflationIndexationEvent.indexRatioBefore != null && this.indexRatioBefore.compareTo(inflationIndexationEvent.getIndexRatioBefore()) == 0)) &&
         (this.indexedFaceChangePerUnit == null ? inflationIndexationEvent.indexedFaceChangePerUnit == null : (inflationIndexationEvent.indexedFaceChangePerUnit != null && this.indexedFaceChangePerUnit.compareTo(inflationIndexationEvent.getIndexedFaceChangePerUnit()) == 0)) &&
+        Objects.equals(this.settlementDate, inflationIndexationEvent.settlementDate) &&
         super.equals(o);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(currency, eventDate, indexRatioAfter, indexRatioBefore, indexedFaceChangePerUnit, super.hashCode());
+    return Objects.hash(currency, eventDate, indexRatioAfter, indexRatioBefore, indexedFaceChangePerUnit, settlementDate, super.hashCode());
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -204,6 +242,7 @@ public class InflationIndexationEvent extends InstrumentEvent {
     sb.append("    indexRatioAfter: ").append(toIndentedString(indexRatioAfter)).append("\n");
     sb.append("    indexRatioBefore: ").append(toIndentedString(indexRatioBefore)).append("\n");
     sb.append("    indexedFaceChangePerUnit: ").append(toIndentedString(indexedFaceChangePerUnit)).append("\n");
+    sb.append("    settlementDate: ").append(toIndentedString(settlementDate)).append("\n");
     sb.append("}");
     return sb.toString();
   }

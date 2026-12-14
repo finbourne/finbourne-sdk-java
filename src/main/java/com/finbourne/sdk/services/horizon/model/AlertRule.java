@@ -13,6 +13,7 @@
 package com.finbourne.sdk.services.horizon.model;
 
 import java.io.IOException;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -56,7 +57,17 @@ import com.finbourne.sdk.JSON;
   AlertRule.JSON_PROPERTY_MAX_SKIPPED_COUNT,
   AlertRule.JSON_PROPERTY_MAX_SKIPPED_PERCENT,
   AlertRule.JSON_PROPERTY_COUNT_UNFINISHED_AS_FAILED,
-  AlertRule.JSON_PROPERTY_STALE_AFTER_MINUTES
+  AlertRule.JSON_PROPERTY_STALE_AFTER_MINUTES,
+  AlertRule.JSON_PROPERTY_ACTIVE_WINDOW,
+  AlertRule.JSON_PROPERTY_BASELINE_DAYS,
+  AlertRule.JSON_PROPERTY_BASELINE_MODE,
+  AlertRule.JSON_PROPERTY_MINIMUM_FLOOR,
+  AlertRule.JSON_PROPERTY_SCHEDULE_SCOPE,
+  AlertRule.JSON_PROPERTY_SCHEDULE_CODE,
+  AlertRule.JSON_PROPERTY_IGNORE_ADDED,
+  AlertRule.JSON_PROPERTY_WATCHED_FIELDS,
+  AlertRule.JSON_PROPERTY_STATE,
+  AlertRule.JSON_PROPERTY_LAST_EVALUATED_AT
 })
 
 public class AlertRule {
@@ -165,7 +176,66 @@ public class AlertRule {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Integer staleAfterMinutes;
 
+  public static final String JSON_PROPERTY_ACTIVE_WINDOW = "activeWindow";
+  @JsonProperty(JSON_PROPERTY_ACTIVE_WINDOW)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String activeWindow;
+
+  public static final String JSON_PROPERTY_BASELINE_DAYS = "baselineDays";
+  @JsonProperty(JSON_PROPERTY_BASELINE_DAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Integer baselineDays;
+
+  public static final String JSON_PROPERTY_BASELINE_MODE = "baselineMode";
+  @JsonProperty(JSON_PROPERTY_BASELINE_MODE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String baselineMode;
+
+  public static final String JSON_PROPERTY_MINIMUM_FLOOR = "minimumFloor";
+  @JsonProperty(JSON_PROPERTY_MINIMUM_FLOOR)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Integer minimumFloor;
+
+  public static final String JSON_PROPERTY_SCHEDULE_SCOPE = "scheduleScope";
+  @JsonProperty(JSON_PROPERTY_SCHEDULE_SCOPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String scheduleScope;
+
+  public static final String JSON_PROPERTY_SCHEDULE_CODE = "scheduleCode";
+  @JsonProperty(JSON_PROPERTY_SCHEDULE_CODE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String scheduleCode;
+
+  public static final String JSON_PROPERTY_IGNORE_ADDED = "ignoreAdded";
+  @JsonProperty(JSON_PROPERTY_IGNORE_ADDED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean ignoreAdded;
+
+  public static final String JSON_PROPERTY_WATCHED_FIELDS = "watchedFields";
+  @JsonProperty(JSON_PROPERTY_WATCHED_FIELDS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<String> watchedFields;
+
+  public static final String JSON_PROPERTY_STATE = "state";
+  @JsonProperty(JSON_PROPERTY_STATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String state;
+
+  public static final String JSON_PROPERTY_LAST_EVALUATED_AT = "lastEvaluatedAt";
+  @JsonProperty(JSON_PROPERTY_LAST_EVALUATED_AT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OffsetDateTime lastEvaluatedAt;
+
   public AlertRule() {
+  }
+
+  public AlertRule(
+     String state, 
+     OffsetDateTime lastEvaluatedAt
+  ) {
+    this();
+    this.state = state;
+    this.lastEvaluatedAt = lastEvaluatedAt;
   }
 
   public AlertRule type(String type) {
@@ -174,7 +244,7 @@ public class AlertRule {
   }
 
   /**
-   * The rule type (Allowed: MustStartBy, CompleteBy, MaxDuration, FailedAfterRetries, ConsecutiveFailures, MinimumRecords, FailedOrSkipped, Stale, DisabledOrUnscheduled)
+   * The rule type (Allowed: MustStartBy, CompleteBy, MaxDuration, FailedAfterRetries, ConsecutiveFailures, MinimumRecords, FailedOrSkipped, Stale, DisabledOrUnscheduled, SchemaChanged)
    * @return type
    */
   @javax.annotation.Nonnull
@@ -193,7 +263,7 @@ public class AlertRule {
   }
 
   /**
-   * The severity alerts from this rule are raised at (Allowed: Critical, High, Medium, Low, Informational). Critical pages on-call for a client-facing outage. High needs action today. Medium is a missed or late run. Low is an overrun or record-count check. Informational never pages. Defaults per type when omitted are Medium for MustStartBy, CompleteBy, FailedAfterRetries and Stale, High for ConsecutiveFailures and DisabledOrUnscheduled, and Low for MaxDuration, MinimumRecords and FailedOrSkipped.
+   * The severity alerts from this rule are raised at (Allowed: Critical, High, Medium, Low, Informational). Critical pages on-call for a client-facing outage. High needs action today. Medium is a missed or late run. Low is an overrun or record-count check. Informational never pages. Defaults per type when omitted are Medium for MustStartBy, CompleteBy, FailedAfterRetries and Stale, High for ConsecutiveFailures and DisabledOrUnscheduled and SchemaChanged, and Low for MaxDuration, MinimumRecords and FailedOrSkipped.
    * @return severity
    */
   @javax.annotation.Nullable
@@ -391,7 +461,7 @@ public class AlertRule {
   }
 
   /**
-   * MaxDuration and MinimumRecords. How many recent completed runs the baseline median is taken over. 14 when omitted.
+   * MaxDuration and MinimumRecords. How many recent completed runs the baseline median is taken over. 14 when neither this nor BaselineDays is set. Either this or BaselineDays. A baseline never spans more than 60 runs.
    * @return baselineRuns
    */
   @javax.annotation.Nullable
@@ -575,6 +645,188 @@ public class AlertRule {
   }
 
 
+  public AlertRule activeWindow(String activeWindow) {
+    this.activeWindow = activeWindow;
+    return this;
+  }
+
+  /**
+   * Stale only. The local window, as HH:mm-HH:mm in the trigger&#39;s time zone, inside which silence counts. A window ending before it starts spans midnight. Around the clock when omitted.
+   * @return activeWindow
+   */
+  @javax.annotation.Nullable
+  public String getActiveWindow() {
+    return activeWindow;
+  }
+
+  public void setActiveWindow(String activeWindow) {
+    this.activeWindow = activeWindow;
+  }
+
+
+  public AlertRule baselineDays(Integer baselineDays) {
+    this.baselineDays = baselineDays;
+    return this;
+  }
+
+  /**
+   * MaxDuration and MinimumRecords. Take the baseline over the completed runs of the last this many days instead of a fixed number of runs, the most recent 60 of them at most. Either this or BaselineRuns.
+   * @return baselineDays
+   */
+  @javax.annotation.Nullable
+  public Integer getBaselineDays() {
+    return baselineDays;
+  }
+
+  public void setBaselineDays(Integer baselineDays) {
+    this.baselineDays = baselineDays;
+  }
+
+
+  public AlertRule baselineMode(String baselineMode) {
+    this.baselineMode = baselineMode;
+    return this;
+  }
+
+  /**
+   * MinimumRecords only. Which earlier runs the baseline is taken over (Allowed: AllRuns, SameWeekday, MonthEndOnly). AllRuns when omitted. MonthEndOnly compares only runs completed on the last weekday of a month (trigger time zone, holidays not considered) with each other. Minimum applies to every run.
+   * @return baselineMode
+   */
+  @javax.annotation.Nullable
+  public String getBaselineMode() {
+    return baselineMode;
+  }
+
+  public void setBaselineMode(String baselineMode) {
+    this.baselineMode = baselineMode;
+  }
+
+
+  public AlertRule minimumFloor(Integer minimumFloor) {
+    this.minimumFloor = minimumFloor;
+    return this;
+  }
+
+  /**
+   * MaxDuration only. The baseline limit is never below this many minutes. 5 when omitted.
+   * @return minimumFloor
+   */
+  @javax.annotation.Nullable
+  public Integer getMinimumFloor() {
+    return minimumFloor;
+  }
+
+  public void setMinimumFloor(Integer minimumFloor) {
+    this.minimumFloor = minimumFloor;
+  }
+
+
+  public AlertRule scheduleScope(String scheduleScope) {
+    this.scheduleScope = scheduleScope;
+    return this;
+  }
+
+  /**
+   * MustStartBy, CompleteBy and FailedAfterRetries. With ScheduleCode, applies the rule to a LUSID Scheduler schedule instead of this instance&#39;s runs. The schedule&#39;s own cron and time zone drive the deadline.
+   * @return scheduleScope
+   */
+  @javax.annotation.Nullable
+  public String getScheduleScope() {
+    return scheduleScope;
+  }
+
+  public void setScheduleScope(String scheduleScope) {
+    this.scheduleScope = scheduleScope;
+  }
+
+
+  public AlertRule scheduleCode(String scheduleCode) {
+    this.scheduleCode = scheduleCode;
+    return this;
+  }
+
+  /**
+   * MustStartBy, CompleteBy and FailedAfterRetries. The code of the LUSID Scheduler schedule, with ScheduleScope.
+   * @return scheduleCode
+   */
+  @javax.annotation.Nullable
+  public String getScheduleCode() {
+    return scheduleCode;
+  }
+
+  public void setScheduleCode(String scheduleCode) {
+    this.scheduleCode = scheduleCode;
+  }
+
+
+  public AlertRule ignoreAdded(Boolean ignoreAdded) {
+    this.ignoreAdded = ignoreAdded;
+    return this;
+  }
+
+  /**
+   * SchemaChanged only. Do not alert when columns were only added. False when omitted.
+   * @return ignoreAdded
+   */
+  @javax.annotation.Nullable
+  public Boolean getIgnoreAdded() {
+    return ignoreAdded;
+  }
+
+  public void setIgnoreAdded(Boolean ignoreAdded) {
+    this.ignoreAdded = ignoreAdded;
+  }
+
+
+  public AlertRule watchedFields(List<String> watchedFields) {
+    this.watchedFields = watchedFields;
+    return this;
+  }
+
+  public AlertRule addWatchedFieldsItem(String watchedFieldsItem) {
+    if (this.watchedFields == null) {
+      this.watchedFields = new ArrayList<>();
+    }
+    this.watchedFields.add(watchedFieldsItem);
+    return this;
+  }
+
+  /**
+   * SchemaChanged only. Alert only when one of these columns is added or removed. Every column when omitted.
+   * @return watchedFields
+   */
+  @javax.annotation.Nullable
+  public List<String> getWatchedFields() {
+    return watchedFields;
+  }
+
+  public void setWatchedFields(List<String> watchedFields) {
+    this.watchedFields = watchedFields;
+  }
+
+
+  /**
+   * Read only. The rule&#39;s current state on this instance: OK, Approaching or Breached. Ignored on create and update.
+   * @return state
+   */
+  @javax.annotation.Nullable
+  public String getState() {
+    return state;
+  }
+
+
+
+  /**
+   * Read only. When the monitoring service last evaluated the rules. Ignored on create and update.
+   * @return lastEvaluatedAt
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getLastEvaluatedAt() {
+    return lastEvaluatedAt;
+  }
+
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -604,7 +856,17 @@ public class AlertRule {
         Objects.equals(this.maxSkippedCount, alertRule.maxSkippedCount) &&
         (this.maxSkippedPercent == null ? alertRule.maxSkippedPercent == null : (alertRule.maxSkippedPercent != null && this.maxSkippedPercent.compareTo(alertRule.getMaxSkippedPercent()) == 0)) &&
         Objects.equals(this.countUnfinishedAsFailed, alertRule.countUnfinishedAsFailed) &&
-        Objects.equals(this.staleAfterMinutes, alertRule.staleAfterMinutes);
+        Objects.equals(this.staleAfterMinutes, alertRule.staleAfterMinutes) &&
+        Objects.equals(this.activeWindow, alertRule.activeWindow) &&
+        Objects.equals(this.baselineDays, alertRule.baselineDays) &&
+        Objects.equals(this.baselineMode, alertRule.baselineMode) &&
+        Objects.equals(this.minimumFloor, alertRule.minimumFloor) &&
+        Objects.equals(this.scheduleScope, alertRule.scheduleScope) &&
+        Objects.equals(this.scheduleCode, alertRule.scheduleCode) &&
+        Objects.equals(this.ignoreAdded, alertRule.ignoreAdded) &&
+        Objects.equals(this.watchedFields, alertRule.watchedFields) &&
+        Objects.equals(this.state, alertRule.state) &&
+        Objects.equals(this.lastEvaluatedAt, alertRule.lastEvaluatedAt);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -613,7 +875,7 @@ public class AlertRule {
 
   @Override
  public int hashCode() {
-    return Objects.hash(type, severity, timeOfDay, timeZone, daysOfWeek, graceMinutes, afterScheduleMinutes, approachingAt, maxMinutes, includePaused, baselineMultiplier, baselineRuns, alertOnFirstFailure, count, baselineFloor, maxFailedCount, maxFailedPercent, maxSkippedCount, maxSkippedPercent, countUnfinishedAsFailed, staleAfterMinutes);
+    return Objects.hash(type, severity, timeOfDay, timeZone, daysOfWeek, graceMinutes, afterScheduleMinutes, approachingAt, maxMinutes, includePaused, baselineMultiplier, baselineRuns, alertOnFirstFailure, count, baselineFloor, maxFailedCount, maxFailedPercent, maxSkippedCount, maxSkippedPercent, countUnfinishedAsFailed, staleAfterMinutes, activeWindow, baselineDays, baselineMode, minimumFloor, scheduleScope, scheduleCode, ignoreAdded, watchedFields, state, lastEvaluatedAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -648,6 +910,16 @@ public class AlertRule {
     sb.append("    maxSkippedPercent: ").append(toIndentedString(maxSkippedPercent)).append("\n");
     sb.append("    countUnfinishedAsFailed: ").append(toIndentedString(countUnfinishedAsFailed)).append("\n");
     sb.append("    staleAfterMinutes: ").append(toIndentedString(staleAfterMinutes)).append("\n");
+    sb.append("    activeWindow: ").append(toIndentedString(activeWindow)).append("\n");
+    sb.append("    baselineDays: ").append(toIndentedString(baselineDays)).append("\n");
+    sb.append("    baselineMode: ").append(toIndentedString(baselineMode)).append("\n");
+    sb.append("    minimumFloor: ").append(toIndentedString(minimumFloor)).append("\n");
+    sb.append("    scheduleScope: ").append(toIndentedString(scheduleScope)).append("\n");
+    sb.append("    scheduleCode: ").append(toIndentedString(scheduleCode)).append("\n");
+    sb.append("    ignoreAdded: ").append(toIndentedString(ignoreAdded)).append("\n");
+    sb.append("    watchedFields: ").append(toIndentedString(watchedFields)).append("\n");
+    sb.append("    state: ").append(toIndentedString(state)).append("\n");
+    sb.append("    lastEvaluatedAt: ").append(toIndentedString(lastEvaluatedAt)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -13,9 +13,9 @@
 package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.BucketSetSeedRequest;
+import com.finbourne.sdk.services.lusid.model.DeemedDisposalSelection;
 import com.finbourne.sdk.services.lusid.model.PricingMethodologyOverrideRequest;
 import com.finbourne.sdk.services.lusid.model.Property;
-import com.finbourne.sdk.services.lusid.model.ResourceId;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -97,7 +97,7 @@ public class UpdateValuationPointRequest {
   public static final String JSON_PROPERTY_APPLY_DEEMED_DISPOSALS = "applyDeemedDisposals";
   @JsonProperty(JSON_PROPERTY_APPLY_DEEMED_DISPOSALS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private List<ResourceId> applyDeemedDisposals;
+  private List<DeemedDisposalSelection> applyDeemedDisposals;
 
   public UpdateValuationPointRequest() {
   }
@@ -270,12 +270,12 @@ public class UpdateValuationPointRequest {
   }
 
 
-  public UpdateValuationPointRequest applyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+  public UpdateValuationPointRequest applyDeemedDisposals(List<DeemedDisposalSelection> applyDeemedDisposals) {
     this.applyDeemedDisposals = applyDeemedDisposals;
     return this;
   }
 
-  public UpdateValuationPointRequest addApplyDeemedDisposalsItem(ResourceId applyDeemedDisposalsItem) {
+  public UpdateValuationPointRequest addApplyDeemedDisposalsItem(DeemedDisposalSelection applyDeemedDisposalsItem) {
     if (this.applyDeemedDisposals == null) {
       this.applyDeemedDisposals = new ArrayList<>();
     }
@@ -284,15 +284,15 @@ public class UpdateValuationPointRequest {
   }
 
   /**
-   * Defaults to null. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. They replace the definitions this variant of the valuation point applied, and none removes them. Null leaves them as they are. Each definition must exist and may be named once. The selection cannot be changed once the valuation point is finalised.
+   * Defaults to null. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. They replace the definitions this variant of the valuation point applied, and none removes them. Null leaves them as they are. Each definition must exist and may be named once. Each may carry a mode, &#39;Recalculate&#39; or &#39;Fixed&#39;; one given without a mode is &#39;Recalculate&#39;. The selection cannot be changed once the valuation point is finalised.
    * @return applyDeemedDisposals
    */
   @javax.annotation.Nullable
-  public List<ResourceId> getApplyDeemedDisposals() {
+  public List<DeemedDisposalSelection> getApplyDeemedDisposals() {
     return applyDeemedDisposals;
   }
 
-  public void setApplyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+  public void setApplyDeemedDisposals(List<DeemedDisposalSelection> applyDeemedDisposals) {
     this.applyDeemedDisposals = applyDeemedDisposals;
   }
 
