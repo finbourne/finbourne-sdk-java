@@ -35,7 +35,9 @@ import com.finbourne.sdk.JSON;
  */
 @JsonPropertyOrder({
   AllocationEventBasisWarning.JSON_PROPERTY_CODE,
-  AllocationEventBasisWarning.JSON_PROPERTY_INVESTOR_RECORD_ID
+  AllocationEventBasisWarning.JSON_PROPERTY_INVESTOR_RECORD_ID,
+  AllocationEventBasisWarning.JSON_PROPERTY_COMMITMENT_LINE_ID,
+  AllocationEventBasisWarning.JSON_PROPERTY_ORIGIN_MEMBER_SHORT_CODE
 })
 
 public class AllocationEventBasisWarning {
@@ -48,6 +50,16 @@ public class AllocationEventBasisWarning {
   @JsonProperty(JSON_PROPERTY_INVESTOR_RECORD_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String investorRecordId;
+
+  public static final String JSON_PROPERTY_COMMITMENT_LINE_ID = "commitmentLineId";
+  @JsonProperty(JSON_PROPERTY_COMMITMENT_LINE_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String commitmentLineId;
+
+  public static final String JSON_PROPERTY_ORIGIN_MEMBER_SHORT_CODE = "originMemberShortCode";
+  @JsonProperty(JSON_PROPERTY_ORIGIN_MEMBER_SHORT_CODE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String originMemberShortCode;
 
   public AllocationEventBasisWarning() {
   }
@@ -90,6 +102,44 @@ public class AllocationEventBasisWarning {
   }
 
 
+  public AllocationEventBasisWarning commitmentLineId(String commitmentLineId) {
+    this.commitmentLineId = commitmentLineId;
+    return this;
+  }
+
+  /**
+   * The commitment (register) line the warning concerns, for example the line a DealPaidInLineWeighsNothing warning found with nothing paid into the deal. Absent when the warning concerns the investor record or the event as a whole.
+   * @return commitmentLineId
+   */
+  @javax.annotation.Nullable
+  public String getCommitmentLineId() {
+    return commitmentLineId;
+  }
+
+  public void setCommitmentLineId(String commitmentLineId) {
+    this.commitmentLineId = commitmentLineId;
+  }
+
+
+  public AllocationEventBasisWarning originMemberShortCode(String originMemberShortCode) {
+    this.originMemberShortCode = originMemberShortCode;
+    return this;
+  }
+
+  /**
+   * The deal the warning concerns, as the short code of the structure member it originates from, for example the deal a DealPaidInLineWeighsNothing warning&#39;s line has paid nothing into. Absent when the warning concerns no one deal.
+   * @return originMemberShortCode
+   */
+  @javax.annotation.Nullable
+  public String getOriginMemberShortCode() {
+    return originMemberShortCode;
+  }
+
+  public void setOriginMemberShortCode(String originMemberShortCode) {
+    this.originMemberShortCode = originMemberShortCode;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -100,7 +150,9 @@ public class AllocationEventBasisWarning {
     }
     AllocationEventBasisWarning allocationEventBasisWarning = (AllocationEventBasisWarning) o;
     return Objects.equals(this.code, allocationEventBasisWarning.code) &&
-        Objects.equals(this.investorRecordId, allocationEventBasisWarning.investorRecordId);
+        Objects.equals(this.investorRecordId, allocationEventBasisWarning.investorRecordId) &&
+        Objects.equals(this.commitmentLineId, allocationEventBasisWarning.commitmentLineId) &&
+        Objects.equals(this.originMemberShortCode, allocationEventBasisWarning.originMemberShortCode);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -109,7 +161,7 @@ public class AllocationEventBasisWarning {
 
   @Override
  public int hashCode() {
-    return Objects.hash(code, investorRecordId);
+    return Objects.hash(code, investorRecordId, commitmentLineId, originMemberShortCode);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -125,6 +177,8 @@ public class AllocationEventBasisWarning {
     sb.append("class AllocationEventBasisWarning {\n");
     sb.append("    code: ").append(toIndentedString(code)).append("\n");
     sb.append("    investorRecordId: ").append(toIndentedString(investorRecordId)).append("\n");
+    sb.append("    commitmentLineId: ").append(toIndentedString(commitmentLineId)).append("\n");
+    sb.append("    originMemberShortCode: ").append(toIndentedString(originMemberShortCode)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -6,7 +6,7 @@ For indicating a dependency upon calendar codes
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**dependencyType** | **String** | Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency. | [default to String]
+**dependencyType** | **String** | Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency. | [default to String]
 **calendars** | **List&lt;String&gt;** | The Codes of the calendars that are depended upon. | [default to List<String>]
 
 ```java

@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **fundTerms** | [**FundTerms**](FundTerms.md) |  | [optional] [default to FundTerms]
 **closings** | [**List&lt;FundClosing&gt;**](FundClosing.md) | The register of fund closings (first close, subsequent closes, final close) for partnership funds using this configuration. | [optional] [default to List<FundClosing>]
 **splitMappings** | [**List&lt;SplitMapping&gt;**](SplitMapping.md) | How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split. | [optional] [default to List<SplitMapping>]
+**bucketSetMappings** | **Map&lt;String, String&gt;** | Maps a usage that LUSID knows, for example UKCorporationTax, to the code of the bucket set on this FundConfiguration that serves it. | [optional] [default to Map<String, String>]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.FundConfigurationRequest;
@@ -42,6 +43,7 @@ PartnershipAccountingConfiguration partnershipAccounting = new PartnershipAccoun
 FundTerms fundTerms = new FundTerms();
 @javax.annotation.Nullable List<FundClosing> closings = new List<FundClosing>();
 @javax.annotation.Nullable List<SplitMapping> splitMappings = new List<SplitMapping>();
+@javax.annotation.Nullable Map<String, String> bucketSetMappings = new Map<String, String>();
 
 
 FundConfigurationRequest fundConfigurationRequestInstance = new FundConfigurationRequest()
@@ -59,7 +61,8 @@ FundConfigurationRequest fundConfigurationRequestInstance = new FundConfiguratio
     .partnershipAccounting(partnershipAccounting)
     .fundTerms(fundTerms)
     .closings(closings)
-    .splitMappings(splitMappings);
+    .splitMappings(splitMappings)
+    .bucketSetMappings(bucketSetMappings);
 ```
 
 

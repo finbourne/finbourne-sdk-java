@@ -6,7 +6,7 @@ For indicating a dependency on some opaque market data requested by an outside v
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**dependencyType** | **String** | Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency. | [default to String]
+**dependencyType** | **String** | Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency. | [default to String]
 **vendorName** | **String** | The name of the outside vendor | [default to String]
 **vendorPath** | **List&lt;String&gt;** | The specific dependency path | [default to List<String>]
 **date** | [**OffsetDateTime**](OffsetDateTime.md) | The effectiveDate of the entity that this is a dependency for. | [default to OffsetDateTime]

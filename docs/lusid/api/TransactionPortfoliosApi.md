@@ -4620,7 +4620,7 @@ public class TransactionPortfoliosApiExample {
         TransactionPortfoliosApi apiInstance = apiFactory.build(TransactionPortfoliosApi.class);
         String scope = "scope_example"; // String | The scope of the portfolio.
         String code = "code_example"; // String | The code of the portfolio.
-        List<SettlementInstructionRequest> settlementInstructionRequest = Arrays.asList(); // List<SettlementInstructionRequest> | The definition of the settlement instruction.
+        List<SettlementInstructionRequest> settlementInstructionRequest = Arrays.asList(); // List<SettlementInstructionRequest> | The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions.
         try {
             // uncomment the below to set overrides at the request level
             // ResourceListOfTransactionSettlementInstruction result = apiInstance.upsertSettlementInstructions(scope, code, settlementInstructionRequest).execute(opts);
@@ -4643,7 +4643,7 @@ public class TransactionPortfoliosApiExample {
 |------------- | ------------- | ------------- | -------------|
 | **scope** | **String**| The scope of the portfolio. | |
 | **code** | **String**| The code of the portfolio. | |
-| **settlementInstructionRequest** | [**List&lt;SettlementInstructionRequest&gt;**](../model/SettlementInstructionRequest.md)| The definition of the settlement instruction. | |
+| **settlementInstructionRequest** | [**List&lt;SettlementInstructionRequest&gt;**](../model/SettlementInstructionRequest.md)| The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions. | |
 
 ### Return type
 

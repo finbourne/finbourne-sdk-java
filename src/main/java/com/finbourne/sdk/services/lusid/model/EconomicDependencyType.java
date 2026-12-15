@@ -49,7 +49,9 @@ public enum EconomicDependencyType {
   
   CALENDAR_DEPENDENCY("CalendarDependency"),
   
-  INFLATION_FIXING_DEPENDENCY("InflationFixingDependency");
+  INFLATION_FIXING_DEPENDENCY("InflationFixingDependency"),
+  
+  SPREAD_CURVE_DEPENDENCY("SpreadCurveDependency");
 
   private String value;
 

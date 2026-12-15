@@ -12,6 +12,7 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.RecInstanceId;
 import java.io.IOException;
 import java.util.Arrays;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -35,7 +36,8 @@ import com.finbourne.sdk.JSON;
  */
 @JsonPropertyOrder({
   RecRequestedResultRevision.JSON_PROPERTY_REC_RESULT_ID,
-  RecRequestedResultRevision.JSON_PROPERTY_COMMENT_TEXT
+  RecRequestedResultRevision.JSON_PROPERTY_COMMENT_TEXT,
+  RecRequestedResultRevision.JSON_PROPERTY_INSTANCE_ID
 })
 
 public class RecRequestedResultRevision {
@@ -49,6 +51,11 @@ public class RecRequestedResultRevision {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String commentText;
 
+  public static final String JSON_PROPERTY_INSTANCE_ID = "instanceId";
+  @JsonProperty(JSON_PROPERTY_INSTANCE_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private RecInstanceId instanceId;
+
   public RecRequestedResultRevision() {
   }
 
@@ -58,7 +65,7 @@ public class RecRequestedResultRevision {
   }
 
   /**
-   * The id of the result to flag for re-review, as carried on the result itself, e.g. &#39;Holding-break-3&#39;. Resolved within the run this result set is for.
+   * The id of the result to flag for re-review, as carried on the result itself, e.g. &#39;Holding-break-3&#39;. Resolved within the run this result set is for, or within instanceId when it is given.
    * @return recResultId
    */
   @javax.annotation.Nonnull
@@ -90,6 +97,25 @@ public class RecRequestedResultRevision {
   }
 
 
+  public RecRequestedResultRevision instanceId(RecInstanceId instanceId) {
+    this.instanceId = instanceId;
+    return this;
+  }
+
+  /**
+   * Get instanceId
+   * @return instanceId
+   */
+  @javax.annotation.Nullable
+  public RecInstanceId getInstanceId() {
+    return instanceId;
+  }
+
+  public void setInstanceId(RecInstanceId instanceId) {
+    this.instanceId = instanceId;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -100,7 +126,8 @@ public class RecRequestedResultRevision {
     }
     RecRequestedResultRevision recRequestedResultRevision = (RecRequestedResultRevision) o;
     return Objects.equals(this.recResultId, recRequestedResultRevision.recResultId) &&
-        Objects.equals(this.commentText, recRequestedResultRevision.commentText);
+        Objects.equals(this.commentText, recRequestedResultRevision.commentText) &&
+        Objects.equals(this.instanceId, recRequestedResultRevision.instanceId);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -109,7 +136,7 @@ public class RecRequestedResultRevision {
 
   @Override
  public int hashCode() {
-    return Objects.hash(recResultId, commentText);
+    return Objects.hash(recResultId, commentText, instanceId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -125,6 +152,7 @@ public class RecRequestedResultRevision {
     sb.append("class RecRequestedResultRevision {\n");
     sb.append("    recResultId: ").append(toIndentedString(recResultId)).append("\n");
     sb.append("    commentText: ").append(toIndentedString(commentText)).append("\n");
+    sb.append("    instanceId: ").append(toIndentedString(instanceId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

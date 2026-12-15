@@ -56,12 +56,13 @@ import com.finbourne.sdk.JSON;
   @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = InflationCurveData.class, name = "InflationCurveData"),
   @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = IrVolCubeData.class, name = "IrVolCubeData"),
   @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = OpaqueMarketData.class, name = "OpaqueMarketData"),
+  @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = SpreadCurveData.class, name = "SpreadCurveData"),
   @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = YieldCurveData.class, name = "YieldCurveData"),
 })
 
 public class ComplexMarketData {
   /**
-   * Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData.
+   * Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData.
    */
   public enum MarketDataTypeEnum {
     DISCOUNT_FACTOR_CURVE_DATA("DiscountFactorCurveData"),
@@ -92,7 +93,9 @@ public class ComplexMarketData {
     
     CONSTANT_VOLATILITY_SURFACE("ConstantVolatilitySurface"),
     
-    INFLATION_CURVE_DATA("InflationCurveData");
+    INFLATION_CURVE_DATA("InflationCurveData"),
+    
+    SPREAD_CURVE_DATA("SpreadCurveData");
 
     private String value;
 
@@ -134,7 +137,7 @@ public class ComplexMarketData {
   }
 
   /**
-   * Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData.
+   * Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData.
    * @return marketDataType
    */
   @javax.annotation.Nonnull

@@ -1,6 +1,6 @@
 # com.finbourne.sdk.services.lusid.model.BatchReviewRecResultRequest
 classname BatchReviewRecResultRequest
-One item of a batch review request: applies review content to its targeted rec result(s). Exactly  one target, except FixAsGroup/ForceMatch which require two or more. A result id is unique within one  instance. Every item names the rec type of its targets, so a group decision covers results of one rec type  only.
+One item of a batch review request: applies review content to its targeted rec result(s), the instance's own and  those it has adopted. Exactly one target, except FixAsGroup/ForceMatch which require two or more. A result id is  unique within one instance. Every item names the rec type of its targets, so a group decision covers results of one  rec type only.
 
 ## Properties
 
@@ -8,7 +8,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **instanceId** | [**RecInstanceId**](RecInstanceId.md) |  | [default to RecInstanceId]
 **recType** | **String** | The rec type whose results this item targets (e.g. Holding). Available values: Holding, CashHolding, Valuation, InputTransaction, OutputTransaction, SettlementActivity, External, Instrument, LegalEntity, Portfolio, CustomEntity, Person. | [default to String]
-**recResultIds** | **List&lt;String&gt;** | The rec results targeted by this batch item. Exactly one, except FixAsGroup/ForceMatch which require two or more. | [default to List<String>]
+**recResultIds** | **List&lt;String&gt;** | The instance&#39;s own rec results targeted by this batch item, which may be empty when adoptedResults names the targets. Exactly one target across both, except FixAsGroup/ForceMatch which require two or more. | [default to List<String>]
+**adoptedResults** | [**List&lt;BatchReviewAdoptedRecResult&gt;**](BatchReviewAdoptedRecResult.md) | Results of earlier instances that this item&#39;s instance has adopted, decided in this instance&#39;s result set. Optional. Each must have review.adoptedBy naming this item&#39;s instance and be of this item&#39;s rec type. FixAtSource, FixAsGroup and propagateUntil are refused on them. | [optional] [default to List<BatchReviewAdoptedRecResult>]
 **decision** | [**RecResultDecisionUpdate**](RecResultDecisionUpdate.md) |  | [optional] [default to RecResultDecisionUpdate]
 **assignedUser** | [**RecResultAssignmentUpdate**](RecResultAssignmentUpdate.md) |  | [optional] [default to RecResultAssignmentUpdate]
 **assignedRole** | [**RecResultAssignmentUpdate**](RecResultAssignmentUpdate.md) |  | [optional] [default to RecResultAssignmentUpdate]
@@ -24,6 +25,7 @@ import java.net.URI;
 RecInstanceId instanceId = new RecInstanceId();
 String recType = "example recType";
 List<String> recResultIds = new List<String>();
+@javax.annotation.Nullable List<BatchReviewAdoptedRecResult> adoptedResults = new List<BatchReviewAdoptedRecResult>();
 RecResultDecisionUpdate decision = new RecResultDecisionUpdate();
 RecResultAssignmentUpdate assignedUser = new RecResultAssignmentUpdate();
 RecResultAssignmentUpdate assignedRole = new RecResultAssignmentUpdate();
@@ -35,6 +37,7 @@ BatchReviewRecResultRequest batchReviewRecResultRequestInstance = new BatchRevie
     .instanceId(instanceId)
     .recType(recType)
     .recResultIds(recResultIds)
+    .adoptedResults(adoptedResults)
     .decision(decision)
     .assignedUser(assignedUser)
     .assignedRole(assignedRole)

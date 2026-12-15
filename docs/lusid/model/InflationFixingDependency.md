@@ -6,7 +6,7 @@ For indicating a dependency upon an inflation fixing
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**dependencyType** | **String** | Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency. | [default to String]
+**dependencyType** | **String** | Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency. | [default to String]
 **type** | **String** | The Type of fixing (index, ratio or assumption) | [default to String]
 **code** | **String** | The Code of the fixing, typically the index name | [default to String]
 **date** | [**OffsetDateTime**](OffsetDateTime.md) | The effectiveAt of the inflation fixing | [default to OffsetDateTime]

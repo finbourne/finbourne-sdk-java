@@ -16,6 +16,7 @@ import com.finbourne.sdk.services.lusid.model.FeeAccrual;
 import com.finbourne.sdk.services.lusid.model.PreviousShareClassBreakdown;
 import com.finbourne.sdk.services.lusid.model.SeriesBreakdown;
 import com.finbourne.sdk.services.lusid.model.ShareClassAmount;
+import com.finbourne.sdk.services.lusid.model.ShareClassClosure;
 import com.finbourne.sdk.services.lusid.model.ShareClassDealingBreakdown;
 import com.finbourne.sdk.services.lusid.model.ShareClassPnlBreakdown;
 import com.finbourne.sdk.services.lusid.model.UnitisationData;
@@ -56,7 +57,10 @@ import com.finbourne.sdk.JSON;
   ShareClassBreakdown.JSON_PROPERTY_SHARE_CLASS_TO_FUND_FX_RATE,
   ShareClassBreakdown.JSON_PROPERTY_CAPITAL_RATIO,
   ShareClassBreakdown.JSON_PROPERTY_PREVIOUS_SHARE_CLASS_BREAKDOWN,
-  ShareClassBreakdown.JSON_PROPERTY_SERIES_BREAKDOWNS
+  ShareClassBreakdown.JSON_PROPERTY_SERIES_BREAKDOWNS,
+  ShareClassBreakdown.JSON_PROPERTY_NAV_IN_MINOR_UNITS,
+  ShareClassBreakdown.JSON_PROPERTY_CLOSURE,
+  ShareClassBreakdown.JSON_PROPERTY_APPORTIONED_CLOSURE_RESIDUAL
 })
 
 public class ShareClassBreakdown {
@@ -119,6 +123,21 @@ public class ShareClassBreakdown {
   @JsonProperty(JSON_PROPERTY_SERIES_BREAKDOWNS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<SeriesBreakdown> seriesBreakdowns;
+
+  public static final String JSON_PROPERTY_NAV_IN_MINOR_UNITS = "navInMinorUnits";
+  @JsonProperty(JSON_PROPERTY_NAV_IN_MINOR_UNITS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal navInMinorUnits;
+
+  public static final String JSON_PROPERTY_CLOSURE = "closure";
+  @JsonProperty(JSON_PROPERTY_CLOSURE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private ShareClassClosure closure;
+
+  public static final String JSON_PROPERTY_APPORTIONED_CLOSURE_RESIDUAL = "apportionedClosureResidual";
+  @JsonProperty(JSON_PROPERTY_APPORTIONED_CLOSURE_RESIDUAL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private ShareClassAmount apportionedClosureResidual;
 
   public ShareClassBreakdown() {
   }
@@ -383,6 +402,63 @@ public class ShareClassBreakdown {
   }
 
 
+  public ShareClassBreakdown navInMinorUnits(java.math.BigDecimal navInMinorUnits) {
+    this.navInMinorUnits = navInMinorUnits;
+    return this;
+  }
+
+  /**
+   * The share class NAV in the minor units of the fund&#39;s currency, for display and reporting. The figures of a fund&#39;s share classes are shared so that they add up to the fund NAV. Prices, the next valuation point&#39;s opening NAV and holding funds are worked out from the NAV, which is not rounded, and never from this figure. Absent on a valuation point stored before this figure was.
+   * @return navInMinorUnits
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getNavInMinorUnits() {
+    return navInMinorUnits;
+  }
+
+  public void setNavInMinorUnits(java.math.BigDecimal navInMinorUnits) {
+    this.navInMinorUnits = navInMinorUnits;
+  }
+
+
+  public ShareClassBreakdown closure(ShareClassClosure closure) {
+    this.closure = closure;
+    return this;
+  }
+
+  /**
+   * Get closure
+   * @return closure
+   */
+  @javax.annotation.Nullable
+  public ShareClassClosure getClosure() {
+    return closure;
+  }
+
+  public void setClosure(ShareClassClosure closure) {
+    this.closure = closure;
+  }
+
+
+  public ShareClassBreakdown apportionedClosureResidual(ShareClassAmount apportionedClosureResidual) {
+    this.apportionedClosureResidual = apportionedClosureResidual;
+    return this;
+  }
+
+  /**
+   * Get apportionedClosureResidual
+   * @return apportionedClosureResidual
+   */
+  @javax.annotation.Nullable
+  public ShareClassAmount getApportionedClosureResidual() {
+    return apportionedClosureResidual;
+  }
+
+  public void setApportionedClosureResidual(ShareClassAmount apportionedClosureResidual) {
+    this.apportionedClosureResidual = apportionedClosureResidual;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -403,7 +479,10 @@ public class ShareClassBreakdown {
         (this.shareClassToFundFxRate == null ? shareClassBreakdown.shareClassToFundFxRate == null : (shareClassBreakdown.shareClassToFundFxRate != null && this.shareClassToFundFxRate.compareTo(shareClassBreakdown.getShareClassToFundFxRate()) == 0)) &&
         (this.capitalRatio == null ? shareClassBreakdown.capitalRatio == null : (shareClassBreakdown.capitalRatio != null && this.capitalRatio.compareTo(shareClassBreakdown.getCapitalRatio()) == 0)) &&
         Objects.equals(this.previousShareClassBreakdown, shareClassBreakdown.previousShareClassBreakdown) &&
-        Objects.equals(this.seriesBreakdowns, shareClassBreakdown.seriesBreakdowns);
+        Objects.equals(this.seriesBreakdowns, shareClassBreakdown.seriesBreakdowns) &&
+        (this.navInMinorUnits == null ? shareClassBreakdown.navInMinorUnits == null : (shareClassBreakdown.navInMinorUnits != null && this.navInMinorUnits.compareTo(shareClassBreakdown.getNavInMinorUnits()) == 0)) &&
+        Objects.equals(this.closure, shareClassBreakdown.closure) &&
+        Objects.equals(this.apportionedClosureResidual, shareClassBreakdown.apportionedClosureResidual);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -412,7 +491,7 @@ public class ShareClassBreakdown {
 
   @Override
  public int hashCode() {
-    return Objects.hash(backOut, dealing, pnL, gav, fees, nav, unitisation, miscellaneous, shareClassToFundFxRate, capitalRatio, previousShareClassBreakdown, seriesBreakdowns);
+    return Objects.hash(backOut, dealing, pnL, gav, fees, nav, unitisation, miscellaneous, shareClassToFundFxRate, capitalRatio, previousShareClassBreakdown, seriesBreakdowns, navInMinorUnits, closure, apportionedClosureResidual);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -438,6 +517,9 @@ public class ShareClassBreakdown {
     sb.append("    capitalRatio: ").append(toIndentedString(capitalRatio)).append("\n");
     sb.append("    previousShareClassBreakdown: ").append(toIndentedString(previousShareClassBreakdown)).append("\n");
     sb.append("    seriesBreakdowns: ").append(toIndentedString(seriesBreakdowns)).append("\n");
+    sb.append("    navInMinorUnits: ").append(toIndentedString(navInMinorUnits)).append("\n");
+    sb.append("    closure: ").append(toIndentedString(closure)).append("\n");
+    sb.append("    apportionedClosureResidual: ").append(toIndentedString(apportionedClosureResidual)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -138,7 +138,7 @@ public class SettlementInstructionRequest {
   }
 
   /**
-   * Get settlementInstructionId
+   * The instruction identifier. Unique within the portfolio.
    * @return settlementInstructionId
    */
   @javax.annotation.Nonnull
@@ -157,7 +157,7 @@ public class SettlementInstructionRequest {
   }
 
   /**
-   * Get transactionId
+   * The ID for the transaction being instructed.
    * @return transactionId
    */
   @javax.annotation.Nonnull
@@ -176,7 +176,7 @@ public class SettlementInstructionRequest {
   }
 
   /**
-   * Available values: StockSettlement, CashSettlement, DeferredCashReceipt.
+   * A category representing the set of movement types that this instruction applies to. Available values: StockSettlement, CashSettlement, DeferredCashReceipt.
    * @return settlementCategory
    */
   @javax.annotation.Nonnull
@@ -195,7 +195,7 @@ public class SettlementInstructionRequest {
   }
 
   /**
-   * Available values: Complete, CancelAutomatic, Partial.
+   * The type of instruction which can be Complete or CancelAutomatic. Complete means that the instruction is intended to completely settle a settlement bucket. CancelAutomatic means that it is intended to cancel Automatic settlement. Available values: Complete, CancelAutomatic, Partial.
    * @return instructionType
    */
   @javax.annotation.Nullable
@@ -222,7 +222,7 @@ public class SettlementInstructionRequest {
   }
 
   /**
-   * Get instrumentIdentifiers
+   * A set of instrument identifiers that can resolve the settlement instruction to a unique instrument.
    * @return instrumentIdentifiers
    */
   @javax.annotation.Nonnull
@@ -241,7 +241,7 @@ public class SettlementInstructionRequest {
   }
 
   /**
-   * Get contractualSettlementDate
+   * The contractual settlement date. Used to match the instruction to the correct settlement bucket. Required when the portfolio&#39;s settlement method for the instruction&#39;s settlement category is Automatic, or when that category has an override settlement method, whatever value the override returns and whatever the transaction type. An instruction without the date is then refused. The date can be left out only when the settlement method for the category is Instructed and the category has no override settlement method. An instruction of type CancelAutomatic always needs the date, and it must equal the actual settlement date. A date that differs from the transaction&#39;s settlement date is accepted, but the instruction then does not match the settlement bucket and does not settle it.
    * @return contractualSettlementDate
    */
   @javax.annotation.Nullable
@@ -260,7 +260,7 @@ public class SettlementInstructionRequest {
   }
 
   /**
-   * Get actualSettlementDate
+   * The date that settlement takes place.
    * @return actualSettlementDate
    */
   @javax.annotation.Nonnull
@@ -279,7 +279,7 @@ public class SettlementInstructionRequest {
   }
 
   /**
-   * Get units
+   * The number of units for the instruction.
    * @return units
    */
   @javax.annotation.Nonnull
@@ -306,7 +306,7 @@ public class SettlementInstructionRequest {
   }
 
   /**
-   * Get subHoldingKeyOverrides
+   * Allows one or more sub-holding keys to be overridden for any movement being settled by an instruction. Providing a key and value will set the sub-holding key to the specified value; Providing a key only will nullify the sub-holding key. Not referenced sub-holding keys will not be impacted. 
    * @return subHoldingKeyOverrides
    */
   @javax.annotation.Nullable
@@ -344,7 +344,7 @@ public class SettlementInstructionRequest {
   }
 
   /**
-   * Get instructionToPortfolioRate
+   * The exchange rate between the Settlement Instruction and Portfolio.
    * @return instructionToPortfolioRate
    */
   @javax.annotation.Nullable
@@ -390,7 +390,7 @@ public class SettlementInstructionRequest {
   }
 
   /**
-   * Get properties
+   * A list of unique settlement instruction properties and associated values to store for the instruction. Each property must be from the &#39;SettlementInstruction&#39; domain.
    * @return properties
    */
   @javax.annotation.Nullable
@@ -409,7 +409,7 @@ public class SettlementInstructionRequest {
   }
 
   /**
-   * Get applyTolerance
+   * Whether the portfolio&#39;s settlement tolerance may be applied to this instruction. If not provided, a new instruction defaults to true and an existing instruction keeps its current value.
    * @return applyTolerance
    */
   @javax.annotation.Nullable

@@ -71,6 +71,7 @@ import com.finbourne.sdk.JSON;
   Fund.JSON_PROPERTY_TAX_TRANSPARENCY,
   Fund.JSON_PROPERTY_INCEPTION_DATE,
   Fund.JSON_PROPERTY_DECIMAL_PLACES,
+  Fund.JSON_PROPERTY_SHARE_CLASS_CLOSURE_TOLERANCE,
   Fund.JSON_PROPERTY_YEAR_END_DATE,
   Fund.JSON_PROPERTY_PRIMARY_NAV_TYPE,
   Fund.JSON_PROPERTY_ADDITIONAL_NAV_TYPES,
@@ -166,6 +167,11 @@ public class Fund {
   @JsonProperty(JSON_PROPERTY_DECIMAL_PLACES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Integer decimalPlaces;
+
+  public static final String JSON_PROPERTY_SHARE_CLASS_CLOSURE_TOLERANCE = "shareClassClosureTolerance";
+  @JsonProperty(JSON_PROPERTY_SHARE_CLASS_CLOSURE_TOLERANCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal shareClassClosureTolerance;
 
   public static final String JSON_PROPERTY_YEAR_END_DATE = "yearEndDate";
   @JsonProperty(JSON_PROPERTY_YEAR_END_DATE)
@@ -558,6 +564,25 @@ public class Fund {
 
   public void setDecimalPlaces(Integer decimalPlaces) {
     this.decimalPlaces = decimalPlaces;
+  }
+
+
+  public Fund shareClassClosureTolerance(java.math.BigDecimal shareClassClosureTolerance) {
+    this.shareClassClosureTolerance = shareClassClosureTolerance;
+    return this;
+  }
+
+  /**
+   * The largest residual NAV, as an absolute amount in the Fund&#39;s base currency, that a share class redeemed to zero units in issue has written off to the Fund automatically at the valuation point where it reaches zero units. The residual is compared after rounding to the base currency&#39;s minor unit, half away from zero, so a tolerance of zero still writes off a residual that rounds to nothing in that currency and keeps one of half a minor unit or more. A residual above the tolerance stays on the class and the valuation point carries a diagnostic. Cannot be negative. Optional; defaults to 10.
+   * @return shareClassClosureTolerance
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getShareClassClosureTolerance() {
+    return shareClassClosureTolerance;
+  }
+
+  public void setShareClassClosureTolerance(java.math.BigDecimal shareClassClosureTolerance) {
+    this.shareClassClosureTolerance = shareClassClosureTolerance;
   }
 
 
@@ -975,6 +1000,7 @@ public class Fund {
         Objects.equals(this.taxTransparency, fund.taxTransparency) &&
         Objects.equals(this.inceptionDate, fund.inceptionDate) &&
         Objects.equals(this.decimalPlaces, fund.decimalPlaces) &&
+        (this.shareClassClosureTolerance == null ? fund.shareClassClosureTolerance == null : (fund.shareClassClosureTolerance != null && this.shareClassClosureTolerance.compareTo(fund.getShareClassClosureTolerance()) == 0)) &&
         Objects.equals(this.yearEndDate, fund.yearEndDate) &&
         Objects.equals(this.primaryNavType, fund.primaryNavType) &&
         Objects.equals(this.additionalNavTypes, fund.additionalNavTypes) &&
@@ -1001,7 +1027,7 @@ public class Fund {
 
   @Override
  public int hashCode() {
-    return Objects.hash(href, id, displayName, description, baseCurrency, investorStructure, portfolioIds, fundConfigurationId, shortCode, aborId, shareClassInstruments, type, taxTransparency, inceptionDate, decimalPlaces, yearEndDate, primaryNavType, additionalNavTypes, properties, createInstrument, instrumentScope, allocationGroups, shareClasses, fundInstrument, pricingMethodology, reportingPrices, dealingEstimates, version, whtParameters, valuationTemplateId, partnershipAccountingPortfolioId, timeZoneConventions, links);
+    return Objects.hash(href, id, displayName, description, baseCurrency, investorStructure, portfolioIds, fundConfigurationId, shortCode, aborId, shareClassInstruments, type, taxTransparency, inceptionDate, decimalPlaces, shareClassClosureTolerance, yearEndDate, primaryNavType, additionalNavTypes, properties, createInstrument, instrumentScope, allocationGroups, shareClasses, fundInstrument, pricingMethodology, reportingPrices, dealingEstimates, version, whtParameters, valuationTemplateId, partnershipAccountingPortfolioId, timeZoneConventions, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1030,6 +1056,7 @@ public class Fund {
     sb.append("    taxTransparency: ").append(toIndentedString(taxTransparency)).append("\n");
     sb.append("    inceptionDate: ").append(toIndentedString(inceptionDate)).append("\n");
     sb.append("    decimalPlaces: ").append(toIndentedString(decimalPlaces)).append("\n");
+    sb.append("    shareClassClosureTolerance: ").append(toIndentedString(shareClassClosureTolerance)).append("\n");
     sb.append("    yearEndDate: ").append(toIndentedString(yearEndDate)).append("\n");
     sb.append("    primaryNavType: ").append(toIndentedString(primaryNavType)).append("\n");
     sb.append("    additionalNavTypes: ").append(toIndentedString(additionalNavTypes)).append("\n");

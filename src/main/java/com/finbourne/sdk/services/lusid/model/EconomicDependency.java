@@ -55,12 +55,13 @@ import com.finbourne.sdk.JSON;
   @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = IrVolDependency.class, name = "IrVolDependency"),
   @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = OpaqueDependency.class, name = "OpaqueDependency"),
   @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = QuoteDependency.class, name = "QuoteDependency"),
+  @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = SpreadCurveDependency.class, name = "SpreadCurveDependency"),
   @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = VendorDependency.class, name = "VendorDependency"),
 })
 
 public class EconomicDependency {
   /**
-   * Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency.
+   * Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency.
    */
   public enum DependencyTypeEnum {
     OPAQUE_DEPENDENCY("OpaqueDependency"),
@@ -89,7 +90,9 @@ public class EconomicDependency {
     
     CALENDAR_DEPENDENCY("CalendarDependency"),
     
-    INFLATION_FIXING_DEPENDENCY("InflationFixingDependency");
+    INFLATION_FIXING_DEPENDENCY("InflationFixingDependency"),
+    
+    SPREAD_CURVE_DEPENDENCY("SpreadCurveDependency");
 
     private String value;
 
@@ -131,7 +134,7 @@ public class EconomicDependency {
   }
 
   /**
-   * Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency.
+   * Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency.
    * @return dependencyType
    */
   @javax.annotation.Nonnull

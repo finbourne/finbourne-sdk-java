@@ -12,6 +12,7 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.BatchReviewAdoptedRecResult;
 import com.finbourne.sdk.services.lusid.model.PerpetualProperty;
 import com.finbourne.sdk.services.lusid.model.RecInstanceId;
 import com.finbourne.sdk.services.lusid.model.RecResultAssignmentUpdate;
@@ -37,12 +38,13 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * One item of a batch review request: applies review content to its targeted rec result(s). Exactly  one target, except FixAsGroup/ForceMatch which require two or more. A result id is unique within one  instance. Every item names the rec type of its targets, so a group decision covers results of one rec type  only.
+ * One item of a batch review request: applies review content to its targeted rec result(s), the instance&#39;s own and  those it has adopted. Exactly one target, except FixAsGroup/ForceMatch which require two or more. A result id is  unique within one instance. Every item names the rec type of its targets, so a group decision covers results of one  rec type only.
  */
 @JsonPropertyOrder({
   BatchReviewRecResultRequest.JSON_PROPERTY_INSTANCE_ID,
   BatchReviewRecResultRequest.JSON_PROPERTY_REC_TYPE,
   BatchReviewRecResultRequest.JSON_PROPERTY_REC_RESULT_IDS,
+  BatchReviewRecResultRequest.JSON_PROPERTY_ADOPTED_RESULTS,
   BatchReviewRecResultRequest.JSON_PROPERTY_DECISION,
   BatchReviewRecResultRequest.JSON_PROPERTY_ASSIGNED_USER,
   BatchReviewRecResultRequest.JSON_PROPERTY_ASSIGNED_ROLE,
@@ -65,6 +67,11 @@ public class BatchReviewRecResultRequest {
   @JsonProperty(JSON_PROPERTY_REC_RESULT_IDS)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private List<String> recResultIds = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_ADOPTED_RESULTS = "adoptedResults";
+  @JsonProperty(JSON_PROPERTY_ADOPTED_RESULTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<BatchReviewAdoptedRecResult> adoptedResults;
 
   public static final String JSON_PROPERTY_DECISION = "decision";
   @JsonProperty(JSON_PROPERTY_DECISION)
@@ -146,7 +153,7 @@ public class BatchReviewRecResultRequest {
   }
 
   /**
-   * The rec results targeted by this batch item. Exactly one, except FixAsGroup/ForceMatch which require two or more.
+   * The instance&#39;s own rec results targeted by this batch item, which may be empty when adoptedResults names the targets. Exactly one target across both, except FixAsGroup/ForceMatch which require two or more.
    * @return recResultIds
    */
   @javax.annotation.Nonnull
@@ -156,6 +163,33 @@ public class BatchReviewRecResultRequest {
 
   public void setRecResultIds(List<String> recResultIds) {
     this.recResultIds = recResultIds;
+  }
+
+
+  public BatchReviewRecResultRequest adoptedResults(List<BatchReviewAdoptedRecResult> adoptedResults) {
+    this.adoptedResults = adoptedResults;
+    return this;
+  }
+
+  public BatchReviewRecResultRequest addAdoptedResultsItem(BatchReviewAdoptedRecResult adoptedResultsItem) {
+    if (this.adoptedResults == null) {
+      this.adoptedResults = new ArrayList<>();
+    }
+    this.adoptedResults.add(adoptedResultsItem);
+    return this;
+  }
+
+  /**
+   * Results of earlier instances that this item&#39;s instance has adopted, decided in this instance&#39;s result set. Optional. Each must have review.adoptedBy naming this item&#39;s instance and be of this item&#39;s rec type. FixAtSource, FixAsGroup and propagateUntil are refused on them.
+   * @return adoptedResults
+   */
+  @javax.annotation.Nullable
+  public List<BatchReviewAdoptedRecResult> getAdoptedResults() {
+    return adoptedResults;
+  }
+
+  public void setAdoptedResults(List<BatchReviewAdoptedRecResult> adoptedResults) {
+    this.adoptedResults = adoptedResults;
   }
 
 
@@ -274,6 +308,7 @@ public class BatchReviewRecResultRequest {
     return Objects.equals(this.instanceId, batchReviewRecResultRequest.instanceId) &&
         Objects.equals(this.recType, batchReviewRecResultRequest.recType) &&
         Objects.equals(this.recResultIds, batchReviewRecResultRequest.recResultIds) &&
+        Objects.equals(this.adoptedResults, batchReviewRecResultRequest.adoptedResults) &&
         Objects.equals(this.decision, batchReviewRecResultRequest.decision) &&
         Objects.equals(this.assignedUser, batchReviewRecResultRequest.assignedUser) &&
         Objects.equals(this.assignedRole, batchReviewRecResultRequest.assignedRole) &&
@@ -287,7 +322,7 @@ public class BatchReviewRecResultRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(instanceId, recType, recResultIds, decision, assignedUser, assignedRole, addCommentText, properties);
+    return Objects.hash(instanceId, recType, recResultIds, adoptedResults, decision, assignedUser, assignedRole, addCommentText, properties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -304,6 +339,7 @@ public class BatchReviewRecResultRequest {
     sb.append("    instanceId: ").append(toIndentedString(instanceId)).append("\n");
     sb.append("    recType: ").append(toIndentedString(recType)).append("\n");
     sb.append("    recResultIds: ").append(toIndentedString(recResultIds)).append("\n");
+    sb.append("    adoptedResults: ").append(toIndentedString(adoptedResults)).append("\n");
     sb.append("    decision: ").append(toIndentedString(decision)).append("\n");
     sb.append("    assignedUser: ").append(toIndentedString(assignedUser)).append("\n");
     sb.append("    assignedRole: ").append(toIndentedString(assignedRole)).append("\n");

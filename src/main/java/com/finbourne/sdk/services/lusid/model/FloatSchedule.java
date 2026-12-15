@@ -62,7 +62,8 @@ import com.finbourne.sdk.JSON;
   FloatSchedule.JSON_PROPERTY_USE_ANNUALISED_DIRECT_RATES,
   FloatSchedule.JSON_PROPERTY_CAP_RATE,
   FloatSchedule.JSON_PROPERTY_FLOOR_RATE,
-  FloatSchedule.JSON_PROPERTY_SCHEDULE_ID
+  FloatSchedule.JSON_PROPERTY_SCHEDULE_ID,
+  FloatSchedule.JSON_PROPERTY_COUPON_DAY_COUNT_SOURCE
 })
 
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(
@@ -181,6 +182,11 @@ public class FloatSchedule extends Schedule {
   @JsonProperty(JSON_PROPERTY_SCHEDULE_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String scheduleId;
+
+  public static final String JSON_PROPERTY_COUPON_DAY_COUNT_SOURCE = "couponDayCountSource";
+  @JsonProperty(JSON_PROPERTY_COUPON_DAY_COUNT_SOURCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String couponDayCountSource;
 
   public FloatSchedule() {
   }
@@ -603,6 +609,25 @@ public class FloatSchedule extends Schedule {
   }
 
 
+  public FloatSchedule couponDayCountSource(String couponDayCountSource) {
+    this.couponDayCountSource = couponDayCountSource;
+    return this;
+  }
+
+  /**
+   * Optional. The day count the coupon amount is calculated on. Supported values are:  Index &#x3D; the day count of the index conventions. This is the default.  Flow &#x3D; the day count of the flow conventions. The accrued interest is calculated on it too, unless the flow conventions set an accrual day count.  The day count of the index conventions governs fixing, forward projection and compounding whichever is chosen. Available values: Index, Flow.
+   * @return couponDayCountSource
+   */
+  @javax.annotation.Nullable
+  public String getCouponDayCountSource() {
+    return couponDayCountSource;
+  }
+
+  public void setCouponDayCountSource(String couponDayCountSource) {
+    this.couponDayCountSource = couponDayCountSource;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -634,6 +659,7 @@ public class FloatSchedule extends Schedule {
         (this.capRate == null ? floatSchedule.capRate == null : (floatSchedule.capRate != null && this.capRate.compareTo(floatSchedule.getCapRate()) == 0)) &&
         (this.floorRate == null ? floatSchedule.floorRate == null : (floatSchedule.floorRate != null && this.floorRate.compareTo(floatSchedule.getFloorRate()) == 0)) &&
         Objects.equals(this.scheduleId, floatSchedule.scheduleId) &&
+        Objects.equals(this.couponDayCountSource, floatSchedule.couponDayCountSource) &&
         super.equals(o);
   }
 
@@ -643,7 +669,7 @@ public class FloatSchedule extends Schedule {
 
   @Override
  public int hashCode() {
-    return Objects.hash(startDate, maturityDate, flowConventions, conventionName, exDividendDays, indexConventionName, indexConventions, notional, paymentCurrency, spread, stubType, firstCouponPayDate, secondPeriodStartDate, penultimateCouponPayDate, lastPeriodStartDate, exDividendConfiguration, compounding, resetConvention, useAnnualisedDirectRates, capRate, floorRate, scheduleId, super.hashCode());
+    return Objects.hash(startDate, maturityDate, flowConventions, conventionName, exDividendDays, indexConventionName, indexConventions, notional, paymentCurrency, spread, stubType, firstCouponPayDate, secondPeriodStartDate, penultimateCouponPayDate, lastPeriodStartDate, exDividendConfiguration, compounding, resetConvention, useAnnualisedDirectRates, capRate, floorRate, scheduleId, couponDayCountSource, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -680,6 +706,7 @@ public class FloatSchedule extends Schedule {
     sb.append("    capRate: ").append(toIndentedString(capRate)).append("\n");
     sb.append("    floorRate: ").append(toIndentedString(floorRate)).append("\n");
     sb.append("    scheduleId: ").append(toIndentedString(scheduleId)).append("\n");
+    sb.append("    couponDayCountSource: ").append(toIndentedString(couponDayCountSource)).append("\n");
     sb.append("}");
     return sb.toString();
   }

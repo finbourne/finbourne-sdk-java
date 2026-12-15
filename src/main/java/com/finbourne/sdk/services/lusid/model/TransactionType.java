@@ -14,6 +14,7 @@ package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.Link;
 import com.finbourne.sdk.services.lusid.model.PerpetualProperty;
+import com.finbourne.sdk.services.lusid.model.ResponseMetaData;
 import com.finbourne.sdk.services.lusid.model.TransactionTypeAlias;
 import com.finbourne.sdk.services.lusid.model.TransactionTypeCalculation;
 import com.finbourne.sdk.services.lusid.model.TransactionTypeMovement;
@@ -48,6 +49,7 @@ import com.finbourne.sdk.JSON;
   TransactionType.JSON_PROPERTY_PROPERTIES,
   TransactionType.JSON_PROPERTY_CALCULATIONS,
   TransactionType.JSON_PROPERTY_SCOPE,
+  TransactionType.JSON_PROPERTY_METADATA,
   TransactionType.JSON_PROPERTY_LINKS
 })
 
@@ -76,6 +78,11 @@ public class TransactionType {
   @JsonProperty(JSON_PROPERTY_SCOPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String scope;
+
+  public static final String JSON_PROPERTY_METADATA = "metadata";
+  @JsonProperty(JSON_PROPERTY_METADATA)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Map<String, List<ResponseMetaData>> metadata;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -212,6 +219,33 @@ public class TransactionType {
   }
 
 
+  public TransactionType metadata(Map<String, List<ResponseMetaData>> metadata) {
+    this.metadata = metadata;
+    return this;
+  }
+
+  public TransactionType putMetadataItem(String key, List<ResponseMetaData> metadataItem) {
+    if (this.metadata == null) {
+      this.metadata = new HashMap<>();
+    }
+    this.metadata.put(key, metadataItem);
+    return this;
+  }
+
+  /**
+   * Contains warnings related to the transaction type as saved, such as a copy of a platform transaction type whose movement lacks an option the platform&#39;s type now carries.
+   * @return metadata
+   */
+  @javax.annotation.Nullable
+  public Map<String, List<ResponseMetaData>> getMetadata() {
+    return metadata;
+  }
+
+  public void setMetadata(Map<String, List<ResponseMetaData>> metadata) {
+    this.metadata = metadata;
+  }
+
+
   public TransactionType links(List<Link> links) {
     this.links = links;
     return this;
@@ -253,6 +287,7 @@ public class TransactionType {
         Objects.equals(this.properties, transactionType.properties) &&
         Objects.equals(this.calculations, transactionType.calculations) &&
         Objects.equals(this.scope, transactionType.scope) &&
+        Objects.equals(this.metadata, transactionType.metadata) &&
         Objects.equals(this.links, transactionType.links);
   }
 
@@ -262,7 +297,7 @@ public class TransactionType {
 
   @Override
  public int hashCode() {
-    return Objects.hash(aliases, movements, properties, calculations, scope, links);
+    return Objects.hash(aliases, movements, properties, calculations, scope, metadata, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -281,6 +316,7 @@ public class TransactionType {
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
     sb.append("    calculations: ").append(toIndentedString(calculations)).append("\n");
     sb.append("    scope: ").append(toIndentedString(scope)).append("\n");
+    sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

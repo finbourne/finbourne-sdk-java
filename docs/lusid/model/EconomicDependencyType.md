@@ -29,6 +29,7 @@ EconomicDependencyType method = EconomicDependencyType.QUOTE_DEPENDENCY;
 EconomicDependencyType method = EconomicDependencyType.VENDOR;
 EconomicDependencyType method = EconomicDependencyType.CALENDAR_DEPENDENCY;
 EconomicDependencyType method = EconomicDependencyType.INFLATION_FIXING_DEPENDENCY;
+EconomicDependencyType method = EconomicDependencyType.SPREAD_CURVE_DEPENDENCY;
 ```
 
 

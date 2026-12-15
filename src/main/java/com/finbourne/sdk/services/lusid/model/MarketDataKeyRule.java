@@ -12,9 +12,12 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.SpreadCurveReference;
 import java.io.IOException;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
@@ -45,7 +48,8 @@ import com.finbourne.sdk.JSON;
   MarketDataKeyRule.JSON_PROPERTY_PRICE_SOURCE,
   MarketDataKeyRule.JSON_PROPERTY_MASK,
   MarketDataKeyRule.JSON_PROPERTY_SOURCE_SYSTEM,
-  MarketDataKeyRule.JSON_PROPERTY_FALL_THROUGH_ON_ACCESS_DENIED
+  MarketDataKeyRule.JSON_PROPERTY_FALL_THROUGH_ON_ACCESS_DENIED,
+  MarketDataKeyRule.JSON_PROPERTY_SPREAD_CURVES
 })
 
 public class MarketDataKeyRule {
@@ -183,6 +187,11 @@ public class MarketDataKeyRule {
   @JsonProperty(JSON_PROPERTY_FALL_THROUGH_ON_ACCESS_DENIED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean fallThroughOnAccessDenied;
+
+  public static final String JSON_PROPERTY_SPREAD_CURVES = "spreadCurves";
+  @JsonProperty(JSON_PROPERTY_SPREAD_CURVES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<SpreadCurveReference> spreadCurves;
 
   public MarketDataKeyRule() {
   }
@@ -396,6 +405,33 @@ public class MarketDataKeyRule {
   }
 
 
+  public MarketDataKeyRule spreadCurves(List<SpreadCurveReference> spreadCurves) {
+    this.spreadCurves = spreadCurves;
+    return this;
+  }
+
+  public MarketDataKeyRule addSpreadCurvesItem(SpreadCurveReference spreadCurvesItem) {
+    if (this.spreadCurves == null) {
+      this.spreadCurves = new ArrayList<>();
+    }
+    this.spreadCurves.add(spreadCurvesItem);
+    return this;
+  }
+
+  /**
+   * The stored spread curves to add to the rates curve this rule selects, in order. Valuation and risk are  then computed on the sum, for the instruments this rule applies to.  Optional. It is only valid on a rule whose key selects a rates curve, i.e. a key that starts with \&quot;Rates.\&quot;.  If given it must name at least one spread curve. A single spread curve may be of any kind. More than one  can be added together only when each is a ZeroRate spread with Continuous compounding.
+   * @return spreadCurves
+   */
+  @javax.annotation.Nullable
+  public List<SpreadCurveReference> getSpreadCurves() {
+    return spreadCurves;
+  }
+
+  public void setSpreadCurves(List<SpreadCurveReference> spreadCurves) {
+    this.spreadCurves = spreadCurves;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -415,7 +451,8 @@ public class MarketDataKeyRule {
         Objects.equals(this.priceSource, marketDataKeyRule.priceSource) &&
         Objects.equals(this.mask, marketDataKeyRule.mask) &&
         Objects.equals(this.sourceSystem, marketDataKeyRule.sourceSystem) &&
-        Objects.equals(this.fallThroughOnAccessDenied, marketDataKeyRule.fallThroughOnAccessDenied);
+        Objects.equals(this.fallThroughOnAccessDenied, marketDataKeyRule.fallThroughOnAccessDenied) &&
+        Objects.equals(this.spreadCurves, marketDataKeyRule.spreadCurves);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -424,7 +461,7 @@ public class MarketDataKeyRule {
 
   @Override
  public int hashCode() {
-    return Objects.hash(key, supplier, dataScope, quoteType, field, quoteInterval, asAt, priceSource, mask, sourceSystem, fallThroughOnAccessDenied);
+    return Objects.hash(key, supplier, dataScope, quoteType, field, quoteInterval, asAt, priceSource, mask, sourceSystem, fallThroughOnAccessDenied, spreadCurves);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -449,6 +486,7 @@ public class MarketDataKeyRule {
     sb.append("    mask: ").append(toIndentedString(mask)).append("\n");
     sb.append("    sourceSystem: ").append(toIndentedString(sourceSystem)).append("\n");
     sb.append("    fallThroughOnAccessDenied: ").append(toIndentedString(fallThroughOnAccessDenied)).append("\n");
+    sb.append("    spreadCurves: ").append(toIndentedString(spreadCurves)).append("\n");
     sb.append("}");
     return sb.toString();
   }

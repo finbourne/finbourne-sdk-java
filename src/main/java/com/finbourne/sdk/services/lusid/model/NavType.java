@@ -66,7 +66,8 @@ import com.finbourne.sdk.JSON;
   NavType.JSON_PROPERTY_NOTIONAL_DEALING_COST_TABLE_ID,
   NavType.JSON_PROPERTY_VALUATION_TEMPLATE_ID,
   NavType.JSON_PROPERTY_CHARGEABLE_GAINS_REGIME,
-  NavType.JSON_PROPERTY_CASH_COST_RELIEF_METHOD
+  NavType.JSON_PROPERTY_CASH_COST_RELIEF_METHOD,
+  NavType.JSON_PROPERTY_SHARE_CLASS_CLOSURE_RESIDUAL_ACCOUNT
 })
 
 public class NavType {
@@ -204,6 +205,11 @@ public class NavType {
   @JsonProperty(JSON_PROPERTY_CASH_COST_RELIEF_METHOD)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String cashCostReliefMethod;
+
+  public static final String JSON_PROPERTY_SHARE_CLASS_CLOSURE_RESIDUAL_ACCOUNT = "shareClassClosureResidualAccount";
+  @JsonProperty(JSON_PROPERTY_SHARE_CLASS_CLOSURE_RESIDUAL_ACCOUNT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String shareClassClosureResidualAccount;
 
   public NavType() {
   }
@@ -745,6 +751,25 @@ public class NavType {
   }
 
 
+  public NavType shareClassClosureResidualAccount(String shareClassClosureResidualAccount) {
+    this.shareClassClosureResidualAccount = shareClassClosureResidualAccount;
+    return this;
+  }
+
+  /**
+   * The code of the account in this Nav Type&#39;s chart of accounts that a share class&#39;s residual NAV is written off into when the class is redeemed to zero units in issue with a residual within the Fund&#39;s share class closure tolerance: a fund-level P&amp;L account, so the residual is apportioned to the remaining classes like any other fund P&amp;L. System journal entry lines book the residual on it twice, under the class&#39;s key and at fund level, so the class gives it up and the fund takes it with dealing untouched; they appear in the journal entry lines and trial balance from the valuation point that wrote it off onwards. Omit it to leave such a class keeping its residual, which the valuation point reports.
+   * @return shareClassClosureResidualAccount
+   */
+  @javax.annotation.Nullable
+  public String getShareClassClosureResidualAccount() {
+    return shareClassClosureResidualAccount;
+  }
+
+  public void setShareClassClosureResidualAccount(String shareClassClosureResidualAccount) {
+    this.shareClassClosureResidualAccount = shareClassClosureResidualAccount;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -780,7 +805,8 @@ public class NavType {
         Objects.equals(this.notionalDealingCostTableId, navType.notionalDealingCostTableId) &&
         Objects.equals(this.valuationTemplateId, navType.valuationTemplateId) &&
         Objects.equals(this.chargeableGainsRegime, navType.chargeableGainsRegime) &&
-        Objects.equals(this.cashCostReliefMethod, navType.cashCostReliefMethod);
+        Objects.equals(this.cashCostReliefMethod, navType.cashCostReliefMethod) &&
+        Objects.equals(this.shareClassClosureResidualAccount, navType.shareClassClosureResidualAccount);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -789,7 +815,7 @@ public class NavType {
 
   @Override
  public int hashCode() {
-    return Objects.hash(status, reportingFromValuationPointCode, code, displayName, description, chartOfAccountsId, postingModuleCodes, cleardownModuleCodes, settlementConfiguration, valuationRecipeId, holdingRecipeId, accountingMethod, subHoldingKeys, amortisationMethod, amortisationHorizon, transactionTypeScope, cashGainLossCalculationDate, amortisationRuleSetId, leaderNavTypeCode, transactionTemplateScope, transactionExclusionFilter, pricingBasis, swingPricing, notionalDealingCostTableId, valuationTemplateId, chargeableGainsRegime, cashCostReliefMethod);
+    return Objects.hash(status, reportingFromValuationPointCode, code, displayName, description, chartOfAccountsId, postingModuleCodes, cleardownModuleCodes, settlementConfiguration, valuationRecipeId, holdingRecipeId, accountingMethod, subHoldingKeys, amortisationMethod, amortisationHorizon, transactionTypeScope, cashGainLossCalculationDate, amortisationRuleSetId, leaderNavTypeCode, transactionTemplateScope, transactionExclusionFilter, pricingBasis, swingPricing, notionalDealingCostTableId, valuationTemplateId, chargeableGainsRegime, cashCostReliefMethod, shareClassClosureResidualAccount);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -830,6 +856,7 @@ public class NavType {
     sb.append("    valuationTemplateId: ").append(toIndentedString(valuationTemplateId)).append("\n");
     sb.append("    chargeableGainsRegime: ").append(toIndentedString(chargeableGainsRegime)).append("\n");
     sb.append("    cashCostReliefMethod: ").append(toIndentedString(cashCostReliefMethod)).append("\n");
+    sb.append("    shareClassClosureResidualAccount: ").append(toIndentedString(shareClassClosureResidualAccount)).append("\n");
     sb.append("}");
     return sb.toString();
   }

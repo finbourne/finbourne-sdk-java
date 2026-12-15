@@ -17,6 +17,7 @@ import com.finbourne.sdk.services.lusid.model.AllocationEventBookingError;
 import com.finbourne.sdk.services.lusid.model.AllocationEventBookingWarning;
 import com.finbourne.sdk.services.lusid.model.AllocationEventComponent;
 import com.finbourne.sdk.services.lusid.model.AllocationEventDealFunding;
+import com.finbourne.sdk.services.lusid.model.AllocationEventDealReset;
 import com.finbourne.sdk.services.lusid.model.AllocationEventDefaulter;
 import com.finbourne.sdk.services.lusid.model.AllocationEventEqualisation;
 import com.finbourne.sdk.services.lusid.model.AllocationEventReceipt;
@@ -93,6 +94,7 @@ import com.finbourne.sdk.JSON;
   AllocationEvent.JSON_PROPERTY_DEFAULTED_EVENT_ID,
   AllocationEvent.JSON_PROPERTY_DEFAULTERS,
   AllocationEvent.JSON_PROPERTY_UNCOVERED_SHORTFALL,
+  AllocationEvent.JSON_PROPERTY_DEAL_RESETS,
   AllocationEvent.JSON_PROPERTY_LINKS
 })
 
@@ -281,6 +283,11 @@ public class AllocationEvent {
   @JsonProperty(JSON_PROPERTY_UNCOVERED_SHORTFALL)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal uncoveredShortfall;
+
+  public static final String JSON_PROPERTY_DEAL_RESETS = "dealResets";
+  @JsonProperty(JSON_PROPERTY_DEAL_RESETS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<AllocationEventDealReset> dealResets;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -1089,6 +1096,33 @@ public class AllocationEvent {
   }
 
 
+  public AllocationEvent dealResets(List<AllocationEventDealReset> dealResets) {
+    this.dealResets = dealResets;
+    return this;
+  }
+
+  public AllocationEvent addDealResetsItem(AllocationEventDealReset dealResetsItem) {
+    if (this.dealResets == null) {
+      this.dealResets = new ArrayList<>();
+    }
+    this.dealResets.add(dealResetsItem);
+    return this;
+  }
+
+  /**
+   * For an Equalisation event, what the close moved of each commitment line&#39;s paid-in in each deal and at fund level, so that after it every line holds its share, by paid-in after the close, of each deal&#39;s total and of fund level. LUSID works these out when the event is computed; they cannot be supplied. Empty on every other event, and on an Equalisation computed before they were kept.
+   * @return dealResets
+   */
+  @javax.annotation.Nullable
+  public List<AllocationEventDealReset> getDealResets() {
+    return dealResets;
+  }
+
+  public void setDealResets(List<AllocationEventDealReset> dealResets) {
+    this.dealResets = dealResets;
+  }
+
+
   public AllocationEvent links(List<Link> links) {
     this.links = links;
     return this;
@@ -1162,6 +1196,7 @@ public class AllocationEvent {
         Objects.equals(this.defaultedEventId, allocationEvent.defaultedEventId) &&
         Objects.equals(this.defaulters, allocationEvent.defaulters) &&
         (this.uncoveredShortfall == null ? allocationEvent.uncoveredShortfall == null : (allocationEvent.uncoveredShortfall != null && this.uncoveredShortfall.compareTo(allocationEvent.getUncoveredShortfall()) == 0)) &&
+        Objects.equals(this.dealResets, allocationEvent.dealResets) &&
         Objects.equals(this.links, allocationEvent.links);
   }
 
@@ -1171,7 +1206,7 @@ public class AllocationEvent {
 
   @Override
  public int hashCode() {
-    return Objects.hash(href, id, description, allocationMapId, eventType, amount, currency, eventDate, status, basisSource, allocations, bookingReference, bookedAt, reallocationReason, components, residuals, basisDiagnostics, writtenIds, bookingErrors, warnings, transfers, equalisation, useOfProceeds, dealFunding, version, parentAllocationEventId, replaces, reversal, noticeDate, dueDate, settlementDate, receipts, refundPayments, transferees, defaultedEventId, defaulters, uncoveredShortfall, links);
+    return Objects.hash(href, id, description, allocationMapId, eventType, amount, currency, eventDate, status, basisSource, allocations, bookingReference, bookedAt, reallocationReason, components, residuals, basisDiagnostics, writtenIds, bookingErrors, warnings, transfers, equalisation, useOfProceeds, dealFunding, version, parentAllocationEventId, replaces, reversal, noticeDate, dueDate, settlementDate, receipts, refundPayments, transferees, defaultedEventId, defaulters, uncoveredShortfall, dealResets, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1222,6 +1257,7 @@ public class AllocationEvent {
     sb.append("    defaultedEventId: ").append(toIndentedString(defaultedEventId)).append("\n");
     sb.append("    defaulters: ").append(toIndentedString(defaulters)).append("\n");
     sb.append("    uncoveredShortfall: ").append(toIndentedString(uncoveredShortfall)).append("\n");
+    sb.append("    dealResets: ").append(toIndentedString(dealResets)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

@@ -68,6 +68,7 @@ import com.finbourne.sdk.JSON;
   FundConfiguration.JSON_PROPERTY_FUND_TERMS,
   FundConfiguration.JSON_PROPERTY_CLOSINGS,
   FundConfiguration.JSON_PROPERTY_SPLIT_MAPPINGS,
+  FundConfiguration.JSON_PROPERTY_BUCKET_SET_MAPPINGS,
   FundConfiguration.JSON_PROPERTY_LINKS
 })
 
@@ -156,6 +157,11 @@ public class FundConfiguration {
   @JsonProperty(JSON_PROPERTY_SPLIT_MAPPINGS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<SplitMapping> splitMappings;
+
+  public static final String JSON_PROPERTY_BUCKET_SET_MAPPINGS = "bucketSetMappings";
+  @JsonProperty(JSON_PROPERTY_BUCKET_SET_MAPPINGS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Map<String, String> bucketSetMappings;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -552,6 +558,33 @@ public class FundConfiguration {
   }
 
 
+  public FundConfiguration bucketSetMappings(Map<String, String> bucketSetMappings) {
+    this.bucketSetMappings = bucketSetMappings;
+    return this;
+  }
+
+  public FundConfiguration putBucketSetMappingsItem(String key, String bucketSetMappingsItem) {
+    if (this.bucketSetMappings == null) {
+      this.bucketSetMappings = new HashMap<>();
+    }
+    this.bucketSetMappings.put(key, bucketSetMappingsItem);
+    return this;
+  }
+
+  /**
+   * Maps a usage that LUSID knows, for example UKCorporationTax, to the code of the bucket set on this FundConfiguration that serves it.
+   * @return bucketSetMappings
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getBucketSetMappings() {
+    return bucketSetMappings;
+  }
+
+  public void setBucketSetMappings(Map<String, String> bucketSetMappings) {
+    this.bucketSetMappings = bucketSetMappings;
+  }
+
+
   public FundConfiguration links(List<Link> links) {
     this.links = links;
     return this;
@@ -605,6 +638,7 @@ public class FundConfiguration {
         Objects.equals(this.fundTerms, fundConfiguration.fundTerms) &&
         Objects.equals(this.closings, fundConfiguration.closings) &&
         Objects.equals(this.splitMappings, fundConfiguration.splitMappings) &&
+        Objects.equals(this.bucketSetMappings, fundConfiguration.bucketSetMappings) &&
         Objects.equals(this.links, fundConfiguration.links);
   }
 
@@ -614,7 +648,7 @@ public class FundConfiguration {
 
   @Override
  public int hashCode() {
-    return Objects.hash(href, id, displayName, description, dealingFilters, pnlFilters, backOutFilters, externalFeeFilters, properties, version, bucketSets, apportionmentBucketSet, apportionmentMethodProperty, partnershipAccounting, fundTerms, closings, splitMappings, links);
+    return Objects.hash(href, id, displayName, description, dealingFilters, pnlFilters, backOutFilters, externalFeeFilters, properties, version, bucketSets, apportionmentBucketSet, apportionmentMethodProperty, partnershipAccounting, fundTerms, closings, splitMappings, bucketSetMappings, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -645,6 +679,7 @@ public class FundConfiguration {
     sb.append("    fundTerms: ").append(toIndentedString(fundTerms)).append("\n");
     sb.append("    closings: ").append(toIndentedString(closings)).append("\n");
     sb.append("    splitMappings: ").append(toIndentedString(splitMappings)).append("\n");
+    sb.append("    bucketSetMappings: ").append(toIndentedString(bucketSetMappings)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

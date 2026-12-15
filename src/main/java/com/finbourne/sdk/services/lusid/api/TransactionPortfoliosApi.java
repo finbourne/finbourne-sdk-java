@@ -21792,7 +21792,7 @@ public class TransactionPortfoliosApi {
      * Build call for upsertSettlementInstructions
      * @param scope The scope of the portfolio. (required)
      * @param code The code of the portfolio. (required)
-     * @param settlementInstructionRequest The definition of the settlement instruction. (required)
+     * @param settlementInstructionRequest The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -21812,7 +21812,7 @@ public class TransactionPortfoliosApi {
      * Build call for upsertSettlementInstructions. Use any specified configuration options to override any other configuration for this request only.
      * @param scope The scope of the portfolio. (required). Use any specified configuration options to override any other configuration for this request only.
      * @param code The code of the portfolio. (required). Use any specified configuration options to override any other configuration for this request only.
-     * @param settlementInstructionRequest The definition of the settlement instruction. (required)
+     * @param settlementInstructionRequest The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -21902,7 +21902,7 @@ public class TransactionPortfoliosApi {
      * Create or update instructions to settle specific transactions.
      * @param scope The scope of the portfolio. (required)
      * @param code The code of the portfolio. (required)
-     * @param settlementInstructionRequest The definition of the settlement instruction. (required)
+     * @param settlementInstructionRequest The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions. (required)
      * @return ApiResponse&lt;ResourceListOfTransactionSettlementInstruction&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -21924,7 +21924,7 @@ public class TransactionPortfoliosApi {
      * Create or update instructions to settle specific transactions.Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope of the portfolio. (required)
      * @param code The code of the portfolio. (required)
-     * @param settlementInstructionRequest The definition of the settlement instruction. (required)
+     * @param settlementInstructionRequest The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions. (required)
      * @return ApiResponse&lt;ResourceListOfTransactionSettlementInstruction&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -21946,7 +21946,7 @@ public class TransactionPortfoliosApi {
      * Create or update instructions to settle specific transactions.
      * @param scope The scope of the portfolio. (required)
      * @param code The code of the portfolio. (required)
-     * @param settlementInstructionRequest The definition of the settlement instruction. (required)
+     * @param settlementInstructionRequest The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -21969,7 +21969,7 @@ public class TransactionPortfoliosApi {
      * Create or update instructions to settle specific transactions.Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope of the portfolio. (required)
      * @param code The code of the portfolio. (required)
-     * @param settlementInstructionRequest The definition of the settlement instruction. (required)
+     * @param settlementInstructionRequest The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -22119,7 +22119,7 @@ public class TransactionPortfoliosApi {
      * Create or update instructions to settle specific transactions.
      * @param scope The scope of the portfolio. (required)
      * @param code The code of the portfolio. (required)
-     * @param settlementInstructionRequest The definition of the settlement instruction. (required)
+     * @param settlementInstructionRequest The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions. (required)
      * @return APIupsertSettlementInstructionsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
