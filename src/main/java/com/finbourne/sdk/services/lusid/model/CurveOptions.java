@@ -13,6 +13,7 @@
 package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.MarketDataOptions;
+import com.finbourne.sdk.services.lusid.model.SmithWilsonOptions;
 import java.io.IOException;
 import java.util.Arrays;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -39,7 +40,8 @@ import com.finbourne.sdk.JSON;
   CurveOptions.JSON_PROPERTY_FRONT_EXTRAPOLATION_TYPE,
   CurveOptions.JSON_PROPERTY_BACK_EXTRAPOLATION_TYPE,
   CurveOptions.JSON_PROPERTY_INTERPOLATION_TYPE,
-  CurveOptions.JSON_PROPERTY_ORIGIN_ANCHOR
+  CurveOptions.JSON_PROPERTY_ORIGIN_ANCHOR,
+  CurveOptions.JSON_PROPERTY_SMITH_WILSON
 })
 
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(
@@ -74,6 +76,11 @@ public class CurveOptions extends MarketDataOptions {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String originAnchor;
 
+  public static final String JSON_PROPERTY_SMITH_WILSON = "smithWilson";
+  @JsonProperty(JSON_PROPERTY_SMITH_WILSON)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private SmithWilsonOptions smithWilson;
+
   public CurveOptions() {
   }
 
@@ -102,7 +109,7 @@ public class CurveOptions extends MarketDataOptions {
   }
 
   /**
-   * What type of extrapolation is used to build the curve  Imagine that the curve is facing the observer(you), then the \&quot;front\&quot; direction is the closest point on the curve onward.    example: 0D tenor to past  Default value: Flat. Available values: None, Flat, Linear.
+   * What type of extrapolation is used to build the curve  Imagine that the curve is facing the observer(you), then the \&quot;front\&quot; direction is the closest point on the curve onward.    example: 0D tenor to past  Default value: Flat. Available values: None, Flat, Linear, SmithWilson.
    * @return frontExtrapolationType
    */
   @javax.annotation.Nullable
@@ -121,7 +128,7 @@ public class CurveOptions extends MarketDataOptions {
   }
 
   /**
-   * What type of extrapolation is used to build the curve.    Imagine that the curve is facing the observer(you), then the \&quot;back\&quot; direction is the furthest point on the curve onward.  example: 30Y tenor to infinity    Default value: Flat. Available values: None, Flat, Linear.
+   * What type of extrapolation is used to build the curve.    Imagine that the curve is facing the observer(you), then the \&quot;back\&quot; direction is the furthest point on the curve onward.  example: 30Y tenor to infinity    Default value: Flat. Available values: None, Flat, Linear, SmithWilson.
    * @return backExtrapolationType
    */
   @javax.annotation.Nullable
@@ -172,6 +179,25 @@ public class CurveOptions extends MarketDataOptions {
   }
 
 
+  public CurveOptions smithWilson(SmithWilsonOptions smithWilson) {
+    this.smithWilson = smithWilson;
+    return this;
+  }
+
+  /**
+   * Get smithWilson
+   * @return smithWilson
+   */
+  @javax.annotation.Nullable
+  public SmithWilsonOptions getSmithWilson() {
+    return smithWilson;
+  }
+
+  public void setSmithWilson(SmithWilsonOptions smithWilson) {
+    this.smithWilson = smithWilson;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -186,6 +212,7 @@ public class CurveOptions extends MarketDataOptions {
         Objects.equals(this.backExtrapolationType, curveOptions.backExtrapolationType) &&
         Objects.equals(this.interpolationType, curveOptions.interpolationType) &&
         Objects.equals(this.originAnchor, curveOptions.originAnchor) &&
+        Objects.equals(this.smithWilson, curveOptions.smithWilson) &&
         super.equals(o);
   }
 
@@ -195,7 +222,7 @@ public class CurveOptions extends MarketDataOptions {
 
   @Override
  public int hashCode() {
-    return Objects.hash(dayCountConvention, frontExtrapolationType, backExtrapolationType, interpolationType, originAnchor, super.hashCode());
+    return Objects.hash(dayCountConvention, frontExtrapolationType, backExtrapolationType, interpolationType, originAnchor, smithWilson, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -215,6 +242,7 @@ public class CurveOptions extends MarketDataOptions {
     sb.append("    backExtrapolationType: ").append(toIndentedString(backExtrapolationType)).append("\n");
     sb.append("    interpolationType: ").append(toIndentedString(interpolationType)).append("\n");
     sb.append("    originAnchor: ").append(toIndentedString(originAnchor)).append("\n");
+    sb.append("    smithWilson: ").append(toIndentedString(smithWilson)).append("\n");
     sb.append("}");
     return sb.toString();
   }

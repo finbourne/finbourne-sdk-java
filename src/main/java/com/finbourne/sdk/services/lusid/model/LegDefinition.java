@@ -59,7 +59,8 @@ import com.finbourne.sdk.JSON;
   LegDefinition.JSON_PROPERTY_FX_LINKED_NOTIONAL_SCHEDULE,
   LegDefinition.JSON_PROPERTY_INTERMEDIATE_NOTIONAL_EXCHANGE,
   LegDefinition.JSON_PROPERTY_INITIAL_EXCHANGE_AMOUNT,
-  LegDefinition.JSON_PROPERTY_FINAL_EXCHANGE_AMOUNT
+  LegDefinition.JSON_PROPERTY_FINAL_EXCHANGE_AMOUNT,
+  LegDefinition.JSON_PROPERTY_ZERO_COUPON
 })
 
 public class LegDefinition {
@@ -157,6 +158,11 @@ public class LegDefinition {
   @JsonProperty(JSON_PROPERTY_FINAL_EXCHANGE_AMOUNT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal finalExchangeAmount;
+
+  public static final String JSON_PROPERTY_ZERO_COUPON = "zeroCoupon";
+  @JsonProperty(JSON_PROPERTY_ZERO_COUPON)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean zeroCoupon;
 
   public LegDefinition() {
   }
@@ -522,6 +528,25 @@ public class LegDefinition {
   }
 
 
+  public LegDefinition zeroCoupon(Boolean zeroCoupon) {
+    this.zeroCoupon = zeroCoupon;
+    return this;
+  }
+
+  /**
+   * Marks a leg that accrues nothing and pays all its interest in one payment at maturity. A fixed zero-coupon  leg pays notional x ((1 + rateOrSpread)^t - 1), where t is the year fraction of the leg&#39;s accrual period  under its day count convention. A floating zero-coupon leg&#39;s cash flow is unchanged. Defaults to false.  Requires explicit conventions (not a conventionName) with paymentFrequency 1T and a day count other than OneOne,  no amortisation, FX-linked notional schedule, intermediate notional exchange or cash-flow overrides, and  firstCouponType and lastCouponType other than Full. Accepted only on the legs of an InterestRateSwap  and on a FixedLeg or FloatingLeg booked on its own.
+   * @return zeroCoupon
+   */
+  @javax.annotation.Nullable
+  public Boolean getZeroCoupon() {
+    return zeroCoupon;
+  }
+
+  public void setZeroCoupon(Boolean zeroCoupon) {
+    this.zeroCoupon = zeroCoupon;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -549,7 +574,8 @@ public class LegDefinition {
         Objects.equals(this.fxLinkedNotionalSchedule, legDefinition.fxLinkedNotionalSchedule) &&
         Objects.equals(this.intermediateNotionalExchange, legDefinition.intermediateNotionalExchange) &&
         (this.initialExchangeAmount == null ? legDefinition.initialExchangeAmount == null : (legDefinition.initialExchangeAmount != null && this.initialExchangeAmount.compareTo(legDefinition.getInitialExchangeAmount()) == 0)) &&
-        (this.finalExchangeAmount == null ? legDefinition.finalExchangeAmount == null : (legDefinition.finalExchangeAmount != null && this.finalExchangeAmount.compareTo(legDefinition.getFinalExchangeAmount()) == 0));
+        (this.finalExchangeAmount == null ? legDefinition.finalExchangeAmount == null : (legDefinition.finalExchangeAmount != null && this.finalExchangeAmount.compareTo(legDefinition.getFinalExchangeAmount()) == 0)) &&
+        Objects.equals(this.zeroCoupon, legDefinition.zeroCoupon);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -558,7 +584,7 @@ public class LegDefinition {
 
   @Override
  public int hashCode() {
-    return Objects.hash(conventionName, conventions, indexConvention, indexConventionName, notionalExchangeType, payReceive, rateOrSpread, resetConvention, stubType, compounding, amortisation, firstRegularPaymentDate, firstCouponType, lastRegularPaymentDate, lastCouponType, fxLinkedNotionalSchedule, intermediateNotionalExchange, initialExchangeAmount, finalExchangeAmount);
+    return Objects.hash(conventionName, conventions, indexConvention, indexConventionName, notionalExchangeType, payReceive, rateOrSpread, resetConvention, stubType, compounding, amortisation, firstRegularPaymentDate, firstCouponType, lastRegularPaymentDate, lastCouponType, fxLinkedNotionalSchedule, intermediateNotionalExchange, initialExchangeAmount, finalExchangeAmount, zeroCoupon);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -591,6 +617,7 @@ public class LegDefinition {
     sb.append("    intermediateNotionalExchange: ").append(toIndentedString(intermediateNotionalExchange)).append("\n");
     sb.append("    initialExchangeAmount: ").append(toIndentedString(initialExchangeAmount)).append("\n");
     sb.append("    finalExchangeAmount: ").append(toIndentedString(finalExchangeAmount)).append("\n");
+    sb.append("    zeroCoupon: ").append(toIndentedString(zeroCoupon)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -12,6 +12,7 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.BuiltCurveFitDiagnostics;
 import com.finbourne.sdk.services.lusid.model.BuiltCurveInputDiagnostic;
 import com.finbourne.sdk.services.lusid.model.BuiltCurvePoint;
 import java.io.IOException;
@@ -47,7 +48,8 @@ import com.finbourne.sdk.JSON;
   BuildComplexMarketDataResponse.JSON_PROPERTY_BACK_EXTRAPOLATION,
   BuildComplexMarketDataResponse.JSON_PROPERTY_POINTS,
   BuildComplexMarketDataResponse.JSON_PROPERTY_INPUT_DIAGNOSTICS,
-  BuildComplexMarketDataResponse.JSON_PROPERTY_DIAGNOSTICS_NOTE
+  BuildComplexMarketDataResponse.JSON_PROPERTY_DIAGNOSTICS_NOTE,
+  BuildComplexMarketDataResponse.JSON_PROPERTY_FIT_DIAGNOSTICS
 })
 
 public class BuildComplexMarketDataResponse {
@@ -95,6 +97,11 @@ public class BuildComplexMarketDataResponse {
   @JsonProperty(JSON_PROPERTY_DIAGNOSTICS_NOTE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String diagnosticsNote;
+
+  public static final String JSON_PROPERTY_FIT_DIAGNOSTICS = "fitDiagnostics";
+  @JsonProperty(JSON_PROPERTY_FIT_DIAGNOSTICS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private BuiltCurveFitDiagnostics fitDiagnostics;
 
   public BuildComplexMarketDataResponse() {
   }
@@ -286,6 +293,25 @@ public class BuildComplexMarketDataResponse {
   }
 
 
+  public BuildComplexMarketDataResponse fitDiagnostics(BuiltCurveFitDiagnostics fitDiagnostics) {
+    this.fitDiagnostics = fitDiagnostics;
+    return this;
+  }
+
+  /**
+   * Get fitDiagnostics
+   * @return fitDiagnostics
+   */
+  @javax.annotation.Nullable
+  public BuiltCurveFitDiagnostics getFitDiagnostics() {
+    return fitDiagnostics;
+  }
+
+  public void setFitDiagnostics(BuiltCurveFitDiagnostics fitDiagnostics) {
+    this.fitDiagnostics = fitDiagnostics;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -303,7 +329,8 @@ public class BuildComplexMarketDataResponse {
         Objects.equals(this.backExtrapolation, buildComplexMarketDataResponse.backExtrapolation) &&
         Objects.equals(this.points, buildComplexMarketDataResponse.points) &&
         Objects.equals(this.inputDiagnostics, buildComplexMarketDataResponse.inputDiagnostics) &&
-        Objects.equals(this.diagnosticsNote, buildComplexMarketDataResponse.diagnosticsNote);
+        Objects.equals(this.diagnosticsNote, buildComplexMarketDataResponse.diagnosticsNote) &&
+        Objects.equals(this.fitDiagnostics, buildComplexMarketDataResponse.fitDiagnostics);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -312,7 +339,7 @@ public class BuildComplexMarketDataResponse {
 
   @Override
  public int hashCode() {
-    return Objects.hash(curveType, curveFamily, baseDate, interpolation, frontExtrapolation, backExtrapolation, points, inputDiagnostics, diagnosticsNote);
+    return Objects.hash(curveType, curveFamily, baseDate, interpolation, frontExtrapolation, backExtrapolation, points, inputDiagnostics, diagnosticsNote, fitDiagnostics);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -335,6 +362,7 @@ public class BuildComplexMarketDataResponse {
     sb.append("    points: ").append(toIndentedString(points)).append("\n");
     sb.append("    inputDiagnostics: ").append(toIndentedString(inputDiagnostics)).append("\n");
     sb.append("    diagnosticsNote: ").append(toIndentedString(diagnosticsNote)).append("\n");
+    sb.append("    fitDiagnostics: ").append(toIndentedString(fitDiagnostics)).append("\n");
     sb.append("}");
     return sb.toString();
   }

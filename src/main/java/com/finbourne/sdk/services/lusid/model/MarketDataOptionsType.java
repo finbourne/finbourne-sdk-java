@@ -25,7 +25,9 @@ public enum MarketDataOptionsType {
   
   CURVE_OPTIONS("CurveOptions"),
   
-  VOL_CUBE_OPTIONS("VolCubeOptions");
+  VOL_CUBE_OPTIONS("VolCubeOptions"),
+  
+  BOND_CURVE_OPTIONS("BondCurveOptions");
 
   private String value;
 

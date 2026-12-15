@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **points** | [**List&lt;BuiltCurvePoint&gt;**](BuiltCurvePoint.md) | The curve&#39;s own nodes in date order, followed by the points asked for in the order they were asked for. | [optional] [default to List<BuiltCurvePoint>]
 **inputDiagnostics** | [**List&lt;BuiltCurveInputDiagnostic&gt;**](BuiltCurveInputDiagnostic.md) | For a curve built from instruments: for each input instrument, the quote given and the value the built  curve gives it. Empty for a curve stored as values. | [optional] [default to List<BuiltCurveInputDiagnostic>]
 **diagnosticsNote** | **String** | Says why there are no input diagnostics, when there are none. | [optional] [default to String]
+**fitDiagnostics** | [**BuiltCurveFitDiagnostics**](BuiltCurveFitDiagnostics.md) |  | [optional] [default to BuiltCurveFitDiagnostics]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.BuildComplexMarketDataResponse;
@@ -31,6 +32,7 @@ OffsetDateTime baseDate = OffsetDateTime.now();
 @javax.annotation.Nullable List<BuiltCurvePoint> points = new List<BuiltCurvePoint>();
 @javax.annotation.Nullable List<BuiltCurveInputDiagnostic> inputDiagnostics = new List<BuiltCurveInputDiagnostic>();
 @javax.annotation.Nullable String diagnosticsNote = "example diagnosticsNote";
+BuiltCurveFitDiagnostics fitDiagnostics = new BuiltCurveFitDiagnostics();
 
 
 BuildComplexMarketDataResponse buildComplexMarketDataResponseInstance = new BuildComplexMarketDataResponse()
@@ -42,7 +44,8 @@ BuildComplexMarketDataResponse buildComplexMarketDataResponseInstance = new Buil
     .backExtrapolation(backExtrapolation)
     .points(points)
     .inputDiagnostics(inputDiagnostics)
-    .diagnosticsNote(diagnosticsNote);
+    .diagnosticsNote(diagnosticsNote)
+    .fitDiagnostics(fitDiagnostics);
 ```
 
 

@@ -728,7 +728,7 @@ public class RunsApi {
     /**
      * Build call for getRunResults
      * @param filter Expression to filter the result set. (optional)
-     * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. (optional)
+     * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. Defaults to runs not yet started first, then the most recently started. A run that ended without starting is placed by its end time. (optional)
      * @param limit When paginating, limit the results to this number. (optional, default to 100)
      * @param pageToken The pagination token to use to continue listing integration runs; this value is returned from             the previous call. If a pagination token is provided, the &lt;i&gt;sortBy&lt;/i&gt; and &lt;i&gt;filter&lt;/i&gt; fields must not have changed since the original request. (optional, default to )
      * @param _callback Callback for upload/download progress
@@ -750,7 +750,7 @@ public class RunsApi {
     /**
      * Build call for getRunResults. Use any specified configuration options to override any other configuration for this request only.
      * @param filter Expression to filter the result set. (optional). Use any specified configuration options to override any other configuration for this request only.
-     * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. Defaults to runs not yet started first, then the most recently started. A run that ended without starting is placed by its end time. (optional). Use any specified configuration options to override any other configuration for this request only.
      * @param limit When paginating, limit the results to this number. (optional, default to 100). Use any specified configuration options to override any other configuration for this request only.
      * @param pageToken The pagination token to use to continue listing integration runs; this value is returned from             the previous call. If a pagination token is provided, the &lt;i&gt;sortBy&lt;/i&gt; and &lt;i&gt;filter&lt;/i&gt; fields must not have changed since the original request. (optional, default to )
      * @param _callback Callback for upload/download progress
@@ -835,7 +835,7 @@ public class RunsApi {
      * [EXPERIMENTAL] GetRunResults: Get run results
      * Get run results
      * @param filter Expression to filter the result set. (optional)
-     * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. (optional)
+     * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. Defaults to runs not yet started first, then the most recently started. A run that ended without starting is placed by its end time. (optional)
      * @param limit When paginating, limit the results to this number. (optional, default to 100)
      * @param pageToken The pagination token to use to continue listing integration runs; this value is returned from             the previous call. If a pagination token is provided, the &lt;i&gt;sortBy&lt;/i&gt; and &lt;i&gt;filter&lt;/i&gt; fields must not have changed since the original request. (optional, default to )
      * @return ApiResponse&lt;PagedResourceListOfIntegrationRunResponse&gt;
@@ -859,7 +859,7 @@ public class RunsApi {
      * [EXPERIMENTAL] GetRunResults: Get run results
      * Get run resultsUse any specified configuration options to override any other configuration for this request only
      * @param filter Expression to filter the result set. (optional)
-     * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. (optional)
+     * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. Defaults to runs not yet started first, then the most recently started. A run that ended without starting is placed by its end time. (optional)
      * @param limit When paginating, limit the results to this number. (optional, default to 100)
      * @param pageToken The pagination token to use to continue listing integration runs; this value is returned from             the previous call. If a pagination token is provided, the &lt;i&gt;sortBy&lt;/i&gt; and &lt;i&gt;filter&lt;/i&gt; fields must not have changed since the original request. (optional, default to )
      * @return ApiResponse&lt;PagedResourceListOfIntegrationRunResponse&gt;
@@ -883,7 +883,7 @@ public class RunsApi {
      * [EXPERIMENTAL] GetRunResults: Get run results (asynchronously)
      * Get run results
      * @param filter Expression to filter the result set. (optional)
-     * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. (optional)
+     * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. Defaults to runs not yet started first, then the most recently started. A run that ended without starting is placed by its end time. (optional)
      * @param limit When paginating, limit the results to this number. (optional, default to 100)
      * @param pageToken The pagination token to use to continue listing integration runs; this value is returned from             the previous call. If a pagination token is provided, the &lt;i&gt;sortBy&lt;/i&gt; and &lt;i&gt;filter&lt;/i&gt; fields must not have changed since the original request. (optional, default to )
      * @param _callback The callback to be executed when the API call finishes
@@ -908,7 +908,7 @@ public class RunsApi {
      * [EXPERIMENTAL] GetRunResults: Get run results (asynchronously)
      * Get run resultsUse any specified configuration options to override any other configuration for this request only
      * @param filter Expression to filter the result set. (optional)
-     * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. (optional)
+     * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. Defaults to runs not yet started first, then the most recently started. A run that ended without starting is placed by its end time. (optional)
      * @param limit When paginating, limit the results to this number. (optional, default to 100)
      * @param pageToken The pagination token to use to continue listing integration runs; this value is returned from             the previous call. If a pagination token is provided, the &lt;i&gt;sortBy&lt;/i&gt; and &lt;i&gt;filter&lt;/i&gt; fields must not have changed since the original request. (optional, default to )
      * @param _callback The callback to be executed when the API call finishes
@@ -950,7 +950,7 @@ public class RunsApi {
 
         /**
          * Set sortBy
-         * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. (optional)
+         * @param sortBy A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. Defaults to runs not yet started first, then the most recently started. A run that ended without starting is placed by its end time. (optional)
          * @return APIgetRunResultsRequest
          */
         public APIgetRunResultsRequest sortBy(List<String> sortBy) {

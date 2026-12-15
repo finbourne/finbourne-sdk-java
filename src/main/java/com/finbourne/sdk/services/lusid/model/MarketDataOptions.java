@@ -42,18 +42,21 @@ import com.finbourne.sdk.JSON;
 )
 @com.fasterxml.jackson.annotation.JsonTypeInfo(use = com.fasterxml.jackson.annotation.JsonTypeInfo.Id.NAME, include = com.fasterxml.jackson.annotation.JsonTypeInfo.As.PROPERTY, property = "marketDataOptionsType", visible = true)
 @com.fasterxml.jackson.annotation.JsonSubTypes({
+  @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = BondCurveOptions.class, name = "BondCurveOptions"),
   @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = CurveOptions.class, name = "CurveOptions"),
   @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = VolCubeOptions.class, name = "VolCubeOptions"),
 })
 
 public class MarketDataOptions {
   /**
-   * Available values: CurveOptions, VolCubeOptions. Available values: CurveOptions, VolCubeOptions.
+   * Available values: CurveOptions, VolCubeOptions, BondCurveOptions. Available values: CurveOptions, VolCubeOptions, BondCurveOptions.
    */
   public enum MarketDataOptionsTypeEnum {
     CURVE_OPTIONS("CurveOptions"),
     
-    VOL_CUBE_OPTIONS("VolCubeOptions");
+    VOL_CUBE_OPTIONS("VolCubeOptions"),
+    
+    BOND_CURVE_OPTIONS("BondCurveOptions");
 
     private String value;
 
@@ -95,7 +98,7 @@ public class MarketDataOptions {
   }
 
   /**
-   * Available values: CurveOptions, VolCubeOptions. Available values: CurveOptions, VolCubeOptions.
+   * Available values: CurveOptions, VolCubeOptions, BondCurveOptions. Available values: CurveOptions, VolCubeOptions, BondCurveOptions.
    * @return marketDataOptionsType
    */
   @javax.annotation.Nonnull

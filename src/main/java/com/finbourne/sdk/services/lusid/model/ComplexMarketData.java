@@ -42,6 +42,7 @@ import com.finbourne.sdk.JSON;
 )
 @com.fasterxml.jackson.annotation.JsonTypeInfo(use = com.fasterxml.jackson.annotation.JsonTypeInfo.Id.NAME, include = com.fasterxml.jackson.annotation.JsonTypeInfo.As.PROPERTY, property = "marketDataType", visible = true)
 @com.fasterxml.jackson.annotation.JsonSubTypes({
+  @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = BondCurveData.class, name = "BondCurveData"),
   @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = ConstantVolatilitySurface.class, name = "ConstantVolatilitySurface"),
   @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = CreditSpreadCurveData.class, name = "CreditSpreadCurveData"),
   @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = DiscountFactorCurveData.class, name = "DiscountFactorCurveData"),
@@ -62,7 +63,7 @@ import com.finbourne.sdk.JSON;
 
 public class ComplexMarketData {
   /**
-   * Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData.
+   * Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData, BondCurveData.
    */
   public enum MarketDataTypeEnum {
     DISCOUNT_FACTOR_CURVE_DATA("DiscountFactorCurveData"),
@@ -95,7 +96,9 @@ public class ComplexMarketData {
     
     INFLATION_CURVE_DATA("InflationCurveData"),
     
-    SPREAD_CURVE_DATA("SpreadCurveData");
+    SPREAD_CURVE_DATA("SpreadCurveData"),
+    
+    BOND_CURVE_DATA("BondCurveData");
 
     private String value;
 
@@ -137,7 +140,7 @@ public class ComplexMarketData {
   }
 
   /**
-   * Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData.
+   * Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData, BondCurveData.
    * @return marketDataType
    */
   @javax.annotation.Nonnull
