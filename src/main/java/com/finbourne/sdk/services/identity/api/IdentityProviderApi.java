@@ -168,7 +168,7 @@ public class IdentityProviderApi {
     }
 
     /**
-     * [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration
+     * [EARLY ACCESS] AddSamlConfiguration: Add SAML configuration
      * Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider&#39;s own values, and when they replace placeholder values (Connect), where it must be the identity provider&#39;s own certificate rather than the one saved with the placeholder values. When updating the identity provider&#39;s own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider&#39;s own values. The previous certificate is deleted once the new one is in use
      * @param addSamlConfigurationRequest The SAML configuration (optional)
      * @return ApiResponse&lt;SamlConfigurationResponse&gt;
@@ -188,7 +188,7 @@ public class IdentityProviderApi {
     }
 
     /**
-     * [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration
+     * [EARLY ACCESS] AddSamlConfiguration: Add SAML configuration
      * Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider&#39;s own values, and when they replace placeholder values (Connect), where it must be the identity provider&#39;s own certificate rather than the one saved with the placeholder values. When updating the identity provider&#39;s own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider&#39;s own values. The previous certificate is deleted once the new one is in useUse any specified configuration options to override any other configuration for this request only
      * @param addSamlConfigurationRequest The SAML configuration (optional)
      * @return ApiResponse&lt;SamlConfigurationResponse&gt;
@@ -208,7 +208,7 @@ public class IdentityProviderApi {
     }
 
     /**
-     * [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration (asynchronously)
+     * [EARLY ACCESS] AddSamlConfiguration: Add SAML configuration (asynchronously)
      * Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider&#39;s own values, and when they replace placeholder values (Connect), where it must be the identity provider&#39;s own certificate rather than the one saved with the placeholder values. When updating the identity provider&#39;s own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider&#39;s own values. The previous certificate is deleted once the new one is in use
      * @param addSamlConfigurationRequest The SAML configuration (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -229,7 +229,7 @@ public class IdentityProviderApi {
     }
 
     /**
-     * [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration (asynchronously)
+     * [EARLY ACCESS] AddSamlConfiguration: Add SAML configuration (asynchronously)
      * Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider&#39;s own values, and when they replace placeholder values (Connect), where it must be the identity provider&#39;s own certificate rather than the one saved with the placeholder values. When updating the identity provider&#39;s own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider&#39;s own values. The previous certificate is deleted once the new one is in useUse any specified configuration options to override any other configuration for this request only
      * @param addSamlConfigurationRequest The SAML configuration (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -382,7 +382,7 @@ public class IdentityProviderApi {
     }
 
     /**
-     * [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration
+     * [EARLY ACCESS] AddSamlConfiguration: Add SAML configuration
      * Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider&#39;s own values, and when they replace placeholder values (Connect), where it must be the identity provider&#39;s own certificate rather than the one saved with the placeholder values. When updating the identity provider&#39;s own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider&#39;s own values. The previous certificate is deleted once the new one is in use
      * @return APIaddSamlConfigurationRequest
      * @http.response.details
@@ -817,7 +817,7 @@ public class IdentityProviderApi {
     }
 
     /**
-     * [EXPERIMENTAL] GetSamlConfiguration: Get SAML configuration
+     * [EARLY ACCESS] GetSamlConfiguration: Get SAML configuration
      * Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity provider
      * @return ApiResponse&lt;SamlConfigurationResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -836,7 +836,7 @@ public class IdentityProviderApi {
     }
 
     /**
-     * [EXPERIMENTAL] GetSamlConfiguration: Get SAML configuration
+     * [EARLY ACCESS] GetSamlConfiguration: Get SAML configuration
      * Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity providerUse any specified configuration options to override any other configuration for this request only
      * @return ApiResponse&lt;SamlConfigurationResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -855,7 +855,7 @@ public class IdentityProviderApi {
     }
 
     /**
-     * [EXPERIMENTAL] GetSamlConfiguration: Get SAML configuration (asynchronously)
+     * [EARLY ACCESS] GetSamlConfiguration: Get SAML configuration (asynchronously)
      * Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity provider
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -875,7 +875,7 @@ public class IdentityProviderApi {
     }
 
     /**
-     * [EXPERIMENTAL] GetSamlConfiguration: Get SAML configuration (asynchronously)
+     * [EARLY ACCESS] GetSamlConfiguration: Get SAML configuration (asynchronously)
      * Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity providerUse any specified configuration options to override any other configuration for this request only
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1016,7 +1016,7 @@ public class IdentityProviderApi {
     }
 
     /**
-     * [EXPERIMENTAL] GetSamlConfiguration: Get SAML configuration
+     * [EARLY ACCESS] GetSamlConfiguration: Get SAML configuration
      * Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity provider
      * @return APIgetSamlConfigurationRequest
      * @http.response.details
@@ -1395,7 +1395,7 @@ public class IdentityProviderApi {
     }
 
     /**
-     * [EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration
+     * [EARLY ACCESS] RemoveSamlConfiguration: Remove SAML configuration
      * Removes the SAML configuration and deletes its X509 certificate
      * @return ApiResponse&lt;Void&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1413,7 +1413,7 @@ public class IdentityProviderApi {
     }
 
     /**
-     * [EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration
+     * [EARLY ACCESS] RemoveSamlConfiguration: Remove SAML configuration
      * Removes the SAML configuration and deletes its X509 certificateUse any specified configuration options to override any other configuration for this request only
      * @return ApiResponse&lt;Void&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1431,7 +1431,7 @@ public class IdentityProviderApi {
     }
 
     /**
-     * [EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration (asynchronously)
+     * [EARLY ACCESS] RemoveSamlConfiguration: Remove SAML configuration (asynchronously)
      * Removes the SAML configuration and deletes its X509 certificate
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1450,7 +1450,7 @@ public class IdentityProviderApi {
     }
 
     /**
-     * [EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration (asynchronously)
+     * [EARLY ACCESS] RemoveSamlConfiguration: Remove SAML configuration (asynchronously)
      * Removes the SAML configuration and deletes its X509 certificateUse any specified configuration options to override any other configuration for this request only
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1586,7 +1586,7 @@ public class IdentityProviderApi {
     }
 
     /**
-     * [EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration
+     * [EARLY ACCESS] RemoveSamlConfiguration: Remove SAML configuration
      * Removes the SAML configuration and deletes its X509 certificate
      * @return APIremoveSamlConfigurationRequest
      * @http.response.details
@@ -1953,7 +1953,7 @@ public class IdentityProviderApi {
     }
 
     /**
-     * [EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration
+     * [EARLY ACCESS] StartSamlConfiguration: Start SAML configuration
      * Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider&#39;s own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configuration
      * @return ApiResponse&lt;CustomerSsoLinks&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1971,7 +1971,7 @@ public class IdentityProviderApi {
     }
 
     /**
-     * [EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration
+     * [EARLY ACCESS] StartSamlConfiguration: Start SAML configuration
      * Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider&#39;s own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configurationUse any specified configuration options to override any other configuration for this request only
      * @return ApiResponse&lt;CustomerSsoLinks&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1989,7 +1989,7 @@ public class IdentityProviderApi {
     }
 
     /**
-     * [EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration (asynchronously)
+     * [EARLY ACCESS] StartSamlConfiguration: Start SAML configuration (asynchronously)
      * Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider&#39;s own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configuration
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2008,7 +2008,7 @@ public class IdentityProviderApi {
     }
 
     /**
-     * [EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration (asynchronously)
+     * [EARLY ACCESS] StartSamlConfiguration: Start SAML configuration (asynchronously)
      * Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider&#39;s own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configurationUse any specified configuration options to override any other configuration for this request only
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2141,7 +2141,7 @@ public class IdentityProviderApi {
     }
 
     /**
-     * [EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration
+     * [EARLY ACCESS] StartSamlConfiguration: Start SAML configuration
      * Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider&#39;s own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configuration
      * @return APIstartSamlConfigurationRequest
      * @http.response.details

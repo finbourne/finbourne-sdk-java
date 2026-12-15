@@ -4,13 +4,13 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
-| [**addSamlConfiguration**](IdentityProviderApi.md#addSamlConfiguration) | **PUT** /identity/api/identityprovider/saml | [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration |
+| [**addSamlConfiguration**](IdentityProviderApi.md#addSamlConfiguration) | **PUT** /identity/api/identityprovider/saml | [EARLY ACCESS] AddSamlConfiguration: Add SAML configuration |
 | [**addScim**](IdentityProviderApi.md#addScim) | **PUT** /identity/api/identityprovider/scim | AddScim: Add SCIM |
-| [**getSamlConfiguration**](IdentityProviderApi.md#getSamlConfiguration) | **GET** /identity/api/identityprovider/saml | [EXPERIMENTAL] GetSamlConfiguration: Get SAML configuration |
+| [**getSamlConfiguration**](IdentityProviderApi.md#getSamlConfiguration) | **GET** /identity/api/identityprovider/saml | [EARLY ACCESS] GetSamlConfiguration: Get SAML configuration |
 | [**getScim**](IdentityProviderApi.md#getScim) | **GET** /identity/api/identityprovider/scim | GetScim: Get SCIM status |
-| [**removeSamlConfiguration**](IdentityProviderApi.md#removeSamlConfiguration) | **DELETE** /identity/api/identityprovider/saml | [EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration |
+| [**removeSamlConfiguration**](IdentityProviderApi.md#removeSamlConfiguration) | **DELETE** /identity/api/identityprovider/saml | [EARLY ACCESS] RemoveSamlConfiguration: Remove SAML configuration |
 | [**removeScim**](IdentityProviderApi.md#removeScim) | **DELETE** /identity/api/identityprovider/scim | RemoveScim: Remove SCIM |
-| [**startSamlConfiguration**](IdentityProviderApi.md#startSamlConfiguration) | **POST** /identity/api/identityprovider/saml/$start | [EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration |
+| [**startSamlConfiguration**](IdentityProviderApi.md#startSamlConfiguration) | **POST** /identity/api/identityprovider/saml/$start | [EARLY ACCESS] StartSamlConfiguration: Start SAML configuration |
 
 
 
@@ -18,7 +18,7 @@ All URIs are relative to *http://localhost*
 
 > SamlConfigurationResponse addSamlConfiguration(addSamlConfigurationRequest)
 
-[EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration
+[EARLY ACCESS] AddSamlConfiguration: Add SAML configuration
 
 Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider&#39;s own values, and when they replace placeholder values (Connect), where it must be the identity provider&#39;s own certificate rather than the one saved with the placeholder values. When updating the identity provider&#39;s own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider&#39;s own values. The previous certificate is deleted once the new one is in use
 
@@ -174,7 +174,7 @@ public class IdentityProviderApiExample {
 
 > SamlConfigurationResponse getSamlConfiguration()
 
-[EXPERIMENTAL] GetSamlConfiguration: Get SAML configuration
+[EARLY ACCESS] GetSamlConfiguration: Get SAML configuration
 
 Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity provider
 
@@ -319,7 +319,7 @@ This endpoint does not need any parameter.
 
 > removeSamlConfiguration()
 
-[EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration
+[EARLY ACCESS] RemoveSamlConfiguration: Remove SAML configuration
 
 Removes the SAML configuration and deletes its X509 certificate
 
@@ -462,7 +462,7 @@ null (empty response body)
 
 > CustomerSsoLinks startSamlConfiguration()
 
-[EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration
+[EARLY ACCESS] StartSamlConfiguration: Start SAML configuration
 
 Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider&#39;s own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configuration
 
