@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **settlementInstructions** | [**List&lt;TransactionSettlementInstruction&gt;**](TransactionSettlementInstruction.md) | The settlement instructions received for this settlement bucket. | [optional] [default to List<TransactionSettlementInstruction>]
 **movements** | [**List&lt;TransactionSettlementMovement&gt;**](TransactionSettlementMovement.md) | The movements for the settlement bucket. | [optional] [default to List<TransactionSettlementMovement>]
 **custodianAccountId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
+**toleranceDifferenceUnits** | **java.math.BigDecimal** | Where an instruction within the portfolio&#39;s settlement tolerance closed the bucket, the cash that moved less the amount owed: negative for a shortfall on a receivable, positive for a shortfall on a payable. Otherwise zero. | [optional] [default to java.math.BigDecimal]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.TransactionSettlementBucket;
@@ -38,6 +39,7 @@ String status = "example status";
 @javax.annotation.Nullable List<TransactionSettlementInstruction> settlementInstructions = new List<TransactionSettlementInstruction>();
 @javax.annotation.Nullable List<TransactionSettlementMovement> movements = new List<TransactionSettlementMovement>();
 ResourceId custodianAccountId = new ResourceId();
+java.math.BigDecimal toleranceDifferenceUnits = new java.math.BigDecimal("100.00");
 
 
 TransactionSettlementBucket transactionSettlementBucketInstance = new TransactionSettlementBucket()
@@ -53,7 +55,8 @@ TransactionSettlementBucket transactionSettlementBucketInstance = new Transactio
     .status(status)
     .settlementInstructions(settlementInstructions)
     .movements(movements)
-    .custodianAccountId(custodianAccountId);
+    .custodianAccountId(custodianAccountId)
+    .toleranceDifferenceUnits(toleranceDifferenceUnits);
 ```
 
 

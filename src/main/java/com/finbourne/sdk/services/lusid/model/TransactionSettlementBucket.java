@@ -52,7 +52,8 @@ import com.finbourne.sdk.JSON;
   TransactionSettlementBucket.JSON_PROPERTY_STATUS,
   TransactionSettlementBucket.JSON_PROPERTY_SETTLEMENT_INSTRUCTIONS,
   TransactionSettlementBucket.JSON_PROPERTY_MOVEMENTS,
-  TransactionSettlementBucket.JSON_PROPERTY_CUSTODIAN_ACCOUNT_ID
+  TransactionSettlementBucket.JSON_PROPERTY_CUSTODIAN_ACCOUNT_ID,
+  TransactionSettlementBucket.JSON_PROPERTY_TOLERANCE_DIFFERENCE_UNITS
 })
 
 public class TransactionSettlementBucket {
@@ -120,6 +121,11 @@ public class TransactionSettlementBucket {
   @JsonProperty(JSON_PROPERTY_CUSTODIAN_ACCOUNT_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ResourceId custodianAccountId;
+
+  public static final String JSON_PROPERTY_TOLERANCE_DIFFERENCE_UNITS = "toleranceDifferenceUnits";
+  @JsonProperty(JSON_PROPERTY_TOLERANCE_DIFFERENCE_UNITS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal toleranceDifferenceUnits;
 
   public TransactionSettlementBucket() {
   }
@@ -387,6 +393,25 @@ public class TransactionSettlementBucket {
   }
 
 
+  public TransactionSettlementBucket toleranceDifferenceUnits(java.math.BigDecimal toleranceDifferenceUnits) {
+    this.toleranceDifferenceUnits = toleranceDifferenceUnits;
+    return this;
+  }
+
+  /**
+   * Where an instruction within the portfolio&#39;s settlement tolerance closed the bucket, the cash that moved less the amount owed: negative for a shortfall on a receivable, positive for a shortfall on a payable. Otherwise zero.
+   * @return toleranceDifferenceUnits
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getToleranceDifferenceUnits() {
+    return toleranceDifferenceUnits;
+  }
+
+  public void setToleranceDifferenceUnits(java.math.BigDecimal toleranceDifferenceUnits) {
+    this.toleranceDifferenceUnits = toleranceDifferenceUnits;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -408,7 +433,8 @@ public class TransactionSettlementBucket {
         Objects.equals(this.status, transactionSettlementBucket.status) &&
         Objects.equals(this.settlementInstructions, transactionSettlementBucket.settlementInstructions) &&
         Objects.equals(this.movements, transactionSettlementBucket.movements) &&
-        Objects.equals(this.custodianAccountId, transactionSettlementBucket.custodianAccountId);
+        Objects.equals(this.custodianAccountId, transactionSettlementBucket.custodianAccountId) &&
+        (this.toleranceDifferenceUnits == null ? transactionSettlementBucket.toleranceDifferenceUnits == null : (transactionSettlementBucket.toleranceDifferenceUnits != null && this.toleranceDifferenceUnits.compareTo(transactionSettlementBucket.getToleranceDifferenceUnits()) == 0));
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -417,7 +443,7 @@ public class TransactionSettlementBucket {
 
   @Override
  public int hashCode() {
-    return Objects.hash(settlementCategory, lusidInstrumentId, instrumentScope, contractualSettlementDate, contractedUnits, settledUnits, unsettledUnits, overdueUnits, configuredSettlement, status, settlementInstructions, movements, custodianAccountId);
+    return Objects.hash(settlementCategory, lusidInstrumentId, instrumentScope, contractualSettlementDate, contractedUnits, settledUnits, unsettledUnits, overdueUnits, configuredSettlement, status, settlementInstructions, movements, custodianAccountId, toleranceDifferenceUnits);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -444,6 +470,7 @@ public class TransactionSettlementBucket {
     sb.append("    settlementInstructions: ").append(toIndentedString(settlementInstructions)).append("\n");
     sb.append("    movements: ").append(toIndentedString(movements)).append("\n");
     sb.append("    custodianAccountId: ").append(toIndentedString(custodianAccountId)).append("\n");
+    sb.append("    toleranceDifferenceUnits: ").append(toIndentedString(toleranceDifferenceUnits)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -15,6 +15,7 @@ package com.finbourne.sdk.services.lusid.model;
 import com.finbourne.sdk.services.lusid.model.PerpetualProperty;
 import com.finbourne.sdk.services.lusid.model.ResourceId;
 import com.finbourne.sdk.services.lusid.model.SettlementInLieu;
+import com.finbourne.sdk.services.lusid.model.SettlementToleranceOutcome;
 import com.finbourne.sdk.services.lusid.model.Version;
 import java.io.IOException;
 import java.time.OffsetDateTime;
@@ -59,7 +60,8 @@ import com.finbourne.sdk.JSON;
   TransactionSettlementInstruction.JSON_PROPERTY_PROPERTIES,
   TransactionSettlementInstruction.JSON_PROPERTY_VERSION,
   TransactionSettlementInstruction.JSON_PROPERTY_PROBLEM_CODE,
-  TransactionSettlementInstruction.JSON_PROPERTY_APPLY_TOLERANCE
+  TransactionSettlementInstruction.JSON_PROPERTY_APPLY_TOLERANCE,
+  TransactionSettlementInstruction.JSON_PROPERTY_TOLERANCE_OUTCOME
 })
 
 public class TransactionSettlementInstruction {
@@ -157,6 +159,11 @@ public class TransactionSettlementInstruction {
   @JsonProperty(JSON_PROPERTY_APPLY_TOLERANCE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean applyTolerance;
+
+  public static final String JSON_PROPERTY_TOLERANCE_OUTCOME = "toleranceOutcome";
+  @JsonProperty(JSON_PROPERTY_TOLERANCE_OUTCOME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private SettlementToleranceOutcome toleranceOutcome;
 
   public TransactionSettlementInstruction() {
   }
@@ -546,6 +553,25 @@ public class TransactionSettlementInstruction {
   }
 
 
+  public TransactionSettlementInstruction toleranceOutcome(SettlementToleranceOutcome toleranceOutcome) {
+    this.toleranceOutcome = toleranceOutcome;
+    return this;
+  }
+
+  /**
+   * Get toleranceOutcome
+   * @return toleranceOutcome
+   */
+  @javax.annotation.Nullable
+  public SettlementToleranceOutcome getToleranceOutcome() {
+    return toleranceOutcome;
+  }
+
+  public void setToleranceOutcome(SettlementToleranceOutcome toleranceOutcome) {
+    this.toleranceOutcome = toleranceOutcome;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -573,7 +599,8 @@ public class TransactionSettlementInstruction {
         Objects.equals(this.properties, transactionSettlementInstruction.properties) &&
         Objects.equals(this.version, transactionSettlementInstruction.version) &&
         Objects.equals(this.problemCode, transactionSettlementInstruction.problemCode) &&
-        Objects.equals(this.applyTolerance, transactionSettlementInstruction.applyTolerance);
+        Objects.equals(this.applyTolerance, transactionSettlementInstruction.applyTolerance) &&
+        Objects.equals(this.toleranceOutcome, transactionSettlementInstruction.toleranceOutcome);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -582,7 +609,7 @@ public class TransactionSettlementInstruction {
 
   @Override
  public int hashCode() {
-    return Objects.hash(settlementInstructionId, instructionType, actualSettlementDate, units, transactionId, settlementCategory, lusidInstrumentId, contractualSettlementDate, subHoldingKeyOverrides, custodianAccountOverride, instrumentIdentifiers, status, instructionToPortfolioRate, settlementInLieu, isActive, properties, version, problemCode, applyTolerance);
+    return Objects.hash(settlementInstructionId, instructionType, actualSettlementDate, units, transactionId, settlementCategory, lusidInstrumentId, contractualSettlementDate, subHoldingKeyOverrides, custodianAccountOverride, instrumentIdentifiers, status, instructionToPortfolioRate, settlementInLieu, isActive, properties, version, problemCode, applyTolerance, toleranceOutcome);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -615,6 +642,7 @@ public class TransactionSettlementInstruction {
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    problemCode: ").append(toIndentedString(problemCode)).append("\n");
     sb.append("    applyTolerance: ").append(toIndentedString(applyTolerance)).append("\n");
+    sb.append("    toleranceOutcome: ").append(toIndentedString(toleranceOutcome)).append("\n");
     sb.append("}");
     return sb.toString();
   }

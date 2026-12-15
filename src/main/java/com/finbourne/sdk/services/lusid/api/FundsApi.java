@@ -59,6 +59,7 @@ import com.finbourne.sdk.services.lusid.model.ManagementFeeResplitResult;
 import com.finbourne.sdk.services.lusid.model.ManagementFeeResult;
 import com.finbourne.sdk.services.lusid.model.NavActivityAdjustment;
 import com.finbourne.sdk.services.lusid.model.NavActivityAdjustmentResponse;
+import com.finbourne.sdk.services.lusid.model.NextPeriodApportionment;
 import java.time.OffsetDateTime;
 import com.finbourne.sdk.services.lusid.model.OpenCloseMovementQueryParameters;
 import com.finbourne.sdk.services.lusid.model.Operation;
@@ -34268,6 +34269,368 @@ public class FundsApi {
      */
     public APIreactivateNavTypesRequest reactivateNavTypes(String scope, String code, List<String> requestBody) {
         return new APIreactivateNavTypesRequest(scope, code, requestBody);
+    }
+    /**
+     * Build call for recalculateApportionmentFactors
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param valuationPointCode The code of the Fund&#39;s last Final Valuation Point. (required)
+     * @param navTypeCode When provided, recalculates the factors of the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The factors recalculated against the Valuation Point, as the version just stored </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest recalculateApportionmentFactorsCall(String scope, String code, String valuationPointCode, String navTypeCode, final ApiCallback _callback) throws ApiException {
+        return recalculateApportionmentFactorsCall(scope, code, valuationPointCode, navTypeCode,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for recalculateApportionmentFactors. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The scope of the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param valuationPointCode The code of the Fund&#39;s last Final Valuation Point. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param navTypeCode When provided, recalculates the factors of the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The factors recalculated against the Valuation Point, as the version just stored </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest recalculateApportionmentFactorsCall(String scope, String code, String valuationPointCode, String navTypeCode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/api/funds/{scope}/{code}/valuationpoints/{valuationPointCode}/$recalculateapportionmentfactors"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()))
+            .replace("{" + "valuationPointCode" + "}", localVarApiClient.escapeString(valuationPointCode.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (navTypeCode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("navTypeCode", navTypeCode));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest recalculateApportionmentFactorsValidateBeforeCall(String scope, String code, String valuationPointCode, String navTypeCode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling recalculateApportionmentFactors(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling recalculateApportionmentFactors(Async)");
+        }
+
+        // verify the required parameter 'valuationPointCode' is set
+        if (valuationPointCode == null) {
+            throw new ApiException("Missing the required parameter 'valuationPointCode' when calling recalculateApportionmentFactors(Async)");
+        }
+
+        return recalculateApportionmentFactorsCall(scope, code, valuationPointCode, navTypeCode, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] RecalculateApportionmentFactors: Recalculates the apportionment factors for the period after the Fund&#39;s last Final Valuation Point.
+     * Values the open period after the Valuation Point at the latest asAt and takes each Share Class&#39;s opening NAV  plus the dealing booked since, which gives the factors that withholding tax on a tax transparent Fund&#39;s income  splits by in that period. The factors are stored against the Valuation Point for the NAV Type as a new version;  earlier versions are kept. Each NAV Type has its own factors. The Valuation Point must be the Fund&#39;s last Final  Valuation Point, and the Fund must apportion by prior NAV plus dealing. Recalculating does not change the  Valuation Point itself.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param valuationPointCode The code of the Fund&#39;s last Final Valuation Point. (required)
+     * @param navTypeCode When provided, recalculates the factors of the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @return ApiResponse&lt;NextPeriodApportionment&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The factors recalculated against the Valuation Point, as the version just stored </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<NextPeriodApportionment> recalculateApportionmentFactorsWithHttpInfo(String scope, String code, String valuationPointCode, String navTypeCode) throws ApiException {
+        HttpRequest localVarCall = recalculateApportionmentFactorsValidateBeforeCall(scope, code, valuationPointCode, navTypeCode, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<NextPeriodApportionment>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] RecalculateApportionmentFactors: Recalculates the apportionment factors for the period after the Fund&#39;s last Final Valuation Point.
+     * Values the open period after the Valuation Point at the latest asAt and takes each Share Class&#39;s opening NAV  plus the dealing booked since, which gives the factors that withholding tax on a tax transparent Fund&#39;s income  splits by in that period. The factors are stored against the Valuation Point for the NAV Type as a new version;  earlier versions are kept. Each NAV Type has its own factors. The Valuation Point must be the Fund&#39;s last Final  Valuation Point, and the Fund must apportion by prior NAV plus dealing. Recalculating does not change the  Valuation Point itself.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param valuationPointCode The code of the Fund&#39;s last Final Valuation Point. (required)
+     * @param navTypeCode When provided, recalculates the factors of the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @return ApiResponse&lt;NextPeriodApportionment&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The factors recalculated against the Valuation Point, as the version just stored </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<NextPeriodApportionment> recalculateApportionmentFactorsWithHttpInfo(String scope, String code, String valuationPointCode, String navTypeCode, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = recalculateApportionmentFactorsValidateBeforeCall(scope, code, valuationPointCode, navTypeCode, null, opts);
+        Type localVarReturnType = new TypeReference<NextPeriodApportionment>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] RecalculateApportionmentFactors: Recalculates the apportionment factors for the period after the Fund&#39;s last Final Valuation Point. (asynchronously)
+     * Values the open period after the Valuation Point at the latest asAt and takes each Share Class&#39;s opening NAV  plus the dealing booked since, which gives the factors that withholding tax on a tax transparent Fund&#39;s income  splits by in that period. The factors are stored against the Valuation Point for the NAV Type as a new version;  earlier versions are kept. Each NAV Type has its own factors. The Valuation Point must be the Fund&#39;s last Final  Valuation Point, and the Fund must apportion by prior NAV plus dealing. Recalculating does not change the  Valuation Point itself.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param valuationPointCode The code of the Fund&#39;s last Final Valuation Point. (required)
+     * @param navTypeCode When provided, recalculates the factors of the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The factors recalculated against the Valuation Point, as the version just stored </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void recalculateApportionmentFactorsAsync(String scope, String code, String valuationPointCode, String navTypeCode, final ApiCallback<NextPeriodApportionment> _callback) throws ApiException {
+
+        HttpRequest localVarCall = recalculateApportionmentFactorsValidateBeforeCall(scope, code, valuationPointCode, navTypeCode, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<NextPeriodApportionment>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] RecalculateApportionmentFactors: Recalculates the apportionment factors for the period after the Fund&#39;s last Final Valuation Point. (asynchronously)
+     * Values the open period after the Valuation Point at the latest asAt and takes each Share Class&#39;s opening NAV  plus the dealing booked since, which gives the factors that withholding tax on a tax transparent Fund&#39;s income  splits by in that period. The factors are stored against the Valuation Point for the NAV Type as a new version;  earlier versions are kept. Each NAV Type has its own factors. The Valuation Point must be the Fund&#39;s last Final  Valuation Point, and the Fund must apportion by prior NAV plus dealing. Recalculating does not change the  Valuation Point itself.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param valuationPointCode The code of the Fund&#39;s last Final Valuation Point. (required)
+     * @param navTypeCode When provided, recalculates the factors of the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The factors recalculated against the Valuation Point, as the version just stored </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void recalculateApportionmentFactorsAsync(String scope, String code, String valuationPointCode, String navTypeCode, final ApiCallback<NextPeriodApportionment> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = recalculateApportionmentFactorsValidateBeforeCall(scope, code, valuationPointCode, navTypeCode, _callback, opts);
+        Type localVarReturnType = new TypeReference<NextPeriodApportionment>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIrecalculateApportionmentFactorsRequest {
+        private final String scope;
+        private final String code;
+        private final String valuationPointCode;
+        private String navTypeCode;
+
+        private APIrecalculateApportionmentFactorsRequest(String scope, String code, String valuationPointCode) {
+            this.scope = scope;
+            this.code = code;
+            this.valuationPointCode = valuationPointCode;
+        }
+
+        /**
+         * Set navTypeCode
+         * @param navTypeCode When provided, recalculates the factors of the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+         * @return APIrecalculateApportionmentFactorsRequest
+         */
+        public APIrecalculateApportionmentFactorsRequest navTypeCode(String navTypeCode) {
+            this.navTypeCode = navTypeCode;
+            return this;
+        }
+
+        /**
+         * Build call for recalculateApportionmentFactors
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The factors recalculated against the Valuation Point, as the version just stored </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return recalculateApportionmentFactorsCall(scope, code, valuationPointCode, navTypeCode, _callback);
+        }
+
+        /**
+         * Execute recalculateApportionmentFactors request
+         * @return NextPeriodApportionment
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The factors recalculated against the Valuation Point, as the version just stored </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public NextPeriodApportionment execute() throws ApiException {
+            ApiResponse<NextPeriodApportionment> localVarResp = recalculateApportionmentFactorsWithHttpInfo(scope, code, valuationPointCode, navTypeCode);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute recalculateApportionmentFactors request. Use any specified configuration options to override any other configuration for this request only.
+         * @return NextPeriodApportionment
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The factors recalculated against the Valuation Point, as the version just stored </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public NextPeriodApportionment execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<NextPeriodApportionment> localVarResp = recalculateApportionmentFactorsWithHttpInfo(scope, code, valuationPointCode, navTypeCode, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute recalculateApportionmentFactors request with HTTP info returned
+         * @return ApiResponse&lt;NextPeriodApportionment&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The factors recalculated against the Valuation Point, as the version just stored </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<NextPeriodApportionment> executeWithHttpInfo() throws ApiException {
+            return recalculateApportionmentFactorsWithHttpInfo(scope, code, valuationPointCode, navTypeCode);
+        }
+
+        /**
+         * Execute recalculateApportionmentFactors request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;NextPeriodApportionment&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The factors recalculated against the Valuation Point, as the version just stored </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<NextPeriodApportionment> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return recalculateApportionmentFactorsWithHttpInfo(scope, code, valuationPointCode, navTypeCode, opts);
+        }
+
+        /**
+         * Execute recalculateApportionmentFactors request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The factors recalculated against the Valuation Point, as the version just stored </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<NextPeriodApportionment> _callback) throws ApiException {
+            recalculateApportionmentFactorsAsync(scope, code, valuationPointCode, navTypeCode, _callback);
+        }
+
+        /**
+         * Execute recalculateApportionmentFactors request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The factors recalculated against the Valuation Point, as the version just stored </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<NextPeriodApportionment> _callback, ConfigurationOptions opts) throws ApiException {
+            recalculateApportionmentFactorsAsync(scope, code, valuationPointCode, navTypeCode, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] RecalculateApportionmentFactors: Recalculates the apportionment factors for the period after the Fund&#39;s last Final Valuation Point.
+     * Values the open period after the Valuation Point at the latest asAt and takes each Share Class&#39;s opening NAV  plus the dealing booked since, which gives the factors that withholding tax on a tax transparent Fund&#39;s income  splits by in that period. The factors are stored against the Valuation Point for the NAV Type as a new version;  earlier versions are kept. Each NAV Type has its own factors. The Valuation Point must be the Fund&#39;s last Final  Valuation Point, and the Fund must apportion by prior NAV plus dealing. Recalculating does not change the  Valuation Point itself.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param valuationPointCode The code of the Fund&#39;s last Final Valuation Point. (required)
+     * @return APIrecalculateApportionmentFactorsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The factors recalculated against the Valuation Point, as the version just stored </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIrecalculateApportionmentFactorsRequest recalculateApportionmentFactors(String scope, String code, String valuationPointCode) {
+        return new APIrecalculateApportionmentFactorsRequest(scope, code, valuationPointCode);
     }
     /**
      * Build call for reseedFacilityBalance

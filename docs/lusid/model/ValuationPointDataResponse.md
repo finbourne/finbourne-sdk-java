@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **bucketSetSeeds** | [**List&lt;BucketSetSeed&gt;**](BucketSetSeed.md) | The bucket set seeds set on the Valuation Point, when the request resolved to the Valuation Point itself. Null when it has none. | [optional] [default to List<BucketSetSeed>]
 **partnerInterestShares** | [**List&lt;PartnerInterestShare&gt;**](PartnerInterestShare.md) | How each partner interest (LP, GP or carry) this fund holds in a partnership-enabled fund structure member flowed when the valuation point was struck: from the member&#39;s booked partner allocation to the holder&#39;s line, from a dry run of it while the member has not booked, at a provisional share of committed capital while the member cannot be allocated, or at the sharing percentage the fund structure edge declares. Absent when the fund holds none. | [optional] [default to List<PartnerInterestShare>]
 **applyDeemedDisposals** | [**List&lt;DeemedDisposalSelection&gt;**](DeemedDisposalSelection.md) | The deemed disposal definitions the Valuation Point applies, in the order they run, when the request resolved to the Valuation Point itself, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none. | [optional] [default to List<DeemedDisposalSelection>]
+**nextPeriodApportionment** | [**NextPeriodApportionment**](NextPeriodApportionment.md) |  | [optional] [default to NextPeriodApportionment]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]
 
 ```java
@@ -48,6 +49,7 @@ Boolean applyClearDown = true;
 @javax.annotation.Nullable List<BucketSetSeed> bucketSetSeeds = new List<BucketSetSeed>();
 @javax.annotation.Nullable List<PartnerInterestShare> partnerInterestShares = new List<PartnerInterestShare>();
 @javax.annotation.Nullable List<DeemedDisposalSelection> applyDeemedDisposals = new List<DeemedDisposalSelection>();
+NextPeriodApportionment nextPeriodApportionment = new NextPeriodApportionment();
 @javax.annotation.Nullable List<Link> links = new List<Link>();
 
 
@@ -69,6 +71,7 @@ ValuationPointDataResponse valuationPointDataResponseInstance = new ValuationPoi
     .bucketSetSeeds(bucketSetSeeds)
     .partnerInterestShares(partnerInterestShares)
     .applyDeemedDisposals(applyDeemedDisposals)
+    .nextPeriodApportionment(nextPeriodApportionment)
     .links(links);
 ```
 

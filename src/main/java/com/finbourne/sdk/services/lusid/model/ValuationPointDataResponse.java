@@ -19,6 +19,7 @@ import com.finbourne.sdk.services.lusid.model.DeemedDisposalSelection;
 import com.finbourne.sdk.services.lusid.model.FundDetails;
 import com.finbourne.sdk.services.lusid.model.FundValuationPointData;
 import com.finbourne.sdk.services.lusid.model.Link;
+import com.finbourne.sdk.services.lusid.model.NextPeriodApportionment;
 import com.finbourne.sdk.services.lusid.model.PartnerInterestShare;
 import com.finbourne.sdk.services.lusid.model.ShareClassData;
 import com.finbourne.sdk.services.lusid.model.StagedModificationsInfo;
@@ -65,6 +66,7 @@ import com.finbourne.sdk.JSON;
   ValuationPointDataResponse.JSON_PROPERTY_BUCKET_SET_SEEDS,
   ValuationPointDataResponse.JSON_PROPERTY_PARTNER_INTEREST_SHARES,
   ValuationPointDataResponse.JSON_PROPERTY_APPLY_DEEMED_DISPOSALS,
+  ValuationPointDataResponse.JSON_PROPERTY_NEXT_PERIOD_APPORTIONMENT,
   ValuationPointDataResponse.JSON_PROPERTY_LINKS
 })
 
@@ -153,6 +155,11 @@ public class ValuationPointDataResponse {
   @JsonProperty(JSON_PROPERTY_APPLY_DEEMED_DISPOSALS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<DeemedDisposalSelection> applyDeemedDisposals;
+
+  public static final String JSON_PROPERTY_NEXT_PERIOD_APPORTIONMENT = "nextPeriodApportionment";
+  @JsonProperty(JSON_PROPERTY_NEXT_PERIOD_APPORTIONMENT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private NextPeriodApportionment nextPeriodApportionment;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -541,6 +548,25 @@ public class ValuationPointDataResponse {
   }
 
 
+  public ValuationPointDataResponse nextPeriodApportionment(NextPeriodApportionment nextPeriodApportionment) {
+    this.nextPeriodApportionment = nextPeriodApportionment;
+    return this;
+  }
+
+  /**
+   * Get nextPeriodApportionment
+   * @return nextPeriodApportionment
+   */
+  @javax.annotation.Nullable
+  public NextPeriodApportionment getNextPeriodApportionment() {
+    return nextPeriodApportionment;
+  }
+
+  public void setNextPeriodApportionment(NextPeriodApportionment nextPeriodApportionment) {
+    this.nextPeriodApportionment = nextPeriodApportionment;
+  }
+
+
   public ValuationPointDataResponse links(List<Link> links) {
     this.links = links;
     return this;
@@ -594,6 +620,7 @@ public class ValuationPointDataResponse {
         Objects.equals(this.bucketSetSeeds, valuationPointDataResponse.bucketSetSeeds) &&
         Objects.equals(this.partnerInterestShares, valuationPointDataResponse.partnerInterestShares) &&
         Objects.equals(this.applyDeemedDisposals, valuationPointDataResponse.applyDeemedDisposals) &&
+        Objects.equals(this.nextPeriodApportionment, valuationPointDataResponse.nextPeriodApportionment) &&
         Objects.equals(this.links, valuationPointDataResponse.links);
   }
 
@@ -603,7 +630,7 @@ public class ValuationPointDataResponse {
 
   @Override
  public int hashCode() {
-    return Objects.hash(href, type, status, fundDetails, fundValuationPointData, shareClassData, valuationPointCode, previousValuationPointCode, apportionmentResults, bucketSetResults, stagedModifications, isBackfilled, applyClearDown, diagnostics, bucketSetSeeds, partnerInterestShares, applyDeemedDisposals, links);
+    return Objects.hash(href, type, status, fundDetails, fundValuationPointData, shareClassData, valuationPointCode, previousValuationPointCode, apportionmentResults, bucketSetResults, stagedModifications, isBackfilled, applyClearDown, diagnostics, bucketSetSeeds, partnerInterestShares, applyDeemedDisposals, nextPeriodApportionment, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -634,6 +661,7 @@ public class ValuationPointDataResponse {
     sb.append("    bucketSetSeeds: ").append(toIndentedString(bucketSetSeeds)).append("\n");
     sb.append("    partnerInterestShares: ").append(toIndentedString(partnerInterestShares)).append("\n");
     sb.append("    applyDeemedDisposals: ").append(toIndentedString(applyDeemedDisposals)).append("\n");
+    sb.append("    nextPeriodApportionment: ").append(toIndentedString(nextPeriodApportionment)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

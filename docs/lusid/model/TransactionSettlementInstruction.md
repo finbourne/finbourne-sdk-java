@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **version** | [**Version**](Version.md) |  | [optional] [default to Version]
 **problemCode** | **String** | Why the settlement instruction was not applied. Set only when the status is Invalid, Orphan or Rejected. | [optional] [default to String]
 **applyTolerance** | **Boolean** | Whether the portfolio&#39;s settlement tolerance may be applied to this instruction. Defaults to true. | [optional] [default to Boolean]
+**toleranceOutcome** | [**SettlementToleranceOutcome**](SettlementToleranceOutcome.md) |  | [optional] [default to SettlementToleranceOutcome]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.TransactionSettlementInstruction;
@@ -50,6 +51,7 @@ Boolean isActive = true;
 Version version = new Version();
 @javax.annotation.Nullable String problemCode = "example problemCode";
 Boolean applyTolerance = true;
+SettlementToleranceOutcome toleranceOutcome = new SettlementToleranceOutcome();
 
 
 TransactionSettlementInstruction transactionSettlementInstructionInstance = new TransactionSettlementInstruction()
@@ -71,7 +73,8 @@ TransactionSettlementInstruction transactionSettlementInstructionInstance = new 
     .properties(properties)
     .version(version)
     .problemCode(problemCode)
-    .applyTolerance(applyTolerance);
+    .applyTolerance(applyTolerance)
+    .toleranceOutcome(toleranceOutcome);
 ```
 
 
