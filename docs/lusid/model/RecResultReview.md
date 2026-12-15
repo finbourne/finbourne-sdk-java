@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **propagateUntil** | [**OffsetDateTime**](OffsetDateTime.md) | The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction. | [optional] [default to OffsetDateTime]
 **propagated** | **Boolean** | Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable. | [default to Boolean]
 **adoptedBy** | [**RecResultAdoptedBy**](RecResultAdoptedBy.md) |  | [optional] [default to RecResultAdoptedBy]
+**closeStreak** | **Boolean** | Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision. | [default to Boolean]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.RecResultReview;
@@ -27,6 +28,7 @@ RecResultDecisionGroup decisionGroup = new RecResultDecisionGroup();
 @javax.annotation.Nullable OffsetDateTime propagateUntil = OffsetDateTime.now();
 Boolean propagated = true;
 RecResultAdoptedBy adoptedBy = new RecResultAdoptedBy();
+Boolean closeStreak = true;
 
 
 RecResultReview recResultReviewInstance = new RecResultReview()
@@ -36,7 +38,8 @@ RecResultReview recResultReviewInstance = new RecResultReview()
     .asAtDecided(asAtDecided)
     .propagateUntil(propagateUntil)
     .propagated(propagated)
-    .adoptedBy(adoptedBy);
+    .adoptedBy(adoptedBy)
+    .closeStreak(closeStreak);
 ```
 
 

@@ -39,7 +39,8 @@ import com.finbourne.sdk.JSON;
   RecResultDecisionUpdate.JSON_PROPERTY_VALUE,
   RecResultDecisionUpdate.JSON_PROPERTY_AFFIRM,
   RecResultDecisionUpdate.JSON_PROPERTY_CORE_RULES_EXCUSED,
-  RecResultDecisionUpdate.JSON_PROPERTY_PROPAGATE_UNTIL
+  RecResultDecisionUpdate.JSON_PROPERTY_PROPAGATE_UNTIL,
+  RecResultDecisionUpdate.JSON_PROPERTY_CLOSE_STREAK
 })
 
 public class RecResultDecisionUpdate {
@@ -62,6 +63,11 @@ public class RecResultDecisionUpdate {
   @JsonProperty(JSON_PROPERTY_PROPAGATE_UNTIL)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String propagateUntil;
+
+  public static final String JSON_PROPERTY_CLOSE_STREAK = "closeStreak";
+  @JsonProperty(JSON_PROPERTY_CLOSE_STREAK)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean closeStreak;
 
   public RecResultDecisionUpdate() {
   }
@@ -150,6 +156,25 @@ public class RecResultDecisionUpdate {
   }
 
 
+  public RecResultDecisionUpdate closeStreak(Boolean closeStreak) {
+    this.closeStreak = closeStreak;
+    return this;
+  }
+
+  /**
+   * Close the open earlier members of the target&#39;s streak as ClosedBySuccessor too. Allowed only with value Accept or ForceMatch. Defaults to false. Recording the decision again reopens the members it closed. Affirming closes any member that has become eligible since.
+   * @return closeStreak
+   */
+  @javax.annotation.Nullable
+  public Boolean getCloseStreak() {
+    return closeStreak;
+  }
+
+  public void setCloseStreak(Boolean closeStreak) {
+    this.closeStreak = closeStreak;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -162,7 +187,8 @@ public class RecResultDecisionUpdate {
     return Objects.equals(this.value, recResultDecisionUpdate.value) &&
         Objects.equals(this.affirm, recResultDecisionUpdate.affirm) &&
         Objects.equals(this.coreRulesExcused, recResultDecisionUpdate.coreRulesExcused) &&
-        Objects.equals(this.propagateUntil, recResultDecisionUpdate.propagateUntil);
+        Objects.equals(this.propagateUntil, recResultDecisionUpdate.propagateUntil) &&
+        Objects.equals(this.closeStreak, recResultDecisionUpdate.closeStreak);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -171,7 +197,7 @@ public class RecResultDecisionUpdate {
 
   @Override
  public int hashCode() {
-    return Objects.hash(value, affirm, coreRulesExcused, propagateUntil);
+    return Objects.hash(value, affirm, coreRulesExcused, propagateUntil, closeStreak);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -189,6 +215,7 @@ public class RecResultDecisionUpdate {
     sb.append("    affirm: ").append(toIndentedString(affirm)).append("\n");
     sb.append("    coreRulesExcused: ").append(toIndentedString(coreRulesExcused)).append("\n");
     sb.append("    propagateUntil: ").append(toIndentedString(propagateUntil)).append("\n");
+    sb.append("    closeStreak: ").append(toIndentedString(closeStreak)).append("\n");
     sb.append("}");
     return sb.toString();
   }

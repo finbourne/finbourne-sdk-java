@@ -12,6 +12,7 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.RecAgedResult;
 import com.finbourne.sdk.services.lusid.model.RecInstanceNextAbsent;
 import java.io.IOException;
 import java.time.OffsetDateTime;
@@ -40,7 +41,9 @@ import com.finbourne.sdk.JSON;
   RecResultException.JSON_PROPERTY_CLOSURE_TYPE,
   RecResultException.JSON_PROPERTY_AS_AT_CLOSED,
   RecResultException.JSON_PROPERTY_AS_AT_CLOSURE_INVALIDATED,
-  RecResultException.JSON_PROPERTY_INSTANCE_NEXT_ABSENT
+  RecResultException.JSON_PROPERTY_INSTANCE_NEXT_ABSENT,
+  RecResultException.JSON_PROPERTY_STREAK_CLOSED,
+  RecResultException.JSON_PROPERTY_CLOSED_BY
 })
 
 public class RecResultException {
@@ -68,6 +71,16 @@ public class RecResultException {
   @JsonProperty(JSON_PROPERTY_INSTANCE_NEXT_ABSENT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private RecInstanceNextAbsent instanceNextAbsent;
+
+  public static final String JSON_PROPERTY_STREAK_CLOSED = "streakClosed";
+  @JsonProperty(JSON_PROPERTY_STREAK_CLOSED)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private Boolean streakClosed;
+
+  public static final String JSON_PROPERTY_CLOSED_BY = "closedBy";
+  @JsonProperty(JSON_PROPERTY_CLOSED_BY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private RecAgedResult closedBy;
 
   public RecResultException() {
   }
@@ -97,7 +110,7 @@ public class RecResultException {
   }
 
   /**
-   * How the exception was closed. Non-null only when status is Closed. Available values: Cleared, Accepted, ForceMatched.
+   * How the exception was closed. Non-null only when status is Closed. Available values: Cleared, Accepted, ForceMatched, ClosedBySuccessor.
    * @return closureType
    */
   @javax.annotation.Nullable
@@ -167,6 +180,44 @@ public class RecResultException {
   }
 
 
+  public RecResultException streakClosed(Boolean streakClosed) {
+    this.streakClosed = streakClosed;
+    return this;
+  }
+
+  /**
+   * True while this result closes at least one earlier member of its streak as ClosedBySuccessor.
+   * @return streakClosed
+   */
+  @javax.annotation.Nonnull
+  public Boolean getStreakClosed() {
+    return streakClosed;
+  }
+
+  public void setStreakClosed(Boolean streakClosed) {
+    this.streakClosed = streakClosed;
+  }
+
+
+  public RecResultException closedBy(RecAgedResult closedBy) {
+    this.closedBy = closedBy;
+    return this;
+  }
+
+  /**
+   * Get closedBy
+   * @return closedBy
+   */
+  @javax.annotation.Nullable
+  public RecAgedResult getClosedBy() {
+    return closedBy;
+  }
+
+  public void setClosedBy(RecAgedResult closedBy) {
+    this.closedBy = closedBy;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -180,7 +231,9 @@ public class RecResultException {
         Objects.equals(this.closureType, recResultException.closureType) &&
         Objects.equals(this.asAtClosed, recResultException.asAtClosed) &&
         Objects.equals(this.asAtClosureInvalidated, recResultException.asAtClosureInvalidated) &&
-        Objects.equals(this.instanceNextAbsent, recResultException.instanceNextAbsent);
+        Objects.equals(this.instanceNextAbsent, recResultException.instanceNextAbsent) &&
+        Objects.equals(this.streakClosed, recResultException.streakClosed) &&
+        Objects.equals(this.closedBy, recResultException.closedBy);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -189,7 +242,7 @@ public class RecResultException {
 
   @Override
  public int hashCode() {
-    return Objects.hash(status, closureType, asAtClosed, asAtClosureInvalidated, instanceNextAbsent);
+    return Objects.hash(status, closureType, asAtClosed, asAtClosureInvalidated, instanceNextAbsent, streakClosed, closedBy);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -208,6 +261,8 @@ public class RecResultException {
     sb.append("    asAtClosed: ").append(toIndentedString(asAtClosed)).append("\n");
     sb.append("    asAtClosureInvalidated: ").append(toIndentedString(asAtClosureInvalidated)).append("\n");
     sb.append("    instanceNextAbsent: ").append(toIndentedString(instanceNextAbsent)).append("\n");
+    sb.append("    streakClosed: ").append(toIndentedString(streakClosed)).append("\n");
+    sb.append("    closedBy: ").append(toIndentedString(closedBy)).append("\n");
     sb.append("}");
     return sb.toString();
   }

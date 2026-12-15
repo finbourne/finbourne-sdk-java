@@ -43,7 +43,8 @@ import com.finbourne.sdk.JSON;
   RecResultReview.JSON_PROPERTY_AS_AT_DECIDED,
   RecResultReview.JSON_PROPERTY_PROPAGATE_UNTIL,
   RecResultReview.JSON_PROPERTY_PROPAGATED,
-  RecResultReview.JSON_PROPERTY_ADOPTED_BY
+  RecResultReview.JSON_PROPERTY_ADOPTED_BY,
+  RecResultReview.JSON_PROPERTY_CLOSE_STREAK
 })
 
 public class RecResultReview {
@@ -81,6 +82,11 @@ public class RecResultReview {
   @JsonProperty(JSON_PROPERTY_ADOPTED_BY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private RecResultAdoptedBy adoptedBy;
+
+  public static final String JSON_PROPERTY_CLOSE_STREAK = "closeStreak";
+  @JsonProperty(JSON_PROPERTY_CLOSE_STREAK)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private Boolean closeStreak;
 
   public RecResultReview() {
   }
@@ -218,6 +224,25 @@ public class RecResultReview {
   }
 
 
+  public RecResultReview closeStreak(Boolean closeStreak) {
+    this.closeStreak = closeStreak;
+    return this;
+  }
+
+  /**
+   * Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision.
+   * @return closeStreak
+   */
+  @javax.annotation.Nonnull
+  public Boolean getCloseStreak() {
+    return closeStreak;
+  }
+
+  public void setCloseStreak(Boolean closeStreak) {
+    this.closeStreak = closeStreak;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -233,7 +258,8 @@ public class RecResultReview {
         Objects.equals(this.asAtDecided, recResultReview.asAtDecided) &&
         Objects.equals(this.propagateUntil, recResultReview.propagateUntil) &&
         Objects.equals(this.propagated, recResultReview.propagated) &&
-        Objects.equals(this.adoptedBy, recResultReview.adoptedBy);
+        Objects.equals(this.adoptedBy, recResultReview.adoptedBy) &&
+        Objects.equals(this.closeStreak, recResultReview.closeStreak);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -242,7 +268,7 @@ public class RecResultReview {
 
   @Override
  public int hashCode() {
-    return Objects.hash(status, decision, decisionGroup, asAtDecided, propagateUntil, propagated, adoptedBy);
+    return Objects.hash(status, decision, decisionGroup, asAtDecided, propagateUntil, propagated, adoptedBy, closeStreak);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -263,6 +289,7 @@ public class RecResultReview {
     sb.append("    propagateUntil: ").append(toIndentedString(propagateUntil)).append("\n");
     sb.append("    propagated: ").append(toIndentedString(propagated)).append("\n");
     sb.append("    adoptedBy: ").append(toIndentedString(adoptedBy)).append("\n");
+    sb.append("    closeStreak: ").append(toIndentedString(closeStreak)).append("\n");
     sb.append("}");
     return sb.toString();
   }

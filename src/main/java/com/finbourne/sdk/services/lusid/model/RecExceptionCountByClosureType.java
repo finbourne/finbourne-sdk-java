@@ -35,7 +35,8 @@ import com.finbourne.sdk.JSON;
 @JsonPropertyOrder({
   RecExceptionCountByClosureType.JSON_PROPERTY_CLEARED,
   RecExceptionCountByClosureType.JSON_PROPERTY_ACCEPTED,
-  RecExceptionCountByClosureType.JSON_PROPERTY_FORCE_MATCHED
+  RecExceptionCountByClosureType.JSON_PROPERTY_FORCE_MATCHED,
+  RecExceptionCountByClosureType.JSON_PROPERTY_CLOSED_BY_SUCCESSOR
 })
 
 public class RecExceptionCountByClosureType {
@@ -53,6 +54,11 @@ public class RecExceptionCountByClosureType {
   @JsonProperty(JSON_PROPERTY_FORCE_MATCHED)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private Integer forceMatched;
+
+  public static final String JSON_PROPERTY_CLOSED_BY_SUCCESSOR = "closedBySuccessor";
+  @JsonProperty(JSON_PROPERTY_CLOSED_BY_SUCCESSOR)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private Integer closedBySuccessor;
 
   public RecExceptionCountByClosureType() {
   }
@@ -114,6 +120,25 @@ public class RecExceptionCountByClosureType {
   }
 
 
+  public RecExceptionCountByClosureType closedBySuccessor(Integer closedBySuccessor) {
+    this.closedBySuccessor = closedBySuccessor;
+    return this;
+  }
+
+  /**
+   * The number of results closed because a later member of their streak was closed with closeStreak.
+   * @return closedBySuccessor
+   */
+  @javax.annotation.Nonnull
+  public Integer getClosedBySuccessor() {
+    return closedBySuccessor;
+  }
+
+  public void setClosedBySuccessor(Integer closedBySuccessor) {
+    this.closedBySuccessor = closedBySuccessor;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -125,12 +150,13 @@ public class RecExceptionCountByClosureType {
     RecExceptionCountByClosureType recExceptionCountByClosureType = (RecExceptionCountByClosureType) o;
     return Objects.equals(this.cleared, recExceptionCountByClosureType.cleared) &&
         Objects.equals(this.accepted, recExceptionCountByClosureType.accepted) &&
-        Objects.equals(this.forceMatched, recExceptionCountByClosureType.forceMatched);
+        Objects.equals(this.forceMatched, recExceptionCountByClosureType.forceMatched) &&
+        Objects.equals(this.closedBySuccessor, recExceptionCountByClosureType.closedBySuccessor);
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(cleared, accepted, forceMatched);
+    return Objects.hash(cleared, accepted, forceMatched, closedBySuccessor);
   }
 
   @Override
@@ -140,6 +166,7 @@ public class RecExceptionCountByClosureType {
     sb.append("    cleared: ").append(toIndentedString(cleared)).append("\n");
     sb.append("    accepted: ").append(toIndentedString(accepted)).append("\n");
     sb.append("    forceMatched: ").append(toIndentedString(forceMatched)).append("\n");
+    sb.append("    closedBySuccessor: ").append(toIndentedString(closedBySuccessor)).append("\n");
     sb.append("}");
     return sb.toString();
   }
