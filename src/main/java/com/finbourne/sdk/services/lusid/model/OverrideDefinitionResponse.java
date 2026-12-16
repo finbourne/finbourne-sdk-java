@@ -54,6 +54,7 @@ import com.finbourne.sdk.JSON;
   OverrideDefinitionResponse.JSON_PROPERTY_COUNTERPARTY_ID,
   OverrideDefinitionResponse.JSON_PROPERTY_SOURCE,
   OverrideDefinitionResponse.JSON_PROPERTY_CUSTODIAN_ACCOUNT_ID,
+  OverrideDefinitionResponse.JSON_PROPERTY_CASH_CUSTODIAN_ACCOUNT_ID,
   OverrideDefinitionResponse.JSON_PROPERTY_PRECEDES_EVENT
 })
 
@@ -127,6 +128,11 @@ public class OverrideDefinitionResponse {
   @JsonProperty(JSON_PROPERTY_CUSTODIAN_ACCOUNT_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ResourceId custodianAccountId;
+
+  public static final String JSON_PROPERTY_CASH_CUSTODIAN_ACCOUNT_ID = "cashCustodianAccountId";
+  @JsonProperty(JSON_PROPERTY_CASH_CUSTODIAN_ACCOUNT_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private ResourceId cashCustodianAccountId;
 
   public static final String JSON_PROPERTY_PRECEDES_EVENT = "precedesEvent";
   @JsonProperty(JSON_PROPERTY_PRECEDES_EVENT)
@@ -418,6 +424,25 @@ public class OverrideDefinitionResponse {
   }
 
 
+  public OverrideDefinitionResponse cashCustodianAccountId(ResourceId cashCustodianAccountId) {
+    this.cashCustodianAccountId = cashCustodianAccountId;
+    return this;
+  }
+
+  /**
+   * Get cashCustodianAccountId
+   * @return cashCustodianAccountId
+   */
+  @javax.annotation.Nullable
+  public ResourceId getCashCustodianAccountId() {
+    return cashCustodianAccountId;
+  }
+
+  public void setCashCustodianAccountId(ResourceId cashCustodianAccountId) {
+    this.cashCustodianAccountId = cashCustodianAccountId;
+  }
+
+
   public OverrideDefinitionResponse precedesEvent(Boolean precedesEvent) {
     this.precedesEvent = precedesEvent;
     return this;
@@ -460,6 +485,7 @@ public class OverrideDefinitionResponse {
         Objects.equals(this.counterpartyId, overrideDefinitionResponse.counterpartyId) &&
         Objects.equals(this.source, overrideDefinitionResponse.source) &&
         Objects.equals(this.custodianAccountId, overrideDefinitionResponse.custodianAccountId) &&
+        Objects.equals(this.cashCustodianAccountId, overrideDefinitionResponse.cashCustodianAccountId) &&
         Objects.equals(this.precedesEvent, overrideDefinitionResponse.precedesEvent);
   }
 
@@ -469,7 +495,7 @@ public class OverrideDefinitionResponse {
 
   @Override
  public int hashCode() {
-    return Objects.hash(transactionId, type, instrumentIdentifiers, tradeDate, settlementDate, units, tradePrice, totalConsideration, exchangeRate, tradeCurrency, properties, counterpartyId, source, custodianAccountId, precedesEvent);
+    return Objects.hash(transactionId, type, instrumentIdentifiers, tradeDate, settlementDate, units, tradePrice, totalConsideration, exchangeRate, tradeCurrency, properties, counterpartyId, source, custodianAccountId, cashCustodianAccountId, precedesEvent);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -497,6 +523,7 @@ public class OverrideDefinitionResponse {
     sb.append("    counterpartyId: ").append(toIndentedString(counterpartyId)).append("\n");
     sb.append("    source: ").append(toIndentedString(source)).append("\n");
     sb.append("    custodianAccountId: ").append(toIndentedString(custodianAccountId)).append("\n");
+    sb.append("    cashCustodianAccountId: ").append(toIndentedString(cashCustodianAccountId)).append("\n");
     sb.append("    precedesEvent: ").append(toIndentedString(precedesEvent)).append("\n");
     sb.append("}");
     return sb.toString();

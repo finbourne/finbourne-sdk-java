@@ -2083,6 +2083,7 @@
 * [QuoteDependency](lusid/model/QuoteDependency.md)
 * [QuoteId](lusid/model/QuoteId.md)
 * [QuoteInstrumentIdType](lusid/model/QuoteInstrumentIdType.md)
+* [QuoteMetadataFilter](lusid/model/QuoteMetadataFilter.md)
 * [QuoteSeriesId](lusid/model/QuoteSeriesId.md)
 * [QuoteType](lusid/model/QuoteType.md)
 * [RankMarginCallRequest](lusid/model/RankMarginCallRequest.md)

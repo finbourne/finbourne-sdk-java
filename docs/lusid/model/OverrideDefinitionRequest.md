@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **counterpartyId** | **String** | The identifier for the counterparty of the replacement transaction. | [optional] [default to String]
 **source** | **String** | The source of the replacement transaction. This is used to look up the appropriate transaction group set in the transaction type configuration. | [optional] [default to String]
 **custodianAccountId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
+**cashCustodianAccountId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.OverrideDefinitionRequest;
@@ -41,6 +42,7 @@ CurrencyAndAmount totalConsideration = new CurrencyAndAmount();
 @javax.annotation.Nullable String counterpartyId = "example counterpartyId";
 @javax.annotation.Nullable String source = "example source";
 ResourceId custodianAccountId = new ResourceId();
+ResourceId cashCustodianAccountId = new ResourceId();
 
 
 OverrideDefinitionRequest overrideDefinitionRequestInstance = new OverrideDefinitionRequest()
@@ -57,7 +59,8 @@ OverrideDefinitionRequest overrideDefinitionRequestInstance = new OverrideDefini
     .properties(properties)
     .counterpartyId(counterpartyId)
     .source(source)
-    .custodianAccountId(custodianAccountId);
+    .custodianAccountId(custodianAccountId)
+    .cashCustodianAccountId(cashCustodianAccountId);
 ```
 
 

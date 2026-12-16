@@ -53,7 +53,8 @@ import com.finbourne.sdk.JSON;
   StoredOverrideDefinition.JSON_PROPERTY_PROPERTIES,
   StoredOverrideDefinition.JSON_PROPERTY_COUNTERPARTY_ID,
   StoredOverrideDefinition.JSON_PROPERTY_SOURCE,
-  StoredOverrideDefinition.JSON_PROPERTY_CUSTODIAN_ACCOUNT_ID
+  StoredOverrideDefinition.JSON_PROPERTY_CUSTODIAN_ACCOUNT_ID,
+  StoredOverrideDefinition.JSON_PROPERTY_CASH_CUSTODIAN_ACCOUNT_ID
 })
 
 public class StoredOverrideDefinition {
@@ -126,6 +127,11 @@ public class StoredOverrideDefinition {
   @JsonProperty(JSON_PROPERTY_CUSTODIAN_ACCOUNT_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ResourceId custodianAccountId;
+
+  public static final String JSON_PROPERTY_CASH_CUSTODIAN_ACCOUNT_ID = "cashCustodianAccountId";
+  @JsonProperty(JSON_PROPERTY_CASH_CUSTODIAN_ACCOUNT_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private ResourceId cashCustodianAccountId;
 
   public StoredOverrideDefinition() {
   }
@@ -412,6 +418,25 @@ public class StoredOverrideDefinition {
   }
 
 
+  public StoredOverrideDefinition cashCustodianAccountId(ResourceId cashCustodianAccountId) {
+    this.cashCustodianAccountId = cashCustodianAccountId;
+    return this;
+  }
+
+  /**
+   * Get cashCustodianAccountId
+   * @return cashCustodianAccountId
+   */
+  @javax.annotation.Nullable
+  public ResourceId getCashCustodianAccountId() {
+    return cashCustodianAccountId;
+  }
+
+  public void setCashCustodianAccountId(ResourceId cashCustodianAccountId) {
+    this.cashCustodianAccountId = cashCustodianAccountId;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -434,7 +459,8 @@ public class StoredOverrideDefinition {
         Objects.equals(this.properties, storedOverrideDefinition.properties) &&
         Objects.equals(this.counterpartyId, storedOverrideDefinition.counterpartyId) &&
         Objects.equals(this.source, storedOverrideDefinition.source) &&
-        Objects.equals(this.custodianAccountId, storedOverrideDefinition.custodianAccountId);
+        Objects.equals(this.custodianAccountId, storedOverrideDefinition.custodianAccountId) &&
+        Objects.equals(this.cashCustodianAccountId, storedOverrideDefinition.cashCustodianAccountId);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -443,7 +469,7 @@ public class StoredOverrideDefinition {
 
   @Override
  public int hashCode() {
-    return Objects.hash(transactionId, type, instrumentIdentifiers, tradeDate, settlementDate, units, tradePrice, totalConsideration, exchangeRate, tradeCurrency, properties, counterpartyId, source, custodianAccountId);
+    return Objects.hash(transactionId, type, instrumentIdentifiers, tradeDate, settlementDate, units, tradePrice, totalConsideration, exchangeRate, tradeCurrency, properties, counterpartyId, source, custodianAccountId, cashCustodianAccountId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -471,6 +497,7 @@ public class StoredOverrideDefinition {
     sb.append("    counterpartyId: ").append(toIndentedString(counterpartyId)).append("\n");
     sb.append("    source: ").append(toIndentedString(source)).append("\n");
     sb.append("    custodianAccountId: ").append(toIndentedString(custodianAccountId)).append("\n");
+    sb.append("    cashCustodianAccountId: ").append(toIndentedString(cashCustodianAccountId)).append("\n");
     sb.append("}");
     return sb.toString();
   }
