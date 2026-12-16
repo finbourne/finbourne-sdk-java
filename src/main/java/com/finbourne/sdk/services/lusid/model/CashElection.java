@@ -12,6 +12,7 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.CashDividendInstalment;
 import com.finbourne.sdk.services.lusid.model.RateBreakdownComponent;
 import java.io.IOException;
 import java.time.OffsetDateTime;
@@ -46,7 +47,8 @@ import com.finbourne.sdk.JSON;
   CashElection.JSON_PROPERTY_IS_DEFAULT,
   CashElection.JSON_PROPERTY_DIVIDEND_CURRENCY,
   CashElection.JSON_PROPERTY_PAYMENT_DATE,
-  CashElection.JSON_PROPERTY_RATE_BREAKDOWN
+  CashElection.JSON_PROPERTY_RATE_BREAKDOWN,
+  CashElection.JSON_PROPERTY_INSTALMENTS
 })
 
 public class CashElection {
@@ -94,6 +96,11 @@ public class CashElection {
   @JsonProperty(JSON_PROPERTY_RATE_BREAKDOWN)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<RateBreakdownComponent> rateBreakdown;
+
+  public static final String JSON_PROPERTY_INSTALMENTS = "instalments";
+  @JsonProperty(JSON_PROPERTY_INSTALMENTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<CashDividendInstalment> instalments;
 
   public CashElection() {
   }
@@ -277,6 +284,33 @@ public class CashElection {
   }
 
 
+  public CashElection instalments(List<CashDividendInstalment> instalments) {
+    this.instalments = instalments;
+    return this;
+  }
+
+  public CashElection addInstalmentsItem(CashDividendInstalment instalmentsItem) {
+    if (this.instalments == null) {
+      this.instalments = new ArrayList<>();
+    }
+    this.instalments.add(instalmentsItem);
+    return this;
+  }
+
+  /**
+   * Optional instalments for this election (CashDividendEvent only). Each pays its part of the dividend rate on its own payment date, as its own transaction. The instalment rates must sum to the election&#39;s dividendRate, the event&#39;s paymentDate must be the latest instalment paymentDate, and at least one instalment must be dated. An instalment without a paymentDate books nothing until the date is added. When absent or empty, the election pays once on its payment date. Not combined with rateBreakdown or with an election-level paymentDate.
+   * @return instalments
+   */
+  @javax.annotation.Nullable
+  public List<CashDividendInstalment> getInstalments() {
+    return instalments;
+  }
+
+  public void setInstalments(List<CashDividendInstalment> instalments) {
+    this.instalments = instalments;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -294,7 +328,8 @@ public class CashElection {
         Objects.equals(this.isDefault, cashElection.isDefault) &&
         Objects.equals(this.dividendCurrency, cashElection.dividendCurrency) &&
         Objects.equals(this.paymentDate, cashElection.paymentDate) &&
-        Objects.equals(this.rateBreakdown, cashElection.rateBreakdown);
+        Objects.equals(this.rateBreakdown, cashElection.rateBreakdown) &&
+        Objects.equals(this.instalments, cashElection.instalments);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -303,7 +338,7 @@ public class CashElection {
 
   @Override
  public int hashCode() {
-    return Objects.hash(electionKey, exchangeRate, dividendRate, isChosen, isDeclared, isDefault, dividendCurrency, paymentDate, rateBreakdown);
+    return Objects.hash(electionKey, exchangeRate, dividendRate, isChosen, isDeclared, isDefault, dividendCurrency, paymentDate, rateBreakdown, instalments);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -326,6 +361,7 @@ public class CashElection {
     sb.append("    dividendCurrency: ").append(toIndentedString(dividendCurrency)).append("\n");
     sb.append("    paymentDate: ").append(toIndentedString(paymentDate)).append("\n");
     sb.append("    rateBreakdown: ").append(toIndentedString(rateBreakdown)).append("\n");
+    sb.append("    instalments: ").append(toIndentedString(instalments)).append("\n");
     sb.append("}");
     return sb.toString();
   }

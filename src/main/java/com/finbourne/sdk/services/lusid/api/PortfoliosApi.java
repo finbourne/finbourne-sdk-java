@@ -52,6 +52,7 @@ import com.finbourne.sdk.services.lusid.model.PagedResourceListOfHoldingEntitlem
 import com.finbourne.sdk.services.lusid.model.PagedResourceListOfInstrumentEventInstruction;
 import com.finbourne.sdk.services.lusid.model.PerformanceReturn;
 import com.finbourne.sdk.services.lusid.model.Portfolio;
+import com.finbourne.sdk.services.lusid.model.PortfolioHoldingEntitlementRequest;
 import com.finbourne.sdk.services.lusid.model.PortfolioProperties;
 import com.finbourne.sdk.services.lusid.model.Property;
 import com.finbourne.sdk.services.lusid.model.QueryApplicableHoldingEntitlementsRequest;
@@ -113,6 +114,341 @@ public class PortfoliosApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for batchUpsertHoldingEntitlements
+     * @param requestBody The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller&#39;s choosing. (required)
+     * @param portfolioEffectiveAt The effective date at which the portfolios will be resolved. Defaults to current time if not specified. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The newly inserted or updated holding entitlements, and the items that could not be </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest batchUpsertHoldingEntitlementsCall(Map<String, PortfolioHoldingEntitlementRequest> requestBody, String portfolioEffectiveAt, final ApiCallback _callback) throws ApiException {
+        return batchUpsertHoldingEntitlementsCall(requestBody, portfolioEffectiveAt,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for batchUpsertHoldingEntitlements. Use any specified configuration options to override any other configuration for this request only.
+     * @param requestBody The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller&#39;s choosing. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param portfolioEffectiveAt The effective date at which the portfolios will be resolved. Defaults to current time if not specified. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The newly inserted or updated holding entitlements, and the items that could not be </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest batchUpsertHoldingEntitlementsCall(Map<String, PortfolioHoldingEntitlementRequest> requestBody, String portfolioEffectiveAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = requestBody;
+
+        // create path and map variables
+        String localVarPath = "/api/api/portfolios/holdingentitlements/$batchUpsert";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (portfolioEffectiveAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("portfolioEffectiveAt", portfolioEffectiveAt));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest batchUpsertHoldingEntitlementsValidateBeforeCall(Map<String, PortfolioHoldingEntitlementRequest> requestBody, String portfolioEffectiveAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'requestBody' is set
+        if (requestBody == null) {
+            throw new ApiException("Missing the required parameter 'requestBody' when calling batchUpsertHoldingEntitlements(Async)");
+        }
+
+        return batchUpsertHoldingEntitlementsCall(requestBody, portfolioEffectiveAt, _callback, opts);
+
+    }
+
+    /**
+     * [EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch Upsert Holding Entitlements
+     * Create or update holding entitlements across many portfolios in one request. Each item names its portfolio and carries one entitlement. A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing. An item that fails validation, or that names a portfolio that does not exist or that the caller cannot write to, fails on its own, and the response lists it with the reason. All the other items are written together or not at all: if the write fails, including because another request changed one of the portfolios at the same time, the request fails and no entitlement is stored. Note: it is important to check the response body for failures, as any failure of an item still returns a 200 status code. A request of more than 2000 entitlements, or naming more than 500 portfolios, is refused as a whole. An entitlement equal to the stored one is not written again, so the same request can be sent again.
+     * @param requestBody The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller&#39;s choosing. (required)
+     * @param portfolioEffectiveAt The effective date at which the portfolios will be resolved. Defaults to current time if not specified. (optional)
+     * @return ApiResponse&lt;HoldingEntitlementsResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The newly inserted or updated holding entitlements, and the items that could not be </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<HoldingEntitlementsResponse> batchUpsertHoldingEntitlementsWithHttpInfo(Map<String, PortfolioHoldingEntitlementRequest> requestBody, String portfolioEffectiveAt) throws ApiException {
+        HttpRequest localVarCall = batchUpsertHoldingEntitlementsValidateBeforeCall(requestBody, portfolioEffectiveAt, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<HoldingEntitlementsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch Upsert Holding Entitlements
+     * Create or update holding entitlements across many portfolios in one request. Each item names its portfolio and carries one entitlement. A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing. An item that fails validation, or that names a portfolio that does not exist or that the caller cannot write to, fails on its own, and the response lists it with the reason. All the other items are written together or not at all: if the write fails, including because another request changed one of the portfolios at the same time, the request fails and no entitlement is stored. Note: it is important to check the response body for failures, as any failure of an item still returns a 200 status code. A request of more than 2000 entitlements, or naming more than 500 portfolios, is refused as a whole. An entitlement equal to the stored one is not written again, so the same request can be sent again.Use any specified configuration options to override any other configuration for this request only
+     * @param requestBody The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller&#39;s choosing. (required)
+     * @param portfolioEffectiveAt The effective date at which the portfolios will be resolved. Defaults to current time if not specified. (optional)
+     * @return ApiResponse&lt;HoldingEntitlementsResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The newly inserted or updated holding entitlements, and the items that could not be </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<HoldingEntitlementsResponse> batchUpsertHoldingEntitlementsWithHttpInfo(Map<String, PortfolioHoldingEntitlementRequest> requestBody, String portfolioEffectiveAt, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = batchUpsertHoldingEntitlementsValidateBeforeCall(requestBody, portfolioEffectiveAt, null, opts);
+        Type localVarReturnType = new TypeReference<HoldingEntitlementsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch Upsert Holding Entitlements (asynchronously)
+     * Create or update holding entitlements across many portfolios in one request. Each item names its portfolio and carries one entitlement. A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing. An item that fails validation, or that names a portfolio that does not exist or that the caller cannot write to, fails on its own, and the response lists it with the reason. All the other items are written together or not at all: if the write fails, including because another request changed one of the portfolios at the same time, the request fails and no entitlement is stored. Note: it is important to check the response body for failures, as any failure of an item still returns a 200 status code. A request of more than 2000 entitlements, or naming more than 500 portfolios, is refused as a whole. An entitlement equal to the stored one is not written again, so the same request can be sent again.
+     * @param requestBody The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller&#39;s choosing. (required)
+     * @param portfolioEffectiveAt The effective date at which the portfolios will be resolved. Defaults to current time if not specified. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The newly inserted or updated holding entitlements, and the items that could not be </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void batchUpsertHoldingEntitlementsAsync(Map<String, PortfolioHoldingEntitlementRequest> requestBody, String portfolioEffectiveAt, final ApiCallback<HoldingEntitlementsResponse> _callback) throws ApiException {
+
+        HttpRequest localVarCall = batchUpsertHoldingEntitlementsValidateBeforeCall(requestBody, portfolioEffectiveAt, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<HoldingEntitlementsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch Upsert Holding Entitlements (asynchronously)
+     * Create or update holding entitlements across many portfolios in one request. Each item names its portfolio and carries one entitlement. A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing. An item that fails validation, or that names a portfolio that does not exist or that the caller cannot write to, fails on its own, and the response lists it with the reason. All the other items are written together or not at all: if the write fails, including because another request changed one of the portfolios at the same time, the request fails and no entitlement is stored. Note: it is important to check the response body for failures, as any failure of an item still returns a 200 status code. A request of more than 2000 entitlements, or naming more than 500 portfolios, is refused as a whole. An entitlement equal to the stored one is not written again, so the same request can be sent again.Use any specified configuration options to override any other configuration for this request only
+     * @param requestBody The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller&#39;s choosing. (required)
+     * @param portfolioEffectiveAt The effective date at which the portfolios will be resolved. Defaults to current time if not specified. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The newly inserted or updated holding entitlements, and the items that could not be </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void batchUpsertHoldingEntitlementsAsync(Map<String, PortfolioHoldingEntitlementRequest> requestBody, String portfolioEffectiveAt, final ApiCallback<HoldingEntitlementsResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = batchUpsertHoldingEntitlementsValidateBeforeCall(requestBody, portfolioEffectiveAt, _callback, opts);
+        Type localVarReturnType = new TypeReference<HoldingEntitlementsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIbatchUpsertHoldingEntitlementsRequest {
+        private final Map<String, PortfolioHoldingEntitlementRequest> requestBody;
+        private String portfolioEffectiveAt;
+
+        private APIbatchUpsertHoldingEntitlementsRequest(Map<String, PortfolioHoldingEntitlementRequest> requestBody) {
+            this.requestBody = requestBody;
+        }
+
+        /**
+         * Set portfolioEffectiveAt
+         * @param portfolioEffectiveAt The effective date at which the portfolios will be resolved. Defaults to current time if not specified. (optional)
+         * @return APIbatchUpsertHoldingEntitlementsRequest
+         */
+        public APIbatchUpsertHoldingEntitlementsRequest portfolioEffectiveAt(String portfolioEffectiveAt) {
+            this.portfolioEffectiveAt = portfolioEffectiveAt;
+            return this;
+        }
+
+        /**
+         * Build call for batchUpsertHoldingEntitlements
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The newly inserted or updated holding entitlements, and the items that could not be </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return batchUpsertHoldingEntitlementsCall(requestBody, portfolioEffectiveAt, _callback);
+        }
+
+        /**
+         * Execute batchUpsertHoldingEntitlements request
+         * @return HoldingEntitlementsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The newly inserted or updated holding entitlements, and the items that could not be </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HoldingEntitlementsResponse execute() throws ApiException {
+            ApiResponse<HoldingEntitlementsResponse> localVarResp = batchUpsertHoldingEntitlementsWithHttpInfo(requestBody, portfolioEffectiveAt);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute batchUpsertHoldingEntitlements request. Use any specified configuration options to override any other configuration for this request only.
+         * @return HoldingEntitlementsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The newly inserted or updated holding entitlements, and the items that could not be </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HoldingEntitlementsResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<HoldingEntitlementsResponse> localVarResp = batchUpsertHoldingEntitlementsWithHttpInfo(requestBody, portfolioEffectiveAt, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute batchUpsertHoldingEntitlements request with HTTP info returned
+         * @return ApiResponse&lt;HoldingEntitlementsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The newly inserted or updated holding entitlements, and the items that could not be </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<HoldingEntitlementsResponse> executeWithHttpInfo() throws ApiException {
+            return batchUpsertHoldingEntitlementsWithHttpInfo(requestBody, portfolioEffectiveAt);
+        }
+
+        /**
+         * Execute batchUpsertHoldingEntitlements request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;HoldingEntitlementsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The newly inserted or updated holding entitlements, and the items that could not be </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<HoldingEntitlementsResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return batchUpsertHoldingEntitlementsWithHttpInfo(requestBody, portfolioEffectiveAt, opts);
+        }
+
+        /**
+         * Execute batchUpsertHoldingEntitlements request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The newly inserted or updated holding entitlements, and the items that could not be </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<HoldingEntitlementsResponse> _callback) throws ApiException {
+            batchUpsertHoldingEntitlementsAsync(requestBody, portfolioEffectiveAt, _callback);
+        }
+
+        /**
+         * Execute batchUpsertHoldingEntitlements request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The newly inserted or updated holding entitlements, and the items that could not be </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<HoldingEntitlementsResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            batchUpsertHoldingEntitlementsAsync(requestBody, portfolioEffectiveAt, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch Upsert Holding Entitlements
+     * Create or update holding entitlements across many portfolios in one request. Each item names its portfolio and carries one entitlement. A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing. An item that fails validation, or that names a portfolio that does not exist or that the caller cannot write to, fails on its own, and the response lists it with the reason. All the other items are written together or not at all: if the write fails, including because another request changed one of the portfolios at the same time, the request fails and no entitlement is stored. Note: it is important to check the response body for failures, as any failure of an item still returns a 200 status code. A request of more than 2000 entitlements, or naming more than 500 portfolios, is refused as a whole. An entitlement equal to the stored one is not written again, so the same request can be sent again.
+     * @param requestBody The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller&#39;s choosing. (required)
+     * @return APIbatchUpsertHoldingEntitlementsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The newly inserted or updated holding entitlements, and the items that could not be </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIbatchUpsertHoldingEntitlementsRequest batchUpsertHoldingEntitlements(Map<String, PortfolioHoldingEntitlementRequest> requestBody) {
+        return new APIbatchUpsertHoldingEntitlementsRequest(requestBody);
+    }
     /**
      * Build call for batchUpsertPortfolioAccessMetadata
      * @param requestBody The Access Metadata Rules to upsert and the Portfolio identifiers to upsert for (required)
@@ -13472,7 +13808,7 @@ public class PortfoliosApi {
 
     /**
      * [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements
-     * Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.
+     * Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.  A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing.
      * @param scope The scope of the portfolio. (required)
      * @param code The code of the portfolio. Together with the scope this uniquely identifies the portfolio. (required)
      * @param successMode Whether the batch request should fail atomically or in a partial fashion - allowed values: Atomic, Partial (default) (required)
@@ -13496,7 +13832,7 @@ public class PortfoliosApi {
 
     /**
      * [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements
-     * Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.Use any specified configuration options to override any other configuration for this request only
+     * Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.  A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing.Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope of the portfolio. (required)
      * @param code The code of the portfolio. Together with the scope this uniquely identifies the portfolio. (required)
      * @param successMode Whether the batch request should fail atomically or in a partial fashion - allowed values: Atomic, Partial (default) (required)
@@ -13520,7 +13856,7 @@ public class PortfoliosApi {
 
     /**
      * [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements (asynchronously)
-     * Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.
+     * Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.  A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing.
      * @param scope The scope of the portfolio. (required)
      * @param code The code of the portfolio. Together with the scope this uniquely identifies the portfolio. (required)
      * @param successMode Whether the batch request should fail atomically or in a partial fashion - allowed values: Atomic, Partial (default) (required)
@@ -13545,7 +13881,7 @@ public class PortfoliosApi {
 
     /**
      * [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements (asynchronously)
-     * Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.Use any specified configuration options to override any other configuration for this request only
+     * Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.  A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing.Use any specified configuration options to override any other configuration for this request only
      * @param scope The scope of the portfolio. (required)
      * @param code The code of the portfolio. Together with the scope this uniquely identifies the portfolio. (required)
      * @param successMode Whether the batch request should fail atomically or in a partial fashion - allowed values: Atomic, Partial (default) (required)
@@ -13710,7 +14046,7 @@ public class PortfoliosApi {
 
     /**
      * [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements
-     * Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.
+     * Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.  A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing.
      * @param scope The scope of the portfolio. (required)
      * @param code The code of the portfolio. Together with the scope this uniquely identifies the portfolio. (required)
      * @param successMode Whether the batch request should fail atomically or in a partial fashion - allowed values: Atomic, Partial (default) (required)

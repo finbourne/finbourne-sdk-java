@@ -57,7 +57,9 @@ import com.finbourne.sdk.JSON;
   HoldingEntitlementRequest.JSON_PROPERTY_CHILD_LOT_TREATMENT,
   HoldingEntitlementRequest.JSON_PROPERTY_CAPITAL_ADJUSTMENT_SPREAD,
   HoldingEntitlementRequest.JSON_PROPERTY_TRANSACTION_PROPERTIES,
-  HoldingEntitlementRequest.JSON_PROPERTY_LEGS
+  HoldingEntitlementRequest.JSON_PROPERTY_LEGS,
+  HoldingEntitlementRequest.JSON_PROPERTY_SUB_HOLDING_KEYS,
+  HoldingEntitlementRequest.JSON_PROPERTY_CURRENCY
 })
 
 public class HoldingEntitlementRequest {
@@ -68,7 +70,7 @@ public class HoldingEntitlementRequest {
 
   public static final String JSON_PROPERTY_HOLDING_ID = "holdingId";
   @JsonProperty(JSON_PROPERTY_HOLDING_ID)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Long holdingId;
 
   public static final String JSON_PROPERTY_INSTRUMENT_SCOPE = "instrumentScope";
@@ -146,6 +148,16 @@ public class HoldingEntitlementRequest {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<EntitlementLegRequest> legs;
 
+  public static final String JSON_PROPERTY_SUB_HOLDING_KEYS = "subHoldingKeys";
+  @JsonProperty(JSON_PROPERTY_SUB_HOLDING_KEYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Map<String, PerpetualProperty> subHoldingKeys;
+
+  public static final String JSON_PROPERTY_CURRENCY = "currency";
+  @JsonProperty(JSON_PROPERTY_CURRENCY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String currency;
+
   public HoldingEntitlementRequest() {
   }
 
@@ -174,10 +186,10 @@ public class HoldingEntitlementRequest {
   }
 
   /**
-   * The id of the holding the entitlement is for, as the holdings endpoints report it
+   * The id of the holding the entitlement is for, as the holdings endpoints report it. Give either this or the Currency and SubHoldingKeys of the holding, and not both. LUSID does not check that the portfolio has the holding: an entitlement for an id that names no holding is stored and books nothing
    * @return holdingId
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Long getHoldingId() {
     return holdingId;
   }
@@ -488,6 +500,52 @@ public class HoldingEntitlementRequest {
   }
 
 
+  public HoldingEntitlementRequest subHoldingKeys(Map<String, PerpetualProperty> subHoldingKeys) {
+    this.subHoldingKeys = subHoldingKeys;
+    return this;
+  }
+
+  public HoldingEntitlementRequest putSubHoldingKeysItem(String key, PerpetualProperty subHoldingKeysItem) {
+    if (this.subHoldingKeys == null) {
+      this.subHoldingKeys = new HashMap<>();
+    }
+    this.subHoldingKeys.put(key, subHoldingKeysItem);
+    return this;
+  }
+
+  /**
+   * The value of each sub-holding key of the portfolio for the holding the entitlement is for, identified by a key in the format {domain}/{scope}/{code}, for example &#39;Transaction/strategies/quantsignal&#39;, in the same form as the sub-holding keys of a holding adjustment. A value must be given for every sub-holding key of the portfolio and for no other property; for a portfolio with no sub-holding keys, give none. The value must be a label or a number, written as the transactions of the holding state it. A holding whose transactions leave a sub-holding key unset cannot be named this way. Not allowed with a HoldingId. LUSID does not check that the portfolio has the holding: an entitlement for a holding that does not exist is stored and books nothing
+   * @return subHoldingKeys
+   */
+  @javax.annotation.Nullable
+  public Map<String, PerpetualProperty> getSubHoldingKeys() {
+    return subHoldingKeys;
+  }
+
+  public void setSubHoldingKeys(Map<String, PerpetualProperty> subHoldingKeys) {
+    this.subHoldingKeys = subHoldingKeys;
+  }
+
+
+  public HoldingEntitlementRequest currency(String currency) {
+    this.currency = currency;
+    return this;
+  }
+
+  /**
+   * The currency of the holding the entitlement is for, as an upper case ISO 4217 code such as USD. Required where no HoldingId is given, and not allowed with one. Together with the instrument and the SubHoldingKeys it names the holding. LUSID does not check that the portfolio has the holding: an entitlement for a holding that does not exist is stored and books nothing
+   * @return currency
+   */
+  @javax.annotation.Nullable
+  public String getCurrency() {
+    return currency;
+  }
+
+  public void setCurrency(String currency) {
+    this.currency = currency;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -513,7 +571,9 @@ public class HoldingEntitlementRequest {
         Objects.equals(this.childLotTreatment, holdingEntitlementRequest.childLotTreatment) &&
         Objects.equals(this.capitalAdjustmentSpread, holdingEntitlementRequest.capitalAdjustmentSpread) &&
         Objects.equals(this.transactionProperties, holdingEntitlementRequest.transactionProperties) &&
-        Objects.equals(this.legs, holdingEntitlementRequest.legs);
+        Objects.equals(this.legs, holdingEntitlementRequest.legs) &&
+        Objects.equals(this.subHoldingKeys, holdingEntitlementRequest.subHoldingKeys) &&
+        Objects.equals(this.currency, holdingEntitlementRequest.currency);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -522,7 +582,7 @@ public class HoldingEntitlementRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(holdingEntitlementId, holdingId, instrumentScope, instrumentId, exDate, paymentDate, announcementDate, recordDate, description, parentUnitsRetained, parentUnitsDelivered, parentCostAdjustment, parentLotSelection, childLotTreatment, capitalAdjustmentSpread, transactionProperties, legs);
+    return Objects.hash(holdingEntitlementId, holdingId, instrumentScope, instrumentId, exDate, paymentDate, announcementDate, recordDate, description, parentUnitsRetained, parentUnitsDelivered, parentCostAdjustment, parentLotSelection, childLotTreatment, capitalAdjustmentSpread, transactionProperties, legs, subHoldingKeys, currency);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -553,6 +613,8 @@ public class HoldingEntitlementRequest {
     sb.append("    capitalAdjustmentSpread: ").append(toIndentedString(capitalAdjustmentSpread)).append("\n");
     sb.append("    transactionProperties: ").append(toIndentedString(transactionProperties)).append("\n");
     sb.append("    legs: ").append(toIndentedString(legs)).append("\n");
+    sb.append("    subHoldingKeys: ").append(toIndentedString(subHoldingKeys)).append("\n");
+    sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     sb.append("}");
     return sb.toString();
   }
