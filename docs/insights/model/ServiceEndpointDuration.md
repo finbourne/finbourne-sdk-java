@@ -12,6 +12,8 @@ Name | Type | Description | Notes
 **meanDurationMs** | **java.math.BigDecimal** | The mean request duration in milliseconds, or null if not reported. | [optional] [default to java.math.BigDecimal]
 **medianDurationMs** | **java.math.BigDecimal** | The median (50th percentile) request duration in milliseconds, or null if not reported. | [optional] [default to java.math.BigDecimal]
 **p95DurationMs** | **java.math.BigDecimal** | The 95th percentile request duration in milliseconds, or null if not reported. | [optional] [default to java.math.BigDecimal]
+**p99DurationMs** | **java.math.BigDecimal** | The 99th percentile request duration in milliseconds, or null if not reported. | [optional] [default to java.math.BigDecimal]
+**maxDurationMs** | **java.math.BigDecimal** | The longest request duration in milliseconds, or null if not reported. | [optional] [default to java.math.BigDecimal]
 
 ```java
 import com.finbourne.sdk.services.insights.model.ServiceEndpointDuration;
@@ -25,6 +27,8 @@ import java.net.URI;
 @javax.annotation.Nullable java.math.BigDecimal meanDurationMs = new java.math.BigDecimal("100.00");
 @javax.annotation.Nullable java.math.BigDecimal medianDurationMs = new java.math.BigDecimal("100.00");
 @javax.annotation.Nullable java.math.BigDecimal p95DurationMs = new java.math.BigDecimal("100.00");
+@javax.annotation.Nullable java.math.BigDecimal p99DurationMs = new java.math.BigDecimal("100.00");
+@javax.annotation.Nullable java.math.BigDecimal maxDurationMs = new java.math.BigDecimal("100.00");
 
 
 ServiceEndpointDuration serviceEndpointDurationInstance = new ServiceEndpointDuration()
@@ -33,7 +37,9 @@ ServiceEndpointDuration serviceEndpointDurationInstance = new ServiceEndpointDur
     .totalRequests(totalRequests)
     .meanDurationMs(meanDurationMs)
     .medianDurationMs(medianDurationMs)
-    .p95DurationMs(p95DurationMs);
+    .p95DurationMs(p95DurationMs)
+    .p99DurationMs(p99DurationMs)
+    .maxDurationMs(maxDurationMs);
 ```
 
 

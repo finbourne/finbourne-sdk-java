@@ -34,7 +34,7 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * Request volume and server-error rate per service over a rolling twenty four hour window.
+ * Request volume, counts by status and server-error rate per service over a rolling twenty four hour window.
  */
 @JsonPropertyOrder({
   ServiceRequests24hDataSet.JSON_PROPERTY_NAME,

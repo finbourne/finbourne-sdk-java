@@ -1,6 +1,6 @@
 # com.finbourne.sdk.services.insights.model.ServiceRequests24hDataSet
 classname ServiceRequests24hDataSet
-Request volume and server-error rate per service over a rolling twenty four hour window.
+Request volume, counts by status and server-error rate per service over a rolling twenty four hour window.
 
 ## Properties
 

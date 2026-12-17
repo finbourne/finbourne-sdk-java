@@ -39,7 +39,14 @@ import com.finbourne.sdk.JSON;
   RequestsPerMinuteBucket.JSON_PROPERTY_SERVICE,
   RequestsPerMinuteBucket.JSON_PROPERTY_ENDPOINT,
   RequestsPerMinuteBucket.JSON_PROPERTY_TOTAL_REQUESTS,
+  RequestsPerMinuteBucket.JSON_PROPERTY_REQUESTS2XX,
+  RequestsPerMinuteBucket.JSON_PROPERTY_REQUESTS3XX,
+  RequestsPerMinuteBucket.JSON_PROPERTY_REQUESTS4XX,
   RequestsPerMinuteBucket.JSON_PROPERTY_REQUESTS5XX,
+  RequestsPerMinuteBucket.JSON_PROPERTY_REQUESTS400,
+  RequestsPerMinuteBucket.JSON_PROPERTY_REQUESTS401,
+  RequestsPerMinuteBucket.JSON_PROPERTY_REQUESTS403,
+  RequestsPerMinuteBucket.JSON_PROPERTY_REQUESTS429,
   RequestsPerMinuteBucket.JSON_PROPERTY_DURATION_SUM_MS
 })
 
@@ -64,10 +71,45 @@ public class RequestsPerMinuteBucket {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Long totalRequests;
 
+  public static final String JSON_PROPERTY_REQUESTS2XX = "requests2xx";
+  @JsonProperty(JSON_PROPERTY_REQUESTS2XX)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Long requests2xx;
+
+  public static final String JSON_PROPERTY_REQUESTS3XX = "requests3xx";
+  @JsonProperty(JSON_PROPERTY_REQUESTS3XX)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Long requests3xx;
+
+  public static final String JSON_PROPERTY_REQUESTS4XX = "requests4xx";
+  @JsonProperty(JSON_PROPERTY_REQUESTS4XX)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Long requests4xx;
+
   public static final String JSON_PROPERTY_REQUESTS5XX = "requests5xx";
   @JsonProperty(JSON_PROPERTY_REQUESTS5XX)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Long requests5xx;
+
+  public static final String JSON_PROPERTY_REQUESTS400 = "requests400";
+  @JsonProperty(JSON_PROPERTY_REQUESTS400)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Long requests400;
+
+  public static final String JSON_PROPERTY_REQUESTS401 = "requests401";
+  @JsonProperty(JSON_PROPERTY_REQUESTS401)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Long requests401;
+
+  public static final String JSON_PROPERTY_REQUESTS403 = "requests403";
+  @JsonProperty(JSON_PROPERTY_REQUESTS403)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Long requests403;
+
+  public static final String JSON_PROPERTY_REQUESTS429 = "requests429";
+  @JsonProperty(JSON_PROPERTY_REQUESTS429)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Long requests429;
 
   public static final String JSON_PROPERTY_DURATION_SUM_MS = "durationSumMs";
   @JsonProperty(JSON_PROPERTY_DURATION_SUM_MS)
@@ -153,6 +195,63 @@ public class RequestsPerMinuteBucket {
   }
 
 
+  public RequestsPerMinuteBucket requests2xx(Long requests2xx) {
+    this.requests2xx = requests2xx;
+    return this;
+  }
+
+  /**
+   * The number of requests in this minute that returned a 2xx status code, or null if not reported.
+   * @return requests2xx
+   */
+  @javax.annotation.Nullable
+  public Long getRequests2xx() {
+    return requests2xx;
+  }
+
+  public void setRequests2xx(Long requests2xx) {
+    this.requests2xx = requests2xx;
+  }
+
+
+  public RequestsPerMinuteBucket requests3xx(Long requests3xx) {
+    this.requests3xx = requests3xx;
+    return this;
+  }
+
+  /**
+   * The number of requests in this minute that returned a 3xx status code, or null if not reported.
+   * @return requests3xx
+   */
+  @javax.annotation.Nullable
+  public Long getRequests3xx() {
+    return requests3xx;
+  }
+
+  public void setRequests3xx(Long requests3xx) {
+    this.requests3xx = requests3xx;
+  }
+
+
+  public RequestsPerMinuteBucket requests4xx(Long requests4xx) {
+    this.requests4xx = requests4xx;
+    return this;
+  }
+
+  /**
+   * The number of requests in this minute that returned a 4xx status code, or null if not reported.
+   * @return requests4xx
+   */
+  @javax.annotation.Nullable
+  public Long getRequests4xx() {
+    return requests4xx;
+  }
+
+  public void setRequests4xx(Long requests4xx) {
+    this.requests4xx = requests4xx;
+  }
+
+
   public RequestsPerMinuteBucket requests5xx(Long requests5xx) {
     this.requests5xx = requests5xx;
     return this;
@@ -169,6 +268,82 @@ public class RequestsPerMinuteBucket {
 
   public void setRequests5xx(Long requests5xx) {
     this.requests5xx = requests5xx;
+  }
+
+
+  public RequestsPerMinuteBucket requests400(Long requests400) {
+    this.requests400 = requests400;
+    return this;
+  }
+
+  /**
+   * The number of requests in this minute that returned 400 Bad Request, or null if not reported.
+   * @return requests400
+   */
+  @javax.annotation.Nullable
+  public Long getRequests400() {
+    return requests400;
+  }
+
+  public void setRequests400(Long requests400) {
+    this.requests400 = requests400;
+  }
+
+
+  public RequestsPerMinuteBucket requests401(Long requests401) {
+    this.requests401 = requests401;
+    return this;
+  }
+
+  /**
+   * The number of requests in this minute that returned 401 Unauthorized, or null if not reported.
+   * @return requests401
+   */
+  @javax.annotation.Nullable
+  public Long getRequests401() {
+    return requests401;
+  }
+
+  public void setRequests401(Long requests401) {
+    this.requests401 = requests401;
+  }
+
+
+  public RequestsPerMinuteBucket requests403(Long requests403) {
+    this.requests403 = requests403;
+    return this;
+  }
+
+  /**
+   * The number of requests in this minute that returned 403 Forbidden, or null if not reported.
+   * @return requests403
+   */
+  @javax.annotation.Nullable
+  public Long getRequests403() {
+    return requests403;
+  }
+
+  public void setRequests403(Long requests403) {
+    this.requests403 = requests403;
+  }
+
+
+  public RequestsPerMinuteBucket requests429(Long requests429) {
+    this.requests429 = requests429;
+    return this;
+  }
+
+  /**
+   * The number of requests in this minute that returned 429 Too Many Requests, or null if not reported.
+   * @return requests429
+   */
+  @javax.annotation.Nullable
+  public Long getRequests429() {
+    return requests429;
+  }
+
+  public void setRequests429(Long requests429) {
+    this.requests429 = requests429;
   }
 
 
@@ -204,7 +379,14 @@ public class RequestsPerMinuteBucket {
         Objects.equals(this.service, requestsPerMinuteBucket.service) &&
         Objects.equals(this.endpoint, requestsPerMinuteBucket.endpoint) &&
         Objects.equals(this.totalRequests, requestsPerMinuteBucket.totalRequests) &&
+        Objects.equals(this.requests2xx, requestsPerMinuteBucket.requests2xx) &&
+        Objects.equals(this.requests3xx, requestsPerMinuteBucket.requests3xx) &&
+        Objects.equals(this.requests4xx, requestsPerMinuteBucket.requests4xx) &&
         Objects.equals(this.requests5xx, requestsPerMinuteBucket.requests5xx) &&
+        Objects.equals(this.requests400, requestsPerMinuteBucket.requests400) &&
+        Objects.equals(this.requests401, requestsPerMinuteBucket.requests401) &&
+        Objects.equals(this.requests403, requestsPerMinuteBucket.requests403) &&
+        Objects.equals(this.requests429, requestsPerMinuteBucket.requests429) &&
         (this.durationSumMs == null ? requestsPerMinuteBucket.durationSumMs == null : (requestsPerMinuteBucket.durationSumMs != null && this.durationSumMs.compareTo(requestsPerMinuteBucket.getDurationSumMs()) == 0));
   }
 
@@ -214,7 +396,7 @@ public class RequestsPerMinuteBucket {
 
   @Override
  public int hashCode() {
-    return Objects.hash(minuteBucket, service, endpoint, totalRequests, requests5xx, durationSumMs);
+    return Objects.hash(minuteBucket, service, endpoint, totalRequests, requests2xx, requests3xx, requests4xx, requests5xx, requests400, requests401, requests403, requests429, durationSumMs);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -232,7 +414,14 @@ public class RequestsPerMinuteBucket {
     sb.append("    service: ").append(toIndentedString(service)).append("\n");
     sb.append("    endpoint: ").append(toIndentedString(endpoint)).append("\n");
     sb.append("    totalRequests: ").append(toIndentedString(totalRequests)).append("\n");
+    sb.append("    requests2xx: ").append(toIndentedString(requests2xx)).append("\n");
+    sb.append("    requests3xx: ").append(toIndentedString(requests3xx)).append("\n");
+    sb.append("    requests4xx: ").append(toIndentedString(requests4xx)).append("\n");
     sb.append("    requests5xx: ").append(toIndentedString(requests5xx)).append("\n");
+    sb.append("    requests400: ").append(toIndentedString(requests400)).append("\n");
+    sb.append("    requests401: ").append(toIndentedString(requests401)).append("\n");
+    sb.append("    requests403: ").append(toIndentedString(requests403)).append("\n");
+    sb.append("    requests429: ").append(toIndentedString(requests429)).append("\n");
     sb.append("    durationSumMs: ").append(toIndentedString(durationSumMs)).append("\n");
     sb.append("}");
     return sb.toString();

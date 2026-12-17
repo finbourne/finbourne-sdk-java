@@ -34,7 +34,7 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * Request volume, error count and total duration per minute, broken down by service and endpoint, over a rolling three hour window.
+ * Request volume, counts by status and total duration per minute, broken down by service and endpoint, over a rolling three hour window.
  */
 @JsonPropertyOrder({
   RequestsPerMinuteDataSet.JSON_PROPERTY_NAME,

@@ -39,7 +39,9 @@ import com.finbourne.sdk.JSON;
   ServiceEndpointDuration.JSON_PROPERTY_TOTAL_REQUESTS,
   ServiceEndpointDuration.JSON_PROPERTY_MEAN_DURATION_MS,
   ServiceEndpointDuration.JSON_PROPERTY_MEDIAN_DURATION_MS,
-  ServiceEndpointDuration.JSON_PROPERTY_P95_DURATION_MS
+  ServiceEndpointDuration.JSON_PROPERTY_P95_DURATION_MS,
+  ServiceEndpointDuration.JSON_PROPERTY_P99_DURATION_MS,
+  ServiceEndpointDuration.JSON_PROPERTY_MAX_DURATION_MS
 })
 
 public class ServiceEndpointDuration {
@@ -72,6 +74,16 @@ public class ServiceEndpointDuration {
   @JsonProperty(JSON_PROPERTY_P95_DURATION_MS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal p95DurationMs;
+
+  public static final String JSON_PROPERTY_P99_DURATION_MS = "p99DurationMs";
+  @JsonProperty(JSON_PROPERTY_P99_DURATION_MS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal p99DurationMs;
+
+  public static final String JSON_PROPERTY_MAX_DURATION_MS = "maxDurationMs";
+  @JsonProperty(JSON_PROPERTY_MAX_DURATION_MS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal maxDurationMs;
 
   public ServiceEndpointDuration() {
   }
@@ -190,6 +202,44 @@ public class ServiceEndpointDuration {
   }
 
 
+  public ServiceEndpointDuration p99DurationMs(java.math.BigDecimal p99DurationMs) {
+    this.p99DurationMs = p99DurationMs;
+    return this;
+  }
+
+  /**
+   * The 99th percentile request duration in milliseconds, or null if not reported.
+   * @return p99DurationMs
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getP99DurationMs() {
+    return p99DurationMs;
+  }
+
+  public void setP99DurationMs(java.math.BigDecimal p99DurationMs) {
+    this.p99DurationMs = p99DurationMs;
+  }
+
+
+  public ServiceEndpointDuration maxDurationMs(java.math.BigDecimal maxDurationMs) {
+    this.maxDurationMs = maxDurationMs;
+    return this;
+  }
+
+  /**
+   * The longest request duration in milliseconds, or null if not reported.
+   * @return maxDurationMs
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getMaxDurationMs() {
+    return maxDurationMs;
+  }
+
+  public void setMaxDurationMs(java.math.BigDecimal maxDurationMs) {
+    this.maxDurationMs = maxDurationMs;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -204,7 +254,9 @@ public class ServiceEndpointDuration {
         Objects.equals(this.totalRequests, serviceEndpointDuration.totalRequests) &&
         (this.meanDurationMs == null ? serviceEndpointDuration.meanDurationMs == null : (serviceEndpointDuration.meanDurationMs != null && this.meanDurationMs.compareTo(serviceEndpointDuration.getMeanDurationMs()) == 0)) &&
         (this.medianDurationMs == null ? serviceEndpointDuration.medianDurationMs == null : (serviceEndpointDuration.medianDurationMs != null && this.medianDurationMs.compareTo(serviceEndpointDuration.getMedianDurationMs()) == 0)) &&
-        (this.p95DurationMs == null ? serviceEndpointDuration.p95DurationMs == null : (serviceEndpointDuration.p95DurationMs != null && this.p95DurationMs.compareTo(serviceEndpointDuration.getP95DurationMs()) == 0));
+        (this.p95DurationMs == null ? serviceEndpointDuration.p95DurationMs == null : (serviceEndpointDuration.p95DurationMs != null && this.p95DurationMs.compareTo(serviceEndpointDuration.getP95DurationMs()) == 0)) &&
+        (this.p99DurationMs == null ? serviceEndpointDuration.p99DurationMs == null : (serviceEndpointDuration.p99DurationMs != null && this.p99DurationMs.compareTo(serviceEndpointDuration.getP99DurationMs()) == 0)) &&
+        (this.maxDurationMs == null ? serviceEndpointDuration.maxDurationMs == null : (serviceEndpointDuration.maxDurationMs != null && this.maxDurationMs.compareTo(serviceEndpointDuration.getMaxDurationMs()) == 0));
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -213,7 +265,7 @@ public class ServiceEndpointDuration {
 
   @Override
  public int hashCode() {
-    return Objects.hash(service, endpoint, totalRequests, meanDurationMs, medianDurationMs, p95DurationMs);
+    return Objects.hash(service, endpoint, totalRequests, meanDurationMs, medianDurationMs, p95DurationMs, p99DurationMs, maxDurationMs);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -233,6 +285,8 @@ public class ServiceEndpointDuration {
     sb.append("    meanDurationMs: ").append(toIndentedString(meanDurationMs)).append("\n");
     sb.append("    medianDurationMs: ").append(toIndentedString(medianDurationMs)).append("\n");
     sb.append("    p95DurationMs: ").append(toIndentedString(p95DurationMs)).append("\n");
+    sb.append("    p99DurationMs: ").append(toIndentedString(p99DurationMs)).append("\n");
+    sb.append("    maxDurationMs: ").append(toIndentedString(maxDurationMs)).append("\n");
     sb.append("}");
     return sb.toString();
   }

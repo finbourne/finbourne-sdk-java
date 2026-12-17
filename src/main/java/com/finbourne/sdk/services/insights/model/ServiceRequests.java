@@ -31,12 +31,19 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * The request volume and server-error rate for a single service over the window.
+ * The request volume, counts by status and server-error rate for a single service over the window.
  */
 @JsonPropertyOrder({
   ServiceRequests.JSON_PROPERTY_SERVICE,
   ServiceRequests.JSON_PROPERTY_TOTAL_REQUESTS,
+  ServiceRequests.JSON_PROPERTY_REQUESTS2XX,
+  ServiceRequests.JSON_PROPERTY_REQUESTS3XX,
+  ServiceRequests.JSON_PROPERTY_REQUESTS4XX,
   ServiceRequests.JSON_PROPERTY_REQUESTS5XX,
+  ServiceRequests.JSON_PROPERTY_REQUESTS400,
+  ServiceRequests.JSON_PROPERTY_REQUESTS401,
+  ServiceRequests.JSON_PROPERTY_REQUESTS403,
+  ServiceRequests.JSON_PROPERTY_REQUESTS429,
   ServiceRequests.JSON_PROPERTY_PCT5XX
 })
 
@@ -51,10 +58,45 @@ public class ServiceRequests {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Long totalRequests;
 
+  public static final String JSON_PROPERTY_REQUESTS2XX = "requests2xx";
+  @JsonProperty(JSON_PROPERTY_REQUESTS2XX)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Long requests2xx;
+
+  public static final String JSON_PROPERTY_REQUESTS3XX = "requests3xx";
+  @JsonProperty(JSON_PROPERTY_REQUESTS3XX)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Long requests3xx;
+
+  public static final String JSON_PROPERTY_REQUESTS4XX = "requests4xx";
+  @JsonProperty(JSON_PROPERTY_REQUESTS4XX)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Long requests4xx;
+
   public static final String JSON_PROPERTY_REQUESTS5XX = "requests5xx";
   @JsonProperty(JSON_PROPERTY_REQUESTS5XX)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Long requests5xx;
+
+  public static final String JSON_PROPERTY_REQUESTS400 = "requests400";
+  @JsonProperty(JSON_PROPERTY_REQUESTS400)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Long requests400;
+
+  public static final String JSON_PROPERTY_REQUESTS401 = "requests401";
+  @JsonProperty(JSON_PROPERTY_REQUESTS401)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Long requests401;
+
+  public static final String JSON_PROPERTY_REQUESTS403 = "requests403";
+  @JsonProperty(JSON_PROPERTY_REQUESTS403)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Long requests403;
+
+  public static final String JSON_PROPERTY_REQUESTS429 = "requests429";
+  @JsonProperty(JSON_PROPERTY_REQUESTS429)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Long requests429;
 
   public static final String JSON_PROPERTY_PCT5XX = "pct5xx";
   @JsonProperty(JSON_PROPERTY_PCT5XX)
@@ -102,6 +144,63 @@ public class ServiceRequests {
   }
 
 
+  public ServiceRequests requests2xx(Long requests2xx) {
+    this.requests2xx = requests2xx;
+    return this;
+  }
+
+  /**
+   * The number of requests over the window that returned a 2xx status code, or null if not reported.
+   * @return requests2xx
+   */
+  @javax.annotation.Nullable
+  public Long getRequests2xx() {
+    return requests2xx;
+  }
+
+  public void setRequests2xx(Long requests2xx) {
+    this.requests2xx = requests2xx;
+  }
+
+
+  public ServiceRequests requests3xx(Long requests3xx) {
+    this.requests3xx = requests3xx;
+    return this;
+  }
+
+  /**
+   * The number of requests over the window that returned a 3xx status code, or null if not reported.
+   * @return requests3xx
+   */
+  @javax.annotation.Nullable
+  public Long getRequests3xx() {
+    return requests3xx;
+  }
+
+  public void setRequests3xx(Long requests3xx) {
+    this.requests3xx = requests3xx;
+  }
+
+
+  public ServiceRequests requests4xx(Long requests4xx) {
+    this.requests4xx = requests4xx;
+    return this;
+  }
+
+  /**
+   * The number of requests over the window that returned a 4xx status code, or null if not reported.
+   * @return requests4xx
+   */
+  @javax.annotation.Nullable
+  public Long getRequests4xx() {
+    return requests4xx;
+  }
+
+  public void setRequests4xx(Long requests4xx) {
+    this.requests4xx = requests4xx;
+  }
+
+
   public ServiceRequests requests5xx(Long requests5xx) {
     this.requests5xx = requests5xx;
     return this;
@@ -118,6 +217,82 @@ public class ServiceRequests {
 
   public void setRequests5xx(Long requests5xx) {
     this.requests5xx = requests5xx;
+  }
+
+
+  public ServiceRequests requests400(Long requests400) {
+    this.requests400 = requests400;
+    return this;
+  }
+
+  /**
+   * The number of requests over the window that returned 400 Bad Request, or null if not reported.
+   * @return requests400
+   */
+  @javax.annotation.Nullable
+  public Long getRequests400() {
+    return requests400;
+  }
+
+  public void setRequests400(Long requests400) {
+    this.requests400 = requests400;
+  }
+
+
+  public ServiceRequests requests401(Long requests401) {
+    this.requests401 = requests401;
+    return this;
+  }
+
+  /**
+   * The number of requests over the window that returned 401 Unauthorized, or null if not reported.
+   * @return requests401
+   */
+  @javax.annotation.Nullable
+  public Long getRequests401() {
+    return requests401;
+  }
+
+  public void setRequests401(Long requests401) {
+    this.requests401 = requests401;
+  }
+
+
+  public ServiceRequests requests403(Long requests403) {
+    this.requests403 = requests403;
+    return this;
+  }
+
+  /**
+   * The number of requests over the window that returned 403 Forbidden, or null if not reported.
+   * @return requests403
+   */
+  @javax.annotation.Nullable
+  public Long getRequests403() {
+    return requests403;
+  }
+
+  public void setRequests403(Long requests403) {
+    this.requests403 = requests403;
+  }
+
+
+  public ServiceRequests requests429(Long requests429) {
+    this.requests429 = requests429;
+    return this;
+  }
+
+  /**
+   * The number of requests over the window that returned 429 Too Many Requests, or null if not reported.
+   * @return requests429
+   */
+  @javax.annotation.Nullable
+  public Long getRequests429() {
+    return requests429;
+  }
+
+  public void setRequests429(Long requests429) {
+    this.requests429 = requests429;
   }
 
 
@@ -151,7 +326,14 @@ public class ServiceRequests {
     ServiceRequests serviceRequests = (ServiceRequests) o;
     return Objects.equals(this.service, serviceRequests.service) &&
         Objects.equals(this.totalRequests, serviceRequests.totalRequests) &&
+        Objects.equals(this.requests2xx, serviceRequests.requests2xx) &&
+        Objects.equals(this.requests3xx, serviceRequests.requests3xx) &&
+        Objects.equals(this.requests4xx, serviceRequests.requests4xx) &&
         Objects.equals(this.requests5xx, serviceRequests.requests5xx) &&
+        Objects.equals(this.requests400, serviceRequests.requests400) &&
+        Objects.equals(this.requests401, serviceRequests.requests401) &&
+        Objects.equals(this.requests403, serviceRequests.requests403) &&
+        Objects.equals(this.requests429, serviceRequests.requests429) &&
         (this.pct5xx == null ? serviceRequests.pct5xx == null : (serviceRequests.pct5xx != null && this.pct5xx.compareTo(serviceRequests.getPct5xx()) == 0));
   }
 
@@ -161,7 +343,7 @@ public class ServiceRequests {
 
   @Override
  public int hashCode() {
-    return Objects.hash(service, totalRequests, requests5xx, pct5xx);
+    return Objects.hash(service, totalRequests, requests2xx, requests3xx, requests4xx, requests5xx, requests400, requests401, requests403, requests429, pct5xx);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -177,7 +359,14 @@ public class ServiceRequests {
     sb.append("class ServiceRequests {\n");
     sb.append("    service: ").append(toIndentedString(service)).append("\n");
     sb.append("    totalRequests: ").append(toIndentedString(totalRequests)).append("\n");
+    sb.append("    requests2xx: ").append(toIndentedString(requests2xx)).append("\n");
+    sb.append("    requests3xx: ").append(toIndentedString(requests3xx)).append("\n");
+    sb.append("    requests4xx: ").append(toIndentedString(requests4xx)).append("\n");
     sb.append("    requests5xx: ").append(toIndentedString(requests5xx)).append("\n");
+    sb.append("    requests400: ").append(toIndentedString(requests400)).append("\n");
+    sb.append("    requests401: ").append(toIndentedString(requests401)).append("\n");
+    sb.append("    requests403: ").append(toIndentedString(requests403)).append("\n");
+    sb.append("    requests429: ").append(toIndentedString(requests429)).append("\n");
     sb.append("    pct5xx: ").append(toIndentedString(pct5xx)).append("\n");
     sb.append("}");
     return sb.toString();
