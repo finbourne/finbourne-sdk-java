@@ -57,6 +57,7 @@ import com.finbourne.sdk.JSON;
   RequestLog.JSON_PROPERTY_SOURCE_APPLICATION,
   RequestLog.JSON_PROPERTY_CORRELATION_ID,
   RequestLog.JSON_PROPERTY_IMPERSONATING_USER,
+  RequestLog.JSON_PROPERTY_IDENTITY_PROVIDER,
   RequestLog.JSON_PROPERTY_LINKS
 })
 
@@ -155,6 +156,11 @@ public class RequestLog {
   @JsonProperty(JSON_PROPERTY_IMPERSONATING_USER)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String impersonatingUser;
+
+  public static final String JSON_PROPERTY_IDENTITY_PROVIDER = "identityProvider";
+  @JsonProperty(JSON_PROPERTY_IDENTITY_PROVIDER)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String identityProvider;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -533,6 +539,25 @@ public class RequestLog {
   }
 
 
+  public RequestLog identityProvider(String identityProvider) {
+    this.identityProvider = identityProvider;
+    return this;
+  }
+
+  /**
+   * The identity provider that authenticated the user: okta, eti:&lt;code&gt; for an External Token Issuer, na for a Personal Access Token, or test. Absent for logs written before it was recorded
+   * @return identityProvider
+   */
+  @javax.annotation.Nullable
+  public String getIdentityProvider() {
+    return identityProvider;
+  }
+
+  public void setIdentityProvider(String identityProvider) {
+    this.identityProvider = identityProvider;
+  }
+
+
   public RequestLog links(List<Link> links) {
     this.links = links;
     return this;
@@ -588,6 +613,7 @@ public class RequestLog {
         Objects.equals(this.sourceApplication, requestLog.sourceApplication) &&
         Objects.equals(this.correlationId, requestLog.correlationId) &&
         Objects.equals(this.impersonatingUser, requestLog.impersonatingUser) &&
+        Objects.equals(this.identityProvider, requestLog.identityProvider) &&
         Objects.equals(this.links, requestLog.links);
   }
 
@@ -597,7 +623,7 @@ public class RequestLog {
 
   @Override
  public int hashCode() {
-    return Objects.hash(timestamp, application, id, sessionId, verb, url, domain, user, userType, operation, outcome, duration, httpStatusCode, errorCode, sdkLanguage, sdkVersion, sourceApplication, correlationId, impersonatingUser, links);
+    return Objects.hash(timestamp, application, id, sessionId, verb, url, domain, user, userType, operation, outcome, duration, httpStatusCode, errorCode, sdkLanguage, sdkVersion, sourceApplication, correlationId, impersonatingUser, identityProvider, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -630,6 +656,7 @@ public class RequestLog {
     sb.append("    sourceApplication: ").append(toIndentedString(sourceApplication)).append("\n");
     sb.append("    correlationId: ").append(toIndentedString(correlationId)).append("\n");
     sb.append("    impersonatingUser: ").append(toIndentedString(impersonatingUser)).append("\n");
+    sb.append("    identityProvider: ").append(toIndentedString(identityProvider)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

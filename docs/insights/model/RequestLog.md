@@ -25,6 +25,7 @@ Name | Type | Description | Notes
 **sourceApplication** | **String** | The name of the application that made the request. | [optional] [default to String]
 **correlationId** | **List&lt;String&gt;** | The chain of requestIds preceding this request | [optional] [default to List<String>]
 **impersonatingUser** | **String** | The impersonating user. Only present if the request is an impersonated one | [optional] [default to String]
+**identityProvider** | **String** | The identity provider that authenticated the user: okta, eti:&lt;code&gt; for an External Token Issuer, na for a Personal Access Token, or test. Absent for logs written before it was recorded | [optional] [default to String]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]
 
 ```java
@@ -52,6 +53,7 @@ Integer httpStatusCode = new Integer("100.00");
 @javax.annotation.Nullable String sourceApplication = "example sourceApplication";
 @javax.annotation.Nullable List<String> correlationId = new List<String>();
 @javax.annotation.Nullable String impersonatingUser = "example impersonatingUser";
+@javax.annotation.Nullable String identityProvider = "example identityProvider";
 @javax.annotation.Nullable List<Link> links = new List<Link>();
 
 
@@ -75,6 +77,7 @@ RequestLog requestLogInstance = new RequestLog()
     .sourceApplication(sourceApplication)
     .correlationId(correlationId)
     .impersonatingUser(impersonatingUser)
+    .identityProvider(identityProvider)
     .links(links);
 ```
 
