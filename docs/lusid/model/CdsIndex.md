@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **indexConventionName** | [**FlowConventionName**](FlowConventionName.md) |  | [optional] [default to FlowConventionName]
 **additionalPayments** | [**List&lt;AdditionalPayment&gt;**](AdditionalPayment.md) | Optional additional payments at a given date e.g. to level off an uneven swap.  The dates must be distinct and either all payments are Pay or all payments are Receive. | [optional] [default to List<AdditionalPayment>]
 **timeZoneConventions** | [**TimeZoneConventions**](TimeZoneConventions.md) |  | [optional] [default to TimeZoneConventions]
+**tradingConventions** | [**TradingConventions**](TradingConventions.md) |  | [optional] [default to TradingConventions]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.CdsIndex;
@@ -42,6 +43,7 @@ IndexConvention indexConvention = new IndexConvention();
 FlowConventionName indexConventionName = new FlowConventionName();
 @javax.annotation.Nullable List<AdditionalPayment> additionalPayments = new List<AdditionalPayment>();
 TimeZoneConventions timeZoneConventions = new TimeZoneConventions();
+TradingConventions tradingConventions = new TradingConventions();
 
 
 CdsIndex cdsIndexInstance = new CdsIndex()
@@ -58,7 +60,8 @@ CdsIndex cdsIndexInstance = new CdsIndex()
     .indexConvention(indexConvention)
     .indexConventionName(indexConventionName)
     .additionalPayments(additionalPayments)
-    .timeZoneConventions(timeZoneConventions);
+    .timeZoneConventions(timeZoneConventions)
+    .tradingConventions(tradingConventions);
 ```
 
 

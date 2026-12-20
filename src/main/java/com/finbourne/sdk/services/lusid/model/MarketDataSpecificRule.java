@@ -53,7 +53,8 @@ import com.finbourne.sdk.JSON;
   MarketDataSpecificRule.JSON_PROPERTY_SOURCE_SYSTEM,
   MarketDataSpecificRule.JSON_PROPERTY_FALL_THROUGH_ON_ACCESS_DENIED,
   MarketDataSpecificRule.JSON_PROPERTY_SPREAD_CURVES,
-  MarketDataSpecificRule.JSON_PROPERTY_QUOTE_METADATA_FILTERS
+  MarketDataSpecificRule.JSON_PROPERTY_QUOTE_METADATA_FILTERS,
+  MarketDataSpecificRule.JSON_PROPERTY_DATA_SCOPE_PROPERTY_KEY
 })
 
 public class MarketDataSpecificRule {
@@ -73,7 +74,7 @@ public class MarketDataSpecificRule {
   private String dataScope;
 
   /**
-   * Available values: Price, Spread, Rate, LogNormalVol, NormalVol, ParSpread, IsdaSpread, Upfront, Index, Ratio, Delta, PoolFactor, InflationAssumption, DirtyPrice, PrincipalWriteOff, InterestDeferred, InterestShortfall, ConstituentWeightFactor, ForwardPrice, DiscountFactor, PrincipalDistributed, EffectiveYield, WeightedAverageCoupon, WeightedAverageMaturity, ConstantPrepaymentRate.
+   * Available values: Price, Spread, Rate, LogNormalVol, NormalVol, ParSpread, IsdaSpread, Upfront, Index, Ratio, Delta, PoolFactor, InflationAssumption, DirtyPrice, PrincipalWriteOff, InterestDeferred, InterestShortfall, ConstituentWeightFactor, ForwardPrice, DiscountFactor, PrincipalDistributed, EffectiveYield, WeightedAverageCoupon, WeightedAverageMaturity, ConstantPrepaymentRate, InterestPaid.
    */
   public enum QuoteTypeEnum {
     PRICE("Price"),
@@ -124,7 +125,9 @@ public class MarketDataSpecificRule {
     
     WEIGHTED_AVERAGE_MATURITY("WeightedAverageMaturity"),
     
-    CONSTANT_PREPAYMENT_RATE("ConstantPrepaymentRate");
+    CONSTANT_PREPAYMENT_RATE("ConstantPrepaymentRate"),
+    
+    INTEREST_PAID("InterestPaid");
 
     private String value;
 
@@ -207,6 +210,11 @@ public class MarketDataSpecificRule {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<QuoteMetadataFilter> quoteMetadataFilters;
 
+  public static final String JSON_PROPERTY_DATA_SCOPE_PROPERTY_KEY = "dataScopePropertyKey";
+  @JsonProperty(JSON_PROPERTY_DATA_SCOPE_PROPERTY_KEY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String dataScopePropertyKey;
+
   public MarketDataSpecificRule() {
   }
 
@@ -273,7 +281,7 @@ public class MarketDataSpecificRule {
   }
 
   /**
-   * Available values: Price, Spread, Rate, LogNormalVol, NormalVol, ParSpread, IsdaSpread, Upfront, Index, Ratio, Delta, PoolFactor, InflationAssumption, DirtyPrice, PrincipalWriteOff, InterestDeferred, InterestShortfall, ConstituentWeightFactor, ForwardPrice, DiscountFactor, PrincipalDistributed, EffectiveYield, WeightedAverageCoupon, WeightedAverageMaturity, ConstantPrepaymentRate.
+   * Available values: Price, Spread, Rate, LogNormalVol, NormalVol, ParSpread, IsdaSpread, Upfront, Index, Ratio, Delta, PoolFactor, InflationAssumption, DirtyPrice, PrincipalWriteOff, InterestDeferred, InterestShortfall, ConstituentWeightFactor, ForwardPrice, DiscountFactor, PrincipalDistributed, EffectiveYield, WeightedAverageCoupon, WeightedAverageMaturity, ConstantPrepaymentRate, InterestPaid.
    * @return quoteType
    */
   @javax.annotation.Nonnull
@@ -492,6 +500,25 @@ public class MarketDataSpecificRule {
   }
 
 
+  public MarketDataSpecificRule dataScopePropertyKey(String dataScopePropertyKey) {
+    this.dataScopePropertyKey = dataScopePropertyKey;
+    return this;
+  }
+
+  /**
+   * Optional. The key of a Portfolio-domain property (for example \&quot;Portfolio/Model_Office/Client_Supplied_Prices_Scope\&quot;)  whose value on the portfolio holding the instrument is read as the data scope in place of DataScope. The value  is read as it stands at the valuation&#39;s effective date and as-at. When the portfolio has no value for the  property, or the holding has no portfolio, the rule reads DataScope as written. A value that is not a valid  scope name fails the portfolio&#39;s valuation rather than falling back to DataScope or to a later rule. Only the  data scope can come from a property: every other field of the rule is literal. The property definition does  not have to exist when the recipe is upserted.
+   * @return dataScopePropertyKey
+   */
+  @javax.annotation.Nullable
+  public String getDataScopePropertyKey() {
+    return dataScopePropertyKey;
+  }
+
+  public void setDataScopePropertyKey(String dataScopePropertyKey) {
+    this.dataScopePropertyKey = dataScopePropertyKey;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -514,7 +541,8 @@ public class MarketDataSpecificRule {
         Objects.equals(this.sourceSystem, marketDataSpecificRule.sourceSystem) &&
         Objects.equals(this.fallThroughOnAccessDenied, marketDataSpecificRule.fallThroughOnAccessDenied) &&
         Objects.equals(this.spreadCurves, marketDataSpecificRule.spreadCurves) &&
-        Objects.equals(this.quoteMetadataFilters, marketDataSpecificRule.quoteMetadataFilters);
+        Objects.equals(this.quoteMetadataFilters, marketDataSpecificRule.quoteMetadataFilters) &&
+        Objects.equals(this.dataScopePropertyKey, marketDataSpecificRule.dataScopePropertyKey);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -523,7 +551,7 @@ public class MarketDataSpecificRule {
 
   @Override
  public int hashCode() {
-    return Objects.hash(key, supplier, dataScope, quoteType, field, quoteInterval, asAt, priceSource, mask, dependencySourceFilter, sourceSystem, fallThroughOnAccessDenied, spreadCurves, quoteMetadataFilters);
+    return Objects.hash(key, supplier, dataScope, quoteType, field, quoteInterval, asAt, priceSource, mask, dependencySourceFilter, sourceSystem, fallThroughOnAccessDenied, spreadCurves, quoteMetadataFilters, dataScopePropertyKey);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -551,6 +579,7 @@ public class MarketDataSpecificRule {
     sb.append("    fallThroughOnAccessDenied: ").append(toIndentedString(fallThroughOnAccessDenied)).append("\n");
     sb.append("    spreadCurves: ").append(toIndentedString(spreadCurves)).append("\n");
     sb.append("    quoteMetadataFilters: ").append(toIndentedString(quoteMetadataFilters)).append("\n");
+    sb.append("    dataScopePropertyKey: ").append(toIndentedString(dataScopePropertyKey)).append("\n");
     sb.append("}");
     return sb.toString();
   }

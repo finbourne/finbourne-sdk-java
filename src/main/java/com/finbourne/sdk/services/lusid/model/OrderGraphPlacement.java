@@ -19,7 +19,9 @@ import com.finbourne.sdk.services.lusid.model.OrderGraphPlacementPlacementSynops
 import com.finbourne.sdk.services.lusid.model.Placement;
 import com.finbourne.sdk.services.lusid.model.ResourceId;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
@@ -47,7 +49,8 @@ import com.finbourne.sdk.JSON;
   OrderGraphPlacement.JSON_PROPERTY_EXECUTED,
   OrderGraphPlacement.JSON_PROPERTY_ALLOCATED,
   OrderGraphPlacement.JSON_PROPERTY_DERIVED_STATE,
-  OrderGraphPlacement.JSON_PROPERTY_CALCULATED_AVERAGE_PRICE
+  OrderGraphPlacement.JSON_PROPERTY_CALCULATED_AVERAGE_PRICE,
+  OrderGraphPlacement.JSON_PROPERTY_DERIVED_STATE_EXPLANATIONS
 })
 
 public class OrderGraphPlacement {
@@ -90,6 +93,11 @@ public class OrderGraphPlacement {
   @JsonProperty(JSON_PROPERTY_CALCULATED_AVERAGE_PRICE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal calculatedAveragePrice;
+
+  public static final String JSON_PROPERTY_DERIVED_STATE_EXPLANATIONS = "derivedStateExplanations";
+  @JsonProperty(JSON_PROPERTY_DERIVED_STATE_EXPLANATIONS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<String> derivedStateExplanations;
 
   public OrderGraphPlacement() {
   }
@@ -246,6 +254,33 @@ public class OrderGraphPlacement {
   }
 
 
+  public OrderGraphPlacement derivedStateExplanations(List<String> derivedStateExplanations) {
+    this.derivedStateExplanations = derivedStateExplanations;
+    return this;
+  }
+
+  public OrderGraphPlacement addDerivedStateExplanationsItem(String derivedStateExplanationsItem) {
+    if (this.derivedStateExplanations == null) {
+      this.derivedStateExplanations = new ArrayList<>();
+    }
+    this.derivedStateExplanations.add(derivedStateExplanationsItem);
+    return this;
+  }
+
+  /**
+   * Why the placement&#39;s derived state is Inconsistent. Null when it is not.
+   * @return derivedStateExplanations
+   */
+  @javax.annotation.Nullable
+  public List<String> getDerivedStateExplanations() {
+    return derivedStateExplanations;
+  }
+
+  public void setDerivedStateExplanations(List<String> derivedStateExplanations) {
+    this.derivedStateExplanations = derivedStateExplanations;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -262,7 +297,8 @@ public class OrderGraphPlacement {
         Objects.equals(this.executed, orderGraphPlacement.executed) &&
         Objects.equals(this.allocated, orderGraphPlacement.allocated) &&
         Objects.equals(this.derivedState, orderGraphPlacement.derivedState) &&
-        (this.calculatedAveragePrice == null ? orderGraphPlacement.calculatedAveragePrice == null : (orderGraphPlacement.calculatedAveragePrice != null && this.calculatedAveragePrice.compareTo(orderGraphPlacement.getCalculatedAveragePrice()) == 0));
+        (this.calculatedAveragePrice == null ? orderGraphPlacement.calculatedAveragePrice == null : (orderGraphPlacement.calculatedAveragePrice != null && this.calculatedAveragePrice.compareTo(orderGraphPlacement.getCalculatedAveragePrice()) == 0)) &&
+        Objects.equals(this.derivedStateExplanations, orderGraphPlacement.derivedStateExplanations);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -271,7 +307,7 @@ public class OrderGraphPlacement {
 
   @Override
  public int hashCode() {
-    return Objects.hash(placement, blockId, ordered, placed, executed, allocated, derivedState, calculatedAveragePrice);
+    return Objects.hash(placement, blockId, ordered, placed, executed, allocated, derivedState, calculatedAveragePrice, derivedStateExplanations);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -293,6 +329,7 @@ public class OrderGraphPlacement {
     sb.append("    allocated: ").append(toIndentedString(allocated)).append("\n");
     sb.append("    derivedState: ").append(toIndentedString(derivedState)).append("\n");
     sb.append("    calculatedAveragePrice: ").append(toIndentedString(calculatedAveragePrice)).append("\n");
+    sb.append("    derivedStateExplanations: ").append(toIndentedString(derivedStateExplanations)).append("\n");
     sb.append("}");
     return sb.toString();
   }

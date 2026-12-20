@@ -14,6 +14,7 @@ package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.ProcessingGroupNavPoint;
 import java.io.IOException;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -38,7 +39,8 @@ import com.finbourne.sdk.JSON;
  */
 @JsonPropertyOrder({
   ProcessingGroupNavPoints.JSON_PROPERTY_PROCESSING_GROUP_ID,
-  ProcessingGroupNavPoints.JSON_PROPERTY_VALUES
+  ProcessingGroupNavPoints.JSON_PROPERTY_VALUES,
+  ProcessingGroupNavPoints.JSON_PROPERTY_RUNS_FROM
 })
 
 public class ProcessingGroupNavPoints {
@@ -51,6 +53,11 @@ public class ProcessingGroupNavPoints {
   @JsonProperty(JSON_PROPERTY_VALUES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<ProcessingGroupNavPoint> values;
+
+  public static final String JSON_PROPERTY_RUNS_FROM = "runsFrom";
+  @JsonProperty(JSON_PROPERTY_RUNS_FROM)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OffsetDateTime runsFrom;
 
   public ProcessingGroupNavPoints() {
   }
@@ -101,6 +108,25 @@ public class ProcessingGroupNavPoints {
   }
 
 
+  public ProcessingGroupNavPoints runsFrom(OffsetDateTime runsFrom) {
+    this.runsFrom = runsFrom;
+    return this;
+  }
+
+  /**
+   * The instant the Processing Group runs from: when it was created, or when its schedule, time zone, date exceptions, extra NAV points, member overrides, fund list, list exception filter, workflow or run-as user last changed. A scheduled run starts no NAV point before it. The read still returns earlier NAV points, which can be started by hand.
+   * @return runsFrom
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getRunsFrom() {
+    return runsFrom;
+  }
+
+  public void setRunsFrom(OffsetDateTime runsFrom) {
+    this.runsFrom = runsFrom;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -111,7 +137,8 @@ public class ProcessingGroupNavPoints {
     }
     ProcessingGroupNavPoints processingGroupNavPoints = (ProcessingGroupNavPoints) o;
     return Objects.equals(this.processingGroupId, processingGroupNavPoints.processingGroupId) &&
-        Objects.equals(this.values, processingGroupNavPoints.values);
+        Objects.equals(this.values, processingGroupNavPoints.values) &&
+        Objects.equals(this.runsFrom, processingGroupNavPoints.runsFrom);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -120,7 +147,7 @@ public class ProcessingGroupNavPoints {
 
   @Override
  public int hashCode() {
-    return Objects.hash(processingGroupId, values);
+    return Objects.hash(processingGroupId, values, runsFrom);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -136,6 +163,7 @@ public class ProcessingGroupNavPoints {
     sb.append("class ProcessingGroupNavPoints {\n");
     sb.append("    processingGroupId: ").append(toIndentedString(processingGroupId)).append("\n");
     sb.append("    values: ").append(toIndentedString(values)).append("\n");
+    sb.append("    runsFrom: ").append(toIndentedString(runsFrom)).append("\n");
     sb.append("}");
     return sb.toString();
   }

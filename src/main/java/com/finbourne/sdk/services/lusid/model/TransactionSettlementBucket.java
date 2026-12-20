@@ -13,6 +13,7 @@
 package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.ResourceId;
+import com.finbourne.sdk.services.lusid.model.SettlementToleranceInForce;
 import com.finbourne.sdk.services.lusid.model.TransactionSettlementInstruction;
 import com.finbourne.sdk.services.lusid.model.TransactionSettlementMovement;
 import java.io.IOException;
@@ -53,7 +54,8 @@ import com.finbourne.sdk.JSON;
   TransactionSettlementBucket.JSON_PROPERTY_SETTLEMENT_INSTRUCTIONS,
   TransactionSettlementBucket.JSON_PROPERTY_MOVEMENTS,
   TransactionSettlementBucket.JSON_PROPERTY_CUSTODIAN_ACCOUNT_ID,
-  TransactionSettlementBucket.JSON_PROPERTY_TOLERANCE_DIFFERENCE_UNITS
+  TransactionSettlementBucket.JSON_PROPERTY_TOLERANCE_DIFFERENCE_UNITS,
+  TransactionSettlementBucket.JSON_PROPERTY_TOLERANCE_IN_FORCE
 })
 
 public class TransactionSettlementBucket {
@@ -126,6 +128,11 @@ public class TransactionSettlementBucket {
   @JsonProperty(JSON_PROPERTY_TOLERANCE_DIFFERENCE_UNITS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal toleranceDifferenceUnits;
+
+  public static final String JSON_PROPERTY_TOLERANCE_IN_FORCE = "toleranceInForce";
+  @JsonProperty(JSON_PROPERTY_TOLERANCE_IN_FORCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private SettlementToleranceInForce toleranceInForce;
 
   public TransactionSettlementBucket() {
   }
@@ -412,6 +419,25 @@ public class TransactionSettlementBucket {
   }
 
 
+  public TransactionSettlementBucket toleranceInForce(SettlementToleranceInForce toleranceInForce) {
+    this.toleranceInForce = toleranceInForce;
+    return this;
+  }
+
+  /**
+   * Get toleranceInForce
+   * @return toleranceInForce
+   */
+  @javax.annotation.Nullable
+  public SettlementToleranceInForce getToleranceInForce() {
+    return toleranceInForce;
+  }
+
+  public void setToleranceInForce(SettlementToleranceInForce toleranceInForce) {
+    this.toleranceInForce = toleranceInForce;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -434,7 +460,8 @@ public class TransactionSettlementBucket {
         Objects.equals(this.settlementInstructions, transactionSettlementBucket.settlementInstructions) &&
         Objects.equals(this.movements, transactionSettlementBucket.movements) &&
         Objects.equals(this.custodianAccountId, transactionSettlementBucket.custodianAccountId) &&
-        (this.toleranceDifferenceUnits == null ? transactionSettlementBucket.toleranceDifferenceUnits == null : (transactionSettlementBucket.toleranceDifferenceUnits != null && this.toleranceDifferenceUnits.compareTo(transactionSettlementBucket.getToleranceDifferenceUnits()) == 0));
+        (this.toleranceDifferenceUnits == null ? transactionSettlementBucket.toleranceDifferenceUnits == null : (transactionSettlementBucket.toleranceDifferenceUnits != null && this.toleranceDifferenceUnits.compareTo(transactionSettlementBucket.getToleranceDifferenceUnits()) == 0)) &&
+        Objects.equals(this.toleranceInForce, transactionSettlementBucket.toleranceInForce);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -443,7 +470,7 @@ public class TransactionSettlementBucket {
 
   @Override
  public int hashCode() {
-    return Objects.hash(settlementCategory, lusidInstrumentId, instrumentScope, contractualSettlementDate, contractedUnits, settledUnits, unsettledUnits, overdueUnits, configuredSettlement, status, settlementInstructions, movements, custodianAccountId, toleranceDifferenceUnits);
+    return Objects.hash(settlementCategory, lusidInstrumentId, instrumentScope, contractualSettlementDate, contractedUnits, settledUnits, unsettledUnits, overdueUnits, configuredSettlement, status, settlementInstructions, movements, custodianAccountId, toleranceDifferenceUnits, toleranceInForce);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -471,6 +498,7 @@ public class TransactionSettlementBucket {
     sb.append("    movements: ").append(toIndentedString(movements)).append("\n");
     sb.append("    custodianAccountId: ").append(toIndentedString(custodianAccountId)).append("\n");
     sb.append("    toleranceDifferenceUnits: ").append(toIndentedString(toleranceDifferenceUnits)).append("\n");
+    sb.append("    toleranceInForce: ").append(toIndentedString(toleranceInForce)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -12,9 +12,13 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.ResourceId;
+import com.finbourne.sdk.services.lusid.model.WithholdingTaxClaimInstructionPart;
 import java.io.IOException;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
@@ -43,7 +47,11 @@ import com.finbourne.sdk.JSON;
   WithholdingTaxClaimInstruction.JSON_PROPERTY_PROBLEM_CODE,
   WithholdingTaxClaimInstruction.JSON_PROPERTY_REASON_CODE,
   WithholdingTaxClaimInstruction.JSON_PROPERTY_PAID_CURRENCY,
-  WithholdingTaxClaimInstruction.JSON_PROPERTY_PAID_AMOUNT
+  WithholdingTaxClaimInstruction.JSON_PROPERTY_PAID_AMOUNT,
+  WithholdingTaxClaimInstruction.JSON_PROPERTY_CUSTODIAN_ACCOUNT_ID,
+  WithholdingTaxClaimInstruction.JSON_PROPERTY_APPLIED_AMOUNT,
+  WithholdingTaxClaimInstruction.JSON_PROPERTY_HELD_AMOUNT,
+  WithholdingTaxClaimInstruction.JSON_PROPERTY_PARTS
 })
 
 public class WithholdingTaxClaimInstruction {
@@ -91,6 +99,26 @@ public class WithholdingTaxClaimInstruction {
   @JsonProperty(JSON_PROPERTY_PAID_AMOUNT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal paidAmount;
+
+  public static final String JSON_PROPERTY_CUSTODIAN_ACCOUNT_ID = "custodianAccountId";
+  @JsonProperty(JSON_PROPERTY_CUSTODIAN_ACCOUNT_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private ResourceId custodianAccountId;
+
+  public static final String JSON_PROPERTY_APPLIED_AMOUNT = "appliedAmount";
+  @JsonProperty(JSON_PROPERTY_APPLIED_AMOUNT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal appliedAmount;
+
+  public static final String JSON_PROPERTY_HELD_AMOUNT = "heldAmount";
+  @JsonProperty(JSON_PROPERTY_HELD_AMOUNT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal heldAmount;
+
+  public static final String JSON_PROPERTY_PARTS = "parts";
+  @JsonProperty(JSON_PROPERTY_PARTS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private List<WithholdingTaxClaimInstructionPart> parts = new ArrayList<>();
 
   public WithholdingTaxClaimInstruction() {
   }
@@ -266,6 +294,90 @@ public class WithholdingTaxClaimInstruction {
   }
 
 
+  public WithholdingTaxClaimInstruction custodianAccountId(ResourceId custodianAccountId) {
+    this.custodianAccountId = custodianAccountId;
+    return this;
+  }
+
+  /**
+   * Get custodianAccountId
+   * @return custodianAccountId
+   */
+  @javax.annotation.Nullable
+  public ResourceId getCustodianAccountId() {
+    return custodianAccountId;
+  }
+
+  public void setCustodianAccountId(ResourceId custodianAccountId) {
+    this.custodianAccountId = custodianAccountId;
+  }
+
+
+  public WithholdingTaxClaimInstruction appliedAmount(java.math.BigDecimal appliedAmount) {
+    this.appliedAmount = appliedAmount;
+    return this;
+  }
+
+  /**
+   * The amount of the instruction that LUSID applied to the claim, in the claim currency, with the sign of the claim amount. A receipt applies in full: what the claim cannot take of it is held, and is also in the held amount. A write-off applies no more than the claim owed, and a confirmation of held cash no more than the claim held. An instruction that names more than one claim shows on each claim the amount that LUSID applied to that claim. Zero when the instruction is not Applied. Null when LUSID has no record of the amount, or shared a receipt between a claim owed to the portfolio and a claim that it owes.
+   * @return appliedAmount
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getAppliedAmount() {
+    return appliedAmount;
+  }
+
+  public void setAppliedAmount(java.math.BigDecimal appliedAmount) {
+    this.appliedAmount = appliedAmount;
+  }
+
+
+  public WithholdingTaxClaimInstruction heldAmount(java.math.BigDecimal heldAmount) {
+    this.heldAmount = heldAmount;
+    return this;
+  }
+
+  /**
+   * The part of the applied amount that the claim holds beyond its amount, in the claim currency: the part of a receipt for more than the claim owed. The applied amount less the held amount is what a receipt settled of the claim. A confirmation of held cash takes cash that is already in the held amount of a receipt, and does not lower it. Zero when the claim holds none of it. Null when LUSID has no record of the amount, or shared a receipt between a claim owed to the portfolio and a claim that it owes.
+   * @return heldAmount
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getHeldAmount() {
+    return heldAmount;
+  }
+
+  public void setHeldAmount(java.math.BigDecimal heldAmount) {
+    this.heldAmount = heldAmount;
+  }
+
+
+  public WithholdingTaxClaimInstruction parts(List<WithholdingTaxClaimInstructionPart> parts) {
+    this.parts = parts;
+    return this;
+  }
+
+  public WithholdingTaxClaimInstruction addPartsItem(WithholdingTaxClaimInstructionPart partsItem) {
+    if (this.parts == null) {
+      this.parts = new ArrayList<>();
+    }
+    this.parts.add(partsItem);
+    return this;
+  }
+
+  /**
+   * The applied and the held amount of the instruction on each part of the claim. A part on which the instruction has neither amount has no entry. Empty when the applied amount and the held amount are zero or null.
+   * @return parts
+   */
+  @javax.annotation.Nonnull
+  public List<WithholdingTaxClaimInstructionPart> getParts() {
+    return parts;
+  }
+
+  public void setParts(List<WithholdingTaxClaimInstructionPart> parts) {
+    this.parts = parts;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -283,7 +395,11 @@ public class WithholdingTaxClaimInstruction {
         Objects.equals(this.problemCode, withholdingTaxClaimInstruction.problemCode) &&
         Objects.equals(this.reasonCode, withholdingTaxClaimInstruction.reasonCode) &&
         Objects.equals(this.paidCurrency, withholdingTaxClaimInstruction.paidCurrency) &&
-        (this.paidAmount == null ? withholdingTaxClaimInstruction.paidAmount == null : (withholdingTaxClaimInstruction.paidAmount != null && this.paidAmount.compareTo(withholdingTaxClaimInstruction.getPaidAmount()) == 0));
+        (this.paidAmount == null ? withholdingTaxClaimInstruction.paidAmount == null : (withholdingTaxClaimInstruction.paidAmount != null && this.paidAmount.compareTo(withholdingTaxClaimInstruction.getPaidAmount()) == 0)) &&
+        Objects.equals(this.custodianAccountId, withholdingTaxClaimInstruction.custodianAccountId) &&
+        (this.appliedAmount == null ? withholdingTaxClaimInstruction.appliedAmount == null : (withholdingTaxClaimInstruction.appliedAmount != null && this.appliedAmount.compareTo(withholdingTaxClaimInstruction.getAppliedAmount()) == 0)) &&
+        (this.heldAmount == null ? withholdingTaxClaimInstruction.heldAmount == null : (withholdingTaxClaimInstruction.heldAmount != null && this.heldAmount.compareTo(withholdingTaxClaimInstruction.getHeldAmount()) == 0)) &&
+        Objects.equals(this.parts, withholdingTaxClaimInstruction.parts);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -292,7 +408,7 @@ public class WithholdingTaxClaimInstruction {
 
   @Override
  public int hashCode() {
-    return Objects.hash(instructionId, kind, amount, date, status, problemCode, reasonCode, paidCurrency, paidAmount);
+    return Objects.hash(instructionId, kind, amount, date, status, problemCode, reasonCode, paidCurrency, paidAmount, custodianAccountId, appliedAmount, heldAmount, parts);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -315,6 +431,10 @@ public class WithholdingTaxClaimInstruction {
     sb.append("    reasonCode: ").append(toIndentedString(reasonCode)).append("\n");
     sb.append("    paidCurrency: ").append(toIndentedString(paidCurrency)).append("\n");
     sb.append("    paidAmount: ").append(toIndentedString(paidAmount)).append("\n");
+    sb.append("    custodianAccountId: ").append(toIndentedString(custodianAccountId)).append("\n");
+    sb.append("    appliedAmount: ").append(toIndentedString(appliedAmount)).append("\n");
+    sb.append("    heldAmount: ").append(toIndentedString(heldAmount)).append("\n");
+    sb.append("    parts: ").append(toIndentedString(parts)).append("\n");
     sb.append("}");
     return sb.toString();
   }

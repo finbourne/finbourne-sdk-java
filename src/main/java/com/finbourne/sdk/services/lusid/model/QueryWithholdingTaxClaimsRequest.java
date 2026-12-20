@@ -40,7 +40,8 @@ import com.finbourne.sdk.JSON;
   QueryWithholdingTaxClaimsRequest.JSON_PROPERTY_PORTFOLIO_ENTITY_IDS,
   QueryWithholdingTaxClaimsRequest.JSON_PROPERTY_TRADE_DATE_FROM,
   QueryWithholdingTaxClaimsRequest.JSON_PROPERTY_TRADE_DATE_TO,
-  QueryWithholdingTaxClaimsRequest.JSON_PROPERTY_EFFECTIVE_AT
+  QueryWithholdingTaxClaimsRequest.JSON_PROPERTY_EFFECTIVE_AT,
+  QueryWithholdingTaxClaimsRequest.JSON_PROPERTY_INCLUDE_YEAR_END
 })
 
 public class QueryWithholdingTaxClaimsRequest {
@@ -63,6 +64,11 @@ public class QueryWithholdingTaxClaimsRequest {
   @JsonProperty(JSON_PROPERTY_EFFECTIVE_AT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String effectiveAt;
+
+  public static final String JSON_PROPERTY_INCLUDE_YEAR_END = "includeYearEnd";
+  @JsonProperty(JSON_PROPERTY_INCLUDE_YEAR_END)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean includeYearEnd;
 
   public QueryWithholdingTaxClaimsRequest() {
   }
@@ -151,6 +157,25 @@ public class QueryWithholdingTaxClaimsRequest {
   }
 
 
+  public QueryWithholdingTaxClaimsRequest includeYearEnd(Boolean includeYearEnd) {
+    this.includeYearEnd = includeYearEnd;
+    return this;
+  }
+
+  /**
+   * Whether each claim gets its yearEnd block: the claim as the last year-end of the portfolio&#39;s fund reported it. The block makes the list read each portfolio that has a fund year-end a second time, so ask for it only when it is shown. Defaults to false.
+   * @return includeYearEnd
+   */
+  @javax.annotation.Nullable
+  public Boolean getIncludeYearEnd() {
+    return includeYearEnd;
+  }
+
+  public void setIncludeYearEnd(Boolean includeYearEnd) {
+    this.includeYearEnd = includeYearEnd;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -163,7 +188,8 @@ public class QueryWithholdingTaxClaimsRequest {
     return Objects.equals(this.portfolioEntityIds, queryWithholdingTaxClaimsRequest.portfolioEntityIds) &&
         Objects.equals(this.tradeDateFrom, queryWithholdingTaxClaimsRequest.tradeDateFrom) &&
         Objects.equals(this.tradeDateTo, queryWithholdingTaxClaimsRequest.tradeDateTo) &&
-        Objects.equals(this.effectiveAt, queryWithholdingTaxClaimsRequest.effectiveAt);
+        Objects.equals(this.effectiveAt, queryWithholdingTaxClaimsRequest.effectiveAt) &&
+        Objects.equals(this.includeYearEnd, queryWithholdingTaxClaimsRequest.includeYearEnd);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -172,7 +198,7 @@ public class QueryWithholdingTaxClaimsRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(portfolioEntityIds, tradeDateFrom, tradeDateTo, effectiveAt);
+    return Objects.hash(portfolioEntityIds, tradeDateFrom, tradeDateTo, effectiveAt, includeYearEnd);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -190,6 +216,7 @@ public class QueryWithholdingTaxClaimsRequest {
     sb.append("    tradeDateFrom: ").append(toIndentedString(tradeDateFrom)).append("\n");
     sb.append("    tradeDateTo: ").append(toIndentedString(tradeDateTo)).append("\n");
     sb.append("    effectiveAt: ").append(toIndentedString(effectiveAt)).append("\n");
+    sb.append("    includeYearEnd: ").append(toIndentedString(includeYearEnd)).append("\n");
     sb.append("}");
     return sb.toString();
   }

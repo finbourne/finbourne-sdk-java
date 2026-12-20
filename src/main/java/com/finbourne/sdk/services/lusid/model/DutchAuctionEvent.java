@@ -157,8 +157,8 @@ public class DutchAuctionEvent extends InstrumentEvent {
 
   public static final String JSON_PROPERTY_PRORATION_RATE = "prorationRate";
   @JsonProperty(JSON_PROPERTY_PRORATION_RATE)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  private java.math.BigDecimal prorationRate;
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal prorationRate = java.math.BigDecimal.valueOf(1d);
 
   public static final String JSON_PROPERTY_NEW_INSTRUMENT = "newInstrument";
   @JsonProperty(JSON_PROPERTY_NEW_INSTRUMENT)
@@ -547,10 +547,10 @@ public class DutchAuctionEvent extends InstrumentEvent {
   }
 
   /**
-   * Proportional adjustment applied to the security and cash legs on all paths.  Must be in (0, 1].
+   * Proportional adjustment applied to the security and cash legs on all paths.  Must be in (0, 1]. Defaults to 1.
    * @return prorationRate
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public java.math.BigDecimal getProrationRate() {
     return prorationRate;
   }

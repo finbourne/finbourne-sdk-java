@@ -90,7 +90,7 @@ public class GeneratedEventDiagnostics {
   }
 
   /**
-   * Available values: MarketDataFailure, TransactionFailure, EventCombinationFailure, RepodOutHolding, ScheduleFailure, ModelSubstitution.
+   * Available values: MarketDataFailure, TransactionFailure, EventCombinationFailure, RepodOutHolding, ScheduleFailure, ModelSubstitution, Information.
    * @return type
    */
   @javax.annotation.Nonnull

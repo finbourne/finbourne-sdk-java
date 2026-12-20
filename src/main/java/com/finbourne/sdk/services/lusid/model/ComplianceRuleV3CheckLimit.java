@@ -14,6 +14,7 @@ package com.finbourne.sdk.services.lusid.model;
 
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -30,14 +31,15 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * A check bound value paired with whether a value landing exactly on it satisfies the check.
+ * A limit the measured value must not pass: its value, whether a value landing exactly on it satisfies it, and an  optional property to read the value from.
  */
 @JsonPropertyOrder({
-  ComplianceRuleV3DecimalBound.JSON_PROPERTY_VALUE,
-  ComplianceRuleV3DecimalBound.JSON_PROPERTY_INCLUSIVE
+  ComplianceRuleV3CheckLimit.JSON_PROPERTY_VALUE,
+  ComplianceRuleV3CheckLimit.JSON_PROPERTY_INCLUSIVE,
+  ComplianceRuleV3CheckLimit.JSON_PROPERTY_PROPERTY
 })
 
-public class ComplianceRuleV3DecimalBound {
+public class ComplianceRuleV3CheckLimit {
   public static final String JSON_PROPERTY_VALUE = "value";
   @JsonProperty(JSON_PROPERTY_VALUE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -48,10 +50,15 @@ public class ComplianceRuleV3DecimalBound {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private Boolean inclusive;
 
-  public ComplianceRuleV3DecimalBound() {
+  public static final String JSON_PROPERTY_PROPERTY = "property";
+  @JsonProperty(JSON_PROPERTY_PROPERTY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String property;
+
+  public ComplianceRuleV3CheckLimit() {
   }
 
-  public ComplianceRuleV3DecimalBound value(java.math.BigDecimal value) {
+  public ComplianceRuleV3CheckLimit value(java.math.BigDecimal value) {
     this.value = value;
     return this;
   }
@@ -70,7 +77,7 @@ public class ComplianceRuleV3DecimalBound {
   }
 
 
-  public ComplianceRuleV3DecimalBound inclusive(Boolean inclusive) {
+  public ComplianceRuleV3CheckLimit inclusive(Boolean inclusive) {
     this.inclusive = inclusive;
     return this;
   }
@@ -89,6 +96,25 @@ public class ComplianceRuleV3DecimalBound {
   }
 
 
+  public ComplianceRuleV3CheckLimit property(String property) {
+    this.property = property;
+    return this;
+  }
+
+  /**
+   * Get property
+   * @return property
+   */
+  @javax.annotation.Nullable
+  public String getProperty() {
+    return property;
+  }
+
+  public void setProperty(String property) {
+    this.property = property;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -97,22 +123,35 @@ public class ComplianceRuleV3DecimalBound {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    ComplianceRuleV3DecimalBound complianceRuleV3DecimalBound = (ComplianceRuleV3DecimalBound) o;
-    return (this.value == null ? complianceRuleV3DecimalBound.value == null : (complianceRuleV3DecimalBound.value != null && this.value.compareTo(complianceRuleV3DecimalBound.getValue()) == 0)) &&
-        Objects.equals(this.inclusive, complianceRuleV3DecimalBound.inclusive);
+    ComplianceRuleV3CheckLimit complianceRuleV3CheckLimit = (ComplianceRuleV3CheckLimit) o;
+    return (this.value == null ? complianceRuleV3CheckLimit.value == null : (complianceRuleV3CheckLimit.value != null && this.value.compareTo(complianceRuleV3CheckLimit.getValue()) == 0)) &&
+        Objects.equals(this.inclusive, complianceRuleV3CheckLimit.inclusive) &&
+        Objects.equals(this.property, complianceRuleV3CheckLimit.property);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(value, inclusive);
+    return Objects.hash(value, inclusive, property);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class ComplianceRuleV3DecimalBound {\n");
+    sb.append("class ComplianceRuleV3CheckLimit {\n");
     sb.append("    value: ").append(toIndentedString(value)).append("\n");
     sb.append("    inclusive: ").append(toIndentedString(inclusive)).append("\n");
+    sb.append("    property: ").append(toIndentedString(property)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -130,18 +169,18 @@ public class ComplianceRuleV3DecimalBound {
 
 
   /**
-   * Create an instance of ComplianceRuleV3DecimalBound given an JSON string
+   * Create an instance of ComplianceRuleV3CheckLimit given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of ComplianceRuleV3DecimalBound
-   * @throws java.io.IOException if the JSON string is invalid with respect to ComplianceRuleV3DecimalBound
+   * @return An instance of ComplianceRuleV3CheckLimit
+   * @throws java.io.IOException if the JSON string is invalid with respect to ComplianceRuleV3CheckLimit
    */
-  public static ComplianceRuleV3DecimalBound fromJson(String jsonString) throws java.io.IOException {
-    return JSON.getMapper().readValue(jsonString, ComplianceRuleV3DecimalBound.class);
+  public static ComplianceRuleV3CheckLimit fromJson(String jsonString) throws java.io.IOException {
+    return JSON.getMapper().readValue(jsonString, ComplianceRuleV3CheckLimit.class);
   }
 
   /**
-   * Convert an instance of ComplianceRuleV3DecimalBound to an JSON string
+   * Convert an instance of ComplianceRuleV3CheckLimit to an JSON string
    *
    * @return JSON string
    */

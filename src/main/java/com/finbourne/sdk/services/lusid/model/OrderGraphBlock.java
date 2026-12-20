@@ -20,7 +20,9 @@ import com.finbourne.sdk.services.lusid.model.OrderGraphBlockPlacementSynopsis;
 import com.finbourne.sdk.services.lusid.model.OrderGraphBlockTransactionSynopsis;
 import java.io.IOException;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
@@ -51,7 +53,8 @@ import com.finbourne.sdk.JSON;
   OrderGraphBlock.JSON_PROPERTY_DERIVED_COMPLIANCE_STATE,
   OrderGraphBlock.JSON_PROPERTY_DERIVED_APPROVAL_STATE,
   OrderGraphBlock.JSON_PROPERTY_DERIVED_DIRECTION,
-  OrderGraphBlock.JSON_PROPERTY_LATEST_ACTIVITY_DATE
+  OrderGraphBlock.JSON_PROPERTY_LATEST_ACTIVITY_DATE,
+  OrderGraphBlock.JSON_PROPERTY_DERIVED_STATE_EXPLANATIONS
 })
 
 public class OrderGraphBlock {
@@ -109,6 +112,11 @@ public class OrderGraphBlock {
   @JsonProperty(JSON_PROPERTY_LATEST_ACTIVITY_DATE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private OffsetDateTime latestActivityDate;
+
+  public static final String JSON_PROPERTY_DERIVED_STATE_EXPLANATIONS = "derivedStateExplanations";
+  @JsonProperty(JSON_PROPERTY_DERIVED_STATE_EXPLANATIONS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<String> derivedStateExplanations;
 
   public OrderGraphBlock() {
   }
@@ -322,6 +330,33 @@ public class OrderGraphBlock {
   }
 
 
+  public OrderGraphBlock derivedStateExplanations(List<String> derivedStateExplanations) {
+    this.derivedStateExplanations = derivedStateExplanations;
+    return this;
+  }
+
+  public OrderGraphBlock addDerivedStateExplanationsItem(String derivedStateExplanationsItem) {
+    if (this.derivedStateExplanations == null) {
+      this.derivedStateExplanations = new ArrayList<>();
+    }
+    this.derivedStateExplanations.add(derivedStateExplanationsItem);
+    return this;
+  }
+
+  /**
+   * Why the block&#39;s derived state is Inconsistent. Null when it is not.
+   * @return derivedStateExplanations
+   */
+  @javax.annotation.Nullable
+  public List<String> getDerivedStateExplanations() {
+    return derivedStateExplanations;
+  }
+
+  public void setDerivedStateExplanations(List<String> derivedStateExplanations) {
+    this.derivedStateExplanations = derivedStateExplanations;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -341,7 +376,8 @@ public class OrderGraphBlock {
         Objects.equals(this.derivedComplianceState, orderGraphBlock.derivedComplianceState) &&
         Objects.equals(this.derivedApprovalState, orderGraphBlock.derivedApprovalState) &&
         Objects.equals(this.derivedDirection, orderGraphBlock.derivedDirection) &&
-        Objects.equals(this.latestActivityDate, orderGraphBlock.latestActivityDate);
+        Objects.equals(this.latestActivityDate, orderGraphBlock.latestActivityDate) &&
+        Objects.equals(this.derivedStateExplanations, orderGraphBlock.derivedStateExplanations);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -350,7 +386,7 @@ public class OrderGraphBlock {
 
   @Override
  public int hashCode() {
-    return Objects.hash(block, ordered, placed, executed, allocated, booked, derivedState, derivedComplianceState, derivedApprovalState, derivedDirection, latestActivityDate);
+    return Objects.hash(block, ordered, placed, executed, allocated, booked, derivedState, derivedComplianceState, derivedApprovalState, derivedDirection, latestActivityDate, derivedStateExplanations);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -375,6 +411,7 @@ public class OrderGraphBlock {
     sb.append("    derivedApprovalState: ").append(toIndentedString(derivedApprovalState)).append("\n");
     sb.append("    derivedDirection: ").append(toIndentedString(derivedDirection)).append("\n");
     sb.append("    latestActivityDate: ").append(toIndentedString(latestActivityDate)).append("\n");
+    sb.append("    derivedStateExplanations: ").append(toIndentedString(derivedStateExplanations)).append("\n");
     sb.append("}");
     return sb.toString();
   }

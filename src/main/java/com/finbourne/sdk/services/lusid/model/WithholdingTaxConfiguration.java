@@ -51,6 +51,7 @@ import com.finbourne.sdk.JSON;
   WithholdingTaxConfiguration.JSON_PROPERTY_CLAIM_DEADLINE_DATASET,
   WithholdingTaxConfiguration.JSON_PROPERTY_DEFAULT_REVIEW_TEAM,
   WithholdingTaxConfiguration.JSON_PROPERTY_OTHER_REVIEW_TEAMS,
+  WithholdingTaxConfiguration.JSON_PROPERTY_DE_MINIMIS_CUT_OFF_DATASET,
   WithholdingTaxConfiguration.JSON_PROPERTY_LINKS
 })
 
@@ -104,6 +105,11 @@ public class WithholdingTaxConfiguration {
   @JsonProperty(JSON_PROPERTY_OTHER_REVIEW_TEAMS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<String> otherReviewTeams;
+
+  public static final String JSON_PROPERTY_DE_MINIMIS_CUT_OFF_DATASET = "deMinimisCutOffDataset";
+  @JsonProperty(JSON_PROPERTY_DE_MINIMIS_CUT_OFF_DATASET)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private ResourceId deMinimisCutOffDataset;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -327,6 +333,25 @@ public class WithholdingTaxConfiguration {
   }
 
 
+  public WithholdingTaxConfiguration deMinimisCutOffDataset(ResourceId deMinimisCutOffDataset) {
+    this.deMinimisCutOffDataset = deMinimisCutOffDataset;
+    return this;
+  }
+
+  /**
+   * Get deMinimisCutOffDataset
+   * @return deMinimisCutOffDataset
+   */
+  @javax.annotation.Nullable
+  public ResourceId getDeMinimisCutOffDataset() {
+    return deMinimisCutOffDataset;
+  }
+
+  public void setDeMinimisCutOffDataset(ResourceId deMinimisCutOffDataset) {
+    this.deMinimisCutOffDataset = deMinimisCutOffDataset;
+  }
+
+
   public WithholdingTaxConfiguration links(List<Link> links) {
     this.links = links;
     return this;
@@ -373,6 +398,7 @@ public class WithholdingTaxConfiguration {
         Objects.equals(this.claimDeadlineDataset, withholdingTaxConfiguration.claimDeadlineDataset) &&
         Objects.equals(this.defaultReviewTeam, withholdingTaxConfiguration.defaultReviewTeam) &&
         Objects.equals(this.otherReviewTeams, withholdingTaxConfiguration.otherReviewTeams) &&
+        Objects.equals(this.deMinimisCutOffDataset, withholdingTaxConfiguration.deMinimisCutOffDataset) &&
         Objects.equals(this.links, withholdingTaxConfiguration.links);
   }
 
@@ -382,7 +408,7 @@ public class WithholdingTaxConfiguration {
 
   @Override
  public int hashCode() {
-    return Objects.hash(href, id, anomalyDataset, mainDataset, sourcePriority, valueSources, version, claimDeadlineDataset, defaultReviewTeam, otherReviewTeams, links);
+    return Objects.hash(href, id, anomalyDataset, mainDataset, sourcePriority, valueSources, version, claimDeadlineDataset, defaultReviewTeam, otherReviewTeams, deMinimisCutOffDataset, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -406,6 +432,7 @@ public class WithholdingTaxConfiguration {
     sb.append("    claimDeadlineDataset: ").append(toIndentedString(claimDeadlineDataset)).append("\n");
     sb.append("    defaultReviewTeam: ").append(toIndentedString(defaultReviewTeam)).append("\n");
     sb.append("    otherReviewTeams: ").append(toIndentedString(otherReviewTeams)).append("\n");
+    sb.append("    deMinimisCutOffDataset: ").append(toIndentedString(deMinimisCutOffDataset)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

@@ -12,7 +12,9 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.RecInstanceId;
 import com.finbourne.sdk.services.lusid.model.RecLinkedBy;
+import com.finbourne.sdk.services.lusid.model.RecLinkedResultInstance;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Objects;
@@ -31,12 +33,14 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * A rec result of a different rec type in the same rec instance whose items share an identifier with this  result&#39;s items, and the keys that established the link. Links are symmetric: the linked result carries one back.
+ * A rec result of a different rec type whose items share an identifier with this result&#39;s items, the keys that  established the link, and the instance whose run established it. Links are symmetric: the linked result carries  one back with the same linkedInInstance.
  */
 @JsonPropertyOrder({
   RecLinkedResult.JSON_PROPERTY_ID,
   RecLinkedResult.JSON_PROPERTY_REC_TYPE,
-  RecLinkedResult.JSON_PROPERTY_LINKED_BY
+  RecLinkedResult.JSON_PROPERTY_LINKED_BY,
+  RecLinkedResult.JSON_PROPERTY_INSTANCE,
+  RecLinkedResult.JSON_PROPERTY_LINKED_IN_INSTANCE
 })
 
 public class RecLinkedResult {
@@ -55,6 +59,16 @@ public class RecLinkedResult {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private RecLinkedBy linkedBy;
 
+  public static final String JSON_PROPERTY_INSTANCE = "instance";
+  @JsonProperty(JSON_PROPERTY_INSTANCE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private RecLinkedResultInstance instance;
+
+  public static final String JSON_PROPERTY_LINKED_IN_INSTANCE = "linkedInInstance";
+  @JsonProperty(JSON_PROPERTY_LINKED_IN_INSTANCE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private RecInstanceId linkedInInstance;
+
   public RecLinkedResult() {
   }
 
@@ -64,7 +78,7 @@ public class RecLinkedResult {
   }
 
   /**
-   * The id of the linked result, as carried in that result&#39;s own id field, e.g. &#39;CashHolding-break-3&#39;. Unique within the instance.
+   * The id of the linked result, as carried in that result&#39;s own id field, e.g. &#39;CashHolding-break-3&#39;. Unique within the linked result&#39;s own instance.
    * @return id
    */
   @javax.annotation.Nonnull
@@ -115,6 +129,44 @@ public class RecLinkedResult {
   }
 
 
+  public RecLinkedResult instance(RecLinkedResultInstance instance) {
+    this.instance = instance;
+    return this;
+  }
+
+  /**
+   * Get instance
+   * @return instance
+   */
+  @javax.annotation.Nonnull
+  public RecLinkedResultInstance getInstance() {
+    return instance;
+  }
+
+  public void setInstance(RecLinkedResultInstance instance) {
+    this.instance = instance;
+  }
+
+
+  public RecLinkedResult linkedInInstance(RecInstanceId linkedInInstance) {
+    this.linkedInInstance = linkedInInstance;
+    return this;
+  }
+
+  /**
+   * Get linkedInInstance
+   * @return linkedInInstance
+   */
+  @javax.annotation.Nonnull
+  public RecInstanceId getLinkedInInstance() {
+    return linkedInInstance;
+  }
+
+  public void setLinkedInInstance(RecInstanceId linkedInInstance) {
+    this.linkedInInstance = linkedInInstance;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -126,12 +178,14 @@ public class RecLinkedResult {
     RecLinkedResult recLinkedResult = (RecLinkedResult) o;
     return Objects.equals(this.id, recLinkedResult.id) &&
         Objects.equals(this.recType, recLinkedResult.recType) &&
-        Objects.equals(this.linkedBy, recLinkedResult.linkedBy);
+        Objects.equals(this.linkedBy, recLinkedResult.linkedBy) &&
+        Objects.equals(this.instance, recLinkedResult.instance) &&
+        Objects.equals(this.linkedInInstance, recLinkedResult.linkedInInstance);
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(id, recType, linkedBy);
+    return Objects.hash(id, recType, linkedBy, instance, linkedInInstance);
   }
 
   @Override
@@ -141,6 +195,8 @@ public class RecLinkedResult {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    recType: ").append(toIndentedString(recType)).append("\n");
     sb.append("    linkedBy: ").append(toIndentedString(linkedBy)).append("\n");
+    sb.append("    instance: ").append(toIndentedString(instance)).append("\n");
+    sb.append("    linkedInInstance: ").append(toIndentedString(linkedInInstance)).append("\n");
     sb.append("}");
     return sb.toString();
   }

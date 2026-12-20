@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **derivedApprovalState** | **String** | The overall approval state of a block, derived from approval of the block&#39;s orders. Available values: Pending, Rejected, Approved, Placed. | [default to String]
 **derivedDirection** | **Integer** | The overall direction of a block, derived from its orders&#39; transaction types: 1 the block increases the position (longer), -1 it decreases it (shorter), 0 its orders net flat, null when no direction could be resolved (including unsolicited blocks). | [optional] [default to Integer]
 **latestActivityDate** | [**OffsetDateTime**](OffsetDateTime.md) | The most recent AsAt at which the block, or any of its orders, placements, executions or allocations, was modified. | [optional] [default to OffsetDateTime]
+**derivedStateExplanations** | **List&lt;String&gt;** | Why the block&#39;s derived state is Inconsistent. Null when it is not. | [optional] [default to List<String>]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.OrderGraphBlock;
@@ -34,6 +35,7 @@ String derivedComplianceState = "example derivedComplianceState";
 String derivedApprovalState = "example derivedApprovalState";
 @javax.annotation.Nullable Integer derivedDirection = new Integer("100.00");
 OffsetDateTime latestActivityDate = OffsetDateTime.now();
+@javax.annotation.Nullable List<String> derivedStateExplanations = new List<String>();
 
 
 OrderGraphBlock orderGraphBlockInstance = new OrderGraphBlock()
@@ -47,7 +49,8 @@ OrderGraphBlock orderGraphBlockInstance = new OrderGraphBlock()
     .derivedComplianceState(derivedComplianceState)
     .derivedApprovalState(derivedApprovalState)
     .derivedDirection(derivedDirection)
-    .latestActivityDate(latestActivityDate);
+    .latestActivityDate(latestActivityDate)
+    .derivedStateExplanations(derivedStateExplanations);
 ```
 
 

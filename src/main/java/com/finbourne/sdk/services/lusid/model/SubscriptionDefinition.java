@@ -54,7 +54,8 @@ import com.finbourne.sdk.JSON;
   SubscriptionDefinition.JSON_PROPERTY_EFFECTIVE_FORWARD_DAYS,
   SubscriptionDefinition.JSON_PROPERTY_INSTRUMENT_IDENTIFIERS,
   SubscriptionDefinition.JSON_PROPERTY_REPORT_CURRENCY,
-  SubscriptionDefinition.JSON_PROPERTY_TRANSACTION_PROPERTIES
+  SubscriptionDefinition.JSON_PROPERTY_TRANSACTION_PROPERTIES,
+  SubscriptionDefinition.JSON_PROPERTY_PERIOD_NOTIFICATIONS_TIMELINE_ID
 })
 
 public class SubscriptionDefinition {
@@ -142,6 +143,11 @@ public class SubscriptionDefinition {
   @JsonProperty(JSON_PROPERTY_TRANSACTION_PROPERTIES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<String> transactionProperties;
+
+  public static final String JSON_PROPERTY_PERIOD_NOTIFICATIONS_TIMELINE_ID = "periodNotificationsTimelineId";
+  @JsonProperty(JSON_PROPERTY_PERIOD_NOTIFICATIONS_TIMELINE_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private ResourceId periodNotificationsTimelineId;
 
   public SubscriptionDefinition() {
   }
@@ -493,6 +499,25 @@ public class SubscriptionDefinition {
   }
 
 
+  public SubscriptionDefinition periodNotificationsTimelineId(ResourceId periodNotificationsTimelineId) {
+    this.periodNotificationsTimelineId = periodNotificationsTimelineId;
+    return this;
+  }
+
+  /**
+   * Get periodNotificationsTimelineId
+   * @return periodNotificationsTimelineId
+   */
+  @javax.annotation.Nullable
+  public ResourceId getPeriodNotificationsTimelineId() {
+    return periodNotificationsTimelineId;
+  }
+
+  public void setPeriodNotificationsTimelineId(ResourceId periodNotificationsTimelineId) {
+    this.periodNotificationsTimelineId = periodNotificationsTimelineId;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -518,7 +543,8 @@ public class SubscriptionDefinition {
         Objects.equals(this.effectiveForwardDays, subscriptionDefinition.effectiveForwardDays) &&
         Objects.equals(this.instrumentIdentifiers, subscriptionDefinition.instrumentIdentifiers) &&
         Objects.equals(this.reportCurrency, subscriptionDefinition.reportCurrency) &&
-        Objects.equals(this.transactionProperties, subscriptionDefinition.transactionProperties);
+        Objects.equals(this.transactionProperties, subscriptionDefinition.transactionProperties) &&
+        Objects.equals(this.periodNotificationsTimelineId, subscriptionDefinition.periodNotificationsTimelineId);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -527,7 +553,7 @@ public class SubscriptionDefinition {
 
   @Override
  public int hashCode() {
-    return Objects.hash(scope, code, displayName, description, portfolioId, timelineId, timelineProperty, portfolioFilter, addressKeys, byTaxLots, subscriptionType, startEffectiveAt, endEffectiveAt, effectiveForwardDays, instrumentIdentifiers, reportCurrency, transactionProperties);
+    return Objects.hash(scope, code, displayName, description, portfolioId, timelineId, timelineProperty, portfolioFilter, addressKeys, byTaxLots, subscriptionType, startEffectiveAt, endEffectiveAt, effectiveForwardDays, instrumentIdentifiers, reportCurrency, transactionProperties, periodNotificationsTimelineId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -558,6 +584,7 @@ public class SubscriptionDefinition {
     sb.append("    instrumentIdentifiers: ").append(toIndentedString(instrumentIdentifiers)).append("\n");
     sb.append("    reportCurrency: ").append(toIndentedString(reportCurrency)).append("\n");
     sb.append("    transactionProperties: ").append(toIndentedString(transactionProperties)).append("\n");
+    sb.append("    periodNotificationsTimelineId: ").append(toIndentedString(periodNotificationsTimelineId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

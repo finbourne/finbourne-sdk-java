@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **allocated** | [**OrderGraphPlacementAllocationSynopsis**](OrderGraphPlacementAllocationSynopsis.md) |  | [default to OrderGraphPlacementAllocationSynopsis]
 **derivedState** | **String** | A simple description of the overall state of a placement. | [default to String]
 **calculatedAveragePrice** | **java.math.BigDecimal** | Average price realised on executions for a given placement | [optional] [default to java.math.BigDecimal]
+**derivedStateExplanations** | **List&lt;String&gt;** | Why the placement&#39;s derived state is Inconsistent. Null when it is not. | [optional] [default to List<String>]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.OrderGraphPlacement;
@@ -28,6 +29,7 @@ OrderGraphPlacementExecutionSynopsis executed = new OrderGraphPlacementExecution
 OrderGraphPlacementAllocationSynopsis allocated = new OrderGraphPlacementAllocationSynopsis();
 String derivedState = "example derivedState";
 @javax.annotation.Nullable java.math.BigDecimal calculatedAveragePrice = new java.math.BigDecimal("100.00");
+@javax.annotation.Nullable List<String> derivedStateExplanations = new List<String>();
 
 
 OrderGraphPlacement orderGraphPlacementInstance = new OrderGraphPlacement()
@@ -38,7 +40,8 @@ OrderGraphPlacement orderGraphPlacementInstance = new OrderGraphPlacement()
     .executed(executed)
     .allocated(allocated)
     .derivedState(derivedState)
-    .calculatedAveragePrice(calculatedAveragePrice);
+    .calculatedAveragePrice(calculatedAveragePrice)
+    .derivedStateExplanations(derivedStateExplanations);
 ```
 
 

@@ -19,6 +19,7 @@ All URIs are relative to *http://localhost*
 | [**getWorkflowExecuteParameters**](IntegrationsApi.md#getWorkflowExecuteParameters) | **GET** /horizon/api/integrations/instances/{instanceId}/workflow/executeparameters | [EXPERIMENTAL] GetWorkflowExecuteParameters: Get the execute parameters a Workflow-driven integration instance accepts |
 | [**getWorkflowResultFields**](IntegrationsApi.md#getWorkflowResultFields) | **GET** /horizon/api/integrations/instances/{instanceId}/workflow/resultfields | [EXPERIMENTAL] GetWorkflowResultFields: Get the Workflow result fields an integration instance returns |
 | [**listDataflowProcessors**](IntegrationsApi.md#listDataflowProcessors) | **GET** /horizon/api/integrations/dataflow/processors | [EXPERIMENTAL] ListDataflowProcessors: List processor types. |
+| [**listInstanceRunSummaries**](IntegrationsApi.md#listInstanceRunSummaries) | **GET** /horizon/api/integrations/instances/runs/summary | [EXPERIMENTAL] ListInstanceRunSummaries: Count each instance&#39;s runs in a time window, by status, across all integrations. |
 | [**listInstances**](IntegrationsApi.md#listInstances) | **GET** /horizon/api/integrations/instances | [EXPERIMENTAL] ListInstances: List instances across all integrations. |
 | [**listIntegrations**](IntegrationsApi.md#listIntegrations) | **GET** /horizon/api/integrations | [EXPERIMENTAL] ListIntegrations: List available integrations. |
 | [**setInstanceOptionalPropertyMapping**](IntegrationsApi.md#setInstanceOptionalPropertyMapping) | **PUT** /horizon/api/integrations/instances/configuration/{integration}/{instanceId} | [EXPERIMENTAL] SetInstanceOptionalPropertyMapping: Set the Optional Property Mapping for an integration instance |
@@ -1207,6 +1208,85 @@ This endpoint does not need any parameter.
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
 | **404** | The requested processors do not exist. |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+
+## listInstanceRunSummaries
+
+> InstanceRunSummaryListResponse listInstanceRunSummaries(windowHours, integrationTypes)
+
+[EXPERIMENTAL] ListInstanceRunSummaries: Count each instance&#39;s runs in a time window, by status, across all integrations.
+
+The user must be authenticated to call this method. A run is placed in the window by its start time, or by its queued time when it has not started; the window ends now and both of its bounds are inclusive. Each attempt of a run is counted. Instances with no run in the window are omitted.
+
+### Example
+
+```java
+import com.finbourne.sdk.services.horizon.model.*;
+import com.finbourne.sdk.services.horizon.api.IntegrationsApi;
+import com.finbourne.sdk.core.config.ApiConfigurationException;
+import com.finbourne.sdk.extensions.ApiFactoryBuilder;
+import com.finbourne.sdk.core.auth.FinbourneTokenException;
+
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.io.UnsupportedEncodingException;
+
+public class IntegrationsApiExample {
+
+    public static void main(String[] args) throws FileNotFoundException, UnsupportedEncodingException, ApiConfigurationException, FinbourneTokenException {
+        
+        // uncomment the below to use configuration overrides
+        // ConfigurationOptions opts = new ConfigurationOptions();
+        // opts.setTotalTimeoutMs(2000);
+        
+        // uncomment the below to use an api factory with overrides
+        ApiFactory apiFactory = new ApiFactoryBuilder().build();
+        
+        IntegrationsApi apiInstance = apiFactory.build(IntegrationsApi.class);
+        Integer windowHours = 24; // Integer | The length of the window in hours, from 1 to 168. Defaults to 24.
+        List<String> integrationTypes = Arrays.asList(); // List<String> | Restrict results to these integration types e.g. \"copp-clark\". Types the caller is not licensed and entitled for match nothing.
+        try {
+            // uncomment the below to set overrides at the request level
+            // InstanceRunSummaryListResponse result = apiInstance.listInstanceRunSummaries(windowHours, integrationTypes).execute(opts);
+
+            InstanceRunSummaryListResponse result = apiInstance.listInstanceRunSummaries(windowHours, integrationTypes).execute();
+            System.out.println(result.toJson());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling IntegrationsApi#listInstanceRunSummaries");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **windowHours** | **Integer**| The length of the window in hours, from 1 to 168. Defaults to 24. | [optional] [default to 24] |
+| **integrationTypes** | [**List&lt;String&gt;**](../model/String.md)| Restrict results to these integration types e.g. \&quot;copp-clark\&quot;. Types the caller is not licensed and entitled for match nothing. | [optional] |
+
+### Return type
+
+[**InstanceRunSummaryListResponse**](../model/InstanceRunSummaryListResponse.md)
+
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | The details of the input related failure |  -  |
 | **0** | Error response |  -  |
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

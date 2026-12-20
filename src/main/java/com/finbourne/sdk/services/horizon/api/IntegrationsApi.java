@@ -30,6 +30,7 @@ import java.io.IOException;
 import com.finbourne.sdk.services.horizon.model.CreateInstanceRequest;
 import com.finbourne.sdk.services.horizon.model.ExecuteInstanceResponse;
 import com.finbourne.sdk.services.horizon.model.InstanceIdentifier;
+import com.finbourne.sdk.services.horizon.model.InstanceRunSummaryListResponse;
 import com.finbourne.sdk.services.horizon.model.IntegrationDescription;
 import com.finbourne.sdk.services.horizon.model.IntegrationInstance;
 import com.finbourne.sdk.services.horizon.model.IntegrationInstanceResponse;
@@ -5117,6 +5118,342 @@ public class IntegrationsApi {
      */
     public APIlistDataflowProcessorsRequest listDataflowProcessors() {
         return new APIlistDataflowProcessorsRequest();
+    }
+    /**
+     * Build call for listInstanceRunSummaries
+     * @param windowHours The length of the window in hours, from 1 to 168. Defaults to 24. (optional, default to 24)
+     * @param integrationTypes Restrict results to these integration types e.g. \&quot;copp-clark\&quot;. Types the caller is not licensed and entitled for match nothing. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest listInstanceRunSummariesCall(Integer windowHours, List<String> integrationTypes, final ApiCallback _callback) throws ApiException {
+        return listInstanceRunSummariesCall(windowHours, integrationTypes,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for listInstanceRunSummaries. Use any specified configuration options to override any other configuration for this request only.
+     * @param windowHours The length of the window in hours, from 1 to 168. Defaults to 24. (optional, default to 24). Use any specified configuration options to override any other configuration for this request only.
+     * @param integrationTypes Restrict results to these integration types e.g. \&quot;copp-clark\&quot;. Types the caller is not licensed and entitled for match nothing. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest listInstanceRunSummariesCall(Integer windowHours, List<String> integrationTypes, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/horizon/api/integrations/instances/runs/summary";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (windowHours != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("windowHours", windowHours));
+        }
+
+        if (integrationTypes != null) {
+            localVarCollectionQueryParams.addAll(localVarApiClient.parameterToPairs("multi", "integrationTypes", integrationTypes));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest listInstanceRunSummariesValidateBeforeCall(Integer windowHours, List<String> integrationTypes, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        return listInstanceRunSummariesCall(windowHours, integrationTypes, _callback, opts);
+
+    }
+
+    /**
+     * [EXPERIMENTAL] ListInstanceRunSummaries: Count each instance&#39;s runs in a time window, by status, across all integrations.
+     * The user must be authenticated to call this method. A run is placed in the window by its start time, or by its queued time when it has not started; the window ends now and both of its bounds are inclusive. Each attempt of a run is counted. Instances with no run in the window are omitted.
+     * @param windowHours The length of the window in hours, from 1 to 168. Defaults to 24. (optional, default to 24)
+     * @param integrationTypes Restrict results to these integration types e.g. \&quot;copp-clark\&quot;. Types the caller is not licensed and entitled for match nothing. (optional)
+     * @return ApiResponse&lt;InstanceRunSummaryListResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<InstanceRunSummaryListResponse> listInstanceRunSummariesWithHttpInfo(Integer windowHours, List<String> integrationTypes) throws ApiException {
+        HttpRequest localVarCall = listInstanceRunSummariesValidateBeforeCall(windowHours, integrationTypes, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<InstanceRunSummaryListResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] ListInstanceRunSummaries: Count each instance&#39;s runs in a time window, by status, across all integrations.
+     * The user must be authenticated to call this method. A run is placed in the window by its start time, or by its queued time when it has not started; the window ends now and both of its bounds are inclusive. Each attempt of a run is counted. Instances with no run in the window are omitted.Use any specified configuration options to override any other configuration for this request only
+     * @param windowHours The length of the window in hours, from 1 to 168. Defaults to 24. (optional, default to 24)
+     * @param integrationTypes Restrict results to these integration types e.g. \&quot;copp-clark\&quot;. Types the caller is not licensed and entitled for match nothing. (optional)
+     * @return ApiResponse&lt;InstanceRunSummaryListResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<InstanceRunSummaryListResponse> listInstanceRunSummariesWithHttpInfo(Integer windowHours, List<String> integrationTypes, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = listInstanceRunSummariesValidateBeforeCall(windowHours, integrationTypes, null, opts);
+        Type localVarReturnType = new TypeReference<InstanceRunSummaryListResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EXPERIMENTAL] ListInstanceRunSummaries: Count each instance&#39;s runs in a time window, by status, across all integrations. (asynchronously)
+     * The user must be authenticated to call this method. A run is placed in the window by its start time, or by its queued time when it has not started; the window ends now and both of its bounds are inclusive. Each attempt of a run is counted. Instances with no run in the window are omitted.
+     * @param windowHours The length of the window in hours, from 1 to 168. Defaults to 24. (optional, default to 24)
+     * @param integrationTypes Restrict results to these integration types e.g. \&quot;copp-clark\&quot;. Types the caller is not licensed and entitled for match nothing. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void listInstanceRunSummariesAsync(Integer windowHours, List<String> integrationTypes, final ApiCallback<InstanceRunSummaryListResponse> _callback) throws ApiException {
+
+        HttpRequest localVarCall = listInstanceRunSummariesValidateBeforeCall(windowHours, integrationTypes, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<InstanceRunSummaryListResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EXPERIMENTAL] ListInstanceRunSummaries: Count each instance&#39;s runs in a time window, by status, across all integrations. (asynchronously)
+     * The user must be authenticated to call this method. A run is placed in the window by its start time, or by its queued time when it has not started; the window ends now and both of its bounds are inclusive. Each attempt of a run is counted. Instances with no run in the window are omitted.Use any specified configuration options to override any other configuration for this request only
+     * @param windowHours The length of the window in hours, from 1 to 168. Defaults to 24. (optional, default to 24)
+     * @param integrationTypes Restrict results to these integration types e.g. \&quot;copp-clark\&quot;. Types the caller is not licensed and entitled for match nothing. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void listInstanceRunSummariesAsync(Integer windowHours, List<String> integrationTypes, final ApiCallback<InstanceRunSummaryListResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = listInstanceRunSummariesValidateBeforeCall(windowHours, integrationTypes, _callback, opts);
+        Type localVarReturnType = new TypeReference<InstanceRunSummaryListResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIlistInstanceRunSummariesRequest {
+        private Integer windowHours;
+        private List<String> integrationTypes;
+
+        private APIlistInstanceRunSummariesRequest() {
+        }
+
+        /**
+         * Set windowHours
+         * @param windowHours The length of the window in hours, from 1 to 168. Defaults to 24. (optional, default to 24)
+         * @return APIlistInstanceRunSummariesRequest
+         */
+        public APIlistInstanceRunSummariesRequest windowHours(Integer windowHours) {
+            this.windowHours = windowHours;
+            return this;
+        }
+
+        /**
+         * Set integrationTypes
+         * @param integrationTypes Restrict results to these integration types e.g. \&quot;copp-clark\&quot;. Types the caller is not licensed and entitled for match nothing. (optional)
+         * @return APIlistInstanceRunSummariesRequest
+         */
+        public APIlistInstanceRunSummariesRequest integrationTypes(List<String> integrationTypes) {
+            this.integrationTypes = integrationTypes;
+            return this;
+        }
+
+        /**
+         * Build call for listInstanceRunSummaries
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return listInstanceRunSummariesCall(windowHours, integrationTypes, _callback);
+        }
+
+        /**
+         * Execute listInstanceRunSummaries request
+         * @return InstanceRunSummaryListResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public InstanceRunSummaryListResponse execute() throws ApiException {
+            ApiResponse<InstanceRunSummaryListResponse> localVarResp = listInstanceRunSummariesWithHttpInfo(windowHours, integrationTypes);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listInstanceRunSummaries request. Use any specified configuration options to override any other configuration for this request only.
+         * @return InstanceRunSummaryListResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public InstanceRunSummaryListResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<InstanceRunSummaryListResponse> localVarResp = listInstanceRunSummariesWithHttpInfo(windowHours, integrationTypes, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listInstanceRunSummaries request with HTTP info returned
+         * @return ApiResponse&lt;InstanceRunSummaryListResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<InstanceRunSummaryListResponse> executeWithHttpInfo() throws ApiException {
+            return listInstanceRunSummariesWithHttpInfo(windowHours, integrationTypes);
+        }
+
+        /**
+         * Execute listInstanceRunSummaries request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;InstanceRunSummaryListResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<InstanceRunSummaryListResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return listInstanceRunSummariesWithHttpInfo(windowHours, integrationTypes, opts);
+        }
+
+        /**
+         * Execute listInstanceRunSummaries request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<InstanceRunSummaryListResponse> _callback) throws ApiException {
+            listInstanceRunSummariesAsync(windowHours, integrationTypes, _callback);
+        }
+
+        /**
+         * Execute listInstanceRunSummaries request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<InstanceRunSummaryListResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            listInstanceRunSummariesAsync(windowHours, integrationTypes, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] ListInstanceRunSummaries: Count each instance&#39;s runs in a time window, by status, across all integrations.
+     * The user must be authenticated to call this method. A run is placed in the window by its start time, or by its queued time when it has not started; the window ends now and both of its bounds are inclusive. Each attempt of a run is counted. Instances with no run in the window are omitted.
+     * @return APIlistInstanceRunSummariesRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistInstanceRunSummariesRequest listInstanceRunSummaries() {
+        return new APIlistInstanceRunSummariesRequest();
     }
     /**
      * Build call for listInstances

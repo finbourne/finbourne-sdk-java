@@ -49,6 +49,7 @@ import com.finbourne.sdk.JSON;
   ComplianceBreachV3Response.JSON_PROPERTY_PORTFOLIO_ID,
   ComplianceBreachV3Response.JSON_PROPERTY_GROUP,
   ComplianceBreachV3Response.JSON_PROPERTY_TYPE,
+  ComplianceBreachV3Response.JSON_PROPERTY_BREACHED_LIMIT_LEVELS,
   ComplianceBreachV3Response.JSON_PROPERTY_STATUS,
   ComplianceBreachV3Response.JSON_PROPERTY_EFFECTIVE_AT,
   ComplianceBreachV3Response.JSON_PROPERTY_AS_AT,
@@ -88,6 +89,11 @@ public class ComplianceBreachV3Response {
   @JsonProperty(JSON_PROPERTY_TYPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String type;
+
+  public static final String JSON_PROPERTY_BREACHED_LIMIT_LEVELS = "breachedLimitLevels";
+  @JsonProperty(JSON_PROPERTY_BREACHED_LIMIT_LEVELS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<String> breachedLimitLevels;
 
   public static final String JSON_PROPERTY_STATUS = "status";
   @JsonProperty(JSON_PROPERTY_STATUS)
@@ -244,6 +250,33 @@ public class ComplianceBreachV3Response {
 
   public void setType(String type) {
     this.type = type;
+  }
+
+
+  public ComplianceBreachV3Response breachedLimitLevels(List<String> breachedLimitLevels) {
+    this.breachedLimitLevels = breachedLimitLevels;
+    return this;
+  }
+
+  public ComplianceBreachV3Response addBreachedLimitLevelsItem(String breachedLimitLevelsItem) {
+    if (this.breachedLimitLevels == null) {
+      this.breachedLimitLevels = new ArrayList<>();
+    }
+    this.breachedLimitLevels.add(breachedLimitLevelsItem);
+    return this;
+  }
+
+  /**
+   * Get breachedLimitLevels
+   * @return breachedLimitLevels
+   */
+  @javax.annotation.Nullable
+  public List<String> getBreachedLimitLevels() {
+    return breachedLimitLevels;
+  }
+
+  public void setBreachedLimitLevels(List<String> breachedLimitLevels) {
+    this.breachedLimitLevels = breachedLimitLevels;
   }
 
 
@@ -513,6 +546,7 @@ public class ComplianceBreachV3Response {
         Objects.equals(this.portfolioId, complianceBreachV3Response.portfolioId) &&
         Objects.equals(this.group, complianceBreachV3Response.group) &&
         Objects.equals(this.type, complianceBreachV3Response.type) &&
+        Objects.equals(this.breachedLimitLevels, complianceBreachV3Response.breachedLimitLevels) &&
         Objects.equals(this.status, complianceBreachV3Response.status) &&
         Objects.equals(this.effectiveAt, complianceBreachV3Response.effectiveAt) &&
         Objects.equals(this.asAt, complianceBreachV3Response.asAt) &&
@@ -533,7 +567,7 @@ public class ComplianceBreachV3Response {
 
   @Override
  public int hashCode() {
-    return Objects.hash(id, ruleId, portfolioId, group, type, status, effectiveAt, asAt, runs, closedAt, closeReason, description, workflowTaskDefinitionId, workflowTaskId, properties, version, links);
+    return Objects.hash(id, ruleId, portfolioId, group, type, breachedLimitLevels, status, effectiveAt, asAt, runs, closedAt, closeReason, description, workflowTaskDefinitionId, workflowTaskId, properties, version, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -552,6 +586,7 @@ public class ComplianceBreachV3Response {
     sb.append("    portfolioId: ").append(toIndentedString(portfolioId)).append("\n");
     sb.append("    group: ").append(toIndentedString(group)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append("    breachedLimitLevels: ").append(toIndentedString(breachedLimitLevels)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    effectiveAt: ").append(toIndentedString(effectiveAt)).append("\n");
     sb.append("    asAt: ").append(toIndentedString(asAt)).append("\n");

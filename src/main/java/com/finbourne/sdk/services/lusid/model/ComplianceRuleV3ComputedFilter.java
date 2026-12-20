@@ -12,7 +12,7 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
-import com.finbourne.sdk.services.lusid.model.ComplianceRuleV3Check;
+import com.finbourne.sdk.services.lusid.model.ComplianceRuleV3ComputedFilterCheck;
 import com.finbourne.sdk.services.lusid.model.ComplianceRuleV3Measure;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -58,7 +58,7 @@ public class ComplianceRuleV3ComputedFilter {
   public static final String JSON_PROPERTY_CHECK = "check";
   @JsonProperty(JSON_PROPERTY_CHECK)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  private ComplianceRuleV3Check check;
+  private ComplianceRuleV3ComputedFilterCheck check;
 
   public static final String JSON_PROPERTY_SELECT_OUTSIDE_BOUNDS = "selectOutsideBounds";
   @JsonProperty(JSON_PROPERTY_SELECT_OUTSIDE_BOUNDS)
@@ -114,7 +114,7 @@ public class ComplianceRuleV3ComputedFilter {
   }
 
 
-  public ComplianceRuleV3ComputedFilter check(ComplianceRuleV3Check check) {
+  public ComplianceRuleV3ComputedFilter check(ComplianceRuleV3ComputedFilterCheck check) {
     this.check = check;
     return this;
   }
@@ -124,11 +124,11 @@ public class ComplianceRuleV3ComputedFilter {
    * @return check
    */
   @javax.annotation.Nonnull
-  public ComplianceRuleV3Check getCheck() {
+  public ComplianceRuleV3ComputedFilterCheck getCheck() {
     return check;
   }
 
-  public void setCheck(ComplianceRuleV3Check check) {
+  public void setCheck(ComplianceRuleV3ComputedFilterCheck check) {
     this.check = check;
   }
 

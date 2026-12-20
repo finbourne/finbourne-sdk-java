@@ -43,7 +43,8 @@ import com.finbourne.sdk.JSON;
   ComplianceRunV3PortfolioGroupResult.JSON_PROPERTY_DESCRIPTION,
   ComplianceRunV3PortfolioGroupResult.JSON_PROPERTY_ORDER_IDS,
   ComplianceRunV3PortfolioGroupResult.JSON_PROPERTY_MISSING_DATA,
-  ComplianceRunV3PortfolioGroupResult.JSON_PROPERTY_MISSING_DATA_COUNT
+  ComplianceRunV3PortfolioGroupResult.JSON_PROPERTY_MISSING_DATA_COUNT,
+  ComplianceRunV3PortfolioGroupResult.JSON_PROPERTY_BREACHED_LIMIT_LEVELS
 })
 
 public class ComplianceRunV3PortfolioGroupResult {
@@ -76,6 +77,11 @@ public class ComplianceRunV3PortfolioGroupResult {
   @JsonProperty(JSON_PROPERTY_MISSING_DATA_COUNT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Integer missingDataCount;
+
+  public static final String JSON_PROPERTY_BREACHED_LIMIT_LEVELS = "breachedLimitLevels";
+  @JsonProperty(JSON_PROPERTY_BREACHED_LIMIT_LEVELS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<String> breachedLimitLevels;
 
   public ComplianceRunV3PortfolioGroupResult() {
   }
@@ -210,6 +216,33 @@ public class ComplianceRunV3PortfolioGroupResult {
   }
 
 
+  public ComplianceRunV3PortfolioGroupResult breachedLimitLevels(List<String> breachedLimitLevels) {
+    this.breachedLimitLevels = breachedLimitLevels;
+    return this;
+  }
+
+  public ComplianceRunV3PortfolioGroupResult addBreachedLimitLevelsItem(String breachedLimitLevelsItem) {
+    if (this.breachedLimitLevels == null) {
+      this.breachedLimitLevels = new ArrayList<>();
+    }
+    this.breachedLimitLevels.add(breachedLimitLevelsItem);
+    return this;
+  }
+
+  /**
+   * Get breachedLimitLevels
+   * @return breachedLimitLevels
+   */
+  @javax.annotation.Nullable
+  public List<String> getBreachedLimitLevels() {
+    return breachedLimitLevels;
+  }
+
+  public void setBreachedLimitLevels(List<String> breachedLimitLevels) {
+    this.breachedLimitLevels = breachedLimitLevels;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -224,7 +257,8 @@ public class ComplianceRunV3PortfolioGroupResult {
         Objects.equals(this.description, complianceRunV3PortfolioGroupResult.description) &&
         Objects.equals(this.orderIds, complianceRunV3PortfolioGroupResult.orderIds) &&
         Objects.equals(this.missingData, complianceRunV3PortfolioGroupResult.missingData) &&
-        Objects.equals(this.missingDataCount, complianceRunV3PortfolioGroupResult.missingDataCount);
+        Objects.equals(this.missingDataCount, complianceRunV3PortfolioGroupResult.missingDataCount) &&
+        Objects.equals(this.breachedLimitLevels, complianceRunV3PortfolioGroupResult.breachedLimitLevels);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -233,7 +267,7 @@ public class ComplianceRunV3PortfolioGroupResult {
 
   @Override
  public int hashCode() {
-    return Objects.hash(groupKey, outcome, description, orderIds, missingData, missingDataCount);
+    return Objects.hash(groupKey, outcome, description, orderIds, missingData, missingDataCount, breachedLimitLevels);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -253,6 +287,7 @@ public class ComplianceRunV3PortfolioGroupResult {
     sb.append("    orderIds: ").append(toIndentedString(orderIds)).append("\n");
     sb.append("    missingData: ").append(toIndentedString(missingData)).append("\n");
     sb.append("    missingDataCount: ").append(toIndentedString(missingDataCount)).append("\n");
+    sb.append("    breachedLimitLevels: ").append(toIndentedString(breachedLimitLevels)).append("\n");
     sb.append("}");
     return sb.toString();
   }

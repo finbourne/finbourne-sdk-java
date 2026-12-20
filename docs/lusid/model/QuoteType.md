@@ -39,6 +39,7 @@ QuoteType method = QuoteType.EFFECTIVE_YIELD;
 QuoteType method = QuoteType.WEIGHTED_AVERAGE_COUPON;
 QuoteType method = QuoteType.WEIGHTED_AVERAGE_MATURITY;
 QuoteType method = QuoteType.CONSTANT_PREPAYMENT_RATE;
+QuoteType method = QuoteType.INTEREST_PAID;
 ```
 
 

@@ -90,7 +90,7 @@ public class TransactionRequest {
 
   public static final String JSON_PROPERTY_SETTLEMENT_DATE = "settlementDate";
   @JsonProperty(JSON_PROPERTY_SETTLEMENT_DATE)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String settlementDate;
 
   public static final String JSON_PROPERTY_UNITS = "units";
@@ -261,10 +261,10 @@ public class TransactionRequest {
   }
 
   /**
-   * The settlement date of the transaction.
+   * The settlement date of the transaction. Required, except on PreviewTransaction, which calculates a missing settlement date from the instrument&#39;s settlement cycle when the transaction type has a Txn:SettlementDate calculation.
    * @return settlementDate
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getSettlementDate() {
     return settlementDate;
   }

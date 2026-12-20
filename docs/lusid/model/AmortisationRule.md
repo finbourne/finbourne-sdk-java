@@ -10,6 +10,10 @@ Name | Type | Description | Notes
 **filter** | **String** | The filter for this rule. | [default to String]
 **amortisationMethod** | **String** | The filter for this rule. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate. | [default to String]
 **horizon** | [**AmortisationHorizon**](AmortisationHorizon.md) |  | [optional] [default to AmortisationHorizon]
+**amortisationStartOffsetDays** | **Integer** | The number of calendar days after a tax lot&#39;s settlement date that its amortisation starts, for the holdings this rule applies to. For example, 1 starts amortisation on the day after settlement. It can only be set with an amortisation method that starts from the settlement date (StraightLineSettlementDate or EffectiveYieldSettlementDate), and defaults to 0 if not specified. Only the start moves: a sale still amortises up to its own settlement date. The offset applies to tax lots opened while the rule applies. | [optional] [default to Integer]
+**premiumAmortisationMethod** | **String** | The amortisation method for the tax lots this rule applies to that are held at a premium (cost per unit above par), in place of the amortisation method, which then applies to the rest. A lot bought at par counts with the rest. If not supplied, every tax lot uses the amortisation method. The two methods must both start from the trade date or both start from the settlement date, unless one of them is NoAmortisation. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate. | [optional] [default to String]
+**applyDeMinimisTest** | **Boolean** | Whether each tax lot opened while this rule applies is tested for a de minimis market discount. A lot bought below par has a de minimis discount where the discount is smaller than the de minimis rate, times the par, times the complete years from the lot&#39;s purchase to the bond&#39;s maturity. Such a lot is treated as having no discount and does not amortise for as long as it is held. The years are counted from the trade date, or from the settlement date under an amortisation method that starts from the settlement date, and a part year is ignored. The test is made once, when the lot is opened, and its result is returned by the valuation key Holding/Diagnostics/Amortisation/DeMinimisStatus. A lot pooled under the average cost accounting method is tested again each time a purchase is added to it. The test is made on bonds and complex bonds with no original issue discount; a lot of a bond issued at a discount is not tested and amortises as usual. Defaults to false if not specified. It can only be set with an amortisation method other than NoAmortisation. | [optional] [default to Boolean]
+**deMinimisRate** | **java.math.BigDecimal** | The rate of the de minimis test, as a share of par for each complete year to maturity. For example, 0.0025 is a quarter of one per cent a year. It can only be set where applyDeMinimisTest is true, when it defaults to 0.0025 if not specified, and must be between 0 and 0.01. | [optional] [default to java.math.BigDecimal]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.AmortisationRule;
@@ -22,6 +26,10 @@ String name = "example name";
 String filter = "example filter";
 String amortisationMethod = "example amortisationMethod";
 AmortisationHorizon horizon = new AmortisationHorizon();
+@javax.annotation.Nullable Integer amortisationStartOffsetDays = new Integer("100.00");
+@javax.annotation.Nullable String premiumAmortisationMethod = "example premiumAmortisationMethod";
+@javax.annotation.Nullable Boolean applyDeMinimisTest = true;
+@javax.annotation.Nullable java.math.BigDecimal deMinimisRate = new java.math.BigDecimal("100.00");
 
 
 AmortisationRule amortisationRuleInstance = new AmortisationRule()
@@ -29,7 +37,11 @@ AmortisationRule amortisationRuleInstance = new AmortisationRule()
     .description(description)
     .filter(filter)
     .amortisationMethod(amortisationMethod)
-    .horizon(horizon);
+    .horizon(horizon)
+    .amortisationStartOffsetDays(amortisationStartOffsetDays)
+    .premiumAmortisationMethod(premiumAmortisationMethod)
+    .applyDeMinimisTest(applyDeMinimisTest)
+    .deMinimisRate(deMinimisRate);
 ```
 
 

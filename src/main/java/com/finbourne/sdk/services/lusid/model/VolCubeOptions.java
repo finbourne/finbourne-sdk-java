@@ -35,7 +35,8 @@ import com.finbourne.sdk.JSON;
  * Options for configuring how an IrVolCubeData is interpreted.
  */
 @JsonPropertyOrder({
-  VolCubeOptions.JSON_PROPERTY_DAY_COUNT_CONVENTION
+  VolCubeOptions.JSON_PROPERTY_DAY_COUNT_CONVENTION,
+  VolCubeOptions.JSON_PROPERTY_EXPIRY_INTERPOLATION
 })
 
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(
@@ -49,6 +50,11 @@ public class VolCubeOptions extends MarketDataOptions {
   @JsonProperty(JSON_PROPERTY_DAY_COUNT_CONVENTION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String dayCountConvention;
+
+  public static final String JSON_PROPERTY_EXPIRY_INTERPOLATION = "expiryInterpolation";
+  @JsonProperty(JSON_PROPERTY_EXPIRY_INTERPOLATION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String expiryInterpolation;
 
   public VolCubeOptions() {
   }
@@ -72,6 +78,25 @@ public class VolCubeOptions extends MarketDataOptions {
   }
 
 
+  public VolCubeOptions expiryInterpolation(String expiryInterpolation) {
+    this.expiryInterpolation = expiryInterpolation;
+    return this;
+  }
+
+  /**
+   * How a vol between two expiry pillars is read. LinearInVol (the default) interpolates the vol linearly in the  time to expiry. LinearInTotalVariance interpolates the total variance sigma^2 t linearly in it, t being the time  to expiry on DayCountConvention. Off the ends of the expiry axis the vol is held flat under either. The  underlying-tenor and strike axes are linear in vol under either. Supported values: LinearInVol,  LinearInTotalVariance. Default value: LinearInVol.
+   * @return expiryInterpolation
+   */
+  @javax.annotation.Nullable
+  public String getExpiryInterpolation() {
+    return expiryInterpolation;
+  }
+
+  public void setExpiryInterpolation(String expiryInterpolation) {
+    this.expiryInterpolation = expiryInterpolation;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -82,6 +107,7 @@ public class VolCubeOptions extends MarketDataOptions {
     }
     VolCubeOptions volCubeOptions = (VolCubeOptions) o;
     return Objects.equals(this.dayCountConvention, volCubeOptions.dayCountConvention) &&
+        Objects.equals(this.expiryInterpolation, volCubeOptions.expiryInterpolation) &&
         super.equals(o);
   }
 
@@ -91,7 +117,7 @@ public class VolCubeOptions extends MarketDataOptions {
 
   @Override
  public int hashCode() {
-    return Objects.hash(dayCountConvention, super.hashCode());
+    return Objects.hash(dayCountConvention, expiryInterpolation, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -107,6 +133,7 @@ public class VolCubeOptions extends MarketDataOptions {
     sb.append("class VolCubeOptions {\n");
     sb.append("    ").append(toIndentedString(super.toString())).append("\n");
     sb.append("    dayCountConvention: ").append(toIndentedString(dayCountConvention)).append("\n");
+    sb.append("    expiryInterpolation: ").append(toIndentedString(expiryInterpolation)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **protectionDetailSpecification** | [**CdsProtectionDetailSpecification**](CdsProtectionDetailSpecification.md) |  | [optional] [default to CdsProtectionDetailSpecification]
 **additionalPayments** | [**List&lt;AdditionalPayment&gt;**](AdditionalPayment.md) | Optional additional payments at a given date e.g. to level off an uneven swap.  The dates must be distinct and either all payments are Pay or all payments are Receive. | [optional] [default to List<AdditionalPayment>]
 **timeZoneConventions** | [**TimeZoneConventions**](TimeZoneConventions.md) |  | [optional] [default to TimeZoneConventions]
+**tradingConventions** | [**TradingConventions**](TradingConventions.md) |  | [optional] [default to TradingConventions]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.CreditDefaultSwap;
@@ -40,6 +41,7 @@ FlowConventionName indexConventionName = new FlowConventionName();
 CdsProtectionDetailSpecification protectionDetailSpecification = new CdsProtectionDetailSpecification();
 @javax.annotation.Nullable List<AdditionalPayment> additionalPayments = new List<AdditionalPayment>();
 TimeZoneConventions timeZoneConventions = new TimeZoneConventions();
+TradingConventions tradingConventions = new TradingConventions();
 
 
 CreditDefaultSwap creditDefaultSwapInstance = new CreditDefaultSwap()
@@ -55,7 +57,8 @@ CreditDefaultSwap creditDefaultSwapInstance = new CreditDefaultSwap()
     .indexConventionName(indexConventionName)
     .protectionDetailSpecification(protectionDetailSpecification)
     .additionalPayments(additionalPayments)
-    .timeZoneConventions(timeZoneConventions);
+    .timeZoneConventions(timeZoneConventions)
+    .tradingConventions(tradingConventions);
 ```
 
 

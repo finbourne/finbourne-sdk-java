@@ -12,10 +12,9 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
-import com.finbourne.sdk.services.lusid.model.ComplianceRuleV3DecimalBound;
+import com.finbourne.sdk.services.lusid.model.ComplianceRuleV3CheckLimit;
 import java.io.IOException;
 import java.util.Arrays;
-import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -32,87 +31,112 @@ import java.util.Set;
 import com.finbourne.sdk.JSON;
 
 /**
- * A single bound of a check: a hard limit that must hold, plus an optional soft limit that raises a  warning without failing the rule.
+ * A single bound of a check: at most one failure limit (hard or soft) and at most one warning limit (hard or soft),  and at least one limit. Breaching a failure limit fails the group and breaching only a warning limit warns it.  Hard and soft do not change the outcome: they tag the breach.
  */
 @JsonPropertyOrder({
-  ComplianceRuleV3CheckBound.JSON_PROPERTY_HARD,
-  ComplianceRuleV3CheckBound.JSON_PROPERTY_SOFT,
-  ComplianceRuleV3CheckBound.JSON_PROPERTY_HARD_PROPERTY
+  ComplianceRuleV3CheckBound.JSON_PROPERTY_HARD_FAILURE,
+  ComplianceRuleV3CheckBound.JSON_PROPERTY_SOFT_FAILURE,
+  ComplianceRuleV3CheckBound.JSON_PROPERTY_HARD_WARNING,
+  ComplianceRuleV3CheckBound.JSON_PROPERTY_SOFT_WARNING
 })
 
 public class ComplianceRuleV3CheckBound {
-  public static final String JSON_PROPERTY_HARD = "hard";
-  @JsonProperty(JSON_PROPERTY_HARD)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  private ComplianceRuleV3DecimalBound hard;
-
-  public static final String JSON_PROPERTY_SOFT = "soft";
-  @JsonProperty(JSON_PROPERTY_SOFT)
+  public static final String JSON_PROPERTY_HARD_FAILURE = "hardFailure";
+  @JsonProperty(JSON_PROPERTY_HARD_FAILURE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private ComplianceRuleV3DecimalBound soft;
+  private ComplianceRuleV3CheckLimit hardFailure;
 
-  public static final String JSON_PROPERTY_HARD_PROPERTY = "hardProperty";
-  @JsonProperty(JSON_PROPERTY_HARD_PROPERTY)
+  public static final String JSON_PROPERTY_SOFT_FAILURE = "softFailure";
+  @JsonProperty(JSON_PROPERTY_SOFT_FAILURE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private String hardProperty;
+  private ComplianceRuleV3CheckLimit softFailure;
+
+  public static final String JSON_PROPERTY_HARD_WARNING = "hardWarning";
+  @JsonProperty(JSON_PROPERTY_HARD_WARNING)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private ComplianceRuleV3CheckLimit hardWarning;
+
+  public static final String JSON_PROPERTY_SOFT_WARNING = "softWarning";
+  @JsonProperty(JSON_PROPERTY_SOFT_WARNING)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private ComplianceRuleV3CheckLimit softWarning;
 
   public ComplianceRuleV3CheckBound() {
   }
 
-  public ComplianceRuleV3CheckBound hard(ComplianceRuleV3DecimalBound hard) {
-    this.hard = hard;
+  public ComplianceRuleV3CheckBound hardFailure(ComplianceRuleV3CheckLimit hardFailure) {
+    this.hardFailure = hardFailure;
     return this;
   }
 
   /**
-   * Get hard
-   * @return hard
-   */
-  @javax.annotation.Nonnull
-  public ComplianceRuleV3DecimalBound getHard() {
-    return hard;
-  }
-
-  public void setHard(ComplianceRuleV3DecimalBound hard) {
-    this.hard = hard;
-  }
-
-
-  public ComplianceRuleV3CheckBound soft(ComplianceRuleV3DecimalBound soft) {
-    this.soft = soft;
-    return this;
-  }
-
-  /**
-   * Get soft
-   * @return soft
+   * Get hardFailure
+   * @return hardFailure
    */
   @javax.annotation.Nullable
-  public ComplianceRuleV3DecimalBound getSoft() {
-    return soft;
+  public ComplianceRuleV3CheckLimit getHardFailure() {
+    return hardFailure;
   }
 
-  public void setSoft(ComplianceRuleV3DecimalBound soft) {
-    this.soft = soft;
+  public void setHardFailure(ComplianceRuleV3CheckLimit hardFailure) {
+    this.hardFailure = hardFailure;
   }
 
 
-  public ComplianceRuleV3CheckBound hardProperty(String hardProperty) {
-    this.hardProperty = hardProperty;
+  public ComplianceRuleV3CheckBound softFailure(ComplianceRuleV3CheckLimit softFailure) {
+    this.softFailure = softFailure;
     return this;
   }
 
   /**
-   * Get hardProperty
-   * @return hardProperty
+   * Get softFailure
+   * @return softFailure
    */
   @javax.annotation.Nullable
-  public String getHardProperty() {
-    return hardProperty;
+  public ComplianceRuleV3CheckLimit getSoftFailure() {
+    return softFailure;
   }
 
-  public void setHardProperty(String hardProperty) {
-    this.hardProperty = hardProperty;
+  public void setSoftFailure(ComplianceRuleV3CheckLimit softFailure) {
+    this.softFailure = softFailure;
+  }
+
+
+  public ComplianceRuleV3CheckBound hardWarning(ComplianceRuleV3CheckLimit hardWarning) {
+    this.hardWarning = hardWarning;
+    return this;
+  }
+
+  /**
+   * Get hardWarning
+   * @return hardWarning
+   */
+  @javax.annotation.Nullable
+  public ComplianceRuleV3CheckLimit getHardWarning() {
+    return hardWarning;
+  }
+
+  public void setHardWarning(ComplianceRuleV3CheckLimit hardWarning) {
+    this.hardWarning = hardWarning;
+  }
+
+
+  public ComplianceRuleV3CheckBound softWarning(ComplianceRuleV3CheckLimit softWarning) {
+    this.softWarning = softWarning;
+    return this;
+  }
+
+  /**
+   * Get softWarning
+   * @return softWarning
+   */
+  @javax.annotation.Nullable
+  public ComplianceRuleV3CheckLimit getSoftWarning() {
+    return softWarning;
+  }
+
+  public void setSoftWarning(ComplianceRuleV3CheckLimit softWarning) {
+    this.softWarning = softWarning;
   }
 
 
@@ -125,34 +149,25 @@ public class ComplianceRuleV3CheckBound {
       return false;
     }
     ComplianceRuleV3CheckBound complianceRuleV3CheckBound = (ComplianceRuleV3CheckBound) o;
-    return Objects.equals(this.hard, complianceRuleV3CheckBound.hard) &&
-        Objects.equals(this.soft, complianceRuleV3CheckBound.soft) &&
-        Objects.equals(this.hardProperty, complianceRuleV3CheckBound.hardProperty);
-  }
-
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+    return Objects.equals(this.hardFailure, complianceRuleV3CheckBound.hardFailure) &&
+        Objects.equals(this.softFailure, complianceRuleV3CheckBound.softFailure) &&
+        Objects.equals(this.hardWarning, complianceRuleV3CheckBound.hardWarning) &&
+        Objects.equals(this.softWarning, complianceRuleV3CheckBound.softWarning);
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(hard, soft, hardProperty);
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
+    return Objects.hash(hardFailure, softFailure, hardWarning, softWarning);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ComplianceRuleV3CheckBound {\n");
-    sb.append("    hard: ").append(toIndentedString(hard)).append("\n");
-    sb.append("    soft: ").append(toIndentedString(soft)).append("\n");
-    sb.append("    hardProperty: ").append(toIndentedString(hardProperty)).append("\n");
+    sb.append("    hardFailure: ").append(toIndentedString(hardFailure)).append("\n");
+    sb.append("    softFailure: ").append(toIndentedString(softFailure)).append("\n");
+    sb.append("    hardWarning: ").append(toIndentedString(hardWarning)).append("\n");
+    sb.append("    softWarning: ").append(toIndentedString(softWarning)).append("\n");
     sb.append("}");
     return sb.toString();
   }

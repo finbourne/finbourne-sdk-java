@@ -71,7 +71,9 @@ public enum QuoteType {
   
   WEIGHTED_AVERAGE_MATURITY("WeightedAverageMaturity"),
   
-  CONSTANT_PREPAYMENT_RATE("ConstantPrepaymentRate");
+  CONSTANT_PREPAYMENT_RATE("ConstantPrepaymentRate"),
+  
+  INTEREST_PAID("InterestPaid");
 
   private String value;
 

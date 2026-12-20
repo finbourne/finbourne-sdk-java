@@ -14,6 +14,7 @@ package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.RecResultAdoptedBy;
 import com.finbourne.sdk.services.lusid.model.RecResultDecisionGroup;
+import com.finbourne.sdk.services.lusid.model.RecResultReviewingInstance;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
@@ -44,7 +45,8 @@ import com.finbourne.sdk.JSON;
   RecResultReview.JSON_PROPERTY_PROPAGATE_UNTIL,
   RecResultReview.JSON_PROPERTY_PROPAGATED,
   RecResultReview.JSON_PROPERTY_ADOPTED_BY,
-  RecResultReview.JSON_PROPERTY_CLOSE_STREAK
+  RecResultReview.JSON_PROPERTY_CLOSE_STREAK,
+  RecResultReview.JSON_PROPERTY_REVIEWING_INSTANCE
 })
 
 public class RecResultReview {
@@ -87,6 +89,11 @@ public class RecResultReview {
   @JsonProperty(JSON_PROPERTY_CLOSE_STREAK)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private Boolean closeStreak;
+
+  public static final String JSON_PROPERTY_REVIEWING_INSTANCE = "reviewingInstance";
+  @JsonProperty(JSON_PROPERTY_REVIEWING_INSTANCE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private RecResultReviewingInstance reviewingInstance;
 
   public RecResultReview() {
   }
@@ -230,7 +237,7 @@ public class RecResultReview {
   }
 
   /**
-   * Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision.
+   * Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision. Filterable and sortable.
    * @return closeStreak
    */
   @javax.annotation.Nonnull
@@ -240,6 +247,25 @@ public class RecResultReview {
 
   public void setCloseStreak(Boolean closeStreak) {
     this.closeStreak = closeStreak;
+  }
+
+
+  public RecResultReview reviewingInstance(RecResultReviewingInstance reviewingInstance) {
+    this.reviewingInstance = reviewingInstance;
+    return this;
+  }
+
+  /**
+   * Get reviewingInstance
+   * @return reviewingInstance
+   */
+  @javax.annotation.Nonnull
+  public RecResultReviewingInstance getReviewingInstance() {
+    return reviewingInstance;
+  }
+
+  public void setReviewingInstance(RecResultReviewingInstance reviewingInstance) {
+    this.reviewingInstance = reviewingInstance;
   }
 
 
@@ -259,7 +285,8 @@ public class RecResultReview {
         Objects.equals(this.propagateUntil, recResultReview.propagateUntil) &&
         Objects.equals(this.propagated, recResultReview.propagated) &&
         Objects.equals(this.adoptedBy, recResultReview.adoptedBy) &&
-        Objects.equals(this.closeStreak, recResultReview.closeStreak);
+        Objects.equals(this.closeStreak, recResultReview.closeStreak) &&
+        Objects.equals(this.reviewingInstance, recResultReview.reviewingInstance);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -268,7 +295,7 @@ public class RecResultReview {
 
   @Override
  public int hashCode() {
-    return Objects.hash(status, decision, decisionGroup, asAtDecided, propagateUntil, propagated, adoptedBy, closeStreak);
+    return Objects.hash(status, decision, decisionGroup, asAtDecided, propagateUntil, propagated, adoptedBy, closeStreak, reviewingInstance);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -290,6 +317,7 @@ public class RecResultReview {
     sb.append("    propagated: ").append(toIndentedString(propagated)).append("\n");
     sb.append("    adoptedBy: ").append(toIndentedString(adoptedBy)).append("\n");
     sb.append("    closeStreak: ").append(toIndentedString(closeStreak)).append("\n");
+    sb.append("    reviewingInstance: ").append(toIndentedString(reviewingInstance)).append("\n");
     sb.append("}");
     return sb.toString();
   }
