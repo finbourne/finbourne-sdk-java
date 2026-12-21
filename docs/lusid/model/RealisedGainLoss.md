@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **transactionType** | **String** | The transaction type resolved for the allocation slice that realised this record, which can differ from the output transaction&#39;s type when a slice resolves against the opposite side of the book (for example a Buy whose slice covers a short). | [optional] [default to String]
 **properties** | [**Map&lt;String, PerpetualProperty&gt;**](PerpetualProperty.md) | The sub-holding key properties of the holding this record was realised against, identifying the allocation slice it belongs to. | [optional] [default to Map<String, PerpetualProperty>]
 **chargeableGains** | [**RealisedGainLossChargeableGains**](RealisedGainLossChargeableGains.md) |  | [optional] [default to RealisedGainLossChargeableGains]
+**recognition** | [**RealisedGainLossRecognition**](RealisedGainLossRecognition.md) |  | [optional] [default to RealisedGainLossRecognition]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.RealisedGainLoss;
@@ -48,6 +49,7 @@ CurrencyAndAmount tradeDateToSettlementDateRealisedCurrency = new CurrencyAndAmo
 @javax.annotation.Nullable String transactionType = "example transactionType";
 @javax.annotation.Nullable Map<String, PerpetualProperty> properties = new Map<String, PerpetualProperty>();
 RealisedGainLossChargeableGains chargeableGains = new RealisedGainLossChargeableGains();
+RealisedGainLossRecognition recognition = new RealisedGainLossRecognition();
 
 
 RealisedGainLoss realisedGainLossInstance = new RealisedGainLoss()
@@ -68,7 +70,8 @@ RealisedGainLoss realisedGainLossInstance = new RealisedGainLoss()
     .tradeDateToSettlementDateRealisedCurrency(tradeDateToSettlementDateRealisedCurrency)
     .transactionType(transactionType)
     .properties(properties)
-    .chargeableGains(chargeableGains);
+    .chargeableGains(chargeableGains)
+    .recognition(recognition);
 ```
 
 

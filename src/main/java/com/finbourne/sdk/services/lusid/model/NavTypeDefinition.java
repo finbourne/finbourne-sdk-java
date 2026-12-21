@@ -64,6 +64,7 @@ import com.finbourne.sdk.JSON;
   NavTypeDefinition.JSON_PROPERTY_NOTIONAL_DEALING_COST_TABLE_ID,
   NavTypeDefinition.JSON_PROPERTY_VALUATION_TEMPLATE_ID,
   NavTypeDefinition.JSON_PROPERTY_CHARGEABLE_GAINS_REGIME,
+  NavTypeDefinition.JSON_PROPERTY_LOSS_DEFERRAL_REGIME,
   NavTypeDefinition.JSON_PROPERTY_CASH_COST_RELIEF_METHOD,
   NavTypeDefinition.JSON_PROPERTY_SHARE_CLASS_CLOSURE_RESIDUAL_ACCOUNT
 })
@@ -188,6 +189,11 @@ public class NavTypeDefinition {
   @JsonProperty(JSON_PROPERTY_CHARGEABLE_GAINS_REGIME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String chargeableGainsRegime;
+
+  public static final String JSON_PROPERTY_LOSS_DEFERRAL_REGIME = "lossDeferralRegime";
+  @JsonProperty(JSON_PROPERTY_LOSS_DEFERRAL_REGIME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String lossDeferralRegime;
 
   public static final String JSON_PROPERTY_CASH_COST_RELIEF_METHOD = "cashCostReliefMethod";
   @JsonProperty(JSON_PROPERTY_CASH_COST_RELIEF_METHOD)
@@ -682,6 +688,25 @@ public class NavTypeDefinition {
   }
 
 
+  public NavTypeDefinition lossDeferralRegime(String lossDeferralRegime) {
+    this.lossDeferralRegime = lossDeferralRegime;
+    return this;
+  }
+
+  /**
+   * The loss deferral regime the Nav Type&#39;s derived portfolio is elected into. This can be: Default or UsWashSales. Omit it, or supply Default, to leave the derived portfolio inheriting its parent portfolio&#39;s regime. UsWashSales elects the derived portfolio into the US wash sale rule, on top of the Nav Type&#39;s accounting method; it requires the Fund&#39;s base currency to be USD and an accounting method other than AverageCost, cannot be combined with the UkChargeableGains chargeable gains regime on the same Nav Type, and is only available to domains that have been enabled for it. Available values: Default, UsWashSales.
+   * @return lossDeferralRegime
+   */
+  @javax.annotation.Nullable
+  public String getLossDeferralRegime() {
+    return lossDeferralRegime;
+  }
+
+  public void setLossDeferralRegime(String lossDeferralRegime) {
+    this.lossDeferralRegime = lossDeferralRegime;
+  }
+
+
   public NavTypeDefinition cashCostReliefMethod(String cashCostReliefMethod) {
     this.cashCostReliefMethod = cashCostReliefMethod;
     return this;
@@ -753,6 +778,7 @@ public class NavTypeDefinition {
         Objects.equals(this.notionalDealingCostTableId, navTypeDefinition.notionalDealingCostTableId) &&
         Objects.equals(this.valuationTemplateId, navTypeDefinition.valuationTemplateId) &&
         Objects.equals(this.chargeableGainsRegime, navTypeDefinition.chargeableGainsRegime) &&
+        Objects.equals(this.lossDeferralRegime, navTypeDefinition.lossDeferralRegime) &&
         Objects.equals(this.cashCostReliefMethod, navTypeDefinition.cashCostReliefMethod) &&
         Objects.equals(this.shareClassClosureResidualAccount, navTypeDefinition.shareClassClosureResidualAccount);
   }
@@ -763,7 +789,7 @@ public class NavTypeDefinition {
 
   @Override
  public int hashCode() {
-    return Objects.hash(code, displayName, description, chartOfAccountsId, postingModuleCodes, cleardownModuleCodes, settlementConfiguration, valuationRecipeId, holdingRecipeId, accountingMethod, subHoldingKeys, amortisationMethod, amortisationHorizon, transactionTypeScope, cashGainLossCalculationDate, amortisationRuleSetId, leaderNavTypeCode, transactionTemplateScope, transactionExclusionFilter, pricingBasis, swingPricing, notionalDealingCostTableId, valuationTemplateId, chargeableGainsRegime, cashCostReliefMethod, shareClassClosureResidualAccount);
+    return Objects.hash(code, displayName, description, chartOfAccountsId, postingModuleCodes, cleardownModuleCodes, settlementConfiguration, valuationRecipeId, holdingRecipeId, accountingMethod, subHoldingKeys, amortisationMethod, amortisationHorizon, transactionTypeScope, cashGainLossCalculationDate, amortisationRuleSetId, leaderNavTypeCode, transactionTemplateScope, transactionExclusionFilter, pricingBasis, swingPricing, notionalDealingCostTableId, valuationTemplateId, chargeableGainsRegime, lossDeferralRegime, cashCostReliefMethod, shareClassClosureResidualAccount);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -801,6 +827,7 @@ public class NavTypeDefinition {
     sb.append("    notionalDealingCostTableId: ").append(toIndentedString(notionalDealingCostTableId)).append("\n");
     sb.append("    valuationTemplateId: ").append(toIndentedString(valuationTemplateId)).append("\n");
     sb.append("    chargeableGainsRegime: ").append(toIndentedString(chargeableGainsRegime)).append("\n");
+    sb.append("    lossDeferralRegime: ").append(toIndentedString(lossDeferralRegime)).append("\n");
     sb.append("    cashCostReliefMethod: ").append(toIndentedString(cashCostReliefMethod)).append("\n");
     sb.append("    shareClassClosureResidualAccount: ").append(toIndentedString(shareClassClosureResidualAccount)).append("\n");
     sb.append("}");

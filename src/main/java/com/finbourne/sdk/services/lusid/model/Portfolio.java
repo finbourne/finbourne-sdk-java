@@ -81,6 +81,7 @@ import com.finbourne.sdk.JSON;
   Portfolio.JSON_PROPERTY_FRACTIONAL_UNITS_TRUE_UP_CONFIGURATION,
   Portfolio.JSON_PROPERTY_HOLDINGS_FUNGIBILITY,
   Portfolio.JSON_PROPERTY_CHARGEABLE_GAINS_REGIME,
+  Portfolio.JSON_PROPERTY_LOSS_DEFERRAL_REGIME,
   Portfolio.JSON_PROPERTY_AMORTISATION_HORIZON,
   Portfolio.JSON_PROPERTY_WHT_PARAMETERS,
   Portfolio.JSON_PROPERTY_TIME_ZONE_CONVENTIONS,
@@ -334,6 +335,11 @@ public class Portfolio {
   @JsonProperty(JSON_PROPERTY_CHARGEABLE_GAINS_REGIME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String chargeableGainsRegime;
+
+  public static final String JSON_PROPERTY_LOSS_DEFERRAL_REGIME = "lossDeferralRegime";
+  @JsonProperty(JSON_PROPERTY_LOSS_DEFERRAL_REGIME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String lossDeferralRegime;
 
   public static final String JSON_PROPERTY_AMORTISATION_HORIZON = "amortisationHorizon";
   @JsonProperty(JSON_PROPERTY_AMORTISATION_HORIZON)
@@ -941,6 +947,25 @@ public class Portfolio {
   }
 
 
+  public Portfolio lossDeferralRegime(String lossDeferralRegime) {
+    this.lossDeferralRegime = lossDeferralRegime;
+    return this;
+  }
+
+  /**
+   * The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. Defaults to Default if not specified, which means no loss deferral rule is applied. UsWashSales elects the portfolio into the US wash sale rule, which applies on top of the portfolio&#39;s accounting method. It requires a USD base currency and an accounting method other than AverageCost, cannot be combined with the UkChargeableGains chargeable gains regime, and is only available to domains that have been enabled for it. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UsWashSales.
+   * @return lossDeferralRegime
+   */
+  @javax.annotation.Nullable
+  public String getLossDeferralRegime() {
+    return lossDeferralRegime;
+  }
+
+  public void setLossDeferralRegime(String lossDeferralRegime) {
+    this.lossDeferralRegime = lossDeferralRegime;
+  }
+
+
   public Portfolio amortisationHorizon(AmortisationHorizon amortisationHorizon) {
     this.amortisationHorizon = amortisationHorizon;
     return this;
@@ -1063,6 +1088,7 @@ public class Portfolio {
         Objects.equals(this.fractionalUnitsTrueUpConfiguration, portfolio.fractionalUnitsTrueUpConfiguration) &&
         Objects.equals(this.holdingsFungibility, portfolio.holdingsFungibility) &&
         Objects.equals(this.chargeableGainsRegime, portfolio.chargeableGainsRegime) &&
+        Objects.equals(this.lossDeferralRegime, portfolio.lossDeferralRegime) &&
         Objects.equals(this.amortisationHorizon, portfolio.amortisationHorizon) &&
         Objects.equals(this.whtParameters, portfolio.whtParameters) &&
         Objects.equals(this.timeZoneConventions, portfolio.timeZoneConventions) &&
@@ -1075,7 +1101,7 @@ public class Portfolio {
 
   @Override
  public int hashCode() {
-    return Objects.hash(href, id, type, displayName, description, created, enablementDate, parentPortfolioId, parentPortfolioIds, version, stagedModifications, isDerived, baseCurrency, properties, relationships, instrumentScopes, accountingMethod, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, instrumentEventConfiguration, amortisationRuleSetId, taxRuleSetScope, settlementConfiguration, transactionExclusionFilter, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, amortisationHorizon, whtParameters, timeZoneConventions, links);
+    return Objects.hash(href, id, type, displayName, description, created, enablementDate, parentPortfolioId, parentPortfolioIds, version, stagedModifications, isDerived, baseCurrency, properties, relationships, instrumentScopes, accountingMethod, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, instrumentEventConfiguration, amortisationRuleSetId, taxRuleSetScope, settlementConfiguration, transactionExclusionFilter, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, lossDeferralRegime, amortisationHorizon, whtParameters, timeZoneConventions, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1118,6 +1144,7 @@ public class Portfolio {
     sb.append("    fractionalUnitsTrueUpConfiguration: ").append(toIndentedString(fractionalUnitsTrueUpConfiguration)).append("\n");
     sb.append("    holdingsFungibility: ").append(toIndentedString(holdingsFungibility)).append("\n");
     sb.append("    chargeableGainsRegime: ").append(toIndentedString(chargeableGainsRegime)).append("\n");
+    sb.append("    lossDeferralRegime: ").append(toIndentedString(lossDeferralRegime)).append("\n");
     sb.append("    amortisationHorizon: ").append(toIndentedString(amortisationHorizon)).append("\n");
     sb.append("    whtParameters: ").append(toIndentedString(whtParameters)).append("\n");
     sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");

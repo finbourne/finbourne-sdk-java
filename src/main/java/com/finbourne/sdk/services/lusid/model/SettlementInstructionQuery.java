@@ -47,7 +47,8 @@ import com.finbourne.sdk.JSON;
   SettlementInstructionQuery.JSON_PROPERTY_TRANSACTION_PROPERTY_KEYS,
   SettlementInstructionQuery.JSON_PROPERTY_TIMELINE_SCOPE,
   SettlementInstructionQuery.JSON_PROPERTY_TIMELINE_CODE,
-  SettlementInstructionQuery.JSON_PROPERTY_CLOSED_PERIOD_ID
+  SettlementInstructionQuery.JSON_PROPERTY_CLOSED_PERIOD_ID,
+  SettlementInstructionQuery.JSON_PROPERTY_SORT_BY
 })
 
 public class SettlementInstructionQuery {
@@ -105,6 +106,11 @@ public class SettlementInstructionQuery {
   @JsonProperty(JSON_PROPERTY_CLOSED_PERIOD_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String closedPeriodId;
+
+  public static final String JSON_PROPERTY_SORT_BY = "sortBy";
+  @JsonProperty(JSON_PROPERTY_SORT_BY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<String> sortBy;
 
   public SettlementInstructionQuery() {
   }
@@ -334,6 +340,33 @@ public class SettlementInstructionQuery {
   }
 
 
+  public SettlementInstructionQuery sortBy(List<String> sortBy) {
+    this.sortBy = sortBy;
+    return this;
+  }
+
+  public SettlementInstructionQuery addSortByItem(String sortByItem) {
+    if (this.sortBy == null) {
+      this.sortBy = new ArrayList<>();
+    }
+    this.sortBy.add(sortByItem);
+    return this;
+  }
+
+  /**
+   * Get sortBy
+   * @return sortBy
+   */
+  @javax.annotation.Nullable
+  public List<String> getSortBy() {
+    return sortBy;
+  }
+
+  public void setSortBy(List<String> sortBy) {
+    this.sortBy = sortBy;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -353,7 +386,8 @@ public class SettlementInstructionQuery {
         Objects.equals(this.transactionPropertyKeys, settlementInstructionQuery.transactionPropertyKeys) &&
         Objects.equals(this.timelineScope, settlementInstructionQuery.timelineScope) &&
         Objects.equals(this.timelineCode, settlementInstructionQuery.timelineCode) &&
-        Objects.equals(this.closedPeriodId, settlementInstructionQuery.closedPeriodId);
+        Objects.equals(this.closedPeriodId, settlementInstructionQuery.closedPeriodId) &&
+        Objects.equals(this.sortBy, settlementInstructionQuery.sortBy);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -362,7 +396,7 @@ public class SettlementInstructionQuery {
 
   @Override
  public int hashCode() {
-    return Objects.hash(asAt, startDate, endDate, limit, page, filter, settlementInstructionPropertyKeys, transactionPropertyKeys, timelineScope, timelineCode, closedPeriodId);
+    return Objects.hash(asAt, startDate, endDate, limit, page, filter, settlementInstructionPropertyKeys, transactionPropertyKeys, timelineScope, timelineCode, closedPeriodId, sortBy);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -387,6 +421,7 @@ public class SettlementInstructionQuery {
     sb.append("    timelineScope: ").append(toIndentedString(timelineScope)).append("\n");
     sb.append("    timelineCode: ").append(toIndentedString(timelineCode)).append("\n");
     sb.append("    closedPeriodId: ").append(toIndentedString(closedPeriodId)).append("\n");
+    sb.append("    sortBy: ").append(toIndentedString(sortBy)).append("\n");
     sb.append("}");
     return sb.toString();
   }

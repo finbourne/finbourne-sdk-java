@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **timelineScope** | **String** |  | [optional] [default to String]
 **timelineCode** | **String** |  | [optional] [default to String]
 **closedPeriodId** | **String** |  | [optional] [default to String]
+**sortBy** | **List&lt;String&gt;** |  | [optional] [default to List<String>]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.SettlementInstructionQuery;
@@ -34,6 +35,7 @@ import java.net.URI;
 @javax.annotation.Nullable String timelineScope = "example timelineScope";
 @javax.annotation.Nullable String timelineCode = "example timelineCode";
 @javax.annotation.Nullable String closedPeriodId = "example closedPeriodId";
+@javax.annotation.Nullable List<String> sortBy = new List<String>();
 
 
 SettlementInstructionQuery settlementInstructionQueryInstance = new SettlementInstructionQuery()
@@ -47,7 +49,8 @@ SettlementInstructionQuery settlementInstructionQueryInstance = new SettlementIn
     .transactionPropertyKeys(transactionPropertyKeys)
     .timelineScope(timelineScope)
     .timelineCode(timelineCode)
-    .closedPeriodId(closedPeriodId);
+    .closedPeriodId(closedPeriodId)
+    .sortBy(sortBy);
 ```
 
 

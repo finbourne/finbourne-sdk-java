@@ -50,10 +50,13 @@ Name | Type | Description | Notes
 **custodianEntries** | [**List&lt;CustodianEntry&gt;**](CustodianEntry.md) | Set of of Custodian Entries associated with the transaction. | [optional] [default to List<CustodianEntry>]
 **resolvedCustodianAccounts** | [**List&lt;ResolvedCustodianAccount&gt;**](ResolvedCustodianAccount.md) | Set of Custodian Accounts resolved from each movement on the Transaction. | [optional] [default to List<ResolvedCustodianAccount>]
 **unresolvedCustodianAccounts** | [**List&lt;CustodianEntry&gt;**](CustodianEntry.md) | Set of Custodian Entries on the Transaction that no movement was booked against, i.e. those which did not match a movement&#39;s account type and selector. | [optional] [default to List<CustodianEntry>]
+**unresolvedCustodianAccountTypes** | [**List&lt;UnresolvedCustodianAccountType&gt;**](UnresolvedCustodianAccountType.md) | The account type and account selector of each movement on the Transaction that has an account type and resolved no Custodian Account. Such a movement is booked under no Custodian Account. | [optional] [default to List<UnresolvedCustodianAccountType>]
 **isExcluded** | **Boolean** | Whether the transaction was excluded from the portfolio&#39;s holdings by the portfolio&#39;s transaction exclusion filter. | [optional] [default to Boolean]
 **entityLinks** | [**List&lt;TransactionEntityLink&gt;**](TransactionEntityLink.md) | Links to the entities that manage this transaction. | [optional] [default to List<TransactionEntityLink>]
 **sourcePortfolioId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 **settledToPortfolioRate** | **java.math.BigDecimal** | The exchange rate between the settlement and portfolio currency, on the trade date and unrounded. It is the rate LUSID applies to a transaction type side whose rate is SettledToPortfolioRate, and so can convert any settlement currency amount to the portfolio currency. It is the effective transaction to portfolio rate divided by the exchange rate, and is null when either is zero. Read only. | [optional] [default to java.math.BigDecimal]
+**amortisationRecognition** | [**AmortisationRecognition**](AmortisationRecognition.md) |  | [optional] [default to AmortisationRecognition]
+**amortisationTakeOnTrueUp** | [**AmortisationTakeOnTrueUp**](AmortisationTakeOnTrueUp.md) |  | [optional] [default to AmortisationTakeOnTrueUp]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.OutputTransaction;
@@ -105,10 +108,13 @@ StagedModificationsInfo stagedModifications = new StagedModificationsInfo();
 @javax.annotation.Nullable List<CustodianEntry> custodianEntries = new List<CustodianEntry>();
 @javax.annotation.Nullable List<ResolvedCustodianAccount> resolvedCustodianAccounts = new List<ResolvedCustodianAccount>();
 @javax.annotation.Nullable List<CustodianEntry> unresolvedCustodianAccounts = new List<CustodianEntry>();
+@javax.annotation.Nullable List<UnresolvedCustodianAccountType> unresolvedCustodianAccountTypes = new List<UnresolvedCustodianAccountType>();
 Boolean isExcluded = true;
 @javax.annotation.Nullable List<TransactionEntityLink> entityLinks = new List<TransactionEntityLink>();
 ResourceId sourcePortfolioId = new ResourceId();
 @javax.annotation.Nullable java.math.BigDecimal settledToPortfolioRate = new java.math.BigDecimal("100.00");
+AmortisationRecognition amortisationRecognition = new AmortisationRecognition();
+AmortisationTakeOnTrueUp amortisationTakeOnTrueUp = new AmortisationTakeOnTrueUp();
 
 
 OutputTransaction outputTransactionInstance = new OutputTransaction()
@@ -156,10 +162,13 @@ OutputTransaction outputTransactionInstance = new OutputTransaction()
     .custodianEntries(custodianEntries)
     .resolvedCustodianAccounts(resolvedCustodianAccounts)
     .unresolvedCustodianAccounts(unresolvedCustodianAccounts)
+    .unresolvedCustodianAccountTypes(unresolvedCustodianAccountTypes)
     .isExcluded(isExcluded)
     .entityLinks(entityLinks)
     .sourcePortfolioId(sourcePortfolioId)
-    .settledToPortfolioRate(settledToPortfolioRate);
+    .settledToPortfolioRate(settledToPortfolioRate)
+    .amortisationRecognition(amortisationRecognition)
+    .amortisationTakeOnTrueUp(amortisationTakeOnTrueUp);
 ```
 
 

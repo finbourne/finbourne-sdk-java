@@ -44,6 +44,7 @@ import com.finbourne.sdk.JSON;
   CreatePortfolioDetails.JSON_PROPERTY_FRACTIONAL_UNITS_TRUE_UP_CONFIGURATION,
   CreatePortfolioDetails.JSON_PROPERTY_HOLDINGS_FUNGIBILITY,
   CreatePortfolioDetails.JSON_PROPERTY_CHARGEABLE_GAINS_REGIME,
+  CreatePortfolioDetails.JSON_PROPERTY_LOSS_DEFERRAL_REGIME,
   CreatePortfolioDetails.JSON_PROPERTY_AMORTISATION_HORIZON,
   CreatePortfolioDetails.JSON_PROPERTY_WHT_PARAMETERS,
   CreatePortfolioDetails.JSON_PROPERTY_TIME_ZONE_CONVENTIONS
@@ -74,6 +75,11 @@ public class CreatePortfolioDetails {
   @JsonProperty(JSON_PROPERTY_CHARGEABLE_GAINS_REGIME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String chargeableGainsRegime;
+
+  public static final String JSON_PROPERTY_LOSS_DEFERRAL_REGIME = "lossDeferralRegime";
+  @JsonProperty(JSON_PROPERTY_LOSS_DEFERRAL_REGIME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String lossDeferralRegime;
 
   public static final String JSON_PROPERTY_AMORTISATION_HORIZON = "amortisationHorizon";
   @JsonProperty(JSON_PROPERTY_AMORTISATION_HORIZON)
@@ -188,6 +194,25 @@ public class CreatePortfolioDetails {
   }
 
 
+  public CreatePortfolioDetails lossDeferralRegime(String lossDeferralRegime) {
+    this.lossDeferralRegime = lossDeferralRegime;
+    return this;
+  }
+
+  /**
+   * The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UsWashSales.
+   * @return lossDeferralRegime
+   */
+  @javax.annotation.Nullable
+  public String getLossDeferralRegime() {
+    return lossDeferralRegime;
+  }
+
+  public void setLossDeferralRegime(String lossDeferralRegime) {
+    this.lossDeferralRegime = lossDeferralRegime;
+  }
+
+
   public CreatePortfolioDetails amortisationHorizon(AmortisationHorizon amortisationHorizon) {
     this.amortisationHorizon = amortisationHorizon;
     return this;
@@ -259,6 +284,7 @@ public class CreatePortfolioDetails {
         Objects.equals(this.fractionalUnitsTrueUpConfiguration, createPortfolioDetails.fractionalUnitsTrueUpConfiguration) &&
         Objects.equals(this.holdingsFungibility, createPortfolioDetails.holdingsFungibility) &&
         Objects.equals(this.chargeableGainsRegime, createPortfolioDetails.chargeableGainsRegime) &&
+        Objects.equals(this.lossDeferralRegime, createPortfolioDetails.lossDeferralRegime) &&
         Objects.equals(this.amortisationHorizon, createPortfolioDetails.amortisationHorizon) &&
         Objects.equals(this.whtParameters, createPortfolioDetails.whtParameters) &&
         Objects.equals(this.timeZoneConventions, createPortfolioDetails.timeZoneConventions);
@@ -270,7 +296,7 @@ public class CreatePortfolioDetails {
 
   @Override
  public int hashCode() {
-    return Objects.hash(corporateActionSourceId, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, amortisationHorizon, whtParameters, timeZoneConventions);
+    return Objects.hash(corporateActionSourceId, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, lossDeferralRegime, amortisationHorizon, whtParameters, timeZoneConventions);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -289,6 +315,7 @@ public class CreatePortfolioDetails {
     sb.append("    fractionalUnitsTrueUpConfiguration: ").append(toIndentedString(fractionalUnitsTrueUpConfiguration)).append("\n");
     sb.append("    holdingsFungibility: ").append(toIndentedString(holdingsFungibility)).append("\n");
     sb.append("    chargeableGainsRegime: ").append(toIndentedString(chargeableGainsRegime)).append("\n");
+    sb.append("    lossDeferralRegime: ").append(toIndentedString(lossDeferralRegime)).append("\n");
     sb.append("    amortisationHorizon: ").append(toIndentedString(amortisationHorizon)).append("\n");
     sb.append("    whtParameters: ").append(toIndentedString(whtParameters)).append("\n");
     sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");

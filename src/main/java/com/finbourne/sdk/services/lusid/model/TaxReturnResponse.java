@@ -18,6 +18,7 @@ import com.finbourne.sdk.services.lusid.model.TaxReturnDisposalRow;
 import com.finbourne.sdk.services.lusid.model.TaxReturnExcludedRow;
 import com.finbourne.sdk.services.lusid.model.TaxReturnLoanRelationshipRow;
 import com.finbourne.sdk.services.lusid.model.TaxReturnMemoRow;
+import com.finbourne.sdk.services.lusid.model.TaxReturnPriorPeriodLine;
 import com.finbourne.sdk.services.lusid.model.TaxReturnSpreadInstalment;
 import com.finbourne.sdk.services.lusid.model.TaxReturnVintage;
 import com.finbourne.sdk.services.lusid.model.TaxReturnWorkflowStep;
@@ -58,7 +59,8 @@ import com.finbourne.sdk.JSON;
   TaxReturnResponse.JSON_PROPERTY_LINE_L_R_TOTAL,
   TaxReturnResponse.JSON_PROPERTY_OUTSIDE,
   TaxReturnResponse.JSON_PROPERTY_SUMMARY,
-  TaxReturnResponse.JSON_PROPERTY_SYNC_BREAK_OPEN
+  TaxReturnResponse.JSON_PROPERTY_SYNC_BREAK_OPEN,
+  TaxReturnResponse.JSON_PROPERTY_PRIOR_PERIOD_LINES
 })
 
 public class TaxReturnResponse {
@@ -131,6 +133,11 @@ public class TaxReturnResponse {
   @JsonProperty(JSON_PROPERTY_SYNC_BREAK_OPEN)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean syncBreakOpen;
+
+  public static final String JSON_PROPERTY_PRIOR_PERIOD_LINES = "priorPeriodLines";
+  @JsonProperty(JSON_PROPERTY_PRIOR_PERIOD_LINES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<TaxReturnPriorPeriodLine> priorPeriodLines;
 
   public TaxReturnResponse() {
   }
@@ -252,7 +259,7 @@ public class TaxReturnResponse {
   }
 
   /**
-   * The total of line A, in whole pounds.
+   * The total of line A, in pounds.
    * @return lineATotal
    */
   @javax.annotation.Nullable
@@ -325,7 +332,7 @@ public class TaxReturnResponse {
   }
 
   /**
-   * The total of line D, in whole pounds.
+   * The total of line D, in pounds.
    * @return lineDTotal
    */
   @javax.annotation.Nullable
@@ -371,7 +378,7 @@ public class TaxReturnResponse {
   }
 
   /**
-   * The total of line LR, in whole pounds. Zero for a fund.
+   * The total of line LR, in pounds. Zero for a fund.
    * @return lineLRTotal
    */
   @javax.annotation.Nullable
@@ -457,6 +464,33 @@ public class TaxReturnResponse {
   }
 
 
+  public TaxReturnResponse priorPeriodLines(List<TaxReturnPriorPeriodLine> priorPeriodLines) {
+    this.priorPeriodLines = priorPeriodLines;
+    return this;
+  }
+
+  public TaxReturnResponse addPriorPeriodLinesItem(TaxReturnPriorPeriodLine priorPeriodLinesItem) {
+    if (this.priorPeriodLines == null) {
+      this.priorPeriodLines = new ArrayList<>();
+    }
+    this.priorPeriodLines.add(priorPeriodLinesItem);
+    return this;
+  }
+
+  /**
+   * One line for each earlier period whose Final return now differs from the one filed, because a transaction was booked into that period afterwards. The filed return stands and the difference is carried here. The lines are included in the chargeable gains and tax of the summary.
+   * @return priorPeriodLines
+   */
+  @javax.annotation.Nullable
+  public List<TaxReturnPriorPeriodLine> getPriorPeriodLines() {
+    return priorPeriodLines;
+  }
+
+  public void setPriorPeriodLines(List<TaxReturnPriorPeriodLine> priorPeriodLines) {
+    this.priorPeriodLines = priorPeriodLines;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -479,7 +513,8 @@ public class TaxReturnResponse {
         (this.lineLRTotal == null ? taxReturnResponse.lineLRTotal == null : (taxReturnResponse.lineLRTotal != null && this.lineLRTotal.compareTo(taxReturnResponse.getLineLRTotal()) == 0)) &&
         Objects.equals(this.outside, taxReturnResponse.outside) &&
         Objects.equals(this.summary, taxReturnResponse.summary) &&
-        Objects.equals(this.syncBreakOpen, taxReturnResponse.syncBreakOpen);
+        Objects.equals(this.syncBreakOpen, taxReturnResponse.syncBreakOpen) &&
+        Objects.equals(this.priorPeriodLines, taxReturnResponse.priorPeriodLines);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -488,7 +523,7 @@ public class TaxReturnResponse {
 
   @Override
  public int hashCode() {
-    return Objects.hash(fundId, period, status, steps, lineA, lineATotal, vintages, instalments, lineDTotal, loanRelationships, lineLRTotal, outside, summary, syncBreakOpen);
+    return Objects.hash(fundId, period, status, steps, lineA, lineATotal, vintages, instalments, lineDTotal, loanRelationships, lineLRTotal, outside, summary, syncBreakOpen, priorPeriodLines);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -516,6 +551,7 @@ public class TaxReturnResponse {
     sb.append("    outside: ").append(toIndentedString(outside)).append("\n");
     sb.append("    summary: ").append(toIndentedString(summary)).append("\n");
     sb.append("    syncBreakOpen: ").append(toIndentedString(syncBreakOpen)).append("\n");
+    sb.append("    priorPeriodLines: ").append(toIndentedString(priorPeriodLines)).append("\n");
     sb.append("}");
     return sb.toString();
   }

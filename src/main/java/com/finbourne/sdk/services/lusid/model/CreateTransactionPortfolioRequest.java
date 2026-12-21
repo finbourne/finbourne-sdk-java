@@ -70,6 +70,7 @@ import com.finbourne.sdk.JSON;
   CreateTransactionPortfolioRequest.JSON_PROPERTY_FRACTIONAL_UNITS_TRUE_UP_CONFIGURATION,
   CreateTransactionPortfolioRequest.JSON_PROPERTY_HOLDINGS_FUNGIBILITY,
   CreateTransactionPortfolioRequest.JSON_PROPERTY_CHARGEABLE_GAINS_REGIME,
+  CreateTransactionPortfolioRequest.JSON_PROPERTY_LOSS_DEFERRAL_REGIME,
   CreateTransactionPortfolioRequest.JSON_PROPERTY_AMORTISATION_HORIZON,
   CreateTransactionPortfolioRequest.JSON_PROPERTY_WHT_PARAMETERS,
   CreateTransactionPortfolioRequest.JSON_PROPERTY_TIME_ZONE_CONVENTIONS
@@ -252,6 +253,11 @@ public class CreateTransactionPortfolioRequest {
   @JsonProperty(JSON_PROPERTY_CHARGEABLE_GAINS_REGIME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String chargeableGainsRegime;
+
+  public static final String JSON_PROPERTY_LOSS_DEFERRAL_REGIME = "lossDeferralRegime";
+  @JsonProperty(JSON_PROPERTY_LOSS_DEFERRAL_REGIME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String lossDeferralRegime;
 
   public static final String JSON_PROPERTY_AMORTISATION_HORIZON = "amortisationHorizon";
   @JsonProperty(JSON_PROPERTY_AMORTISATION_HORIZON)
@@ -732,6 +738,25 @@ public class CreateTransactionPortfolioRequest {
   }
 
 
+  public CreateTransactionPortfolioRequest lossDeferralRegime(String lossDeferralRegime) {
+    this.lossDeferralRegime = lossDeferralRegime;
+    return this;
+  }
+
+  /**
+   * The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. Defaults to Default if not specified, which means no loss deferral rule is applied. UsWashSales elects the portfolio into the US wash sale rule, which applies on top of the portfolio&#39;s accounting method. It requires a USD base currency and an accounting method other than AverageCost, cannot be combined with the UkChargeableGains chargeable gains regime, and is only available to domains that have been enabled for it. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UsWashSales.
+   * @return lossDeferralRegime
+   */
+  @javax.annotation.Nullable
+  public String getLossDeferralRegime() {
+    return lossDeferralRegime;
+  }
+
+  public void setLossDeferralRegime(String lossDeferralRegime) {
+    this.lossDeferralRegime = lossDeferralRegime;
+  }
+
+
   public CreateTransactionPortfolioRequest amortisationHorizon(AmortisationHorizon amortisationHorizon) {
     this.amortisationHorizon = amortisationHorizon;
     return this;
@@ -821,6 +846,7 @@ public class CreateTransactionPortfolioRequest {
         Objects.equals(this.fractionalUnitsTrueUpConfiguration, createTransactionPortfolioRequest.fractionalUnitsTrueUpConfiguration) &&
         Objects.equals(this.holdingsFungibility, createTransactionPortfolioRequest.holdingsFungibility) &&
         Objects.equals(this.chargeableGainsRegime, createTransactionPortfolioRequest.chargeableGainsRegime) &&
+        Objects.equals(this.lossDeferralRegime, createTransactionPortfolioRequest.lossDeferralRegime) &&
         Objects.equals(this.amortisationHorizon, createTransactionPortfolioRequest.amortisationHorizon) &&
         Objects.equals(this.whtParameters, createTransactionPortfolioRequest.whtParameters) &&
         Objects.equals(this.timeZoneConventions, createTransactionPortfolioRequest.timeZoneConventions);
@@ -832,7 +858,7 @@ public class CreateTransactionPortfolioRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(displayName, description, code, created, enablementDate, baseCurrency, corporateActionSourceId, accountingMethod, subHoldingKeys, properties, instrumentScopes, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, instrumentEventConfiguration, amortisationRuleSetId, taxRuleSetScope, settlementConfiguration, transactionExclusionFilter, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, amortisationHorizon, whtParameters, timeZoneConventions);
+    return Objects.hash(displayName, description, code, created, enablementDate, baseCurrency, corporateActionSourceId, accountingMethod, subHoldingKeys, properties, instrumentScopes, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, instrumentEventConfiguration, amortisationRuleSetId, taxRuleSetScope, settlementConfiguration, transactionExclusionFilter, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, lossDeferralRegime, amortisationHorizon, whtParameters, timeZoneConventions);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -869,6 +895,7 @@ public class CreateTransactionPortfolioRequest {
     sb.append("    fractionalUnitsTrueUpConfiguration: ").append(toIndentedString(fractionalUnitsTrueUpConfiguration)).append("\n");
     sb.append("    holdingsFungibility: ").append(toIndentedString(holdingsFungibility)).append("\n");
     sb.append("    chargeableGainsRegime: ").append(toIndentedString(chargeableGainsRegime)).append("\n");
+    sb.append("    lossDeferralRegime: ").append(toIndentedString(lossDeferralRegime)).append("\n");
     sb.append("    amortisationHorizon: ").append(toIndentedString(amortisationHorizon)).append("\n");
     sb.append("    whtParameters: ").append(toIndentedString(whtParameters)).append("\n");
     sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
