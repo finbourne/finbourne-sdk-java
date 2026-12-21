@@ -16,6 +16,7 @@ import com.finbourne.sdk.services.lusid.model.CurrencyAndAmount;
 import com.finbourne.sdk.services.lusid.model.PerpetualProperty;
 import com.finbourne.sdk.services.lusid.model.RealisedGainLossChargeableGains;
 import com.finbourne.sdk.services.lusid.model.RealisedGainLossRecognition;
+import com.finbourne.sdk.services.lusid.model.RealisedGainLossWashSale;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
@@ -59,7 +60,8 @@ import com.finbourne.sdk.JSON;
   RealisedGainLoss.JSON_PROPERTY_TRANSACTION_TYPE,
   RealisedGainLoss.JSON_PROPERTY_PROPERTIES,
   RealisedGainLoss.JSON_PROPERTY_CHARGEABLE_GAINS,
-  RealisedGainLoss.JSON_PROPERTY_RECOGNITION
+  RealisedGainLoss.JSON_PROPERTY_RECOGNITION,
+  RealisedGainLoss.JSON_PROPERTY_WASH_SALE
 })
 
 public class RealisedGainLoss {
@@ -157,6 +159,11 @@ public class RealisedGainLoss {
   @JsonProperty(JSON_PROPERTY_RECOGNITION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private RealisedGainLossRecognition recognition;
+
+  public static final String JSON_PROPERTY_WASH_SALE = "washSale";
+  @JsonProperty(JSON_PROPERTY_WASH_SALE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private RealisedGainLossWashSale washSale;
 
   public RealisedGainLoss() {
   }
@@ -523,6 +530,25 @@ public class RealisedGainLoss {
   }
 
 
+  public RealisedGainLoss washSale(RealisedGainLossWashSale washSale) {
+    this.washSale = washSale;
+    return this;
+  }
+
+  /**
+   * Get washSale
+   * @return washSale
+   */
+  @javax.annotation.Nullable
+  public RealisedGainLossWashSale getWashSale() {
+    return washSale;
+  }
+
+  public void setWashSale(RealisedGainLossWashSale washSale) {
+    this.washSale = washSale;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -550,7 +576,8 @@ public class RealisedGainLoss {
         Objects.equals(this.transactionType, realisedGainLoss.transactionType) &&
         Objects.equals(this.properties, realisedGainLoss.properties) &&
         Objects.equals(this.chargeableGains, realisedGainLoss.chargeableGains) &&
-        Objects.equals(this.recognition, realisedGainLoss.recognition);
+        Objects.equals(this.recognition, realisedGainLoss.recognition) &&
+        Objects.equals(this.washSale, realisedGainLoss.washSale);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -559,7 +586,7 @@ public class RealisedGainLoss {
 
   @Override
  public int hashCode() {
-    return Objects.hash(instrumentScope, instrumentUid, units, purchaseTradeDate, purchaseSettlementDate, purchasePrice, costTradeCcy, costPortfolioCcy, realisedTradeCcy, realisedTotal, realisedMarket, realisedCurrency, taxLotId, realisedAmortisation, tradeDateToSettlementDateRealisedCurrency, transactionType, properties, chargeableGains, recognition);
+    return Objects.hash(instrumentScope, instrumentUid, units, purchaseTradeDate, purchaseSettlementDate, purchasePrice, costTradeCcy, costPortfolioCcy, realisedTradeCcy, realisedTotal, realisedMarket, realisedCurrency, taxLotId, realisedAmortisation, tradeDateToSettlementDateRealisedCurrency, transactionType, properties, chargeableGains, recognition, washSale);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -592,6 +619,7 @@ public class RealisedGainLoss {
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
     sb.append("    chargeableGains: ").append(toIndentedString(chargeableGains)).append("\n");
     sb.append("    recognition: ").append(toIndentedString(recognition)).append("\n");
+    sb.append("    washSale: ").append(toIndentedString(washSale)).append("\n");
     sb.append("}");
     return sb.toString();
   }

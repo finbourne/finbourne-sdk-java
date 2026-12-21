@@ -15,6 +15,7 @@ package com.finbourne.sdk.services.lusid.model;
 import com.finbourne.sdk.services.lusid.model.CurrencyAndAmount;
 import com.finbourne.sdk.services.lusid.model.CustodianAccount;
 import com.finbourne.sdk.services.lusid.model.PerpetualProperty;
+import com.finbourne.sdk.services.lusid.model.PortfolioHoldingWashSale;
 import com.finbourne.sdk.services.lusid.model.Property;
 import com.finbourne.sdk.services.lusid.model.ResourceId;
 import com.finbourne.sdk.services.lusid.model.SettlementSchedule;
@@ -70,7 +71,8 @@ import com.finbourne.sdk.JSON;
   PortfolioHolding.JSON_PROPERTY_OVERDUE_UNITS,
   PortfolioHolding.JSON_PROPERTY_CUSTODIAN_ACCOUNT,
   PortfolioHolding.JSON_PROPERTY_VARIATION_MARGIN_ACCRUED,
-  PortfolioHolding.JSON_PROPERTY_VARIATION_MARGIN_ACCRUED_PORTFOLIO_CCY
+  PortfolioHolding.JSON_PROPERTY_VARIATION_MARGIN_ACCRUED_PORTFOLIO_CCY,
+  PortfolioHolding.JSON_PROPERTY_WASH_SALE
 })
 
 public class PortfolioHolding {
@@ -203,6 +205,11 @@ public class PortfolioHolding {
   @JsonProperty(JSON_PROPERTY_VARIATION_MARGIN_ACCRUED_PORTFOLIO_CCY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private CurrencyAndAmount variationMarginAccruedPortfolioCcy;
+
+  public static final String JSON_PROPERTY_WASH_SALE = "washSale";
+  @JsonProperty(JSON_PROPERTY_WASH_SALE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private PortfolioHoldingWashSale washSale;
 
   public PortfolioHolding() {
   }
@@ -725,6 +732,25 @@ public class PortfolioHolding {
   }
 
 
+  public PortfolioHolding washSale(PortfolioHoldingWashSale washSale) {
+    this.washSale = washSale;
+    return this;
+  }
+
+  /**
+   * Get washSale
+   * @return washSale
+   */
+  @javax.annotation.Nullable
+  public PortfolioHoldingWashSale getWashSale() {
+    return washSale;
+  }
+
+  public void setWashSale(PortfolioHoldingWashSale washSale) {
+    this.washSale = washSale;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -759,7 +785,8 @@ public class PortfolioHolding {
         (this.overdueUnits == null ? portfolioHolding.overdueUnits == null : (portfolioHolding.overdueUnits != null && this.overdueUnits.compareTo(portfolioHolding.getOverdueUnits()) == 0)) &&
         Objects.equals(this.custodianAccount, portfolioHolding.custodianAccount) &&
         Objects.equals(this.variationMarginAccrued, portfolioHolding.variationMarginAccrued) &&
-        Objects.equals(this.variationMarginAccruedPortfolioCcy, portfolioHolding.variationMarginAccruedPortfolioCcy);
+        Objects.equals(this.variationMarginAccruedPortfolioCcy, portfolioHolding.variationMarginAccruedPortfolioCcy) &&
+        Objects.equals(this.washSale, portfolioHolding.washSale);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -768,7 +795,7 @@ public class PortfolioHolding {
 
   @Override
  public int hashCode() {
-    return Objects.hash(instrumentScope, instrumentUid, subHoldingKeys, properties, holdingType, units, settledUnits, cost, costPortfolioCcy, transaction, currency, holdingTypeName, holdingId, notionalCost, amortisedCost, amortisedCostPortfolioCcy, variationMargin, variationMarginPortfolioCcy, settlementSchedule, currentFace, custodianAccountId, unsettledUnits, overdueUnits, custodianAccount, variationMarginAccrued, variationMarginAccruedPortfolioCcy);
+    return Objects.hash(instrumentScope, instrumentUid, subHoldingKeys, properties, holdingType, units, settledUnits, cost, costPortfolioCcy, transaction, currency, holdingTypeName, holdingId, notionalCost, amortisedCost, amortisedCostPortfolioCcy, variationMargin, variationMarginPortfolioCcy, settlementSchedule, currentFace, custodianAccountId, unsettledUnits, overdueUnits, custodianAccount, variationMarginAccrued, variationMarginAccruedPortfolioCcy, washSale);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -808,6 +835,7 @@ public class PortfolioHolding {
     sb.append("    custodianAccount: ").append(toIndentedString(custodianAccount)).append("\n");
     sb.append("    variationMarginAccrued: ").append(toIndentedString(variationMarginAccrued)).append("\n");
     sb.append("    variationMarginAccruedPortfolioCcy: ").append(toIndentedString(variationMarginAccruedPortfolioCcy)).append("\n");
+    sb.append("    washSale: ").append(toIndentedString(washSale)).append("\n");
     sb.append("}");
     return sb.toString();
   }

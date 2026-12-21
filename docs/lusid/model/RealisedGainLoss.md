@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **properties** | [**Map&lt;String, PerpetualProperty&gt;**](PerpetualProperty.md) | The sub-holding key properties of the holding this record was realised against, identifying the allocation slice it belongs to. | [optional] [default to Map<String, PerpetualProperty>]
 **chargeableGains** | [**RealisedGainLossChargeableGains**](RealisedGainLossChargeableGains.md) |  | [optional] [default to RealisedGainLossChargeableGains]
 **recognition** | [**RealisedGainLossRecognition**](RealisedGainLossRecognition.md) |  | [optional] [default to RealisedGainLossRecognition]
+**washSale** | [**RealisedGainLossWashSale**](RealisedGainLossWashSale.md) |  | [optional] [default to RealisedGainLossWashSale]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.RealisedGainLoss;
@@ -50,6 +51,7 @@ CurrencyAndAmount tradeDateToSettlementDateRealisedCurrency = new CurrencyAndAmo
 @javax.annotation.Nullable Map<String, PerpetualProperty> properties = new Map<String, PerpetualProperty>();
 RealisedGainLossChargeableGains chargeableGains = new RealisedGainLossChargeableGains();
 RealisedGainLossRecognition recognition = new RealisedGainLossRecognition();
+RealisedGainLossWashSale washSale = new RealisedGainLossWashSale();
 
 
 RealisedGainLoss realisedGainLossInstance = new RealisedGainLoss()
@@ -71,7 +73,8 @@ RealisedGainLoss realisedGainLossInstance = new RealisedGainLoss()
     .transactionType(transactionType)
     .properties(properties)
     .chargeableGains(chargeableGains)
-    .recognition(recognition);
+    .recognition(recognition)
+    .washSale(washSale);
 ```
 
 

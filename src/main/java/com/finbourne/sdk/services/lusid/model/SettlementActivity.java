@@ -12,6 +12,7 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.CustodianAccount;
 import com.finbourne.sdk.services.lusid.model.OutputTransaction;
 import com.finbourne.sdk.services.lusid.model.ResourceId;
 import com.finbourne.sdk.services.lusid.model.TransactionSettlementInstruction;
@@ -59,7 +60,9 @@ import com.finbourne.sdk.JSON;
   SettlementActivity.JSON_PROPERTY_DIRECTION,
   SettlementActivity.JSON_PROPERTY_DAYS_OVERDUE,
   SettlementActivity.JSON_PROPERTY_TRANSACTION,
-  SettlementActivity.JSON_PROPERTY_SETTLEMENT_INSTRUCTION
+  SettlementActivity.JSON_PROPERTY_SETTLEMENT_INSTRUCTION,
+  SettlementActivity.JSON_PROPERTY_ACTIVITY_STATUS,
+  SettlementActivity.JSON_PROPERTY_CUSTODIAN_ACCOUNT
 })
 
 public class SettlementActivity {
@@ -162,6 +165,16 @@ public class SettlementActivity {
   @JsonProperty(JSON_PROPERTY_SETTLEMENT_INSTRUCTION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private TransactionSettlementInstruction settlementInstruction;
+
+  public static final String JSON_PROPERTY_ACTIVITY_STATUS = "activityStatus";
+  @JsonProperty(JSON_PROPERTY_ACTIVITY_STATUS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String activityStatus;
+
+  public static final String JSON_PROPERTY_CUSTODIAN_ACCOUNT = "custodianAccount";
+  @JsonProperty(JSON_PROPERTY_CUSTODIAN_ACCOUNT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private CustodianAccount custodianAccount;
 
   public SettlementActivity() {
   }
@@ -554,6 +567,44 @@ public class SettlementActivity {
   }
 
 
+  public SettlementActivity activityStatus(String activityStatus) {
+    this.activityStatus = activityStatus;
+    return this;
+  }
+
+  /**
+   * The status of the settlement on a fund&#39;s valuation point report, which follows the settlement and not the transaction: Active, ActiveReversal, ActiveTrueUp, Amended or Cancelled. Populated only on that report. Available values: Active, ActiveReversal, ActiveTrueUp, Amended, Cancelled.
+   * @return activityStatus
+   */
+  @javax.annotation.Nullable
+  public String getActivityStatus() {
+    return activityStatus;
+  }
+
+  public void setActivityStatus(String activityStatus) {
+    this.activityStatus = activityStatus;
+  }
+
+
+  public SettlementActivity custodianAccount(CustodianAccount custodianAccount) {
+    this.custodianAccount = custodianAccount;
+    return this;
+  }
+
+  /**
+   * Get custodianAccount
+   * @return custodianAccount
+   */
+  @javax.annotation.Nullable
+  public CustodianAccount getCustodianAccount() {
+    return custodianAccount;
+  }
+
+  public void setCustodianAccount(CustodianAccount custodianAccount) {
+    this.custodianAccount = custodianAccount;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -582,7 +633,9 @@ public class SettlementActivity {
         Objects.equals(this.direction, settlementActivity.direction) &&
         (this.daysOverdue == null ? settlementActivity.daysOverdue == null : (settlementActivity.daysOverdue != null && this.daysOverdue.compareTo(settlementActivity.getDaysOverdue()) == 0)) &&
         Objects.equals(this.transaction, settlementActivity.transaction) &&
-        Objects.equals(this.settlementInstruction, settlementActivity.settlementInstruction);
+        Objects.equals(this.settlementInstruction, settlementActivity.settlementInstruction) &&
+        Objects.equals(this.activityStatus, settlementActivity.activityStatus) &&
+        Objects.equals(this.custodianAccount, settlementActivity.custodianAccount);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -591,7 +644,7 @@ public class SettlementActivity {
 
   @Override
  public int hashCode() {
-    return Objects.hash(activityId, portfolioId, activityType, activityBasis, activityDate, settlementCategory, transactionId, settlementInstructionId, holdingIds, lusidInstrumentId, instrumentScope, contractualSettlementDate, custodianAccountId, custodianAccountNumber, custodianAccountName, units, direction, daysOverdue, transaction, settlementInstruction);
+    return Objects.hash(activityId, portfolioId, activityType, activityBasis, activityDate, settlementCategory, transactionId, settlementInstructionId, holdingIds, lusidInstrumentId, instrumentScope, contractualSettlementDate, custodianAccountId, custodianAccountNumber, custodianAccountName, units, direction, daysOverdue, transaction, settlementInstruction, activityStatus, custodianAccount);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -625,6 +678,8 @@ public class SettlementActivity {
     sb.append("    daysOverdue: ").append(toIndentedString(daysOverdue)).append("\n");
     sb.append("    transaction: ").append(toIndentedString(transaction)).append("\n");
     sb.append("    settlementInstruction: ").append(toIndentedString(settlementInstruction)).append("\n");
+    sb.append("    activityStatus: ").append(toIndentedString(activityStatus)).append("\n");
+    sb.append("    custodianAccount: ").append(toIndentedString(custodianAccount)).append("\n");
     sb.append("}");
     return sb.toString();
   }

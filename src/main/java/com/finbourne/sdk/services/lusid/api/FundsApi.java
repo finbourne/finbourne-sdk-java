@@ -139,6 +139,8 @@ import com.finbourne.sdk.services.lusid.model.ValuationPointResourceListOfFundJo
 import com.finbourne.sdk.services.lusid.model.ValuationPointResourceListOfPnlJournalEntryLine;
 import com.finbourne.sdk.services.lusid.model.ValuationPointResourceListOfTrialBalance;
 import com.finbourne.sdk.services.lusid.model.ValuationPointResourceListOfUnsettledTransaction;
+import com.finbourne.sdk.services.lusid.model.ValuationPointResourceListOfValuationPointSettlementActivity;
+import com.finbourne.sdk.services.lusid.model.ValuationPointSettlementActivityQueryParameters;
 import com.finbourne.sdk.services.lusid.model.VersionedResourceListOfFundA2BDataRecord;
 import com.finbourne.sdk.services.lusid.model.VersionedResourceListOfFundA2BMovementRecord;
 import com.finbourne.sdk.services.lusid.model.VersionedResourceListOfHoldingContributor;
@@ -24164,6 +24166,413 @@ public class FundsApi {
      */
     public APIgetValuationPointQuotesRequest getValuationPointQuotes(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters) {
         return new APIgetValuationPointQuotesRequest(scope, code, valuationPointDataQueryParameters);
+    }
+    /**
+     * Build call for getValuationPointSettlementActivity
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param valuationPointSettlementActivityQueryParameters The arguments to use for querying the settlement activity. (required)
+     * @param asAt The asAt datetime at which to retrieve the report. Defaults to latest. (optional)
+     * @param showCancelledTransactions Option to specify whether or not to include, with a status of Amended or Cancelled,               settlement that was known at the start and is no longer so at the end. Defaults to False if not specified. (optional)
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The settlement activity between the specified Valuation Points for a Fund. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getValuationPointSettlementActivityCall(String scope, String code, ValuationPointSettlementActivityQueryParameters valuationPointSettlementActivityQueryParameters, OffsetDateTime asAt, Boolean showCancelledTransactions, String navTypeCode, final ApiCallback _callback) throws ApiException {
+        return getValuationPointSettlementActivityCall(scope, code, valuationPointSettlementActivityQueryParameters, asAt, showCancelledTransactions, navTypeCode,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for getValuationPointSettlementActivity. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The scope of the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param valuationPointSettlementActivityQueryParameters The arguments to use for querying the settlement activity. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param asAt The asAt datetime at which to retrieve the report. Defaults to latest. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param showCancelledTransactions Option to specify whether or not to include, with a status of Amended or Cancelled,               settlement that was known at the start and is no longer so at the end. Defaults to False if not specified. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The settlement activity between the specified Valuation Points for a Fund. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getValuationPointSettlementActivityCall(String scope, String code, ValuationPointSettlementActivityQueryParameters valuationPointSettlementActivityQueryParameters, OffsetDateTime asAt, Boolean showCancelledTransactions, String navTypeCode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = valuationPointSettlementActivityQueryParameters;
+
+        // create path and map variables
+        String localVarPath = "/api/api/funds/{scope}/{code}/valuationpoints/settlementactivity/$query"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        if (showCancelledTransactions != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("showCancelledTransactions", showCancelledTransactions));
+        }
+
+        if (navTypeCode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("navTypeCode", navTypeCode));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest getValuationPointSettlementActivityValidateBeforeCall(String scope, String code, ValuationPointSettlementActivityQueryParameters valuationPointSettlementActivityQueryParameters, OffsetDateTime asAt, Boolean showCancelledTransactions, String navTypeCode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling getValuationPointSettlementActivity(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling getValuationPointSettlementActivity(Async)");
+        }
+
+        // verify the required parameter 'valuationPointSettlementActivityQueryParameters' is set
+        if (valuationPointSettlementActivityQueryParameters == null) {
+            throw new ApiException("Missing the required parameter 'valuationPointSettlementActivityQueryParameters' when calling getValuationPointSettlementActivity(Async)");
+        }
+
+        return getValuationPointSettlementActivityCall(scope, code, valuationPointSettlementActivityQueryParameters, asAt, showCancelledTransactions, navTypeCode, _callback, opts);
+
+    }
+
+    /**
+     * [EARLY ACCESS] GetValuationPointSettlementActivity: Get the Settlement Activity for the given Fund.
+     * Gets everything that settled in the portfolios of a Fund between two Valuation Points, read as at the end Valuation Point: one row for each settled cash, stock and deferred cash movement whose activity date is after the start and on or before the end.                A change to settled activity dated in a period accepted before the start is reported as a Reversal row for what was reported, with the same sign, and a TrueUp row for what replaced it. Each carries the reason for the correction and the Valuation Point it corrects. Net settled is Default plus TrueUp minus Reversal.                Rows are returned ordered by portfolio (scope then code, ordinal), then by activity date and activity id, so the order is stable across pages.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param valuationPointSettlementActivityQueryParameters The arguments to use for querying the settlement activity. (required)
+     * @param asAt The asAt datetime at which to retrieve the report. Defaults to latest. (optional)
+     * @param showCancelledTransactions Option to specify whether or not to include, with a status of Amended or Cancelled,               settlement that was known at the start and is no longer so at the end. Defaults to False if not specified. (optional)
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @return ApiResponse&lt;ValuationPointResourceListOfValuationPointSettlementActivity&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The settlement activity between the specified Valuation Points for a Fund. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ValuationPointResourceListOfValuationPointSettlementActivity> getValuationPointSettlementActivityWithHttpInfo(String scope, String code, ValuationPointSettlementActivityQueryParameters valuationPointSettlementActivityQueryParameters, OffsetDateTime asAt, Boolean showCancelledTransactions, String navTypeCode) throws ApiException {
+        HttpRequest localVarCall = getValuationPointSettlementActivityValidateBeforeCall(scope, code, valuationPointSettlementActivityQueryParameters, asAt, showCancelledTransactions, navTypeCode, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ValuationPointResourceListOfValuationPointSettlementActivity>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] GetValuationPointSettlementActivity: Get the Settlement Activity for the given Fund.
+     * Gets everything that settled in the portfolios of a Fund between two Valuation Points, read as at the end Valuation Point: one row for each settled cash, stock and deferred cash movement whose activity date is after the start and on or before the end.                A change to settled activity dated in a period accepted before the start is reported as a Reversal row for what was reported, with the same sign, and a TrueUp row for what replaced it. Each carries the reason for the correction and the Valuation Point it corrects. Net settled is Default plus TrueUp minus Reversal.                Rows are returned ordered by portfolio (scope then code, ordinal), then by activity date and activity id, so the order is stable across pages.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param valuationPointSettlementActivityQueryParameters The arguments to use for querying the settlement activity. (required)
+     * @param asAt The asAt datetime at which to retrieve the report. Defaults to latest. (optional)
+     * @param showCancelledTransactions Option to specify whether or not to include, with a status of Amended or Cancelled,               settlement that was known at the start and is no longer so at the end. Defaults to False if not specified. (optional)
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @return ApiResponse&lt;ValuationPointResourceListOfValuationPointSettlementActivity&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The settlement activity between the specified Valuation Points for a Fund. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<ValuationPointResourceListOfValuationPointSettlementActivity> getValuationPointSettlementActivityWithHttpInfo(String scope, String code, ValuationPointSettlementActivityQueryParameters valuationPointSettlementActivityQueryParameters, OffsetDateTime asAt, Boolean showCancelledTransactions, String navTypeCode, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = getValuationPointSettlementActivityValidateBeforeCall(scope, code, valuationPointSettlementActivityQueryParameters, asAt, showCancelledTransactions, navTypeCode, null, opts);
+        Type localVarReturnType = new TypeReference<ValuationPointResourceListOfValuationPointSettlementActivity>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] GetValuationPointSettlementActivity: Get the Settlement Activity for the given Fund. (asynchronously)
+     * Gets everything that settled in the portfolios of a Fund between two Valuation Points, read as at the end Valuation Point: one row for each settled cash, stock and deferred cash movement whose activity date is after the start and on or before the end.                A change to settled activity dated in a period accepted before the start is reported as a Reversal row for what was reported, with the same sign, and a TrueUp row for what replaced it. Each carries the reason for the correction and the Valuation Point it corrects. Net settled is Default plus TrueUp minus Reversal.                Rows are returned ordered by portfolio (scope then code, ordinal), then by activity date and activity id, so the order is stable across pages.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param valuationPointSettlementActivityQueryParameters The arguments to use for querying the settlement activity. (required)
+     * @param asAt The asAt datetime at which to retrieve the report. Defaults to latest. (optional)
+     * @param showCancelledTransactions Option to specify whether or not to include, with a status of Amended or Cancelled,               settlement that was known at the start and is no longer so at the end. Defaults to False if not specified. (optional)
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The settlement activity between the specified Valuation Points for a Fund. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getValuationPointSettlementActivityAsync(String scope, String code, ValuationPointSettlementActivityQueryParameters valuationPointSettlementActivityQueryParameters, OffsetDateTime asAt, Boolean showCancelledTransactions, String navTypeCode, final ApiCallback<ValuationPointResourceListOfValuationPointSettlementActivity> _callback) throws ApiException {
+
+        HttpRequest localVarCall = getValuationPointSettlementActivityValidateBeforeCall(scope, code, valuationPointSettlementActivityQueryParameters, asAt, showCancelledTransactions, navTypeCode, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<ValuationPointResourceListOfValuationPointSettlementActivity>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EARLY ACCESS] GetValuationPointSettlementActivity: Get the Settlement Activity for the given Fund. (asynchronously)
+     * Gets everything that settled in the portfolios of a Fund between two Valuation Points, read as at the end Valuation Point: one row for each settled cash, stock and deferred cash movement whose activity date is after the start and on or before the end.                A change to settled activity dated in a period accepted before the start is reported as a Reversal row for what was reported, with the same sign, and a TrueUp row for what replaced it. Each carries the reason for the correction and the Valuation Point it corrects. Net settled is Default plus TrueUp minus Reversal.                Rows are returned ordered by portfolio (scope then code, ordinal), then by activity date and activity id, so the order is stable across pages.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param valuationPointSettlementActivityQueryParameters The arguments to use for querying the settlement activity. (required)
+     * @param asAt The asAt datetime at which to retrieve the report. Defaults to latest. (optional)
+     * @param showCancelledTransactions Option to specify whether or not to include, with a status of Amended or Cancelled,               settlement that was known at the start and is no longer so at the end. Defaults to False if not specified. (optional)
+     * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The settlement activity between the specified Valuation Points for a Fund. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getValuationPointSettlementActivityAsync(String scope, String code, ValuationPointSettlementActivityQueryParameters valuationPointSettlementActivityQueryParameters, OffsetDateTime asAt, Boolean showCancelledTransactions, String navTypeCode, final ApiCallback<ValuationPointResourceListOfValuationPointSettlementActivity> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = getValuationPointSettlementActivityValidateBeforeCall(scope, code, valuationPointSettlementActivityQueryParameters, asAt, showCancelledTransactions, navTypeCode, _callback, opts);
+        Type localVarReturnType = new TypeReference<ValuationPointResourceListOfValuationPointSettlementActivity>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIgetValuationPointSettlementActivityRequest {
+        private final String scope;
+        private final String code;
+        private final ValuationPointSettlementActivityQueryParameters valuationPointSettlementActivityQueryParameters;
+        private OffsetDateTime asAt;
+        private Boolean showCancelledTransactions;
+        private String navTypeCode;
+
+        private APIgetValuationPointSettlementActivityRequest(String scope, String code, ValuationPointSettlementActivityQueryParameters valuationPointSettlementActivityQueryParameters) {
+            this.scope = scope;
+            this.code = code;
+            this.valuationPointSettlementActivityQueryParameters = valuationPointSettlementActivityQueryParameters;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt The asAt datetime at which to retrieve the report. Defaults to latest. (optional)
+         * @return APIgetValuationPointSettlementActivityRequest
+         */
+        public APIgetValuationPointSettlementActivityRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Set showCancelledTransactions
+         * @param showCancelledTransactions Option to specify whether or not to include, with a status of Amended or Cancelled,               settlement that was known at the start and is no longer so at the end. Defaults to False if not specified. (optional)
+         * @return APIgetValuationPointSettlementActivityRequest
+         */
+        public APIgetValuationPointSettlementActivityRequest showCancelledTransactions(Boolean showCancelledTransactions) {
+            this.showCancelledTransactions = showCancelledTransactions;
+            return this;
+        }
+
+        /**
+         * Set navTypeCode
+         * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+         * @return APIgetValuationPointSettlementActivityRequest
+         */
+        public APIgetValuationPointSettlementActivityRequest navTypeCode(String navTypeCode) {
+            this.navTypeCode = navTypeCode;
+            return this;
+        }
+
+        /**
+         * Build call for getValuationPointSettlementActivity
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The settlement activity between the specified Valuation Points for a Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return getValuationPointSettlementActivityCall(scope, code, valuationPointSettlementActivityQueryParameters, asAt, showCancelledTransactions, navTypeCode, _callback);
+        }
+
+        /**
+         * Execute getValuationPointSettlementActivity request
+         * @return ValuationPointResourceListOfValuationPointSettlementActivity
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The settlement activity between the specified Valuation Points for a Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ValuationPointResourceListOfValuationPointSettlementActivity execute() throws ApiException {
+            ApiResponse<ValuationPointResourceListOfValuationPointSettlementActivity> localVarResp = getValuationPointSettlementActivityWithHttpInfo(scope, code, valuationPointSettlementActivityQueryParameters, asAt, showCancelledTransactions, navTypeCode);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getValuationPointSettlementActivity request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ValuationPointResourceListOfValuationPointSettlementActivity
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The settlement activity between the specified Valuation Points for a Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ValuationPointResourceListOfValuationPointSettlementActivity execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ValuationPointResourceListOfValuationPointSettlementActivity> localVarResp = getValuationPointSettlementActivityWithHttpInfo(scope, code, valuationPointSettlementActivityQueryParameters, asAt, showCancelledTransactions, navTypeCode, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getValuationPointSettlementActivity request with HTTP info returned
+         * @return ApiResponse&lt;ValuationPointResourceListOfValuationPointSettlementActivity&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The settlement activity between the specified Valuation Points for a Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ValuationPointResourceListOfValuationPointSettlementActivity> executeWithHttpInfo() throws ApiException {
+            return getValuationPointSettlementActivityWithHttpInfo(scope, code, valuationPointSettlementActivityQueryParameters, asAt, showCancelledTransactions, navTypeCode);
+        }
+
+        /**
+         * Execute getValuationPointSettlementActivity request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ValuationPointResourceListOfValuationPointSettlementActivity&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The settlement activity between the specified Valuation Points for a Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ValuationPointResourceListOfValuationPointSettlementActivity> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return getValuationPointSettlementActivityWithHttpInfo(scope, code, valuationPointSettlementActivityQueryParameters, asAt, showCancelledTransactions, navTypeCode, opts);
+        }
+
+        /**
+         * Execute getValuationPointSettlementActivity request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The settlement activity between the specified Valuation Points for a Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ValuationPointResourceListOfValuationPointSettlementActivity> _callback) throws ApiException {
+            getValuationPointSettlementActivityAsync(scope, code, valuationPointSettlementActivityQueryParameters, asAt, showCancelledTransactions, navTypeCode, _callback);
+        }
+
+        /**
+         * Execute getValuationPointSettlementActivity request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The settlement activity between the specified Valuation Points for a Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<ValuationPointResourceListOfValuationPointSettlementActivity> _callback, ConfigurationOptions opts) throws ApiException {
+            getValuationPointSettlementActivityAsync(scope, code, valuationPointSettlementActivityQueryParameters, asAt, showCancelledTransactions, navTypeCode, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] GetValuationPointSettlementActivity: Get the Settlement Activity for the given Fund.
+     * Gets everything that settled in the portfolios of a Fund between two Valuation Points, read as at the end Valuation Point: one row for each settled cash, stock and deferred cash movement whose activity date is after the start and on or before the end.                A change to settled activity dated in a period accepted before the start is reported as a Reversal row for what was reported, with the same sign, and a TrueUp row for what replaced it. Each carries the reason for the correction and the Valuation Point it corrects. Net settled is Default plus TrueUp minus Reversal.                Rows are returned ordered by portfolio (scope then code, ordinal), then by activity date and activity id, so the order is stable across pages.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param valuationPointSettlementActivityQueryParameters The arguments to use for querying the settlement activity. (required)
+     * @return APIgetValuationPointSettlementActivityRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The settlement activity between the specified Valuation Points for a Fund. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetValuationPointSettlementActivityRequest getValuationPointSettlementActivity(String scope, String code, ValuationPointSettlementActivityQueryParameters valuationPointSettlementActivityQueryParameters) {
+        return new APIgetValuationPointSettlementActivityRequest(scope, code, valuationPointSettlementActivityQueryParameters);
     }
     /**
      * Build call for getValuationPointTransactions
