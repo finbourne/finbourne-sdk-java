@@ -34,7 +34,8 @@ import com.finbourne.sdk.JSON;
  */
 @JsonPropertyOrder({
   LoanOptions.JSON_PROPERTY_ENHANCED_ROUNDING,
-  LoanOptions.JSON_PROPERTY_PRECISE_INTEREST_CALCULATION
+  LoanOptions.JSON_PROPERTY_PRECISE_INTEREST_CALCULATION,
+  LoanOptions.JSON_PROPERTY_UPDATE_COST_AT_ZERO_FOR_PIK
 })
 
 public class LoanOptions {
@@ -47,6 +48,11 @@ public class LoanOptions {
   @JsonProperty(JSON_PROPERTY_PRECISE_INTEREST_CALCULATION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean preciseInterestCalculation;
+
+  public static final String JSON_PROPERTY_UPDATE_COST_AT_ZERO_FOR_PIK = "updateCostAtZeroForPik";
+  @JsonProperty(JSON_PROPERTY_UPDATE_COST_AT_ZERO_FOR_PIK)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean updateCostAtZeroForPik;
 
   public LoanOptions() {
   }
@@ -89,6 +95,25 @@ public class LoanOptions {
   }
 
 
+  public LoanOptions updateCostAtZeroForPik(Boolean updateCostAtZeroForPik) {
+    this.updateCostAtZeroForPik = updateCostAtZeroForPik;
+    return this;
+  }
+
+  /**
+   * If true, a loan interest capitalisation does not change the position&#39;s cost: the capitalised principal is carried  at zero cost rather than at par, while balance and units move as before. Defaults to false.
+   * @return updateCostAtZeroForPik
+   */
+  @javax.annotation.Nullable
+  public Boolean getUpdateCostAtZeroForPik() {
+    return updateCostAtZeroForPik;
+  }
+
+  public void setUpdateCostAtZeroForPik(Boolean updateCostAtZeroForPik) {
+    this.updateCostAtZeroForPik = updateCostAtZeroForPik;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -99,12 +124,13 @@ public class LoanOptions {
     }
     LoanOptions loanOptions = (LoanOptions) o;
     return Objects.equals(this.enhancedRounding, loanOptions.enhancedRounding) &&
-        Objects.equals(this.preciseInterestCalculation, loanOptions.preciseInterestCalculation);
+        Objects.equals(this.preciseInterestCalculation, loanOptions.preciseInterestCalculation) &&
+        Objects.equals(this.updateCostAtZeroForPik, loanOptions.updateCostAtZeroForPik);
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(enhancedRounding, preciseInterestCalculation);
+    return Objects.hash(enhancedRounding, preciseInterestCalculation, updateCostAtZeroForPik);
   }
 
   @Override
@@ -113,6 +139,7 @@ public class LoanOptions {
     sb.append("class LoanOptions {\n");
     sb.append("    enhancedRounding: ").append(toIndentedString(enhancedRounding)).append("\n");
     sb.append("    preciseInterestCalculation: ").append(toIndentedString(preciseInterestCalculation)).append("\n");
+    sb.append("    updateCostAtZeroForPik: ").append(toIndentedString(updateCostAtZeroForPik)).append("\n");
     sb.append("}");
     return sb.toString();
   }

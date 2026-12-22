@@ -1,0 +1,42 @@
+# com.finbourne.sdk.services.lusid.model.WithholdingTaxClaimCorrections
+classname WithholdingTaxClaimCorrections
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**claimId** | **String** | The id of the claim: the id of the instrument event that booked its dividends, or the id of the dividend transaction when the dividend is not from an event. The claims of one event that differ in custodian account, currency, pay date or direction have the same id. | [default to String]
+**lusidInstrumentId** | **String** | The LUSID instrument id of the instrument that paid the dividend. | [default to String]
+**custodianAccountId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
+**currency** | **String** | The currency of the claim. | [default to String]
+**payDate** | [**OffsetDateTime**](OffsetDateTime.md) | The datetime at which the claim falls due: the contractual settlement date of its reclaim legs. | [default to OffsetDateTime]
+**claimAmount** | **java.math.BigDecimal** | The amount of tax to reclaim, in the claim currency: the total of the parts. | [default to java.math.BigDecimal]
+**corrections** | [**List&lt;WithholdingTaxClaimInstructionCorrection&gt;**](WithholdingTaxClaimInstructionCorrection.md) | The changes that later writes made to the receipts, write-offs and confirmations of held cash of the claim, in the order they were entered. One write can give more than one correction. A deleted instruction stays here, with the type Deleted. Empty when nothing was corrected. | [default to List<WithholdingTaxClaimInstructionCorrection>]
+
+```java
+import com.finbourne.sdk.services.lusid.model.WithholdingTaxClaimCorrections;
+import java.util.*;
+import java.lang.System;
+import java.net.URI;
+
+String claimId = "example claimId";
+String lusidInstrumentId = "example lusidInstrumentId";
+ResourceId custodianAccountId = new ResourceId();
+String currency = "example currency";
+OffsetDateTime payDate = OffsetDateTime.now();
+java.math.BigDecimal claimAmount = new java.math.BigDecimal("100.00");
+List<WithholdingTaxClaimInstructionCorrection> corrections = new List<WithholdingTaxClaimInstructionCorrection>();
+
+
+WithholdingTaxClaimCorrections withholdingTaxClaimCorrectionsInstance = new WithholdingTaxClaimCorrections()
+    .claimId(claimId)
+    .lusidInstrumentId(lusidInstrumentId)
+    .custodianAccountId(custodianAccountId)
+    .currency(currency)
+    .payDate(payDate)
+    .claimAmount(claimAmount)
+    .corrections(corrections);
+```
+
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

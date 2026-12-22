@@ -295,7 +295,7 @@ public class IntegrationInstanceResponse {
   }
 
   /**
-   * The alert rules configured on the integration instance.
+   * The alert rules configured on the integration instance. Empty when the caller may not read them.
    * @return alertRules
    */
   @javax.annotation.Nonnull

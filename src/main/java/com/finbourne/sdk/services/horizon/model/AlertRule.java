@@ -79,7 +79,7 @@ public class AlertRule {
   public static final String JSON_PROPERTY_SEVERITY = "severity";
   @JsonProperty(JSON_PROPERTY_SEVERITY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private String severity;
+  private Integer severity;
 
   public static final String JSON_PROPERTY_TIME_OF_DAY = "timeOfDay";
   @JsonProperty(JSON_PROPERTY_TIME_OF_DAY)
@@ -257,21 +257,21 @@ public class AlertRule {
   }
 
 
-  public AlertRule severity(String severity) {
+  public AlertRule severity(Integer severity) {
     this.severity = severity;
     return this;
   }
 
   /**
-   * The severity alerts from this rule are raised at (Allowed: Critical, High, Medium, Low, Informational). Critical pages on-call for a client-facing outage. High needs action today. Medium is a missed or late run. Low is an overrun or record-count check. Informational never pages. Defaults per type when omitted are Medium for MustStartBy, CompleteBy, FailedAfterRetries and Stale, High for ConsecutiveFailures and DisabledOrUnscheduled and SchemaChanged, and Low for MaxDuration, MinimumRecords and FailedOrSkipped.
+   * The severity alerts from this rule are raised at, as a whole number: 1 Critical (pages on-call for a client-facing outage), 2 High (needs action today), 3 Medium (a missed or late run), 4 Low (an overrun or record-count check), 5 Informational (never pages). Optional: when omitted, the rule type&#39;s default applies, Medium for MustStartBy, CompleteBy, FailedAfterRetries and Stale; High for ConsecutiveFailures, DisabledOrUnscheduled and SchemaChanged; Low for MaxDuration, MinimumRecords and FailedOrSkipped.
    * @return severity
    */
   @javax.annotation.Nullable
-  public String getSeverity() {
+  public Integer getSeverity() {
     return severity;
   }
 
-  public void setSeverity(String severity) {
+  public void setSeverity(Integer severity) {
     this.severity = severity;
   }
 

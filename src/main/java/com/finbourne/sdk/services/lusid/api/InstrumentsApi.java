@@ -4026,6 +4026,7 @@ public class InstrumentsApi {
      * @param effectiveAt The effective datetime or cut label at which to list the instrument&#39;s properties. Defaults to the current LUSID system datetime if not specified. (optional)
      * @param asAt The asAt datetime at which to list the instrument&#39;s properties. Defaults to return the latest version of each property if not specified. (optional)
      * @param scope The scope in which the instrument lies. When not supplied the scope is &#39;default&#39;. (optional, default to default)
+     * @param failureMode What to return when the recipe&#39;s pricing model cannot produce a payment diary. &#39;Fail&#39;, the default, returns the model&#39;s failure or its empty diary. &#39;ContractualSchedule&#39; returns the instrument&#39;s contractual payment schedule with a warning, where the schedule has at least one row; the discount factor and discounted amount of those rows are not set. Default value: Fail. Available values: Fail, ContractualSchedule. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -4037,8 +4038,8 @@ public class InstrumentsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private HttpRequest getInstrumentPaymentDiaryCall(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, final ApiCallback _callback) throws ApiException {
-        return getInstrumentPaymentDiaryCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope,  _callback, new ConfigurationOptions());
+    private HttpRequest getInstrumentPaymentDiaryCall(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, String failureMode, final ApiCallback _callback) throws ApiException {
+        return getInstrumentPaymentDiaryCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode,  _callback, new ConfigurationOptions());
     }
 
     /**
@@ -4049,7 +4050,8 @@ public class InstrumentsApi {
      * @param recipeCode The code of the valuation recipe being used to generate the payment diary (required). Use any specified configuration options to override any other configuration for this request only.
      * @param effectiveAt The effective datetime or cut label at which to list the instrument&#39;s properties. Defaults to the current LUSID system datetime if not specified. (optional). Use any specified configuration options to override any other configuration for this request only.
      * @param asAt The asAt datetime at which to list the instrument&#39;s properties. Defaults to return the latest version of each property if not specified. (optional). Use any specified configuration options to override any other configuration for this request only.
-     * @param scope The scope in which the instrument lies. When not supplied the scope is &#39;default&#39;. (optional, default to default)
+     * @param scope The scope in which the instrument lies. When not supplied the scope is &#39;default&#39;. (optional, default to default). Use any specified configuration options to override any other configuration for this request only.
+     * @param failureMode What to return when the recipe&#39;s pricing model cannot produce a payment diary. &#39;Fail&#39;, the default, returns the model&#39;s failure or its empty diary. &#39;ContractualSchedule&#39; returns the instrument&#39;s contractual payment schedule with a warning, where the schedule has at least one row; the discount factor and discounted amount of those rows are not set. Default value: Fail. Available values: Fail, ContractualSchedule. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -4061,7 +4063,7 @@ public class InstrumentsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private HttpRequest getInstrumentPaymentDiaryCall(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private HttpRequest getInstrumentPaymentDiaryCall(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, String failureMode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -4108,6 +4110,10 @@ public class InstrumentsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("scope", scope));
         }
 
+        if (failureMode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("failureMode", failureMode));
+        }
+
         final String[] localVarAccepts = {
             "text/plain",
             "application/json",
@@ -4130,7 +4136,7 @@ public class InstrumentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private HttpRequest getInstrumentPaymentDiaryValidateBeforeCall(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private HttpRequest getInstrumentPaymentDiaryValidateBeforeCall(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, String failureMode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         // verify the required parameter 'identifierType' is set
         if (identifierType == null) {
             throw new ApiException("Missing the required parameter 'identifierType' when calling getInstrumentPaymentDiary(Async)");
@@ -4151,7 +4157,7 @@ public class InstrumentsApi {
             throw new ApiException("Missing the required parameter 'recipeCode' when calling getInstrumentPaymentDiary(Async)");
         }
 
-        return getInstrumentPaymentDiaryCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, _callback, opts);
+        return getInstrumentPaymentDiaryCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode, _callback, opts);
 
     }
 
@@ -4165,6 +4171,7 @@ public class InstrumentsApi {
      * @param effectiveAt The effective datetime or cut label at which to list the instrument&#39;s properties. Defaults to the current LUSID system datetime if not specified. (optional)
      * @param asAt The asAt datetime at which to list the instrument&#39;s properties. Defaults to return the latest version of each property if not specified. (optional)
      * @param scope The scope in which the instrument lies. When not supplied the scope is &#39;default&#39;. (optional, default to default)
+     * @param failureMode What to return when the recipe&#39;s pricing model cannot produce a payment diary. &#39;Fail&#39;, the default, returns the model&#39;s failure or its empty diary. &#39;ContractualSchedule&#39; returns the instrument&#39;s contractual payment schedule with a warning, where the schedule has at least one row; the discount factor and discounted amount of those rows are not set. Default value: Fail. Available values: Fail, ContractualSchedule. (optional)
      * @return ApiResponse&lt;InstrumentPaymentDiary&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -4175,8 +4182,8 @@ public class InstrumentsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<InstrumentPaymentDiary> getInstrumentPaymentDiaryWithHttpInfo(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope) throws ApiException {
-        HttpRequest localVarCall = getInstrumentPaymentDiaryValidateBeforeCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, null, new ConfigurationOptions());
+    private ApiResponse<InstrumentPaymentDiary> getInstrumentPaymentDiaryWithHttpInfo(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, String failureMode) throws ApiException {
+        HttpRequest localVarCall = getInstrumentPaymentDiaryValidateBeforeCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode, null, new ConfigurationOptions());
         Type localVarReturnType = new TypeReference<InstrumentPaymentDiary>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -4191,6 +4198,7 @@ public class InstrumentsApi {
      * @param effectiveAt The effective datetime or cut label at which to list the instrument&#39;s properties. Defaults to the current LUSID system datetime if not specified. (optional)
      * @param asAt The asAt datetime at which to list the instrument&#39;s properties. Defaults to return the latest version of each property if not specified. (optional)
      * @param scope The scope in which the instrument lies. When not supplied the scope is &#39;default&#39;. (optional, default to default)
+     * @param failureMode What to return when the recipe&#39;s pricing model cannot produce a payment diary. &#39;Fail&#39;, the default, returns the model&#39;s failure or its empty diary. &#39;ContractualSchedule&#39; returns the instrument&#39;s contractual payment schedule with a warning, where the schedule has at least one row; the discount factor and discounted amount of those rows are not set. Default value: Fail. Available values: Fail, ContractualSchedule. (optional)
      * @return ApiResponse&lt;InstrumentPaymentDiary&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -4201,8 +4209,8 @@ public class InstrumentsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private ApiResponse<InstrumentPaymentDiary> getInstrumentPaymentDiaryWithHttpInfo(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, ConfigurationOptions opts) throws ApiException {
-        HttpRequest localVarCall = getInstrumentPaymentDiaryValidateBeforeCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, null, opts);
+    private ApiResponse<InstrumentPaymentDiary> getInstrumentPaymentDiaryWithHttpInfo(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, String failureMode, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = getInstrumentPaymentDiaryValidateBeforeCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode, null, opts);
         Type localVarReturnType = new TypeReference<InstrumentPaymentDiary>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -4217,6 +4225,7 @@ public class InstrumentsApi {
      * @param effectiveAt The effective datetime or cut label at which to list the instrument&#39;s properties. Defaults to the current LUSID system datetime if not specified. (optional)
      * @param asAt The asAt datetime at which to list the instrument&#39;s properties. Defaults to return the latest version of each property if not specified. (optional)
      * @param scope The scope in which the instrument lies. When not supplied the scope is &#39;default&#39;. (optional, default to default)
+     * @param failureMode What to return when the recipe&#39;s pricing model cannot produce a payment diary. &#39;Fail&#39;, the default, returns the model&#39;s failure or its empty diary. &#39;ContractualSchedule&#39; returns the instrument&#39;s contractual payment schedule with a warning, where the schedule has at least one row; the discount factor and discounted amount of those rows are not set. Default value: Fail. Available values: Fail, ContractualSchedule. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -4227,9 +4236,9 @@ public class InstrumentsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private void getInstrumentPaymentDiaryAsync(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, final ApiCallback<InstrumentPaymentDiary> _callback) throws ApiException {
+    private void getInstrumentPaymentDiaryAsync(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, String failureMode, final ApiCallback<InstrumentPaymentDiary> _callback) throws ApiException {
 
-        HttpRequest localVarCall = getInstrumentPaymentDiaryValidateBeforeCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, _callback, new ConfigurationOptions());
+        HttpRequest localVarCall = getInstrumentPaymentDiaryValidateBeforeCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode, _callback, new ConfigurationOptions());
         Type localVarReturnType = new TypeReference<InstrumentPaymentDiary>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
@@ -4244,6 +4253,7 @@ public class InstrumentsApi {
      * @param effectiveAt The effective datetime or cut label at which to list the instrument&#39;s properties. Defaults to the current LUSID system datetime if not specified. (optional)
      * @param asAt The asAt datetime at which to list the instrument&#39;s properties. Defaults to return the latest version of each property if not specified. (optional)
      * @param scope The scope in which the instrument lies. When not supplied the scope is &#39;default&#39;. (optional, default to default)
+     * @param failureMode What to return when the recipe&#39;s pricing model cannot produce a payment diary. &#39;Fail&#39;, the default, returns the model&#39;s failure or its empty diary. &#39;ContractualSchedule&#39; returns the instrument&#39;s contractual payment schedule with a warning, where the schedule has at least one row; the discount factor and discounted amount of those rows are not set. Default value: Fail. Available values: Fail, ContractualSchedule. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
@@ -4254,9 +4264,9 @@ public class InstrumentsApi {
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    private void getInstrumentPaymentDiaryAsync(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, final ApiCallback<InstrumentPaymentDiary> _callback, ConfigurationOptions opts) throws ApiException {
+    private void getInstrumentPaymentDiaryAsync(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, String failureMode, final ApiCallback<InstrumentPaymentDiary> _callback, ConfigurationOptions opts) throws ApiException {
 
-        HttpRequest localVarCall = getInstrumentPaymentDiaryValidateBeforeCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, _callback, opts);
+        HttpRequest localVarCall = getInstrumentPaymentDiaryValidateBeforeCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode, _callback, opts);
         Type localVarReturnType = new TypeReference<InstrumentPaymentDiary>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     }
@@ -4269,6 +4279,7 @@ public class InstrumentsApi {
         private String effectiveAt;
         private OffsetDateTime asAt;
         private String scope;
+        private String failureMode;
 
         private APIgetInstrumentPaymentDiaryRequest(String identifierType, String identifier, String recipeScope, String recipeCode) {
             this.identifierType = identifierType;
@@ -4308,6 +4319,16 @@ public class InstrumentsApi {
         }
 
         /**
+         * Set failureMode
+         * @param failureMode What to return when the recipe&#39;s pricing model cannot produce a payment diary. &#39;Fail&#39;, the default, returns the model&#39;s failure or its empty diary. &#39;ContractualSchedule&#39; returns the instrument&#39;s contractual payment schedule with a warning, where the schedule has at least one row; the discount factor and discounted amount of those rows are not set. Default value: Fail. Available values: Fail, ContractualSchedule. (optional)
+         * @return APIgetInstrumentPaymentDiaryRequest
+         */
+        public APIgetInstrumentPaymentDiaryRequest failureMode(String failureMode) {
+            this.failureMode = failureMode;
+            return this;
+        }
+
+        /**
          * Build call for getInstrumentPaymentDiary
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -4321,7 +4342,7 @@ public class InstrumentsApi {
          </table>
          */
         public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
-            return getInstrumentPaymentDiaryCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, _callback);
+            return getInstrumentPaymentDiaryCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode, _callback);
         }
 
         /**
@@ -4337,7 +4358,7 @@ public class InstrumentsApi {
          </table>
          */
         public InstrumentPaymentDiary execute() throws ApiException {
-            ApiResponse<InstrumentPaymentDiary> localVarResp = getInstrumentPaymentDiaryWithHttpInfo(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope);
+            ApiResponse<InstrumentPaymentDiary> localVarResp = getInstrumentPaymentDiaryWithHttpInfo(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode);
             return localVarResp.getData();
         }
 
@@ -4354,7 +4375,7 @@ public class InstrumentsApi {
          </table>
          */
         public InstrumentPaymentDiary execute(ConfigurationOptions opts) throws ApiException {
-            ApiResponse<InstrumentPaymentDiary> localVarResp = getInstrumentPaymentDiaryWithHttpInfo(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, opts);
+            ApiResponse<InstrumentPaymentDiary> localVarResp = getInstrumentPaymentDiaryWithHttpInfo(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode, opts);
             return localVarResp.getData();
         }
 
@@ -4371,7 +4392,7 @@ public class InstrumentsApi {
          </table>
          */
         public ApiResponse<InstrumentPaymentDiary> executeWithHttpInfo() throws ApiException {
-            return getInstrumentPaymentDiaryWithHttpInfo(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope);
+            return getInstrumentPaymentDiaryWithHttpInfo(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode);
         }
 
         /**
@@ -4387,7 +4408,7 @@ public class InstrumentsApi {
          </table>
          */
         public ApiResponse<InstrumentPaymentDiary> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
-            return getInstrumentPaymentDiaryWithHttpInfo(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, opts);
+            return getInstrumentPaymentDiaryWithHttpInfo(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode, opts);
         }
 
         /**
@@ -4403,7 +4424,7 @@ public class InstrumentsApi {
          </table>
          */
         public void executeAsync(final ApiCallback<InstrumentPaymentDiary> _callback) throws ApiException {
-            getInstrumentPaymentDiaryAsync(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, _callback);
+            getInstrumentPaymentDiaryAsync(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode, _callback);
         }
 
         /**
@@ -4419,7 +4440,7 @@ public class InstrumentsApi {
          </table>
          */
         public void executeAsync(final ApiCallback<InstrumentPaymentDiary> _callback, ConfigurationOptions opts) throws ApiException {
-            getInstrumentPaymentDiaryAsync(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, _callback, opts);
+            getInstrumentPaymentDiaryAsync(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode, _callback, opts);
         }
     }
 

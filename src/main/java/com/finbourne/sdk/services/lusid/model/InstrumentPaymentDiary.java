@@ -15,6 +15,7 @@ package com.finbourne.sdk.services.lusid.model;
 import com.finbourne.sdk.services.lusid.model.InstrumentPaymentDiaryLeg;
 import com.finbourne.sdk.services.lusid.model.Link;
 import com.finbourne.sdk.services.lusid.model.Version;
+import com.finbourne.sdk.services.lusid.model.Warning;
 import java.io.IOException;
 import java.net.URI;
 import java.util.ArrayList;
@@ -46,6 +47,7 @@ import com.finbourne.sdk.JSON;
   InstrumentPaymentDiary.JSON_PROPERTY_VERSION,
   InstrumentPaymentDiary.JSON_PROPERTY_LEGS,
   InstrumentPaymentDiary.JSON_PROPERTY_HREF,
+  InstrumentPaymentDiary.JSON_PROPERTY_WARNINGS,
   InstrumentPaymentDiary.JSON_PROPERTY_LINKS
 })
 
@@ -79,6 +81,11 @@ public class InstrumentPaymentDiary {
   @JsonProperty(JSON_PROPERTY_HREF)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private URI href;
+
+  public static final String JSON_PROPERTY_WARNINGS = "warnings";
+  @JsonProperty(JSON_PROPERTY_WARNINGS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<Warning> warnings;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -210,6 +217,33 @@ public class InstrumentPaymentDiary {
   }
 
 
+  public InstrumentPaymentDiary warnings(List<Warning> warnings) {
+    this.warnings = warnings;
+    return this;
+  }
+
+  public InstrumentPaymentDiary addWarningsItem(Warning warningsItem) {
+    if (this.warnings == null) {
+      this.warnings = new ArrayList<>();
+    }
+    this.warnings.add(warningsItem);
+    return this;
+  }
+
+  /**
+   * Get warnings
+   * @return warnings
+   */
+  @javax.annotation.Nullable
+  public List<Warning> getWarnings() {
+    return warnings;
+  }
+
+  public void setWarnings(List<Warning> warnings) {
+    this.warnings = warnings;
+  }
+
+
   public InstrumentPaymentDiary links(List<Link> links) {
     this.links = links;
     return this;
@@ -252,6 +286,7 @@ public class InstrumentPaymentDiary {
         Objects.equals(this.version, instrumentPaymentDiary.version) &&
         Objects.equals(this.legs, instrumentPaymentDiary.legs) &&
         Objects.equals(this.href, instrumentPaymentDiary.href) &&
+        Objects.equals(this.warnings, instrumentPaymentDiary.warnings) &&
         Objects.equals(this.links, instrumentPaymentDiary.links);
   }
 
@@ -261,7 +296,7 @@ public class InstrumentPaymentDiary {
 
   @Override
  public int hashCode() {
-    return Objects.hash(instrumentIdType, instrumentId, instrumentScope, version, legs, href, links);
+    return Objects.hash(instrumentIdType, instrumentId, instrumentScope, version, legs, href, warnings, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -281,6 +316,7 @@ public class InstrumentPaymentDiary {
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    legs: ").append(toIndentedString(legs)).append("\n");
     sb.append("    href: ").append(toIndentedString(href)).append("\n");
+    sb.append("    warnings: ").append(toIndentedString(warnings)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

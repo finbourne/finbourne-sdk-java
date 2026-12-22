@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **version** | [**Version**](Version.md) |  | [optional] [default to Version]
 **legs** | [**List&lt;InstrumentPaymentDiaryLeg&gt;**](InstrumentPaymentDiaryLeg.md) | Aggregated sets of Cashflows. | [optional] [default to List<InstrumentPaymentDiaryLeg>]
 **href** | [**URI**](URI.md) | The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime. | [optional] [default to URI]
+**warnings** | [**List&lt;Warning&gt;**](Warning.md) |  | [optional] [default to List<Warning>]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]
 
 ```java
@@ -26,6 +27,7 @@ import java.net.URI;
 Version version = new Version();
 @javax.annotation.Nullable List<InstrumentPaymentDiaryLeg> legs = new List<InstrumentPaymentDiaryLeg>();
 @javax.annotation.Nullable URI href = URI.create("http://example.com/href");
+@javax.annotation.Nullable List<Warning> warnings = new List<Warning>();
 @javax.annotation.Nullable List<Link> links = new List<Link>();
 
 
@@ -36,6 +38,7 @@ InstrumentPaymentDiary instrumentPaymentDiaryInstance = new InstrumentPaymentDia
     .version(version)
     .legs(legs)
     .href(href)
+    .warnings(warnings)
     .links(links);
 ```
 

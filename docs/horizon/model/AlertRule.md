@@ -7,7 +7,7 @@ An alert rule on an integration instance. Finbourne.Horizon.Integrations.Web.Dto
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | **String** | The rule type (Allowed: MustStartBy, CompleteBy, MaxDuration, FailedAfterRetries, ConsecutiveFailures, MinimumRecords, FailedOrSkipped, Stale, DisabledOrUnscheduled, SchemaChanged) | [default to String]
-**severity** | **String** | The severity alerts from this rule are raised at (Allowed: Critical, High, Medium, Low, Informational). Critical pages on-call for a client-facing outage. High needs action today. Medium is a missed or late run. Low is an overrun or record-count check. Informational never pages. Defaults per type when omitted are Medium for MustStartBy, CompleteBy, FailedAfterRetries and Stale, High for ConsecutiveFailures and DisabledOrUnscheduled and SchemaChanged, and Low for MaxDuration, MinimumRecords and FailedOrSkipped. | [optional] [default to String]
+**severity** | **Integer** | The severity alerts from this rule are raised at, as a whole number: 1 Critical (pages on-call for a client-facing outage), 2 High (needs action today), 3 Medium (a missed or late run), 4 Low (an overrun or record-count check), 5 Informational (never pages). Optional: when omitted, the rule type&#39;s default applies, Medium for MustStartBy, CompleteBy, FailedAfterRetries and Stale; High for ConsecutiveFailures, DisabledOrUnscheduled and SchemaChanged; Low for MaxDuration, MinimumRecords and FailedOrSkipped. | [optional] [default to Integer]
 **timeOfDay** | **String** | MustStartBy and CompleteBy. The local time of day, as HH:mm, that is the deadline. Either this or AfterScheduleMinutes. | [optional] [default to String]
 **timeZone** | **String** | MustStartBy and CompleteBy. The IANA or Windows time zone id that TimeOfDay is expressed in. The schedule&#39;s zone when omitted. | [optional] [default to String]
 **daysOfWeek** | **List&lt;String&gt;** | MustStartBy and CompleteBy. The days the rule applies on, by name (e.g. Monday). Every day when omitted. | [optional] [default to List<String>]
@@ -45,7 +45,7 @@ import java.lang.System;
 import java.net.URI;
 
 String type = "example type";
-@javax.annotation.Nullable String severity = "example severity";
+@javax.annotation.Nullable Integer severity = new Integer("100.00");
 @javax.annotation.Nullable String timeOfDay = "example timeOfDay";
 @javax.annotation.Nullable String timeZone = "example timeZone";
 @javax.annotation.Nullable List<String> daysOfWeek = new List<String>();
