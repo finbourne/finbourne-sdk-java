@@ -134,7 +134,7 @@ public class AggregateRuleValues {
   }
 
   /**
-   * The unsigned size of the difference: ABS(leftValue - rightValue) for a number, the Levenshtein distance for a string, days for a date, 0 or 1 for a boolean. Null if neither side has a value.
+   * The unsigned size of the difference: ABS(leftValue - rightValue) for a number, the Levenshtein distance for a string, days for a date, 0 or 1 for a boolean.
    * @return difference
    */
   @javax.annotation.Nullable
