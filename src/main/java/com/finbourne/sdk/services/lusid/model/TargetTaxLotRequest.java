@@ -14,6 +14,7 @@ package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.ChargeableGainsTakeOn;
 import com.finbourne.sdk.services.lusid.model.CurrencyAndAmount;
+import com.finbourne.sdk.services.lusid.model.WashSaleTakeOn;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
@@ -53,7 +54,8 @@ import com.finbourne.sdk.JSON;
   TargetTaxLotRequest.JSON_PROPERTY_VARIATION_MARGIN_ACCRUED_PORTFOLIO_CCY,
   TargetTaxLotRequest.JSON_PROPERTY_BALANCE,
   TargetTaxLotRequest.JSON_PROPERTY_ACCRUED_INTEREST,
-  TargetTaxLotRequest.JSON_PROPERTY_SUPPLIED_EFFECTIVE_YIELD
+  TargetTaxLotRequest.JSON_PROPERTY_SUPPLIED_EFFECTIVE_YIELD,
+  TargetTaxLotRequest.JSON_PROPERTY_WASH_SALE_TAKE_ON
 })
 
 public class TargetTaxLotRequest {
@@ -141,6 +143,11 @@ public class TargetTaxLotRequest {
   @JsonProperty(JSON_PROPERTY_SUPPLIED_EFFECTIVE_YIELD)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal suppliedEffectiveYield;
+
+  public static final String JSON_PROPERTY_WASH_SALE_TAKE_ON = "washSaleTakeOn";
+  @JsonProperty(JSON_PROPERTY_WASH_SALE_TAKE_ON)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private WashSaleTakeOn washSaleTakeOn;
 
   public TargetTaxLotRequest() {
   }
@@ -468,6 +475,25 @@ public class TargetTaxLotRequest {
   }
 
 
+  public TargetTaxLotRequest washSaleTakeOn(WashSaleTakeOn washSaleTakeOn) {
+    this.washSaleTakeOn = washSaleTakeOn;
+    return this;
+  }
+
+  /**
+   * Get washSaleTakeOn
+   * @return washSaleTakeOn
+   */
+  @javax.annotation.Nullable
+  public WashSaleTakeOn getWashSaleTakeOn() {
+    return washSaleTakeOn;
+  }
+
+  public void setWashSaleTakeOn(WashSaleTakeOn washSaleTakeOn) {
+    this.washSaleTakeOn = washSaleTakeOn;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -493,7 +519,8 @@ public class TargetTaxLotRequest {
         (this.variationMarginAccruedPortfolioCcy == null ? targetTaxLotRequest.variationMarginAccruedPortfolioCcy == null : (targetTaxLotRequest.variationMarginAccruedPortfolioCcy != null && this.variationMarginAccruedPortfolioCcy.compareTo(targetTaxLotRequest.getVariationMarginAccruedPortfolioCcy()) == 0)) &&
         (this.balance == null ? targetTaxLotRequest.balance == null : (targetTaxLotRequest.balance != null && this.balance.compareTo(targetTaxLotRequest.getBalance()) == 0)) &&
         (this.accruedInterest == null ? targetTaxLotRequest.accruedInterest == null : (targetTaxLotRequest.accruedInterest != null && this.accruedInterest.compareTo(targetTaxLotRequest.getAccruedInterest()) == 0)) &&
-        (this.suppliedEffectiveYield == null ? targetTaxLotRequest.suppliedEffectiveYield == null : (targetTaxLotRequest.suppliedEffectiveYield != null && this.suppliedEffectiveYield.compareTo(targetTaxLotRequest.getSuppliedEffectiveYield()) == 0));
+        (this.suppliedEffectiveYield == null ? targetTaxLotRequest.suppliedEffectiveYield == null : (targetTaxLotRequest.suppliedEffectiveYield != null && this.suppliedEffectiveYield.compareTo(targetTaxLotRequest.getSuppliedEffectiveYield()) == 0)) &&
+        Objects.equals(this.washSaleTakeOn, targetTaxLotRequest.washSaleTakeOn);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -502,7 +529,7 @@ public class TargetTaxLotRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(units, cost, portfolioCost, price, purchaseDate, settlementDate, notionalCost, variationMargin, variationMarginPortfolioCcy, amortisedCost, currentFace, chargeableGainsTakeOn, variationMarginAccrued, variationMarginAccruedPortfolioCcy, balance, accruedInterest, suppliedEffectiveYield);
+    return Objects.hash(units, cost, portfolioCost, price, purchaseDate, settlementDate, notionalCost, variationMargin, variationMarginPortfolioCcy, amortisedCost, currentFace, chargeableGainsTakeOn, variationMarginAccrued, variationMarginAccruedPortfolioCcy, balance, accruedInterest, suppliedEffectiveYield, washSaleTakeOn);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -533,6 +560,7 @@ public class TargetTaxLotRequest {
     sb.append("    balance: ").append(toIndentedString(balance)).append("\n");
     sb.append("    accruedInterest: ").append(toIndentedString(accruedInterest)).append("\n");
     sb.append("    suppliedEffectiveYield: ").append(toIndentedString(suppliedEffectiveYield)).append("\n");
+    sb.append("    washSaleTakeOn: ").append(toIndentedString(washSaleTakeOn)).append("\n");
     sb.append("}");
     return sb.toString();
   }

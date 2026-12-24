@@ -43,7 +43,8 @@ import com.finbourne.sdk.JSON;
   WithholdingTaxClaimYearEnd.JSON_PROPERTY_WRITTEN_OFF,
   WithholdingTaxClaimYearEnd.JSON_PROPERTY_OUTSTANDING,
   WithholdingTaxClaimYearEnd.JSON_PROPERTY_HELD,
-  WithholdingTaxClaimYearEnd.JSON_PROPERTY_WINDFALL
+  WithholdingTaxClaimYearEnd.JSON_PROPERTY_WINDFALL,
+  WithholdingTaxClaimYearEnd.JSON_PROPERTY_CORRECTED_SINCE
 })
 
 public class WithholdingTaxClaimYearEnd {
@@ -91,6 +92,11 @@ public class WithholdingTaxClaimYearEnd {
   @JsonProperty(JSON_PROPERTY_WINDFALL)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal windfall;
+
+  public static final String JSON_PROPERTY_CORRECTED_SINCE = "correctedSince";
+  @JsonProperty(JSON_PROPERTY_CORRECTED_SINCE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  private Boolean correctedSince;
 
   public WithholdingTaxClaimYearEnd() {
   }
@@ -266,6 +272,25 @@ public class WithholdingTaxClaimYearEnd {
   }
 
 
+  public WithholdingTaxClaimYearEnd correctedSince(Boolean correctedSince) {
+    this.correctedSince = correctedSince;
+    return this;
+  }
+
+  /**
+   * Whether the claim was corrected since the year-end: true when the claim at the year-end datetime, read at the asAt of the list, differs from what the year-end reported in claim amount, received, written off, held or windfall. A dividend that the year-end reported in the claim and that is in no claim now also counts. A booking that is dated after the year-end is in neither, so it is not a correction.
+   * @return correctedSince
+   */
+  @javax.annotation.Nonnull
+  public Boolean getCorrectedSince() {
+    return correctedSince;
+  }
+
+  public void setCorrectedSince(Boolean correctedSince) {
+    this.correctedSince = correctedSince;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -283,7 +308,8 @@ public class WithholdingTaxClaimYearEnd {
         (this.writtenOff == null ? withholdingTaxClaimYearEnd.writtenOff == null : (withholdingTaxClaimYearEnd.writtenOff != null && this.writtenOff.compareTo(withholdingTaxClaimYearEnd.getWrittenOff()) == 0)) &&
         (this.outstanding == null ? withholdingTaxClaimYearEnd.outstanding == null : (withholdingTaxClaimYearEnd.outstanding != null && this.outstanding.compareTo(withholdingTaxClaimYearEnd.getOutstanding()) == 0)) &&
         (this.held == null ? withholdingTaxClaimYearEnd.held == null : (withholdingTaxClaimYearEnd.held != null && this.held.compareTo(withholdingTaxClaimYearEnd.getHeld()) == 0)) &&
-        (this.windfall == null ? withholdingTaxClaimYearEnd.windfall == null : (withholdingTaxClaimYearEnd.windfall != null && this.windfall.compareTo(withholdingTaxClaimYearEnd.getWindfall()) == 0));
+        (this.windfall == null ? withholdingTaxClaimYearEnd.windfall == null : (withholdingTaxClaimYearEnd.windfall != null && this.windfall.compareTo(withholdingTaxClaimYearEnd.getWindfall()) == 0)) &&
+        Objects.equals(this.correctedSince, withholdingTaxClaimYearEnd.correctedSince);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -292,7 +318,7 @@ public class WithholdingTaxClaimYearEnd {
 
   @Override
  public int hashCode() {
-    return Objects.hash(effectiveAt, asAt, claimAmount, status, received, writtenOff, outstanding, held, windfall);
+    return Objects.hash(effectiveAt, asAt, claimAmount, status, received, writtenOff, outstanding, held, windfall, correctedSince);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -315,6 +341,7 @@ public class WithholdingTaxClaimYearEnd {
     sb.append("    outstanding: ").append(toIndentedString(outstanding)).append("\n");
     sb.append("    held: ").append(toIndentedString(held)).append("\n");
     sb.append("    windfall: ").append(toIndentedString(windfall)).append("\n");
+    sb.append("    correctedSince: ").append(toIndentedString(correctedSince)).append("\n");
     sb.append("}");
     return sb.toString();
   }

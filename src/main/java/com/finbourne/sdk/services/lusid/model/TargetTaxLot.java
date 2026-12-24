@@ -14,6 +14,7 @@ package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.ChargeableGainsTakeOn;
 import com.finbourne.sdk.services.lusid.model.CurrencyAndAmount;
+import com.finbourne.sdk.services.lusid.model.WashSaleTakeOn;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
@@ -53,7 +54,8 @@ import com.finbourne.sdk.JSON;
   TargetTaxLot.JSON_PROPERTY_VARIATION_MARGIN_ACCRUED_PORTFOLIO_CCY,
   TargetTaxLot.JSON_PROPERTY_BALANCE,
   TargetTaxLot.JSON_PROPERTY_ACCRUED_INTEREST,
-  TargetTaxLot.JSON_PROPERTY_SUPPLIED_EFFECTIVE_YIELD
+  TargetTaxLot.JSON_PROPERTY_SUPPLIED_EFFECTIVE_YIELD,
+  TargetTaxLot.JSON_PROPERTY_WASH_SALE_TAKE_ON
 })
 
 public class TargetTaxLot {
@@ -141,6 +143,11 @@ public class TargetTaxLot {
   @JsonProperty(JSON_PROPERTY_SUPPLIED_EFFECTIVE_YIELD)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal suppliedEffectiveYield;
+
+  public static final String JSON_PROPERTY_WASH_SALE_TAKE_ON = "washSaleTakeOn";
+  @JsonProperty(JSON_PROPERTY_WASH_SALE_TAKE_ON)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private WashSaleTakeOn washSaleTakeOn;
 
   public TargetTaxLot() {
   }
@@ -468,6 +475,25 @@ public class TargetTaxLot {
   }
 
 
+  public TargetTaxLot washSaleTakeOn(WashSaleTakeOn washSaleTakeOn) {
+    this.washSaleTakeOn = washSaleTakeOn;
+    return this;
+  }
+
+  /**
+   * Get washSaleTakeOn
+   * @return washSaleTakeOn
+   */
+  @javax.annotation.Nullable
+  public WashSaleTakeOn getWashSaleTakeOn() {
+    return washSaleTakeOn;
+  }
+
+  public void setWashSaleTakeOn(WashSaleTakeOn washSaleTakeOn) {
+    this.washSaleTakeOn = washSaleTakeOn;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -493,7 +519,8 @@ public class TargetTaxLot {
         (this.variationMarginAccruedPortfolioCcy == null ? targetTaxLot.variationMarginAccruedPortfolioCcy == null : (targetTaxLot.variationMarginAccruedPortfolioCcy != null && this.variationMarginAccruedPortfolioCcy.compareTo(targetTaxLot.getVariationMarginAccruedPortfolioCcy()) == 0)) &&
         (this.balance == null ? targetTaxLot.balance == null : (targetTaxLot.balance != null && this.balance.compareTo(targetTaxLot.getBalance()) == 0)) &&
         (this.accruedInterest == null ? targetTaxLot.accruedInterest == null : (targetTaxLot.accruedInterest != null && this.accruedInterest.compareTo(targetTaxLot.getAccruedInterest()) == 0)) &&
-        (this.suppliedEffectiveYield == null ? targetTaxLot.suppliedEffectiveYield == null : (targetTaxLot.suppliedEffectiveYield != null && this.suppliedEffectiveYield.compareTo(targetTaxLot.getSuppliedEffectiveYield()) == 0));
+        (this.suppliedEffectiveYield == null ? targetTaxLot.suppliedEffectiveYield == null : (targetTaxLot.suppliedEffectiveYield != null && this.suppliedEffectiveYield.compareTo(targetTaxLot.getSuppliedEffectiveYield()) == 0)) &&
+        Objects.equals(this.washSaleTakeOn, targetTaxLot.washSaleTakeOn);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -502,7 +529,7 @@ public class TargetTaxLot {
 
   @Override
  public int hashCode() {
-    return Objects.hash(units, cost, portfolioCost, price, purchaseDate, settlementDate, notionalCost, variationMargin, variationMarginPortfolioCcy, amortisedCost, currentFace, chargeableGainsTakeOn, variationMarginAccrued, variationMarginAccruedPortfolioCcy, balance, accruedInterest, suppliedEffectiveYield);
+    return Objects.hash(units, cost, portfolioCost, price, purchaseDate, settlementDate, notionalCost, variationMargin, variationMarginPortfolioCcy, amortisedCost, currentFace, chargeableGainsTakeOn, variationMarginAccrued, variationMarginAccruedPortfolioCcy, balance, accruedInterest, suppliedEffectiveYield, washSaleTakeOn);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -533,6 +560,7 @@ public class TargetTaxLot {
     sb.append("    balance: ").append(toIndentedString(balance)).append("\n");
     sb.append("    accruedInterest: ").append(toIndentedString(accruedInterest)).append("\n");
     sb.append("    suppliedEffectiveYield: ").append(toIndentedString(suppliedEffectiveYield)).append("\n");
+    sb.append("    washSaleTakeOn: ").append(toIndentedString(washSaleTakeOn)).append("\n");
     sb.append("}");
     return sb.toString();
   }

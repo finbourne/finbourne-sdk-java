@@ -61,6 +61,7 @@ import com.finbourne.sdk.JSON;
   CashFlowDetail.JSON_PROPERTY_TRADE_TO_REPORT_CURRENCY_RATE,
   CashFlowDetail.JSON_PROPERTY_FX_RATE_TYPE_APPLIED,
   CashFlowDetail.JSON_PROPERTY_SUB_HOLDING_KEYS,
+  CashFlowDetail.JSON_PROPERTY_CONTRACTUAL_DATE,
   CashFlowDetail.JSON_PROPERTY_LINKS
 })
 
@@ -154,6 +155,11 @@ public class CashFlowDetail {
   @JsonProperty(JSON_PROPERTY_SUB_HOLDING_KEYS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Map<String, PerpetualProperty> subHoldingKeys;
+
+  public static final String JSON_PROPERTY_CONTRACTUAL_DATE = "contractualDate";
+  @JsonProperty(JSON_PROPERTY_CONTRACTUAL_DATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OffsetDateTime contractualDate;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   @JsonProperty(JSON_PROPERTY_LINKS)
@@ -513,6 +519,25 @@ public class CashFlowDetail {
   }
 
 
+  public CashFlowDetail contractualDate(OffsetDateTime contractualDate) {
+    this.contractualDate = contractualDate;
+    return this;
+  }
+
+  /**
+   * The date the cashflow is contractually due, present only when a scenario&#39;s cash flow rule delayed its payment; PaymentDate is then the delayed date.
+   * @return contractualDate
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getContractualDate() {
+    return contractualDate;
+  }
+
+  public void setContractualDate(OffsetDateTime contractualDate) {
+    this.contractualDate = contractualDate;
+  }
+
+
   public CashFlowDetail links(List<Link> links) {
     this.links = links;
     return this;
@@ -567,6 +592,7 @@ public class CashFlowDetail {
         (this.tradeToReportCurrencyRate == null ? cashFlowDetail.tradeToReportCurrencyRate == null : (cashFlowDetail.tradeToReportCurrencyRate != null && this.tradeToReportCurrencyRate.compareTo(cashFlowDetail.getTradeToReportCurrencyRate()) == 0)) &&
         Objects.equals(this.fxRateTypeApplied, cashFlowDetail.fxRateTypeApplied) &&
         Objects.equals(this.subHoldingKeys, cashFlowDetail.subHoldingKeys) &&
+        Objects.equals(this.contractualDate, cashFlowDetail.contractualDate) &&
         Objects.equals(this.links, cashFlowDetail.links);
   }
 
@@ -576,7 +602,7 @@ public class CashFlowDetail {
 
   @Override
  public int hashCode() {
-    return Objects.hash(paymentDate, amount, sourceType, instrumentId, instrumentDisplayName, transactionId, portfolioId, flowType, movementName, grossAmount, haircutFraction, netAmount, haircutRuleApplied, error, reportCurrencyAmount, tradeToReportCurrencyRate, fxRateTypeApplied, subHoldingKeys, links);
+    return Objects.hash(paymentDate, amount, sourceType, instrumentId, instrumentDisplayName, transactionId, portfolioId, flowType, movementName, grossAmount, haircutFraction, netAmount, haircutRuleApplied, error, reportCurrencyAmount, tradeToReportCurrencyRate, fxRateTypeApplied, subHoldingKeys, contractualDate, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -608,6 +634,7 @@ public class CashFlowDetail {
     sb.append("    tradeToReportCurrencyRate: ").append(toIndentedString(tradeToReportCurrencyRate)).append("\n");
     sb.append("    fxRateTypeApplied: ").append(toIndentedString(fxRateTypeApplied)).append("\n");
     sb.append("    subHoldingKeys: ").append(toIndentedString(subHoldingKeys)).append("\n");
+    sb.append("    contractualDate: ").append(toIndentedString(contractualDate)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();

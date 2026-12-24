@@ -54,7 +54,8 @@ import com.finbourne.sdk.JSON;
   ExecutionRequest.JSON_PROPERTY_SETTLEMENT_CURRENCY,
   ExecutionRequest.JSON_PROPERTY_SETTLEMENT_CURRENCY_FX_RATE,
   ExecutionRequest.JSON_PROPERTY_COUNTERPARTY,
-  ExecutionRequest.JSON_PROPERTY_AVERAGE_PRICE
+  ExecutionRequest.JSON_PROPERTY_AVERAGE_PRICE,
+  ExecutionRequest.JSON_PROPERTY_AMOUNT
 })
 
 public class ExecutionRequest {
@@ -132,6 +133,11 @@ public class ExecutionRequest {
   @JsonProperty(JSON_PROPERTY_AVERAGE_PRICE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal averagePrice;
+
+  public static final String JSON_PROPERTY_AMOUNT = "amount";
+  @JsonProperty(JSON_PROPERTY_AMOUNT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal amount;
 
   public ExecutionRequest() {
   }
@@ -437,6 +443,25 @@ public class ExecutionRequest {
   }
 
 
+  public ExecutionRequest amount(java.math.BigDecimal amount) {
+    this.amount = amount;
+    return this;
+  }
+
+  /**
+   * The value executed, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the execution&#39;s value.
+   * @return amount
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getAmount() {
+    return amount;
+  }
+
+  public void setAmount(java.math.BigDecimal amount) {
+    this.amount = amount;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -460,7 +485,8 @@ public class ExecutionRequest {
         Objects.equals(this.settlementCurrency, executionRequest.settlementCurrency) &&
         (this.settlementCurrencyFxRate == null ? executionRequest.settlementCurrencyFxRate == null : (executionRequest.settlementCurrencyFxRate != null && this.settlementCurrencyFxRate.compareTo(executionRequest.getSettlementCurrencyFxRate()) == 0)) &&
         Objects.equals(this.counterparty, executionRequest.counterparty) &&
-        (this.averagePrice == null ? executionRequest.averagePrice == null : (executionRequest.averagePrice != null && this.averagePrice.compareTo(executionRequest.getAveragePrice()) == 0));
+        (this.averagePrice == null ? executionRequest.averagePrice == null : (executionRequest.averagePrice != null && this.averagePrice.compareTo(executionRequest.getAveragePrice()) == 0)) &&
+        (this.amount == null ? executionRequest.amount == null : (executionRequest.amount != null && this.amount.compareTo(executionRequest.getAmount()) == 0));
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -469,7 +495,7 @@ public class ExecutionRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(id, placementId, properties, instrumentIdentifiers, quantity, state, side, type, createdDate, settlementDate, price, settlementCurrency, settlementCurrencyFxRate, counterparty, averagePrice);
+    return Objects.hash(id, placementId, properties, instrumentIdentifiers, quantity, state, side, type, createdDate, settlementDate, price, settlementCurrency, settlementCurrencyFxRate, counterparty, averagePrice, amount);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -498,6 +524,7 @@ public class ExecutionRequest {
     sb.append("    settlementCurrencyFxRate: ").append(toIndentedString(settlementCurrencyFxRate)).append("\n");
     sb.append("    counterparty: ").append(toIndentedString(counterparty)).append("\n");
     sb.append("    averagePrice: ").append(toIndentedString(averagePrice)).append("\n");
+    sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
     sb.append("}");
     return sb.toString();
   }

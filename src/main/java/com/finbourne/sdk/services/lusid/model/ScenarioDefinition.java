@@ -12,6 +12,8 @@
 
 package com.finbourne.sdk.services.lusid.model;
 
+import com.finbourne.sdk.services.lusid.model.LiquidityScheduleRow;
+import com.finbourne.sdk.services.lusid.model.ScenarioCashFlowRule;
 import com.finbourne.sdk.services.lusid.model.ScenarioShiftDefinition;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -43,7 +45,9 @@ import com.finbourne.sdk.JSON;
   ScenarioDefinition.JSON_PROPERTY_DESCRIPTION,
   ScenarioDefinition.JSON_PROPERTY_SHORT_CODE,
   ScenarioDefinition.JSON_PROPERTY_SCENARIO_TYPE,
-  ScenarioDefinition.JSON_PROPERTY_SHIFTS
+  ScenarioDefinition.JSON_PROPERTY_SHIFTS,
+  ScenarioDefinition.JSON_PROPERTY_CASH_FLOW_RULES,
+  ScenarioDefinition.JSON_PROPERTY_LIQUIDITY_SCHEDULE
 })
 
 public class ScenarioDefinition {
@@ -81,6 +85,16 @@ public class ScenarioDefinition {
   @JsonProperty(JSON_PROPERTY_SHIFTS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<ScenarioShiftDefinition> shifts;
+
+  public static final String JSON_PROPERTY_CASH_FLOW_RULES = "cashFlowRules";
+  @JsonProperty(JSON_PROPERTY_CASH_FLOW_RULES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<ScenarioCashFlowRule> cashFlowRules;
+
+  public static final String JSON_PROPERTY_LIQUIDITY_SCHEDULE = "liquiditySchedule";
+  @JsonProperty(JSON_PROPERTY_LIQUIDITY_SCHEDULE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<LiquidityScheduleRow> liquiditySchedule;
 
   public ScenarioDefinition() {
   }
@@ -226,6 +240,60 @@ public class ScenarioDefinition {
   }
 
 
+  public ScenarioDefinition cashFlowRules(List<ScenarioCashFlowRule> cashFlowRules) {
+    this.cashFlowRules = cashFlowRules;
+    return this;
+  }
+
+  public ScenarioDefinition addCashFlowRulesItem(ScenarioCashFlowRule cashFlowRulesItem) {
+    if (this.cashFlowRules == null) {
+      this.cashFlowRules = new ArrayList<>();
+    }
+    this.cashFlowRules.add(cashFlowRulesItem);
+    return this;
+  }
+
+  /**
+   * What the scenario does to cash flows: a haircut, a delay of the payment date, or both. Rules are read in order and only the first rule that matches a cash flow applies to it. At most 200. Empty when not given.
+   * @return cashFlowRules
+   */
+  @javax.annotation.Nullable
+  public List<ScenarioCashFlowRule> getCashFlowRules() {
+    return cashFlowRules;
+  }
+
+  public void setCashFlowRules(List<ScenarioCashFlowRule> cashFlowRules) {
+    this.cashFlowRules = cashFlowRules;
+  }
+
+
+  public ScenarioDefinition liquiditySchedule(List<LiquidityScheduleRow> liquiditySchedule) {
+    this.liquiditySchedule = liquiditySchedule;
+    return this;
+  }
+
+  public ScenarioDefinition addLiquidityScheduleItem(LiquidityScheduleRow liquidityScheduleItem) {
+    if (this.liquiditySchedule == null) {
+      this.liquiditySchedule = new ArrayList<>();
+    }
+    this.liquiditySchedule.add(liquidityScheduleItem);
+    return this;
+  }
+
+  /**
+   * How fast holdings can be sold or redeemed under the scenario. Rows are read in order and only the first row that matches a holding applies to it. At most 200. Empty when not given.
+   * @return liquiditySchedule
+   */
+  @javax.annotation.Nullable
+  public List<LiquidityScheduleRow> getLiquiditySchedule() {
+    return liquiditySchedule;
+  }
+
+  public void setLiquiditySchedule(List<LiquidityScheduleRow> liquiditySchedule) {
+    this.liquiditySchedule = liquiditySchedule;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -241,7 +309,9 @@ public class ScenarioDefinition {
         Objects.equals(this.description, scenarioDefinition.description) &&
         Objects.equals(this.shortCode, scenarioDefinition.shortCode) &&
         Objects.equals(this.scenarioType, scenarioDefinition.scenarioType) &&
-        Objects.equals(this.shifts, scenarioDefinition.shifts);
+        Objects.equals(this.shifts, scenarioDefinition.shifts) &&
+        Objects.equals(this.cashFlowRules, scenarioDefinition.cashFlowRules) &&
+        Objects.equals(this.liquiditySchedule, scenarioDefinition.liquiditySchedule);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -250,7 +320,7 @@ public class ScenarioDefinition {
 
   @Override
  public int hashCode() {
-    return Objects.hash(scope, code, displayName, description, shortCode, scenarioType, shifts);
+    return Objects.hash(scope, code, displayName, description, shortCode, scenarioType, shifts, cashFlowRules, liquiditySchedule);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -271,6 +341,8 @@ public class ScenarioDefinition {
     sb.append("    shortCode: ").append(toIndentedString(shortCode)).append("\n");
     sb.append("    scenarioType: ").append(toIndentedString(scenarioType)).append("\n");
     sb.append("    shifts: ").append(toIndentedString(shifts)).append("\n");
+    sb.append("    cashFlowRules: ").append(toIndentedString(cashFlowRules)).append("\n");
+    sb.append("    liquiditySchedule: ").append(toIndentedString(liquiditySchedule)).append("\n");
     sb.append("}");
     return sb.toString();
   }

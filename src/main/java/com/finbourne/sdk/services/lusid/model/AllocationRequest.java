@@ -59,7 +59,8 @@ import com.finbourne.sdk.JSON;
   AllocationRequest.JSON_PROPERTY_SETTLEMENT_CURRENCY_FX_RATE,
   AllocationRequest.JSON_PROPERTY_COUNTERPARTY,
   AllocationRequest.JSON_PROPERTY_EXECUTION_IDS,
-  AllocationRequest.JSON_PROPERTY_CUSTODIAN_ACCOUNT_ID
+  AllocationRequest.JSON_PROPERTY_CUSTODIAN_ACCOUNT_ID,
+  AllocationRequest.JSON_PROPERTY_AMOUNT
 })
 
 public class AllocationRequest {
@@ -152,6 +153,11 @@ public class AllocationRequest {
   @JsonProperty(JSON_PROPERTY_CUSTODIAN_ACCOUNT_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ResourceId custodianAccountId;
+
+  public static final String JSON_PROPERTY_AMOUNT = "amount";
+  @JsonProperty(JSON_PROPERTY_AMOUNT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal amount;
 
   public AllocationRequest() {
   }
@@ -530,6 +536,25 @@ public class AllocationRequest {
   }
 
 
+  public AllocationRequest amount(java.math.BigDecimal amount) {
+    this.amount = amount;
+    return this;
+  }
+
+  /**
+   * The value allocated, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the allocation&#39;s value and its booked total consideration.
+   * @return amount
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getAmount() {
+    return amount;
+  }
+
+  public void setAmount(java.math.BigDecimal amount) {
+    this.amount = amount;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -556,7 +581,8 @@ public class AllocationRequest {
         (this.settlementCurrencyFxRate == null ? allocationRequest.settlementCurrencyFxRate == null : (allocationRequest.settlementCurrencyFxRate != null && this.settlementCurrencyFxRate.compareTo(allocationRequest.getSettlementCurrencyFxRate()) == 0)) &&
         Objects.equals(this.counterparty, allocationRequest.counterparty) &&
         Objects.equals(this.executionIds, allocationRequest.executionIds) &&
-        Objects.equals(this.custodianAccountId, allocationRequest.custodianAccountId);
+        Objects.equals(this.custodianAccountId, allocationRequest.custodianAccountId) &&
+        (this.amount == null ? allocationRequest.amount == null : (allocationRequest.amount != null && this.amount.compareTo(allocationRequest.getAmount()) == 0));
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -565,7 +591,7 @@ public class AllocationRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(properties, instrumentIdentifiers, quantity, portfolioId, allocatedOrderId, id, placementIds, state, side, type, settlementDate, date, price, settlementCurrency, settlementCurrencyFxRate, counterparty, executionIds, custodianAccountId);
+    return Objects.hash(properties, instrumentIdentifiers, quantity, portfolioId, allocatedOrderId, id, placementIds, state, side, type, settlementDate, date, price, settlementCurrency, settlementCurrencyFxRate, counterparty, executionIds, custodianAccountId, amount);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -597,6 +623,7 @@ public class AllocationRequest {
     sb.append("    counterparty: ").append(toIndentedString(counterparty)).append("\n");
     sb.append("    executionIds: ").append(toIndentedString(executionIds)).append("\n");
     sb.append("    custodianAccountId: ").append(toIndentedString(custodianAccountId)).append("\n");
+    sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
     sb.append("}");
     return sb.toString();
   }

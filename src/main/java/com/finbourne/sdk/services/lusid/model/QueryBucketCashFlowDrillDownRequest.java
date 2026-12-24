@@ -57,7 +57,8 @@ import com.finbourne.sdk.JSON;
   QueryBucketCashFlowDrillDownRequest.JSON_PROPERTY_WINDOW_START,
   QueryBucketCashFlowDrillDownRequest.JSON_PROPERTY_STARTING_BALANCE,
   QueryBucketCashFlowDrillDownRequest.JSON_PROPERTY_BUCKETING_SCHEDULE,
-  QueryBucketCashFlowDrillDownRequest.JSON_PROPERTY_ROUNDING_METHOD
+  QueryBucketCashFlowDrillDownRequest.JSON_PROPERTY_ROUNDING_METHOD,
+  QueryBucketCashFlowDrillDownRequest.JSON_PROPERTY_SCENARIO
 })
 
 public class QueryBucketCashFlowDrillDownRequest {
@@ -145,6 +146,11 @@ public class QueryBucketCashFlowDrillDownRequest {
   @JsonProperty(JSON_PROPERTY_ROUNDING_METHOD)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String roundingMethod;
+
+  public static final String JSON_PROPERTY_SCENARIO = "scenario";
+  @JsonProperty(JSON_PROPERTY_SCENARIO)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private ResourceId scenario;
 
   public QueryBucketCashFlowDrillDownRequest() {
   }
@@ -488,6 +494,25 @@ public class QueryBucketCashFlowDrillDownRequest {
   }
 
 
+  public QueryBucketCashFlowDrillDownRequest scenario(ResourceId scenario) {
+    this.scenario = scenario;
+    return this;
+  }
+
+  /**
+   * Get scenario
+   * @return scenario
+   */
+  @javax.annotation.Nullable
+  public ResourceId getScenario() {
+    return scenario;
+  }
+
+  public void setScenario(ResourceId scenario) {
+    this.scenario = scenario;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -513,7 +538,8 @@ public class QueryBucketCashFlowDrillDownRequest {
         Objects.equals(this.windowStart, queryBucketCashFlowDrillDownRequest.windowStart) &&
         Objects.equals(this.startingBalance, queryBucketCashFlowDrillDownRequest.startingBalance) &&
         Objects.equals(this.bucketingSchedule, queryBucketCashFlowDrillDownRequest.bucketingSchedule) &&
-        Objects.equals(this.roundingMethod, queryBucketCashFlowDrillDownRequest.roundingMethod);
+        Objects.equals(this.roundingMethod, queryBucketCashFlowDrillDownRequest.roundingMethod) &&
+        Objects.equals(this.scenario, queryBucketCashFlowDrillDownRequest.scenario);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -522,7 +548,7 @@ public class QueryBucketCashFlowDrillDownRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(asAt, bucketStart, bucketEnd, startInclusive, endInclusive, portfolioEntityIds, effectiveAt, recipeId, reportCurrency, excludeUnsettledTrades, haircutRules, cashType, fxRateType, windowStart, startingBalance, bucketingSchedule, roundingMethod);
+    return Objects.hash(asAt, bucketStart, bucketEnd, startInclusive, endInclusive, portfolioEntityIds, effectiveAt, recipeId, reportCurrency, excludeUnsettledTrades, haircutRules, cashType, fxRateType, windowStart, startingBalance, bucketingSchedule, roundingMethod, scenario);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -553,6 +579,7 @@ public class QueryBucketCashFlowDrillDownRequest {
     sb.append("    startingBalance: ").append(toIndentedString(startingBalance)).append("\n");
     sb.append("    bucketingSchedule: ").append(toIndentedString(bucketingSchedule)).append("\n");
     sb.append("    roundingMethod: ").append(toIndentedString(roundingMethod)).append("\n");
+    sb.append("    scenario: ").append(toIndentedString(scenario)).append("\n");
     sb.append("}");
     return sb.toString();
   }

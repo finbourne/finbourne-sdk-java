@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **balance** | **java.math.BigDecimal** | The balance of the tax-lot in the settlement currency. Only used for a position in a FlexibleDeposit or a standalone FlexibleLoan, where the balance of the tax-lot is set, or adjusted, to this value. If populated for any other instrument, the value is ignored. | [optional] [default to java.math.BigDecimal]
 **accruedInterest** | **java.math.BigDecimal** | The accrued interest of the tax-lot at the start of the effective date, in the settlement currency. Only used for a position in a FlexibleDeposit or a standalone FlexibleLoan, where the accrued interest of the tax-lot is set, or adjusted, to this value. If populated for any other instrument, the value is ignored. | [optional] [default to java.math.BigDecimal]
 **suppliedEffectiveYield** | **java.math.BigDecimal** | The effective yield of the tax-lot, as an annual rate compounded on the bond&#39;s coupon frequency, for example 0.05 for 5%. If supplied, the tax-lot&#39;s cost is amortised at this yield from the adjustment date forward, in place of the yield LUSID solves, and any balance the yield leaves is recognised on the date the amortisation runs to; if not supplied, a tax-lot that already has a supplied effective yield keeps it. A yield supplied before a call or put date the tax-lot is amortised to ends with that date, after which the cost is amortised at the yield LUSID solves unless a yield is supplied on or after that date; a yield supplied on or after that date, whether or not its value has changed, is used from the day after it is supplied towards the next call, put or maturity. A valuation on the date of an adjustment that carries a yield reports no amortisation diagnostics for the tax-lot, because the tax-lot is stated on that date; this shows on a call or put date where the yield is restated, on the date a corrected yield arrives and on a take-on date. | [optional] [default to java.math.BigDecimal]
+**washSaleTakeOn** | [**WashSaleTakeOn**](WashSaleTakeOn.md) |  | [optional] [default to WashSaleTakeOn]
 
 ```java
 import com.finbourne.sdk.services.lusid.model.TargetTaxLotRequest;
@@ -46,6 +47,7 @@ ChargeableGainsTakeOn chargeableGainsTakeOn = new ChargeableGainsTakeOn();
 @javax.annotation.Nullable java.math.BigDecimal balance = new java.math.BigDecimal("100.00");
 @javax.annotation.Nullable java.math.BigDecimal accruedInterest = new java.math.BigDecimal("100.00");
 @javax.annotation.Nullable java.math.BigDecimal suppliedEffectiveYield = new java.math.BigDecimal("100.00");
+WashSaleTakeOn washSaleTakeOn = new WashSaleTakeOn();
 
 
 TargetTaxLotRequest targetTaxLotRequestInstance = new TargetTaxLotRequest()
@@ -65,7 +67,8 @@ TargetTaxLotRequest targetTaxLotRequestInstance = new TargetTaxLotRequest()
     .variationMarginAccruedPortfolioCcy(variationMarginAccruedPortfolioCcy)
     .balance(balance)
     .accruedInterest(accruedInterest)
-    .suppliedEffectiveYield(suppliedEffectiveYield);
+    .suppliedEffectiveYield(suppliedEffectiveYield)
+    .washSaleTakeOn(washSaleTakeOn);
 ```
 
 

@@ -68,6 +68,7 @@ import com.finbourne.sdk.services.lusid.model.PagedResourceListOfFee;
 import com.finbourne.sdk.services.lusid.model.PagedResourceListOfFund;
 import com.finbourne.sdk.services.lusid.model.PagedResourceListOfFundCalendarEntries;
 import com.finbourne.sdk.services.lusid.model.PagedResourceListOfFundCalendarEntry;
+import com.finbourne.sdk.services.lusid.model.PagedResourceListOfPartnerAllocationTableSummary;
 import com.finbourne.sdk.services.lusid.model.PagedResourceListOfTaxChange;
 import com.finbourne.sdk.services.lusid.model.PagedResourceListOfTaxCostRecord;
 import com.finbourne.sdk.services.lusid.model.PagedResourceListOfValuationPointInstrument;
@@ -75,6 +76,10 @@ import com.finbourne.sdk.services.lusid.model.PagedResourceListOfValuationPointI
 import com.finbourne.sdk.services.lusid.model.PagedResourceListOfValuationPointOverview;
 import com.finbourne.sdk.services.lusid.model.PartnerAllocationRunRequest;
 import com.finbourne.sdk.services.lusid.model.PartnerAllocationRunResult;
+import com.finbourne.sdk.services.lusid.model.PartnerAllocationTable;
+import com.finbourne.sdk.services.lusid.model.PartnerAllocationTableContentRequest;
+import com.finbourne.sdk.services.lusid.model.PartnerAllocationTableDryRunResult;
+import com.finbourne.sdk.services.lusid.model.PartnerAllocationTableRequest;
 import com.finbourne.sdk.services.lusid.model.PartnerCapitalAccount;
 import com.finbourne.sdk.services.lusid.model.PartnerPerformance;
 import com.finbourne.sdk.services.lusid.model.PartnerStatement;
@@ -2384,7 +2389,7 @@ public class FundsApi {
         Object localVarPostBody = taxReturnTransitionRequest;
 
         // create path and map variables
-        String localVarPath = "/api/api/funds/{scope}/{code}/tax/return/advance"
+        String localVarPath = "/api/api/funds/{scope}/{code}/tax/return/$advance"
             .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
             .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
 
@@ -2768,7 +2773,7 @@ public class FundsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/api/api/funds/{scope}/{code}/valuationpoints/{diaryEntryCode}/tax/provision/approve"
+        String localVarPath = "/api/api/funds/{scope}/{code}/valuationpoints/{diaryEntryCode}/tax/provision/$approve"
             .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
             .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()))
             .replace("{" + "diaryEntryCode" + "}", localVarApiClient.escapeString(diaryEntryCode.toString()));
@@ -5520,6 +5525,350 @@ public class FundsApi {
         return new APIcreateFundV2Request(scope, fundDefinitionRequest);
     }
     /**
+     * Build call for createPartnerAllocationTable
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param partnerAllocationTableRequest The table: its code, its period, its declarations of completeness and its rows. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The newly created partner allocation table. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest createPartnerAllocationTableCall(String scope, String code, PartnerAllocationTableRequest partnerAllocationTableRequest, final ApiCallback _callback) throws ApiException {
+        return createPartnerAllocationTableCall(scope, code, partnerAllocationTableRequest,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for createPartnerAllocationTable. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The scope of the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param partnerAllocationTableRequest The table: its code, its period, its declarations of completeness and its rows. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The newly created partner allocation table. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest createPartnerAllocationTableCall(String scope, String code, PartnerAllocationTableRequest partnerAllocationTableRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = partnerAllocationTableRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/api/funds/{scope}/{code}/partnerallocationtables"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest createPartnerAllocationTableValidateBeforeCall(String scope, String code, PartnerAllocationTableRequest partnerAllocationTableRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling createPartnerAllocationTable(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling createPartnerAllocationTable(Async)");
+        }
+
+        // verify the required parameter 'partnerAllocationTableRequest' is set
+        if (partnerAllocationTableRequest == null) {
+            throw new ApiException("Missing the required parameter 'partnerAllocationTableRequest' when calling createPartnerAllocationTable(Async)");
+        }
+
+        return createPartnerAllocationTableCall(scope, code, partnerAllocationTableRequest, _callback, opts);
+
+    }
+
+    /**
+     * [EARLY ACCESS] CreatePartnerAllocationTable: [EXPERIMENTAL] CreatePartnerAllocationTable: Supply a partner allocation table for a period of the Fund.
+     * Store the amounts of one period&#39;s profit and loss that each investor record takes exactly, bucket by bucket.  The table is created a Draft at version 1, and is identified by the scope of the Fund and the code in the  request. A Fund has one table for a period, so a second table for the same period is refused. Nothing is  allocated or booked.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param partnerAllocationTableRequest The table: its code, its period, its declarations of completeness and its rows. (required)
+     * @return ApiResponse&lt;PartnerAllocationTable&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The newly created partner allocation table. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<PartnerAllocationTable> createPartnerAllocationTableWithHttpInfo(String scope, String code, PartnerAllocationTableRequest partnerAllocationTableRequest) throws ApiException {
+        HttpRequest localVarCall = createPartnerAllocationTableValidateBeforeCall(scope, code, partnerAllocationTableRequest, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<PartnerAllocationTable>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] CreatePartnerAllocationTable: [EXPERIMENTAL] CreatePartnerAllocationTable: Supply a partner allocation table for a period of the Fund.
+     * Store the amounts of one period&#39;s profit and loss that each investor record takes exactly, bucket by bucket.  The table is created a Draft at version 1, and is identified by the scope of the Fund and the code in the  request. A Fund has one table for a period, so a second table for the same period is refused. Nothing is  allocated or booked.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param partnerAllocationTableRequest The table: its code, its period, its declarations of completeness and its rows. (required)
+     * @return ApiResponse&lt;PartnerAllocationTable&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The newly created partner allocation table. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<PartnerAllocationTable> createPartnerAllocationTableWithHttpInfo(String scope, String code, PartnerAllocationTableRequest partnerAllocationTableRequest, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = createPartnerAllocationTableValidateBeforeCall(scope, code, partnerAllocationTableRequest, null, opts);
+        Type localVarReturnType = new TypeReference<PartnerAllocationTable>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] CreatePartnerAllocationTable: [EXPERIMENTAL] CreatePartnerAllocationTable: Supply a partner allocation table for a period of the Fund. (asynchronously)
+     * Store the amounts of one period&#39;s profit and loss that each investor record takes exactly, bucket by bucket.  The table is created a Draft at version 1, and is identified by the scope of the Fund and the code in the  request. A Fund has one table for a period, so a second table for the same period is refused. Nothing is  allocated or booked.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param partnerAllocationTableRequest The table: its code, its period, its declarations of completeness and its rows. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The newly created partner allocation table. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void createPartnerAllocationTableAsync(String scope, String code, PartnerAllocationTableRequest partnerAllocationTableRequest, final ApiCallback<PartnerAllocationTable> _callback) throws ApiException {
+
+        HttpRequest localVarCall = createPartnerAllocationTableValidateBeforeCall(scope, code, partnerAllocationTableRequest, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<PartnerAllocationTable>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EARLY ACCESS] CreatePartnerAllocationTable: [EXPERIMENTAL] CreatePartnerAllocationTable: Supply a partner allocation table for a period of the Fund. (asynchronously)
+     * Store the amounts of one period&#39;s profit and loss that each investor record takes exactly, bucket by bucket.  The table is created a Draft at version 1, and is identified by the scope of the Fund and the code in the  request. A Fund has one table for a period, so a second table for the same period is refused. Nothing is  allocated or booked.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param partnerAllocationTableRequest The table: its code, its period, its declarations of completeness and its rows. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The newly created partner allocation table. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void createPartnerAllocationTableAsync(String scope, String code, PartnerAllocationTableRequest partnerAllocationTableRequest, final ApiCallback<PartnerAllocationTable> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = createPartnerAllocationTableValidateBeforeCall(scope, code, partnerAllocationTableRequest, _callback, opts);
+        Type localVarReturnType = new TypeReference<PartnerAllocationTable>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIcreatePartnerAllocationTableRequest {
+        private final String scope;
+        private final String code;
+        private final PartnerAllocationTableRequest partnerAllocationTableRequest;
+
+        private APIcreatePartnerAllocationTableRequest(String scope, String code, PartnerAllocationTableRequest partnerAllocationTableRequest) {
+            this.scope = scope;
+            this.code = code;
+            this.partnerAllocationTableRequest = partnerAllocationTableRequest;
+        }
+
+        /**
+         * Build call for createPartnerAllocationTable
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The newly created partner allocation table. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return createPartnerAllocationTableCall(scope, code, partnerAllocationTableRequest, _callback);
+        }
+
+        /**
+         * Execute createPartnerAllocationTable request
+         * @return PartnerAllocationTable
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The newly created partner allocation table. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PartnerAllocationTable execute() throws ApiException {
+            ApiResponse<PartnerAllocationTable> localVarResp = createPartnerAllocationTableWithHttpInfo(scope, code, partnerAllocationTableRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createPartnerAllocationTable request. Use any specified configuration options to override any other configuration for this request only.
+         * @return PartnerAllocationTable
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The newly created partner allocation table. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PartnerAllocationTable execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<PartnerAllocationTable> localVarResp = createPartnerAllocationTableWithHttpInfo(scope, code, partnerAllocationTableRequest, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createPartnerAllocationTable request with HTTP info returned
+         * @return ApiResponse&lt;PartnerAllocationTable&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The newly created partner allocation table. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PartnerAllocationTable> executeWithHttpInfo() throws ApiException {
+            return createPartnerAllocationTableWithHttpInfo(scope, code, partnerAllocationTableRequest);
+        }
+
+        /**
+         * Execute createPartnerAllocationTable request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;PartnerAllocationTable&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The newly created partner allocation table. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PartnerAllocationTable> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return createPartnerAllocationTableWithHttpInfo(scope, code, partnerAllocationTableRequest, opts);
+        }
+
+        /**
+         * Execute createPartnerAllocationTable request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The newly created partner allocation table. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<PartnerAllocationTable> _callback) throws ApiException {
+            createPartnerAllocationTableAsync(scope, code, partnerAllocationTableRequest, _callback);
+        }
+
+        /**
+         * Execute createPartnerAllocationTable request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The newly created partner allocation table. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<PartnerAllocationTable> _callback, ConfigurationOptions opts) throws ApiException {
+            createPartnerAllocationTableAsync(scope, code, partnerAllocationTableRequest, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] CreatePartnerAllocationTable: [EXPERIMENTAL] CreatePartnerAllocationTable: Supply a partner allocation table for a period of the Fund.
+     * Store the amounts of one period&#39;s profit and loss that each investor record takes exactly, bucket by bucket.  The table is created a Draft at version 1, and is identified by the scope of the Fund and the code in the  request. A Fund has one table for a period, so a second table for the same period is refused. Nothing is  allocated or booked.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param partnerAllocationTableRequest The table: its code, its period, its declarations of completeness and its rows. (required)
+     * @return APIcreatePartnerAllocationTableRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The newly created partner allocation table. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreatePartnerAllocationTableRequest createPartnerAllocationTable(String scope, String code, PartnerAllocationTableRequest partnerAllocationTableRequest) {
+        return new APIcreatePartnerAllocationTableRequest(scope, code, partnerAllocationTableRequest);
+    }
+    /**
      * Build call for createValuationPoint
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -8024,6 +8373,347 @@ public class FundsApi {
         return new APIdeleteNavActivityAdjustmentsRequest(scope, code, valuationPointCode, navActivityAdjustmentResponse);
     }
     /**
+     * Build call for deletePartnerAllocationTable
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param tableCode The code of the partner allocation table. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The datetime that the partner allocation table was deleted. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest deletePartnerAllocationTableCall(String scope, String code, String tableCode, final ApiCallback _callback) throws ApiException {
+        return deletePartnerAllocationTableCall(scope, code, tableCode,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for deletePartnerAllocationTable. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The scope of the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param tableCode The code of the partner allocation table. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The datetime that the partner allocation table was deleted. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest deletePartnerAllocationTableCall(String scope, String code, String tableCode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/api/funds/{scope}/{code}/partnerallocationtables/{tableCode}"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()))
+            .replace("{" + "tableCode" + "}", localVarApiClient.escapeString(tableCode.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest deletePartnerAllocationTableValidateBeforeCall(String scope, String code, String tableCode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling deletePartnerAllocationTable(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling deletePartnerAllocationTable(Async)");
+        }
+
+        // verify the required parameter 'tableCode' is set
+        if (tableCode == null) {
+            throw new ApiException("Missing the required parameter 'tableCode' when calling deletePartnerAllocationTable(Async)");
+        }
+
+        return deletePartnerAllocationTableCall(scope, code, tableCode, _callback, opts);
+
+    }
+
+    /**
+     * [EARLY ACCESS] DeletePartnerAllocationTable: [EXPERIMENTAL] DeletePartnerAllocationTable: Delete a partner allocation table.
+     * Delete a table that is a Draft, Computed or Reversed. A table that is booked is not deleted.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param tableCode The code of the partner allocation table. (required)
+     * @return ApiResponse&lt;DeletedEntityResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The datetime that the partner allocation table was deleted. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<DeletedEntityResponse> deletePartnerAllocationTableWithHttpInfo(String scope, String code, String tableCode) throws ApiException {
+        HttpRequest localVarCall = deletePartnerAllocationTableValidateBeforeCall(scope, code, tableCode, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<DeletedEntityResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] DeletePartnerAllocationTable: [EXPERIMENTAL] DeletePartnerAllocationTable: Delete a partner allocation table.
+     * Delete a table that is a Draft, Computed or Reversed. A table that is booked is not deleted.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param tableCode The code of the partner allocation table. (required)
+     * @return ApiResponse&lt;DeletedEntityResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The datetime that the partner allocation table was deleted. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<DeletedEntityResponse> deletePartnerAllocationTableWithHttpInfo(String scope, String code, String tableCode, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = deletePartnerAllocationTableValidateBeforeCall(scope, code, tableCode, null, opts);
+        Type localVarReturnType = new TypeReference<DeletedEntityResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] DeletePartnerAllocationTable: [EXPERIMENTAL] DeletePartnerAllocationTable: Delete a partner allocation table. (asynchronously)
+     * Delete a table that is a Draft, Computed or Reversed. A table that is booked is not deleted.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param tableCode The code of the partner allocation table. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The datetime that the partner allocation table was deleted. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void deletePartnerAllocationTableAsync(String scope, String code, String tableCode, final ApiCallback<DeletedEntityResponse> _callback) throws ApiException {
+
+        HttpRequest localVarCall = deletePartnerAllocationTableValidateBeforeCall(scope, code, tableCode, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<DeletedEntityResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EARLY ACCESS] DeletePartnerAllocationTable: [EXPERIMENTAL] DeletePartnerAllocationTable: Delete a partner allocation table. (asynchronously)
+     * Delete a table that is a Draft, Computed or Reversed. A table that is booked is not deleted.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param tableCode The code of the partner allocation table. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The datetime that the partner allocation table was deleted. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void deletePartnerAllocationTableAsync(String scope, String code, String tableCode, final ApiCallback<DeletedEntityResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = deletePartnerAllocationTableValidateBeforeCall(scope, code, tableCode, _callback, opts);
+        Type localVarReturnType = new TypeReference<DeletedEntityResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIdeletePartnerAllocationTableRequest {
+        private final String scope;
+        private final String code;
+        private final String tableCode;
+
+        private APIdeletePartnerAllocationTableRequest(String scope, String code, String tableCode) {
+            this.scope = scope;
+            this.code = code;
+            this.tableCode = tableCode;
+        }
+
+        /**
+         * Build call for deletePartnerAllocationTable
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The datetime that the partner allocation table was deleted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return deletePartnerAllocationTableCall(scope, code, tableCode, _callback);
+        }
+
+        /**
+         * Execute deletePartnerAllocationTable request
+         * @return DeletedEntityResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The datetime that the partner allocation table was deleted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeletedEntityResponse execute() throws ApiException {
+            ApiResponse<DeletedEntityResponse> localVarResp = deletePartnerAllocationTableWithHttpInfo(scope, code, tableCode);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deletePartnerAllocationTable request. Use any specified configuration options to override any other configuration for this request only.
+         * @return DeletedEntityResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The datetime that the partner allocation table was deleted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeletedEntityResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<DeletedEntityResponse> localVarResp = deletePartnerAllocationTableWithHttpInfo(scope, code, tableCode, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deletePartnerAllocationTable request with HTTP info returned
+         * @return ApiResponse&lt;DeletedEntityResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The datetime that the partner allocation table was deleted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeletedEntityResponse> executeWithHttpInfo() throws ApiException {
+            return deletePartnerAllocationTableWithHttpInfo(scope, code, tableCode);
+        }
+
+        /**
+         * Execute deletePartnerAllocationTable request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;DeletedEntityResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The datetime that the partner allocation table was deleted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeletedEntityResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return deletePartnerAllocationTableWithHttpInfo(scope, code, tableCode, opts);
+        }
+
+        /**
+         * Execute deletePartnerAllocationTable request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The datetime that the partner allocation table was deleted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<DeletedEntityResponse> _callback) throws ApiException {
+            deletePartnerAllocationTableAsync(scope, code, tableCode, _callback);
+        }
+
+        /**
+         * Execute deletePartnerAllocationTable request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The datetime that the partner allocation table was deleted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<DeletedEntityResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            deletePartnerAllocationTableAsync(scope, code, tableCode, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] DeletePartnerAllocationTable: [EXPERIMENTAL] DeletePartnerAllocationTable: Delete a partner allocation table.
+     * Delete a table that is a Draft, Computed or Reversed. A table that is booked is not deleted.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param tableCode The code of the partner allocation table. (required)
+     * @return APIdeletePartnerAllocationTableRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The datetime that the partner allocation table was deleted. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIdeletePartnerAllocationTableRequest deletePartnerAllocationTable(String scope, String code, String tableCode) {
+        return new APIdeletePartnerAllocationTableRequest(scope, code, tableCode);
+    }
+    /**
      * Build call for deleteSeries
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -9476,6 +10166,368 @@ public class FundsApi {
      */
     public APIdiffPartnerStatementRequest diffPartnerStatement(String scope, String code, String investorRecordId, String statementId, String against) {
         return new APIdiffPartnerStatementRequest(scope, code, investorRecordId, statementId, against);
+    }
+    /**
+     * Build call for dryRunPartnerAllocationTable
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param tableCode The code of the partner allocation table. (required)
+     * @param navTypeCode The NAV type to allocate under. Defaults to the Fund&#39;s primary NAV type. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The dry run of the partner allocation table. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest dryRunPartnerAllocationTableCall(String scope, String code, String tableCode, String navTypeCode, final ApiCallback _callback) throws ApiException {
+        return dryRunPartnerAllocationTableCall(scope, code, tableCode, navTypeCode,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for dryRunPartnerAllocationTable. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The scope of the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param tableCode The code of the partner allocation table. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param navTypeCode The NAV type to allocate under. Defaults to the Fund&#39;s primary NAV type. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The dry run of the partner allocation table. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest dryRunPartnerAllocationTableCall(String scope, String code, String tableCode, String navTypeCode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/api/funds/{scope}/{code}/partnerallocationtables/{tableCode}/$dryrun"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()))
+            .replace("{" + "tableCode" + "}", localVarApiClient.escapeString(tableCode.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (navTypeCode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("navTypeCode", navTypeCode));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest dryRunPartnerAllocationTableValidateBeforeCall(String scope, String code, String tableCode, String navTypeCode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling dryRunPartnerAllocationTable(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling dryRunPartnerAllocationTable(Async)");
+        }
+
+        // verify the required parameter 'tableCode' is set
+        if (tableCode == null) {
+            throw new ApiException("Missing the required parameter 'tableCode' when calling dryRunPartnerAllocationTable(Async)");
+        }
+
+        return dryRunPartnerAllocationTableCall(scope, code, tableCode, navTypeCode, _callback, opts);
+
+    }
+
+    /**
+     * [EARLY ACCESS] DryRunPartnerAllocationTable: [EXPERIMENTAL] DryRunPartnerAllocationTable: Dry-run a partner allocation table.
+     * Allocate the table&#39;s period with each of its rows taken exactly and the rest of each pool shared across the  other partners, and say what became of each bucket the table holds. Nothing is booked. A table whose dry run  passes is marked Computed; a dry run that is refused leaves the table as it is.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param tableCode The code of the partner allocation table. (required)
+     * @param navTypeCode The NAV type to allocate under. Defaults to the Fund&#39;s primary NAV type. (optional)
+     * @return ApiResponse&lt;PartnerAllocationTableDryRunResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The dry run of the partner allocation table. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<PartnerAllocationTableDryRunResult> dryRunPartnerAllocationTableWithHttpInfo(String scope, String code, String tableCode, String navTypeCode) throws ApiException {
+        HttpRequest localVarCall = dryRunPartnerAllocationTableValidateBeforeCall(scope, code, tableCode, navTypeCode, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<PartnerAllocationTableDryRunResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] DryRunPartnerAllocationTable: [EXPERIMENTAL] DryRunPartnerAllocationTable: Dry-run a partner allocation table.
+     * Allocate the table&#39;s period with each of its rows taken exactly and the rest of each pool shared across the  other partners, and say what became of each bucket the table holds. Nothing is booked. A table whose dry run  passes is marked Computed; a dry run that is refused leaves the table as it is.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param tableCode The code of the partner allocation table. (required)
+     * @param navTypeCode The NAV type to allocate under. Defaults to the Fund&#39;s primary NAV type. (optional)
+     * @return ApiResponse&lt;PartnerAllocationTableDryRunResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The dry run of the partner allocation table. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<PartnerAllocationTableDryRunResult> dryRunPartnerAllocationTableWithHttpInfo(String scope, String code, String tableCode, String navTypeCode, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = dryRunPartnerAllocationTableValidateBeforeCall(scope, code, tableCode, navTypeCode, null, opts);
+        Type localVarReturnType = new TypeReference<PartnerAllocationTableDryRunResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] DryRunPartnerAllocationTable: [EXPERIMENTAL] DryRunPartnerAllocationTable: Dry-run a partner allocation table. (asynchronously)
+     * Allocate the table&#39;s period with each of its rows taken exactly and the rest of each pool shared across the  other partners, and say what became of each bucket the table holds. Nothing is booked. A table whose dry run  passes is marked Computed; a dry run that is refused leaves the table as it is.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param tableCode The code of the partner allocation table. (required)
+     * @param navTypeCode The NAV type to allocate under. Defaults to the Fund&#39;s primary NAV type. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The dry run of the partner allocation table. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void dryRunPartnerAllocationTableAsync(String scope, String code, String tableCode, String navTypeCode, final ApiCallback<PartnerAllocationTableDryRunResult> _callback) throws ApiException {
+
+        HttpRequest localVarCall = dryRunPartnerAllocationTableValidateBeforeCall(scope, code, tableCode, navTypeCode, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<PartnerAllocationTableDryRunResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EARLY ACCESS] DryRunPartnerAllocationTable: [EXPERIMENTAL] DryRunPartnerAllocationTable: Dry-run a partner allocation table. (asynchronously)
+     * Allocate the table&#39;s period with each of its rows taken exactly and the rest of each pool shared across the  other partners, and say what became of each bucket the table holds. Nothing is booked. A table whose dry run  passes is marked Computed; a dry run that is refused leaves the table as it is.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param tableCode The code of the partner allocation table. (required)
+     * @param navTypeCode The NAV type to allocate under. Defaults to the Fund&#39;s primary NAV type. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The dry run of the partner allocation table. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void dryRunPartnerAllocationTableAsync(String scope, String code, String tableCode, String navTypeCode, final ApiCallback<PartnerAllocationTableDryRunResult> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = dryRunPartnerAllocationTableValidateBeforeCall(scope, code, tableCode, navTypeCode, _callback, opts);
+        Type localVarReturnType = new TypeReference<PartnerAllocationTableDryRunResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIdryRunPartnerAllocationTableRequest {
+        private final String scope;
+        private final String code;
+        private final String tableCode;
+        private String navTypeCode;
+
+        private APIdryRunPartnerAllocationTableRequest(String scope, String code, String tableCode) {
+            this.scope = scope;
+            this.code = code;
+            this.tableCode = tableCode;
+        }
+
+        /**
+         * Set navTypeCode
+         * @param navTypeCode The NAV type to allocate under. Defaults to the Fund&#39;s primary NAV type. (optional)
+         * @return APIdryRunPartnerAllocationTableRequest
+         */
+        public APIdryRunPartnerAllocationTableRequest navTypeCode(String navTypeCode) {
+            this.navTypeCode = navTypeCode;
+            return this;
+        }
+
+        /**
+         * Build call for dryRunPartnerAllocationTable
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The dry run of the partner allocation table. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return dryRunPartnerAllocationTableCall(scope, code, tableCode, navTypeCode, _callback);
+        }
+
+        /**
+         * Execute dryRunPartnerAllocationTable request
+         * @return PartnerAllocationTableDryRunResult
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The dry run of the partner allocation table. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PartnerAllocationTableDryRunResult execute() throws ApiException {
+            ApiResponse<PartnerAllocationTableDryRunResult> localVarResp = dryRunPartnerAllocationTableWithHttpInfo(scope, code, tableCode, navTypeCode);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute dryRunPartnerAllocationTable request. Use any specified configuration options to override any other configuration for this request only.
+         * @return PartnerAllocationTableDryRunResult
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The dry run of the partner allocation table. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PartnerAllocationTableDryRunResult execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<PartnerAllocationTableDryRunResult> localVarResp = dryRunPartnerAllocationTableWithHttpInfo(scope, code, tableCode, navTypeCode, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute dryRunPartnerAllocationTable request with HTTP info returned
+         * @return ApiResponse&lt;PartnerAllocationTableDryRunResult&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The dry run of the partner allocation table. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PartnerAllocationTableDryRunResult> executeWithHttpInfo() throws ApiException {
+            return dryRunPartnerAllocationTableWithHttpInfo(scope, code, tableCode, navTypeCode);
+        }
+
+        /**
+         * Execute dryRunPartnerAllocationTable request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;PartnerAllocationTableDryRunResult&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The dry run of the partner allocation table. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PartnerAllocationTableDryRunResult> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return dryRunPartnerAllocationTableWithHttpInfo(scope, code, tableCode, navTypeCode, opts);
+        }
+
+        /**
+         * Execute dryRunPartnerAllocationTable request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The dry run of the partner allocation table. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<PartnerAllocationTableDryRunResult> _callback) throws ApiException {
+            dryRunPartnerAllocationTableAsync(scope, code, tableCode, navTypeCode, _callback);
+        }
+
+        /**
+         * Execute dryRunPartnerAllocationTable request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The dry run of the partner allocation table. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<PartnerAllocationTableDryRunResult> _callback, ConfigurationOptions opts) throws ApiException {
+            dryRunPartnerAllocationTableAsync(scope, code, tableCode, navTypeCode, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] DryRunPartnerAllocationTable: [EXPERIMENTAL] DryRunPartnerAllocationTable: Dry-run a partner allocation table.
+     * Allocate the table&#39;s period with each of its rows taken exactly and the rest of each pool shared across the  other partners, and say what became of each bucket the table holds. Nothing is booked. A table whose dry run  passes is marked Computed; a dry run that is refused leaves the table as it is.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param tableCode The code of the partner allocation table. (required)
+     * @return APIdryRunPartnerAllocationTableRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The dry run of the partner allocation table. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIdryRunPartnerAllocationTableRequest dryRunPartnerAllocationTable(String scope, String code, String tableCode) {
+        return new APIdryRunPartnerAllocationTableRequest(scope, code, tableCode);
     }
     /**
      * Build call for finaliseCandidateValuationPoint
@@ -14743,6 +15795,368 @@ public class FundsApi {
      */
     public APIgetOpenCloseMovementReportForFundRequest getOpenCloseMovementReportForFund(String scope, String code, OpenCloseMovementQueryParameters openCloseMovementQueryParameters) {
         return new APIgetOpenCloseMovementReportForFundRequest(scope, code, openCloseMovementQueryParameters);
+    }
+    /**
+     * Build call for getPartnerAllocationTable
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param tableCode The code of the partner allocation table. (required)
+     * @param asAt The asAt datetime at which to retrieve the table. Defaults to return the latest version if not specified. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The requested partner allocation table. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getPartnerAllocationTableCall(String scope, String code, String tableCode, OffsetDateTime asAt, final ApiCallback _callback) throws ApiException {
+        return getPartnerAllocationTableCall(scope, code, tableCode, asAt,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for getPartnerAllocationTable. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The scope of the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param tableCode The code of the partner allocation table. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param asAt The asAt datetime at which to retrieve the table. Defaults to return the latest version if not specified. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The requested partner allocation table. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest getPartnerAllocationTableCall(String scope, String code, String tableCode, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/api/funds/{scope}/{code}/partnerallocationtables/{tableCode}"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()))
+            .replace("{" + "tableCode" + "}", localVarApiClient.escapeString(tableCode.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest getPartnerAllocationTableValidateBeforeCall(String scope, String code, String tableCode, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling getPartnerAllocationTable(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling getPartnerAllocationTable(Async)");
+        }
+
+        // verify the required parameter 'tableCode' is set
+        if (tableCode == null) {
+            throw new ApiException("Missing the required parameter 'tableCode' when calling getPartnerAllocationTable(Async)");
+        }
+
+        return getPartnerAllocationTableCall(scope, code, tableCode, asAt, _callback, opts);
+
+    }
+
+    /**
+     * [EARLY ACCESS] GetPartnerAllocationTable: [EXPERIMENTAL] GetPartnerAllocationTable: Get a partner allocation table of the Fund.
+     * Retrieve the table with its rows, its status and its version.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param tableCode The code of the partner allocation table. (required)
+     * @param asAt The asAt datetime at which to retrieve the table. Defaults to return the latest version if not specified. (optional)
+     * @return ApiResponse&lt;PartnerAllocationTable&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The requested partner allocation table. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<PartnerAllocationTable> getPartnerAllocationTableWithHttpInfo(String scope, String code, String tableCode, OffsetDateTime asAt) throws ApiException {
+        HttpRequest localVarCall = getPartnerAllocationTableValidateBeforeCall(scope, code, tableCode, asAt, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<PartnerAllocationTable>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] GetPartnerAllocationTable: [EXPERIMENTAL] GetPartnerAllocationTable: Get a partner allocation table of the Fund.
+     * Retrieve the table with its rows, its status and its version.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param tableCode The code of the partner allocation table. (required)
+     * @param asAt The asAt datetime at which to retrieve the table. Defaults to return the latest version if not specified. (optional)
+     * @return ApiResponse&lt;PartnerAllocationTable&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The requested partner allocation table. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<PartnerAllocationTable> getPartnerAllocationTableWithHttpInfo(String scope, String code, String tableCode, OffsetDateTime asAt, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = getPartnerAllocationTableValidateBeforeCall(scope, code, tableCode, asAt, null, opts);
+        Type localVarReturnType = new TypeReference<PartnerAllocationTable>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] GetPartnerAllocationTable: [EXPERIMENTAL] GetPartnerAllocationTable: Get a partner allocation table of the Fund. (asynchronously)
+     * Retrieve the table with its rows, its status and its version.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param tableCode The code of the partner allocation table. (required)
+     * @param asAt The asAt datetime at which to retrieve the table. Defaults to return the latest version if not specified. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The requested partner allocation table. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getPartnerAllocationTableAsync(String scope, String code, String tableCode, OffsetDateTime asAt, final ApiCallback<PartnerAllocationTable> _callback) throws ApiException {
+
+        HttpRequest localVarCall = getPartnerAllocationTableValidateBeforeCall(scope, code, tableCode, asAt, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<PartnerAllocationTable>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EARLY ACCESS] GetPartnerAllocationTable: [EXPERIMENTAL] GetPartnerAllocationTable: Get a partner allocation table of the Fund. (asynchronously)
+     * Retrieve the table with its rows, its status and its version.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param tableCode The code of the partner allocation table. (required)
+     * @param asAt The asAt datetime at which to retrieve the table. Defaults to return the latest version if not specified. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The requested partner allocation table. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void getPartnerAllocationTableAsync(String scope, String code, String tableCode, OffsetDateTime asAt, final ApiCallback<PartnerAllocationTable> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = getPartnerAllocationTableValidateBeforeCall(scope, code, tableCode, asAt, _callback, opts);
+        Type localVarReturnType = new TypeReference<PartnerAllocationTable>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIgetPartnerAllocationTableRequest {
+        private final String scope;
+        private final String code;
+        private final String tableCode;
+        private OffsetDateTime asAt;
+
+        private APIgetPartnerAllocationTableRequest(String scope, String code, String tableCode) {
+            this.scope = scope;
+            this.code = code;
+            this.tableCode = tableCode;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt The asAt datetime at which to retrieve the table. Defaults to return the latest version if not specified. (optional)
+         * @return APIgetPartnerAllocationTableRequest
+         */
+        public APIgetPartnerAllocationTableRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Build call for getPartnerAllocationTable
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested partner allocation table. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return getPartnerAllocationTableCall(scope, code, tableCode, asAt, _callback);
+        }
+
+        /**
+         * Execute getPartnerAllocationTable request
+         * @return PartnerAllocationTable
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested partner allocation table. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PartnerAllocationTable execute() throws ApiException {
+            ApiResponse<PartnerAllocationTable> localVarResp = getPartnerAllocationTableWithHttpInfo(scope, code, tableCode, asAt);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getPartnerAllocationTable request. Use any specified configuration options to override any other configuration for this request only.
+         * @return PartnerAllocationTable
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested partner allocation table. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PartnerAllocationTable execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<PartnerAllocationTable> localVarResp = getPartnerAllocationTableWithHttpInfo(scope, code, tableCode, asAt, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getPartnerAllocationTable request with HTTP info returned
+         * @return ApiResponse&lt;PartnerAllocationTable&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested partner allocation table. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PartnerAllocationTable> executeWithHttpInfo() throws ApiException {
+            return getPartnerAllocationTableWithHttpInfo(scope, code, tableCode, asAt);
+        }
+
+        /**
+         * Execute getPartnerAllocationTable request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;PartnerAllocationTable&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested partner allocation table. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PartnerAllocationTable> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return getPartnerAllocationTableWithHttpInfo(scope, code, tableCode, asAt, opts);
+        }
+
+        /**
+         * Execute getPartnerAllocationTable request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested partner allocation table. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<PartnerAllocationTable> _callback) throws ApiException {
+            getPartnerAllocationTableAsync(scope, code, tableCode, asAt, _callback);
+        }
+
+        /**
+         * Execute getPartnerAllocationTable request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested partner allocation table. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<PartnerAllocationTable> _callback, ConfigurationOptions opts) throws ApiException {
+            getPartnerAllocationTableAsync(scope, code, tableCode, asAt, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] GetPartnerAllocationTable: [EXPERIMENTAL] GetPartnerAllocationTable: Get a partner allocation table of the Fund.
+     * Retrieve the table with its rows, its status and its version.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param tableCode The code of the partner allocation table. (required)
+     * @return APIgetPartnerAllocationTableRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The requested partner allocation table. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetPartnerAllocationTableRequest getPartnerAllocationTable(String scope, String code, String tableCode) {
+        return new APIgetPartnerAllocationTableRequest(scope, code, tableCode);
     }
     /**
      * Build call for getPartnerCapitalAccount
@@ -29637,6 +31051,395 @@ public class FundsApi {
         return new APIlistNavActivityAdjustmentsRequest(scope, code, valuationPointCode);
     }
     /**
+     * Build call for listPartnerAllocationTables
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param asAt The asAt datetime at which to list the tables. Defaults to return the latest version of each if not specified. (optional)
+     * @param page The pagination token to use to continue listing the tables; this value is returned from the previous call.              If a pagination token is provided, the asAt field must not have changed since the original request. (optional)
+     * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified, which is also the most a page holds. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The partner allocation tables of the Fund. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest listPartnerAllocationTablesCall(String scope, String code, OffsetDateTime asAt, String page, Integer limit, final ApiCallback _callback) throws ApiException {
+        return listPartnerAllocationTablesCall(scope, code, asAt, page, limit,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for listPartnerAllocationTables. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The scope of the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param asAt The asAt datetime at which to list the tables. Defaults to return the latest version of each if not specified. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param page The pagination token to use to continue listing the tables; this value is returned from the previous call.              If a pagination token is provided, the asAt field must not have changed since the original request. (optional). Use any specified configuration options to override any other configuration for this request only.
+     * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified, which is also the most a page holds. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The partner allocation tables of the Fund. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest listPartnerAllocationTablesCall(String scope, String code, OffsetDateTime asAt, String page, Integer limit, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/api/funds/{scope}/{code}/partnerallocationtables"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest listPartnerAllocationTablesValidateBeforeCall(String scope, String code, OffsetDateTime asAt, String page, Integer limit, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling listPartnerAllocationTables(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling listPartnerAllocationTables(Async)");
+        }
+
+        return listPartnerAllocationTablesCall(scope, code, asAt, page, limit, _callback, opts);
+
+    }
+
+    /**
+     * [EARLY ACCESS] ListPartnerAllocationTables: [EXPERIMENTAL] ListPartnerAllocationTables: List the partner allocation tables of the Fund.
+     * List the partner allocation tables of the Fund a page at a time, by period start, then period end, then code. Each  table is listed without its rows, with how many it has. Get a table to read its rows.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param asAt The asAt datetime at which to list the tables. Defaults to return the latest version of each if not specified. (optional)
+     * @param page The pagination token to use to continue listing the tables; this value is returned from the previous call.              If a pagination token is provided, the asAt field must not have changed since the original request. (optional)
+     * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified, which is also the most a page holds. (optional)
+     * @return ApiResponse&lt;PagedResourceListOfPartnerAllocationTableSummary&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The partner allocation tables of the Fund. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<PagedResourceListOfPartnerAllocationTableSummary> listPartnerAllocationTablesWithHttpInfo(String scope, String code, OffsetDateTime asAt, String page, Integer limit) throws ApiException {
+        HttpRequest localVarCall = listPartnerAllocationTablesValidateBeforeCall(scope, code, asAt, page, limit, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<PagedResourceListOfPartnerAllocationTableSummary>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] ListPartnerAllocationTables: [EXPERIMENTAL] ListPartnerAllocationTables: List the partner allocation tables of the Fund.
+     * List the partner allocation tables of the Fund a page at a time, by period start, then period end, then code. Each  table is listed without its rows, with how many it has. Get a table to read its rows.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param asAt The asAt datetime at which to list the tables. Defaults to return the latest version of each if not specified. (optional)
+     * @param page The pagination token to use to continue listing the tables; this value is returned from the previous call.              If a pagination token is provided, the asAt field must not have changed since the original request. (optional)
+     * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified, which is also the most a page holds. (optional)
+     * @return ApiResponse&lt;PagedResourceListOfPartnerAllocationTableSummary&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The partner allocation tables of the Fund. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<PagedResourceListOfPartnerAllocationTableSummary> listPartnerAllocationTablesWithHttpInfo(String scope, String code, OffsetDateTime asAt, String page, Integer limit, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = listPartnerAllocationTablesValidateBeforeCall(scope, code, asAt, page, limit, null, opts);
+        Type localVarReturnType = new TypeReference<PagedResourceListOfPartnerAllocationTableSummary>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] ListPartnerAllocationTables: [EXPERIMENTAL] ListPartnerAllocationTables: List the partner allocation tables of the Fund. (asynchronously)
+     * List the partner allocation tables of the Fund a page at a time, by period start, then period end, then code. Each  table is listed without its rows, with how many it has. Get a table to read its rows.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param asAt The asAt datetime at which to list the tables. Defaults to return the latest version of each if not specified. (optional)
+     * @param page The pagination token to use to continue listing the tables; this value is returned from the previous call.              If a pagination token is provided, the asAt field must not have changed since the original request. (optional)
+     * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified, which is also the most a page holds. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The partner allocation tables of the Fund. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void listPartnerAllocationTablesAsync(String scope, String code, OffsetDateTime asAt, String page, Integer limit, final ApiCallback<PagedResourceListOfPartnerAllocationTableSummary> _callback) throws ApiException {
+
+        HttpRequest localVarCall = listPartnerAllocationTablesValidateBeforeCall(scope, code, asAt, page, limit, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<PagedResourceListOfPartnerAllocationTableSummary>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EARLY ACCESS] ListPartnerAllocationTables: [EXPERIMENTAL] ListPartnerAllocationTables: List the partner allocation tables of the Fund. (asynchronously)
+     * List the partner allocation tables of the Fund a page at a time, by period start, then period end, then code. Each  table is listed without its rows, with how many it has. Get a table to read its rows.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param asAt The asAt datetime at which to list the tables. Defaults to return the latest version of each if not specified. (optional)
+     * @param page The pagination token to use to continue listing the tables; this value is returned from the previous call.              If a pagination token is provided, the asAt field must not have changed since the original request. (optional)
+     * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified, which is also the most a page holds. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The partner allocation tables of the Fund. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void listPartnerAllocationTablesAsync(String scope, String code, OffsetDateTime asAt, String page, Integer limit, final ApiCallback<PagedResourceListOfPartnerAllocationTableSummary> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = listPartnerAllocationTablesValidateBeforeCall(scope, code, asAt, page, limit, _callback, opts);
+        Type localVarReturnType = new TypeReference<PagedResourceListOfPartnerAllocationTableSummary>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIlistPartnerAllocationTablesRequest {
+        private final String scope;
+        private final String code;
+        private OffsetDateTime asAt;
+        private String page;
+        private Integer limit;
+
+        private APIlistPartnerAllocationTablesRequest(String scope, String code) {
+            this.scope = scope;
+            this.code = code;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt The asAt datetime at which to list the tables. Defaults to return the latest version of each if not specified. (optional)
+         * @return APIlistPartnerAllocationTablesRequest
+         */
+        public APIlistPartnerAllocationTablesRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page The pagination token to use to continue listing the tables; this value is returned from the previous call.              If a pagination token is provided, the asAt field must not have changed since the original request. (optional)
+         * @return APIlistPartnerAllocationTablesRequest
+         */
+        public APIlistPartnerAllocationTablesRequest page(String page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified, which is also the most a page holds. (optional)
+         * @return APIlistPartnerAllocationTablesRequest
+         */
+        public APIlistPartnerAllocationTablesRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listPartnerAllocationTables
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The partner allocation tables of the Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return listPartnerAllocationTablesCall(scope, code, asAt, page, limit, _callback);
+        }
+
+        /**
+         * Execute listPartnerAllocationTables request
+         * @return PagedResourceListOfPartnerAllocationTableSummary
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The partner allocation tables of the Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PagedResourceListOfPartnerAllocationTableSummary execute() throws ApiException {
+            ApiResponse<PagedResourceListOfPartnerAllocationTableSummary> localVarResp = listPartnerAllocationTablesWithHttpInfo(scope, code, asAt, page, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listPartnerAllocationTables request. Use any specified configuration options to override any other configuration for this request only.
+         * @return PagedResourceListOfPartnerAllocationTableSummary
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The partner allocation tables of the Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PagedResourceListOfPartnerAllocationTableSummary execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<PagedResourceListOfPartnerAllocationTableSummary> localVarResp = listPartnerAllocationTablesWithHttpInfo(scope, code, asAt, page, limit, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listPartnerAllocationTables request with HTTP info returned
+         * @return ApiResponse&lt;PagedResourceListOfPartnerAllocationTableSummary&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The partner allocation tables of the Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PagedResourceListOfPartnerAllocationTableSummary> executeWithHttpInfo() throws ApiException {
+            return listPartnerAllocationTablesWithHttpInfo(scope, code, asAt, page, limit);
+        }
+
+        /**
+         * Execute listPartnerAllocationTables request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;PagedResourceListOfPartnerAllocationTableSummary&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The partner allocation tables of the Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PagedResourceListOfPartnerAllocationTableSummary> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return listPartnerAllocationTablesWithHttpInfo(scope, code, asAt, page, limit, opts);
+        }
+
+        /**
+         * Execute listPartnerAllocationTables request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The partner allocation tables of the Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<PagedResourceListOfPartnerAllocationTableSummary> _callback) throws ApiException {
+            listPartnerAllocationTablesAsync(scope, code, asAt, page, limit, _callback);
+        }
+
+        /**
+         * Execute listPartnerAllocationTables request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The partner allocation tables of the Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<PagedResourceListOfPartnerAllocationTableSummary> _callback, ConfigurationOptions opts) throws ApiException {
+            listPartnerAllocationTablesAsync(scope, code, asAt, page, limit, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] ListPartnerAllocationTables: [EXPERIMENTAL] ListPartnerAllocationTables: List the partner allocation tables of the Fund.
+     * List the partner allocation tables of the Fund a page at a time, by period start, then period end, then code. Each  table is listed without its rows, with how many it has. Get a table to read its rows.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @return APIlistPartnerAllocationTablesRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The partner allocation tables of the Fund. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistPartnerAllocationTablesRequest listPartnerAllocationTables(String scope, String code) {
+        return new APIlistPartnerAllocationTablesRequest(scope, code);
+    }
+    /**
      * Build call for listPartnerCapitalAccounts
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -38807,6 +40610,365 @@ public class FundsApi {
         return new APIrecalculateApportionmentFactorsRequest(scope, code, valuationPointCode);
     }
     /**
+     * Build call for replacePartnerAllocationTable
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param tableCode The code of the partner allocation table. (required)
+     * @param partnerAllocationTableContentRequest The content to replace the table&#39;s content with. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The partner allocation table with its content replaced. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest replacePartnerAllocationTableCall(String scope, String code, String tableCode, PartnerAllocationTableContentRequest partnerAllocationTableContentRequest, final ApiCallback _callback) throws ApiException {
+        return replacePartnerAllocationTableCall(scope, code, tableCode, partnerAllocationTableContentRequest,  _callback, new ConfigurationOptions());
+    }
+
+    /**
+     * Build call for replacePartnerAllocationTable. Use any specified configuration options to override any other configuration for this request only.
+     * @param scope The scope of the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param tableCode The code of the partner allocation table. (required). Use any specified configuration options to override any other configuration for this request only.
+     * @param partnerAllocationTableContentRequest The content to replace the table&#39;s content with. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The partner allocation table with its content replaced. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private HttpRequest replacePartnerAllocationTableCall(String scope, String code, String tableCode, PartnerAllocationTableContentRequest partnerAllocationTableContentRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = partnerAllocationTableContentRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/api/funds/{scope}/{code}/partnerallocationtables/{tableCode}"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()))
+            .replace("{" + "tableCode" + "}", localVarApiClient.escapeString(tableCode.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private HttpRequest replacePartnerAllocationTableValidateBeforeCall(String scope, String code, String tableCode, PartnerAllocationTableContentRequest partnerAllocationTableContentRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling replacePartnerAllocationTable(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling replacePartnerAllocationTable(Async)");
+        }
+
+        // verify the required parameter 'tableCode' is set
+        if (tableCode == null) {
+            throw new ApiException("Missing the required parameter 'tableCode' when calling replacePartnerAllocationTable(Async)");
+        }
+
+        // verify the required parameter 'partnerAllocationTableContentRequest' is set
+        if (partnerAllocationTableContentRequest == null) {
+            throw new ApiException("Missing the required parameter 'partnerAllocationTableContentRequest' when calling replacePartnerAllocationTable(Async)");
+        }
+
+        return replacePartnerAllocationTableCall(scope, code, tableCode, partnerAllocationTableContentRequest, _callback, opts);
+
+    }
+
+    /**
+     * [EARLY ACCESS] ReplacePartnerAllocationTable: [EXPERIMENTAL] ReplacePartnerAllocationTable: Replace the content of a partner allocation table.
+     * Replace the table&#39;s declarations of completeness and its rows. The table keeps its period, takes the next  version and is a Draft again, as whatever a dry run computed from the content it held no longer stands.  Content the table already holds changes nothing and makes no new version. A table that is booked or reversed  is not replaced.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param tableCode The code of the partner allocation table. (required)
+     * @param partnerAllocationTableContentRequest The content to replace the table&#39;s content with. (required)
+     * @return ApiResponse&lt;PartnerAllocationTable&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The partner allocation table with its content replaced. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<PartnerAllocationTable> replacePartnerAllocationTableWithHttpInfo(String scope, String code, String tableCode, PartnerAllocationTableContentRequest partnerAllocationTableContentRequest) throws ApiException {
+        HttpRequest localVarCall = replacePartnerAllocationTableValidateBeforeCall(scope, code, tableCode, partnerAllocationTableContentRequest, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<PartnerAllocationTable>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] ReplacePartnerAllocationTable: [EXPERIMENTAL] ReplacePartnerAllocationTable: Replace the content of a partner allocation table.
+     * Replace the table&#39;s declarations of completeness and its rows. The table keeps its period, takes the next  version and is a Draft again, as whatever a dry run computed from the content it held no longer stands.  Content the table already holds changes nothing and makes no new version. A table that is booked or reversed  is not replaced.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param tableCode The code of the partner allocation table. (required)
+     * @param partnerAllocationTableContentRequest The content to replace the table&#39;s content with. (required)
+     * @return ApiResponse&lt;PartnerAllocationTable&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The partner allocation table with its content replaced. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private ApiResponse<PartnerAllocationTable> replacePartnerAllocationTableWithHttpInfo(String scope, String code, String tableCode, PartnerAllocationTableContentRequest partnerAllocationTableContentRequest, ConfigurationOptions opts) throws ApiException {
+        HttpRequest localVarCall = replacePartnerAllocationTableValidateBeforeCall(scope, code, tableCode, partnerAllocationTableContentRequest, null, opts);
+        Type localVarReturnType = new TypeReference<PartnerAllocationTable>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * [EARLY ACCESS] ReplacePartnerAllocationTable: [EXPERIMENTAL] ReplacePartnerAllocationTable: Replace the content of a partner allocation table. (asynchronously)
+     * Replace the table&#39;s declarations of completeness and its rows. The table keeps its period, takes the next  version and is a Draft again, as whatever a dry run computed from the content it held no longer stands.  Content the table already holds changes nothing and makes no new version. A table that is booked or reversed  is not replaced.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param tableCode The code of the partner allocation table. (required)
+     * @param partnerAllocationTableContentRequest The content to replace the table&#39;s content with. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The partner allocation table with its content replaced. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void replacePartnerAllocationTableAsync(String scope, String code, String tableCode, PartnerAllocationTableContentRequest partnerAllocationTableContentRequest, final ApiCallback<PartnerAllocationTable> _callback) throws ApiException {
+
+        HttpRequest localVarCall = replacePartnerAllocationTableValidateBeforeCall(scope, code, tableCode, partnerAllocationTableContentRequest, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeReference<PartnerAllocationTable>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    /**
+     * [EARLY ACCESS] ReplacePartnerAllocationTable: [EXPERIMENTAL] ReplacePartnerAllocationTable: Replace the content of a partner allocation table. (asynchronously)
+     * Replace the table&#39;s declarations of completeness and its rows. The table keeps its period, takes the next  version and is a Draft again, as whatever a dry run computed from the content it held no longer stands.  Content the table already holds changes nothing and makes no new version. A table that is booked or reversed  is not replaced.Use any specified configuration options to override any other configuration for this request only
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param tableCode The code of the partner allocation table. (required)
+     * @param partnerAllocationTableContentRequest The content to replace the table&#39;s content with. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The partner allocation table with its content replaced. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    private void replacePartnerAllocationTableAsync(String scope, String code, String tableCode, PartnerAllocationTableContentRequest partnerAllocationTableContentRequest, final ApiCallback<PartnerAllocationTable> _callback, ConfigurationOptions opts) throws ApiException {
+
+        HttpRequest localVarCall = replacePartnerAllocationTableValidateBeforeCall(scope, code, tableCode, partnerAllocationTableContentRequest, _callback, opts);
+        Type localVarReturnType = new TypeReference<PartnerAllocationTable>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    }
+
+    public class APIreplacePartnerAllocationTableRequest {
+        private final String scope;
+        private final String code;
+        private final String tableCode;
+        private final PartnerAllocationTableContentRequest partnerAllocationTableContentRequest;
+
+        private APIreplacePartnerAllocationTableRequest(String scope, String code, String tableCode, PartnerAllocationTableContentRequest partnerAllocationTableContentRequest) {
+            this.scope = scope;
+            this.code = code;
+            this.tableCode = tableCode;
+            this.partnerAllocationTableContentRequest = partnerAllocationTableContentRequest;
+        }
+
+        /**
+         * Build call for replacePartnerAllocationTable
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The partner allocation table with its content replaced. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public HttpRequest buildCall(final ApiCallback _callback) throws ApiException {
+            return replacePartnerAllocationTableCall(scope, code, tableCode, partnerAllocationTableContentRequest, _callback);
+        }
+
+        /**
+         * Execute replacePartnerAllocationTable request
+         * @return PartnerAllocationTable
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The partner allocation table with its content replaced. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PartnerAllocationTable execute() throws ApiException {
+            ApiResponse<PartnerAllocationTable> localVarResp = replacePartnerAllocationTableWithHttpInfo(scope, code, tableCode, partnerAllocationTableContentRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute replacePartnerAllocationTable request. Use any specified configuration options to override any other configuration for this request only.
+         * @return PartnerAllocationTable
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The partner allocation table with its content replaced. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PartnerAllocationTable execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<PartnerAllocationTable> localVarResp = replacePartnerAllocationTableWithHttpInfo(scope, code, tableCode, partnerAllocationTableContentRequest, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute replacePartnerAllocationTable request with HTTP info returned
+         * @return ApiResponse&lt;PartnerAllocationTable&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The partner allocation table with its content replaced. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PartnerAllocationTable> executeWithHttpInfo() throws ApiException {
+            return replacePartnerAllocationTableWithHttpInfo(scope, code, tableCode, partnerAllocationTableContentRequest);
+        }
+
+        /**
+         * Execute replacePartnerAllocationTable request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;PartnerAllocationTable&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The partner allocation table with its content replaced. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PartnerAllocationTable> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return replacePartnerAllocationTableWithHttpInfo(scope, code, tableCode, partnerAllocationTableContentRequest, opts);
+        }
+
+        /**
+         * Execute replacePartnerAllocationTable request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The partner allocation table with its content replaced. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<PartnerAllocationTable> _callback) throws ApiException {
+            replacePartnerAllocationTableAsync(scope, code, tableCode, partnerAllocationTableContentRequest, _callback);
+        }
+
+        /**
+         * Execute replacePartnerAllocationTable request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The partner allocation table with its content replaced. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public void executeAsync(final ApiCallback<PartnerAllocationTable> _callback, ConfigurationOptions opts) throws ApiException {
+            replacePartnerAllocationTableAsync(scope, code, tableCode, partnerAllocationTableContentRequest, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] ReplacePartnerAllocationTable: [EXPERIMENTAL] ReplacePartnerAllocationTable: Replace the content of a partner allocation table.
+     * Replace the table&#39;s declarations of completeness and its rows. The table keeps its period, takes the next  version and is a Draft again, as whatever a dry run computed from the content it held no longer stands.  Content the table already holds changes nothing and makes no new version. A table that is booked or reversed  is not replaced.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param tableCode The code of the partner allocation table. (required)
+     * @param partnerAllocationTableContentRequest The content to replace the table&#39;s content with. (required)
+     * @return APIreplacePartnerAllocationTableRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The partner allocation table with its content replaced. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIreplacePartnerAllocationTableRequest replacePartnerAllocationTable(String scope, String code, String tableCode, PartnerAllocationTableContentRequest partnerAllocationTableContentRequest) {
+        return new APIreplacePartnerAllocationTableRequest(scope, code, tableCode, partnerAllocationTableContentRequest);
+    }
+    /**
      * Build call for reseedFacilityBalance
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -40320,7 +42482,7 @@ public class FundsApi {
         Object localVarPostBody = taxReturnTransitionRequest;
 
         // create path and map variables
-        String localVarPath = "/api/api/funds/{scope}/{code}/tax/return/send-back"
+        String localVarPath = "/api/api/funds/{scope}/{code}/tax/return/$sendback"
             .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
             .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
 

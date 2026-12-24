@@ -61,6 +61,7 @@ import com.finbourne.sdk.JSON;
   Execution.JSON_PROPERTY_SETTLEMENT_CURRENCY_FX_RATE,
   Execution.JSON_PROPERTY_COUNTERPARTY,
   Execution.JSON_PROPERTY_AVERAGE_PRICE,
+  Execution.JSON_PROPERTY_AMOUNT,
   Execution.JSON_PROPERTY_VERSION,
   Execution.JSON_PROPERTY_DATA_MODEL_MEMBERSHIP,
   Execution.JSON_PROPERTY_LINKS
@@ -146,6 +147,11 @@ public class Execution {
   @JsonProperty(JSON_PROPERTY_AVERAGE_PRICE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal averagePrice;
+
+  public static final String JSON_PROPERTY_AMOUNT = "amount";
+  @JsonProperty(JSON_PROPERTY_AMOUNT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal amount;
 
   public static final String JSON_PROPERTY_VERSION = "version";
   @JsonProperty(JSON_PROPERTY_VERSION)
@@ -485,6 +491,25 @@ public class Execution {
   }
 
 
+  public Execution amount(java.math.BigDecimal amount) {
+    this.amount = amount;
+    return this;
+  }
+
+  /**
+   * The value executed, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the execution&#39;s value.
+   * @return amount
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getAmount() {
+    return amount;
+  }
+
+  public void setAmount(java.math.BigDecimal amount) {
+    this.amount = amount;
+  }
+
+
   public Execution version(Version version) {
     this.version = version;
     return this;
@@ -575,6 +600,7 @@ public class Execution {
         (this.settlementCurrencyFxRate == null ? execution.settlementCurrencyFxRate == null : (execution.settlementCurrencyFxRate != null && this.settlementCurrencyFxRate.compareTo(execution.getSettlementCurrencyFxRate()) == 0)) &&
         Objects.equals(this.counterparty, execution.counterparty) &&
         (this.averagePrice == null ? execution.averagePrice == null : (execution.averagePrice != null && this.averagePrice.compareTo(execution.getAveragePrice()) == 0)) &&
+        (this.amount == null ? execution.amount == null : (execution.amount != null && this.amount.compareTo(execution.getAmount()) == 0)) &&
         Objects.equals(this.version, execution.version) &&
         Objects.equals(this.dataModelMembership, execution.dataModelMembership) &&
         Objects.equals(this.links, execution.links);
@@ -586,7 +612,7 @@ public class Execution {
 
   @Override
  public int hashCode() {
-    return Objects.hash(id, placementId, properties, instrumentIdentifiers, lusidInstrumentId, quantity, state, side, type, createdDate, settlementDate, price, settlementCurrency, settlementCurrencyFxRate, counterparty, averagePrice, version, dataModelMembership, links);
+    return Objects.hash(id, placementId, properties, instrumentIdentifiers, lusidInstrumentId, quantity, state, side, type, createdDate, settlementDate, price, settlementCurrency, settlementCurrencyFxRate, counterparty, averagePrice, amount, version, dataModelMembership, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -616,6 +642,7 @@ public class Execution {
     sb.append("    settlementCurrencyFxRate: ").append(toIndentedString(settlementCurrencyFxRate)).append("\n");
     sb.append("    counterparty: ").append(toIndentedString(counterparty)).append("\n");
     sb.append("    averagePrice: ").append(toIndentedString(averagePrice)).append("\n");
+    sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    dataModelMembership: ").append(toIndentedString(dataModelMembership)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");

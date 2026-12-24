@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **tradeToReportCurrencyRate** | **java.math.BigDecimal** | The FX rate used to convert the cashflow amount from its own payment currency (see Amount) into the request&#39;s report currency. For the default FxSpot rate type it is resolved at the cashflow&#39;s transaction (trade) date, not its payment date; for FxForward it is the forward rate for the payment date (see QueryBucketCashFlowDrillDownRequest.FxRateType and FxRateTypeApplied). Only present when ReportCurrency was supplied on the request; not present when it was omitted, or when the rate could not be resolved (see Error). | [optional] [default to java.math.BigDecimal]
 **fxRateTypeApplied** | **String** | Which rate type produced TradeToReportCurrencyRate: FxSpot or FxForward. Under the ForwardThenSpot request option this shows whether a cashflow received the forward rate or fell back to spot. Only present when the cashflow was converted into the ReportCurrency. | [optional] [default to String]
 **subHoldingKeys** | [**Map&lt;String, PerpetualProperty&gt;**](PerpetualProperty.md) | The sub-holding keys of the holding that produced the cashflow, keyed by property key. Each cashflow carries the keys of its own portfolio&#39;s holding, so when drilling into a portfolio group whose portfolios share the same sub-holding keys, those keys are reported on every cashflow. Empty when the portfolio defines no sub-holding keys. | [optional] [default to Map<String, PerpetualProperty>]
+**contractualDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the cashflow is contractually due, present only when a scenario&#39;s cash flow rule delayed its payment; PaymentDate is then the delayed date. | [optional] [default to OffsetDateTime]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]
 
 ```java
@@ -50,6 +51,7 @@ CurrencyAndAmount reportCurrencyAmount = new CurrencyAndAmount();
 @javax.annotation.Nullable java.math.BigDecimal tradeToReportCurrencyRate = new java.math.BigDecimal("100.00");
 @javax.annotation.Nullable String fxRateTypeApplied = "example fxRateTypeApplied";
 @javax.annotation.Nullable Map<String, PerpetualProperty> subHoldingKeys = new Map<String, PerpetualProperty>();
+@javax.annotation.Nullable OffsetDateTime contractualDate = OffsetDateTime.now();
 @javax.annotation.Nullable List<Link> links = new List<Link>();
 
 
@@ -72,6 +74,7 @@ CashFlowDetail cashFlowDetailInstance = new CashFlowDetail()
     .tradeToReportCurrencyRate(tradeToReportCurrencyRate)
     .fxRateTypeApplied(fxRateTypeApplied)
     .subHoldingKeys(subHoldingKeys)
+    .contractualDate(contractualDate)
     .links(links);
 ```
 
