@@ -39,7 +39,8 @@ import com.finbourne.sdk.JSON;
 @JsonPropertyOrder({
   UpsertInstrumentPropertyRequest.JSON_PROPERTY_IDENTIFIER_TYPE,
   UpsertInstrumentPropertyRequest.JSON_PROPERTY_IDENTIFIER,
-  UpsertInstrumentPropertyRequest.JSON_PROPERTY_PROPERTIES
+  UpsertInstrumentPropertyRequest.JSON_PROPERTY_PROPERTIES,
+  UpsertInstrumentPropertyRequest.JSON_PROPERTY_PROPERTIES_PATTERN
 })
 
 public class UpsertInstrumentPropertyRequest {
@@ -57,6 +58,11 @@ public class UpsertInstrumentPropertyRequest {
   @JsonProperty(JSON_PROPERTY_PROPERTIES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<Property> properties;
+
+  public static final String JSON_PROPERTY_PROPERTIES_PATTERN = "propertiesPattern";
+  @JsonProperty(JSON_PROPERTY_PROPERTIES_PATTERN)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String propertiesPattern;
 
   public UpsertInstrumentPropertyRequest() {
   }
@@ -126,6 +132,25 @@ public class UpsertInstrumentPropertyRequest {
   }
 
 
+  public UpsertInstrumentPropertyRequest propertiesPattern(String propertiesPattern) {
+    this.propertiesPattern = propertiesPattern;
+    return this;
+  }
+
+  /**
+   * How the properties are applied. &#39;IndividualProperties&#39; (the default) upserts each property on its own. &#39;TimeSeriesReplace&#39; treats the properties as the points of one time-variant property&#39;s time series: each point needs an effectiveFrom and no effectiveUntil, holds until the next point, and a point with no value leaves a gap. The points replace the property&#39;s timeline from the first point onwards, and the key must not appear in any other item for the same instrument. Available values: IndividualProperties, TimeSeriesReplace.
+   * @return propertiesPattern
+   */
+  @javax.annotation.Nullable
+  public String getPropertiesPattern() {
+    return propertiesPattern;
+  }
+
+  public void setPropertiesPattern(String propertiesPattern) {
+    this.propertiesPattern = propertiesPattern;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -137,7 +162,8 @@ public class UpsertInstrumentPropertyRequest {
     UpsertInstrumentPropertyRequest upsertInstrumentPropertyRequest = (UpsertInstrumentPropertyRequest) o;
     return Objects.equals(this.identifierType, upsertInstrumentPropertyRequest.identifierType) &&
         Objects.equals(this.identifier, upsertInstrumentPropertyRequest.identifier) &&
-        Objects.equals(this.properties, upsertInstrumentPropertyRequest.properties);
+        Objects.equals(this.properties, upsertInstrumentPropertyRequest.properties) &&
+        Objects.equals(this.propertiesPattern, upsertInstrumentPropertyRequest.propertiesPattern);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -146,7 +172,7 @@ public class UpsertInstrumentPropertyRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(identifierType, identifier, properties);
+    return Objects.hash(identifierType, identifier, properties, propertiesPattern);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -163,6 +189,7 @@ public class UpsertInstrumentPropertyRequest {
     sb.append("    identifierType: ").append(toIndentedString(identifierType)).append("\n");
     sb.append("    identifier: ").append(toIndentedString(identifier)).append("\n");
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
+    sb.append("    propertiesPattern: ").append(toIndentedString(propertiesPattern)).append("\n");
     sb.append("}");
     return sb.toString();
   }

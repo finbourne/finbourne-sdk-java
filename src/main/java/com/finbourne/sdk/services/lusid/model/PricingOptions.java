@@ -75,7 +75,8 @@ import com.finbourne.sdk.JSON;
   PricingOptions.JSON_PROPERTY_USE_LOAN_FACILITY_ROLLOVER_TEMPLATE,
   PricingOptions.JSON_PROPERTY_MATURED_INSTRUMENT_VALUATION,
   PricingOptions.JSON_PROPERTY_INFLATION_LINKED_BOND_INDEXATION_EVENTS,
-  PricingOptions.JSON_PROPERTY_SWAP_NOTIONAL_STEP_TRANSACTIONS
+  PricingOptions.JSON_PROPERTY_SWAP_NOTIONAL_STEP_TRANSACTIONS,
+  PricingOptions.JSON_PROPERTY_PRICE_ZERO_UNIT_HOLDINGS_FOR_PER_UNIT_MEASURES
 })
 
 public class PricingOptions {
@@ -243,6 +244,11 @@ public class PricingOptions {
   @JsonProperty(JSON_PROPERTY_SWAP_NOTIONAL_STEP_TRANSACTIONS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private Boolean swapNotionalStepTransactions;
+
+  public static final String JSON_PROPERTY_PRICE_ZERO_UNIT_HOLDINGS_FOR_PER_UNIT_MEASURES = "priceZeroUnitHoldingsForPerUnitMeasures";
+  @JsonProperty(JSON_PROPERTY_PRICE_ZERO_UNIT_HOLDINGS_FOR_PER_UNIT_MEASURES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Boolean priceZeroUnitHoldingsForPerUnitMeasures;
 
   public PricingOptions() {
   }
@@ -890,6 +896,25 @@ public class PricingOptions {
   }
 
 
+  public PricingOptions priceZeroUnitHoldingsForPerUnitMeasures(Boolean priceZeroUnitHoldingsForPerUnitMeasures) {
+    this.priceZeroUnitHoldingsForPerUnitMeasures = priceZeroUnitHoldingsForPerUnitMeasures;
+    return this;
+  }
+
+  /**
+   * Price a holding with zero units (a closed position) when the valuation request asks for a per-unit measure  of its instrument: a key that is not scaled by units (such as Valuation/CleanPriceKey, Valuation/InstrumentPV  or Valuation/InstrumentAccrued), a model analytic (such as Analytic/YieldToMaturity or  Analytic/ModifiedDuration) or a Quotes key. The row&#39;s per-unit measures are then those of its instrument, as  on any other holding of it, and its holding-level measures (Valuation/PV, Valuation/Accrued, exposure) stay  zero. A row of a matured instrument is not priced, and a request that names no per-unit measure is  unchanged. When the row&#39;s pricing fails, for example on missing market data, the row reports the failure  in its measures and Aggregation/Errors, as an unpriced row with units does, and the request does not fail. Defaults to false: a zero-unit row is not  priced, its unscaled valuation keys read zero and its analytics and quotes are empty.
+   * @return priceZeroUnitHoldingsForPerUnitMeasures
+   */
+  @javax.annotation.Nullable
+  public Boolean getPriceZeroUnitHoldingsForPerUnitMeasures() {
+    return priceZeroUnitHoldingsForPerUnitMeasures;
+  }
+
+  public void setPriceZeroUnitHoldingsForPerUnitMeasures(Boolean priceZeroUnitHoldingsForPerUnitMeasures) {
+    this.priceZeroUnitHoldingsForPerUnitMeasures = priceZeroUnitHoldingsForPerUnitMeasures;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -931,7 +956,8 @@ public class PricingOptions {
         Objects.equals(this.useLoanFacilityRolloverTemplate, pricingOptions.useLoanFacilityRolloverTemplate) &&
         Objects.equals(this.maturedInstrumentValuation, pricingOptions.maturedInstrumentValuation) &&
         Objects.equals(this.inflationLinkedBondIndexationEvents, pricingOptions.inflationLinkedBondIndexationEvents) &&
-        Objects.equals(this.swapNotionalStepTransactions, pricingOptions.swapNotionalStepTransactions);
+        Objects.equals(this.swapNotionalStepTransactions, pricingOptions.swapNotionalStepTransactions) &&
+        Objects.equals(this.priceZeroUnitHoldingsForPerUnitMeasures, pricingOptions.priceZeroUnitHoldingsForPerUnitMeasures);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -940,7 +966,7 @@ public class PricingOptions {
 
   @Override
  public int hashCode() {
-    return Objects.hash(modelSelection, useInstrumentTypeToDeterminePricer, allowAnyInstrumentsWithSecUidToPriceOffLookup, allowPartiallySuccessfulEvaluation, riskEngine, findOrCalculate, produceSeparateResultForLinearOtcLegs, fxForwardContractsAsUnitsInBothLegs, enableUseOfCachedUnitResults, windowValuationOnInstrumentStartEnd, removeContingentCashflowsInPaymentDiary, useChildSubHoldingKeysForPortfolioExpansion, validateDomesticAndQuoteCurrenciesAreConsistent, mbsValuationUsingHoldingCurrentFace, fixedIncomeValuationsUsingCurrentFace, convertSrsCashFlowsToPortfolioCurrency, conservedQuantityForLookthroughExpansion, returnZeroPv, enableLegLevelInferenceForCustomSrsColumns, useInstrumentScaleFactorAsDefault, scaleInstrumentAccruedOverrideByContractSize, riskBumpOptions, fundingCurveByCurrency, defaultPoolFactorsToUnity, findOrCalculateWriteThrough, inflationConvexity, allowFallbackOnModelDecline, namedPrices, suppressAutomaticLoanPrincipalRepayment, useLoanFacilityRolloverTemplate, maturedInstrumentValuation, inflationLinkedBondIndexationEvents, swapNotionalStepTransactions);
+    return Objects.hash(modelSelection, useInstrumentTypeToDeterminePricer, allowAnyInstrumentsWithSecUidToPriceOffLookup, allowPartiallySuccessfulEvaluation, riskEngine, findOrCalculate, produceSeparateResultForLinearOtcLegs, fxForwardContractsAsUnitsInBothLegs, enableUseOfCachedUnitResults, windowValuationOnInstrumentStartEnd, removeContingentCashflowsInPaymentDiary, useChildSubHoldingKeysForPortfolioExpansion, validateDomesticAndQuoteCurrenciesAreConsistent, mbsValuationUsingHoldingCurrentFace, fixedIncomeValuationsUsingCurrentFace, convertSrsCashFlowsToPortfolioCurrency, conservedQuantityForLookthroughExpansion, returnZeroPv, enableLegLevelInferenceForCustomSrsColumns, useInstrumentScaleFactorAsDefault, scaleInstrumentAccruedOverrideByContractSize, riskBumpOptions, fundingCurveByCurrency, defaultPoolFactorsToUnity, findOrCalculateWriteThrough, inflationConvexity, allowFallbackOnModelDecline, namedPrices, suppressAutomaticLoanPrincipalRepayment, useLoanFacilityRolloverTemplate, maturedInstrumentValuation, inflationLinkedBondIndexationEvents, swapNotionalStepTransactions, priceZeroUnitHoldingsForPerUnitMeasures);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -987,6 +1013,7 @@ public class PricingOptions {
     sb.append("    maturedInstrumentValuation: ").append(toIndentedString(maturedInstrumentValuation)).append("\n");
     sb.append("    inflationLinkedBondIndexationEvents: ").append(toIndentedString(inflationLinkedBondIndexationEvents)).append("\n");
     sb.append("    swapNotionalStepTransactions: ").append(toIndentedString(swapNotionalStepTransactions)).append("\n");
+    sb.append("    priceZeroUnitHoldingsForPerUnitMeasures: ").append(toIndentedString(priceZeroUnitHoldingsForPerUnitMeasures)).append("\n");
     sb.append("}");
     return sb.toString();
   }
