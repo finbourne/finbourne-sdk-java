@@ -19,6 +19,7 @@ import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -40,7 +41,8 @@ import com.finbourne.sdk.JSON;
 @JsonPropertyOrder({
   LoanFacilityContractRolloverEvent.JSON_PROPERTY_DATE,
   LoanFacilityContractRolloverEvent.JSON_PROPERTY_ROLLOVER_CONSTITUENTS,
-  LoanFacilityContractRolloverEvent.JSON_PROPERTY_WITH_INTEREST
+  LoanFacilityContractRolloverEvent.JSON_PROPERTY_WITH_INTEREST,
+  LoanFacilityContractRolloverEvent.JSON_PROPERTY_AGENCY_FX_RATE
 })
 
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(
@@ -64,6 +66,11 @@ public class LoanFacilityContractRolloverEvent extends InstrumentEvent {
   @JsonProperty(JSON_PROPERTY_WITH_INTEREST)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   private Boolean withInterest;
+
+  public static final String JSON_PROPERTY_AGENCY_FX_RATE = "agencyFxRate";
+  @JsonProperty(JSON_PROPERTY_AGENCY_FX_RATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private java.math.BigDecimal agencyFxRate;
 
   public LoanFacilityContractRolloverEvent() {
   }
@@ -133,6 +140,25 @@ public class LoanFacilityContractRolloverEvent extends InstrumentEvent {
   }
 
 
+  public LoanFacilityContractRolloverEvent agencyFxRate(java.math.BigDecimal agencyFxRate) {
+    this.agencyFxRate = agencyFxRate;
+    return this;
+  }
+
+  /**
+   * Agency FX rate the contracts rolled into take, as facility currency per unit of contract currency. When set,  the rolled balance is carried at this rate and the facility&#39;s unfunded amount moves by the difference from  the rate the sources gave it up at. When absent the balance keeps the sources&#39; rate.  The rate is read only when the recipe books rollovers by template (UseLoanFacilityRolloverTemplate), and is  ignored otherwise. Must be positive and at most 10,000,000.  This is an optional field.
+   * @return agencyFxRate
+   */
+  @javax.annotation.Nullable
+  public java.math.BigDecimal getAgencyFxRate() {
+    return agencyFxRate;
+  }
+
+  public void setAgencyFxRate(java.math.BigDecimal agencyFxRate) {
+    this.agencyFxRate = agencyFxRate;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -145,12 +171,24 @@ public class LoanFacilityContractRolloverEvent extends InstrumentEvent {
     return Objects.equals(this.date, loanFacilityContractRolloverEvent.date) &&
         Objects.equals(this.rolloverConstituents, loanFacilityContractRolloverEvent.rolloverConstituents) &&
         Objects.equals(this.withInterest, loanFacilityContractRolloverEvent.withInterest) &&
+        (this.agencyFxRate == null ? loanFacilityContractRolloverEvent.agencyFxRate == null : (loanFacilityContractRolloverEvent.agencyFxRate != null && this.agencyFxRate.compareTo(loanFacilityContractRolloverEvent.getAgencyFxRate()) == 0)) &&
         super.equals(o);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
  public int hashCode() {
-    return Objects.hash(date, rolloverConstituents, withInterest, super.hashCode());
+    return Objects.hash(date, rolloverConstituents, withInterest, agencyFxRate, super.hashCode());
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -161,6 +199,7 @@ public class LoanFacilityContractRolloverEvent extends InstrumentEvent {
     sb.append("    date: ").append(toIndentedString(date)).append("\n");
     sb.append("    rolloverConstituents: ").append(toIndentedString(rolloverConstituents)).append("\n");
     sb.append("    withInterest: ").append(toIndentedString(withInterest)).append("\n");
+    sb.append("    agencyFxRate: ").append(toIndentedString(agencyFxRate)).append("\n");
     sb.append("}");
     return sb.toString();
   }
