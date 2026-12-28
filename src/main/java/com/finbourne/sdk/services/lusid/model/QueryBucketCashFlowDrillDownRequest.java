@@ -14,6 +14,7 @@ package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.BucketingSchedule;
 import com.finbourne.sdk.services.lusid.model.CashFlowHaircutRule;
+import com.finbourne.sdk.services.lusid.model.OrderFlowConfiguration;
 import com.finbourne.sdk.services.lusid.model.PortfolioEntityId;
 import com.finbourne.sdk.services.lusid.model.ResourceId;
 import java.io.IOException;
@@ -58,7 +59,8 @@ import com.finbourne.sdk.JSON;
   QueryBucketCashFlowDrillDownRequest.JSON_PROPERTY_STARTING_BALANCE,
   QueryBucketCashFlowDrillDownRequest.JSON_PROPERTY_BUCKETING_SCHEDULE,
   QueryBucketCashFlowDrillDownRequest.JSON_PROPERTY_ROUNDING_METHOD,
-  QueryBucketCashFlowDrillDownRequest.JSON_PROPERTY_SCENARIO
+  QueryBucketCashFlowDrillDownRequest.JSON_PROPERTY_SCENARIO,
+  QueryBucketCashFlowDrillDownRequest.JSON_PROPERTY_INCLUDE_ORDER_FLOW
 })
 
 public class QueryBucketCashFlowDrillDownRequest {
@@ -151,6 +153,11 @@ public class QueryBucketCashFlowDrillDownRequest {
   @JsonProperty(JSON_PROPERTY_SCENARIO)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private ResourceId scenario;
+
+  public static final String JSON_PROPERTY_INCLUDE_ORDER_FLOW = "includeOrderFlow";
+  @JsonProperty(JSON_PROPERTY_INCLUDE_ORDER_FLOW)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OrderFlowConfiguration includeOrderFlow;
 
   public QueryBucketCashFlowDrillDownRequest() {
   }
@@ -340,7 +347,7 @@ public class QueryBucketCashFlowDrillDownRequest {
   }
 
   /**
-   * If set to true, unsettled trades are excluded from the result set. Set this to match the value used on the bucketed cash flow query being drilled into, so the individual cash flows reconcile with the bucket. Note that the drill-down returns the complete resolved stream including transaction-sourced cashflows; if the bucketed query used the (default) InstrumentCashFlow representation, also exclude rows with a sourceType of &#39;Transaction&#39; when reconciling.
+   * If set to true, unsettled trades are excluded from the result set. Set this to match the value used on the bucketed cash flow query being drilled into, so the individual cash flows reconcile with the bucket. Note that the drill-down returns the complete resolved stream including transaction-sourced cashflows; if the bucketed query used the (default) InstrumentCashFlow representation, also exclude rows with a sourceType of &#39;Transaction&#39; when reconciling. It does not change the cash of the open orders and allocations IncludeOrderFlow adds: they are not booked trades.
    * @return excludeUnsettledTrades
    */
   @javax.annotation.Nullable
@@ -513,6 +520,25 @@ public class QueryBucketCashFlowDrillDownRequest {
   }
 
 
+  public QueryBucketCashFlowDrillDownRequest includeOrderFlow(OrderFlowConfiguration includeOrderFlow) {
+    this.includeOrderFlow = includeOrderFlow;
+    return this;
+  }
+
+  /**
+   * Get includeOrderFlow
+   * @return includeOrderFlow
+   */
+  @javax.annotation.Nullable
+  public OrderFlowConfiguration getIncludeOrderFlow() {
+    return includeOrderFlow;
+  }
+
+  public void setIncludeOrderFlow(OrderFlowConfiguration includeOrderFlow) {
+    this.includeOrderFlow = includeOrderFlow;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -539,7 +565,8 @@ public class QueryBucketCashFlowDrillDownRequest {
         Objects.equals(this.startingBalance, queryBucketCashFlowDrillDownRequest.startingBalance) &&
         Objects.equals(this.bucketingSchedule, queryBucketCashFlowDrillDownRequest.bucketingSchedule) &&
         Objects.equals(this.roundingMethod, queryBucketCashFlowDrillDownRequest.roundingMethod) &&
-        Objects.equals(this.scenario, queryBucketCashFlowDrillDownRequest.scenario);
+        Objects.equals(this.scenario, queryBucketCashFlowDrillDownRequest.scenario) &&
+        Objects.equals(this.includeOrderFlow, queryBucketCashFlowDrillDownRequest.includeOrderFlow);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -548,7 +575,7 @@ public class QueryBucketCashFlowDrillDownRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(asAt, bucketStart, bucketEnd, startInclusive, endInclusive, portfolioEntityIds, effectiveAt, recipeId, reportCurrency, excludeUnsettledTrades, haircutRules, cashType, fxRateType, windowStart, startingBalance, bucketingSchedule, roundingMethod, scenario);
+    return Objects.hash(asAt, bucketStart, bucketEnd, startInclusive, endInclusive, portfolioEntityIds, effectiveAt, recipeId, reportCurrency, excludeUnsettledTrades, haircutRules, cashType, fxRateType, windowStart, startingBalance, bucketingSchedule, roundingMethod, scenario, includeOrderFlow);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -580,6 +607,7 @@ public class QueryBucketCashFlowDrillDownRequest {
     sb.append("    bucketingSchedule: ").append(toIndentedString(bucketingSchedule)).append("\n");
     sb.append("    roundingMethod: ").append(toIndentedString(roundingMethod)).append("\n");
     sb.append("    scenario: ").append(toIndentedString(scenario)).append("\n");
+    sb.append("    includeOrderFlow: ").append(toIndentedString(includeOrderFlow)).append("\n");
     sb.append("}");
     return sb.toString();
   }

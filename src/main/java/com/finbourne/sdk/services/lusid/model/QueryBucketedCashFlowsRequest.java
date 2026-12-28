@@ -15,6 +15,7 @@ package com.finbourne.sdk.services.lusid.model;
 import com.finbourne.sdk.services.lusid.model.BucketBorderConfiguration;
 import com.finbourne.sdk.services.lusid.model.BucketingSchedule;
 import com.finbourne.sdk.services.lusid.model.CashFlowHaircutRule;
+import com.finbourne.sdk.services.lusid.model.OrderFlowConfiguration;
 import com.finbourne.sdk.services.lusid.model.PortfolioEntityId;
 import com.finbourne.sdk.services.lusid.model.ResourceId;
 import java.io.IOException;
@@ -62,7 +63,8 @@ import com.finbourne.sdk.JSON;
   QueryBucketedCashFlowsRequest.JSON_PROPERTY_CASH_FLOW_CALCULATION_VERSION,
   QueryBucketedCashFlowsRequest.JSON_PROPERTY_HAIRCUT_RULES,
   QueryBucketedCashFlowsRequest.JSON_PROPERTY_BORDER_CONFIGURATION,
-  QueryBucketedCashFlowsRequest.JSON_PROPERTY_STARTING_BALANCE
+  QueryBucketedCashFlowsRequest.JSON_PROPERTY_STARTING_BALANCE,
+  QueryBucketedCashFlowsRequest.JSON_PROPERTY_INCLUDE_ORDER_FLOW
 })
 
 public class QueryBucketedCashFlowsRequest {
@@ -170,6 +172,11 @@ public class QueryBucketedCashFlowsRequest {
   @JsonProperty(JSON_PROPERTY_STARTING_BALANCE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String startingBalance;
+
+  public static final String JSON_PROPERTY_INCLUDE_ORDER_FLOW = "includeOrderFlow";
+  @JsonProperty(JSON_PROPERTY_INCLUDE_ORDER_FLOW)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OrderFlowConfiguration includeOrderFlow;
 
   public QueryBucketedCashFlowsRequest() {
   }
@@ -467,7 +474,7 @@ public class QueryBucketedCashFlowsRequest {
   }
 
   /**
-   * Flag directing the Valuation call to exclude cashflows from unsettled trades.  If absent or set to false, cashflows will returned based on trade date - more specifically, cashflows from any unsettled trades will be included in the results. If set to true, unsettled trades will be excluded from the result set.
+   * Flag directing the Valuation call to exclude cashflows from unsettled trades.  If absent or set to false, cashflows will returned based on trade date - more specifically, cashflows from any unsettled trades will be included in the results. If set to true, unsettled trades will be excluded from the result set.  It does not change the cash of the open orders and allocations IncludeOrderFlow adds: they are not booked trades.
    * @return excludeUnsettledTrades
    */
   @javax.annotation.Nullable
@@ -486,7 +493,7 @@ public class QueryBucketedCashFlowsRequest {
   }
 
   /**
-   * Indicate the requested cash flow representation. Supported string (enumeration) values are: [InstrumentCashFlow, PortfolioCashFlow, TransactionCashFlow]. Defaults to &#39;InstrumentCashFlow&#39; (GetCashLadder uses PortfolioCashFlow). Available values: InstrumentCashFlow, PortfolioCashFlow, TransactionCashFlow.
+   * Indicate the requested cash flow representation. Supported string (enumeration) values are: [InstrumentCashFlow, PortfolioCashFlow, TransactionCashFlow]. Defaults to &#39;InstrumentCashFlow&#39; (GetCashLadder uses PortfolioCashFlow).  IncludeOrderFlow is only supported for PortfolioCashFlow and TransactionCashFlow, and is refused for InstrumentCashFlow. Available values: InstrumentCashFlow, PortfolioCashFlow, TransactionCashFlow.
    * @return cashFlowType
    */
   @javax.annotation.Nullable
@@ -543,7 +550,7 @@ public class QueryBucketedCashFlowsRequest {
   }
 
   /**
-   * The version of the cash flow calculation logic to use. Defaults to &#39;1&#39; if not specified. Valid values are &#39;1&#39; and &#39;2&#39;.  &#39;1&#39; is the current production behaviour: cash flows booked as transactions are de-duplicated against the  instrument cash flows by identifier, and movements are treated as factual when they settle on or before the effective date.  &#39;2&#39; resolves cash flows via a deterministic source waterfall (structured result store &gt; transaction &gt; instrument),  classifies cash flows as factual by the transaction trade date (so trades dealt on or before the effective date  that settle afterwards are factual), and applies corporate action date filtering.  The waterfall governs how each cash flow is resolved, not which sources are listed: under the (default)  InstrumentCashFlow representation the response is the de-duplicated instrument and structured result store stream —  a cash flow booked as a transaction is removed from the projection rather than re-listed as a transaction cash flow.  Transaction-sourced cash flows are returned by the PortfolioCashFlow and TransactionCashFlow representations and  by the bucket cash flow drill-down endpoint.  Bucketed responses calculated under version &#39;2&#39; always include the bucket interval metadata columns  (&#39;Valuation/Bucket/Start&#39;, &#39;Valuation/Bucket/End&#39;, &#39;Valuation/Bucket/StartInclusive&#39;, &#39;Valuation/Bucket/EndInclusive&#39;),  which are the required input of the bucket cash flow drill-down endpoint. Without a border configuration the  metadata describes the window-clamped interval of cash flow dates that the rounding method allocates to each bucket point.
+   * The version of the cash flow calculation logic to use. Defaults to &#39;1&#39; if not specified. Valid values are &#39;1&#39; and &#39;2&#39;.  &#39;1&#39; is the current production behaviour: cash flows booked as transactions are de-duplicated against the  instrument cash flows by identifier, and movements are treated as factual when they settle on or before the effective date.  &#39;2&#39; resolves cash flows via a deterministic source waterfall (structured result store &gt; transaction &gt; instrument),  classifies cash flows as factual by the transaction trade date (so trades dealt on or before the effective date  that settle afterwards are factual), and applies corporate action date filtering.  The waterfall governs how each cash flow is resolved, not which sources are listed: under the (default)  InstrumentCashFlow representation the response is the de-duplicated instrument and structured result store stream —  a cash flow booked as a transaction is removed from the projection rather than re-listed as a transaction cash flow.  Transaction-sourced cash flows are returned by the PortfolioCashFlow and TransactionCashFlow representations and  by the bucket cash flow drill-down endpoint.  Bucketed responses calculated under version &#39;2&#39; always include the bucket interval metadata columns  (&#39;Valuation/Bucket/Start&#39;, &#39;Valuation/Bucket/End&#39;, &#39;Valuation/Bucket/StartInclusive&#39;, &#39;Valuation/Bucket/EndInclusive&#39;),  which are the required input of the bucket cash flow drill-down endpoint. Without a border configuration the  metadata describes the window-clamped interval of cash flow dates that the rounding method allocates to each bucket point.  IncludeOrderFlow is only supported under version &#39;2&#39;, and is refused under &#39;1&#39;.
    * @return cashFlowCalculationVersion
    */
   @javax.annotation.Nullable
@@ -621,6 +628,25 @@ public class QueryBucketedCashFlowsRequest {
   }
 
 
+  public QueryBucketedCashFlowsRequest includeOrderFlow(OrderFlowConfiguration includeOrderFlow) {
+    this.includeOrderFlow = includeOrderFlow;
+    return this;
+  }
+
+  /**
+   * Get includeOrderFlow
+   * @return includeOrderFlow
+   */
+  @javax.annotation.Nullable
+  public OrderFlowConfiguration getIncludeOrderFlow() {
+    return includeOrderFlow;
+  }
+
+  public void setIncludeOrderFlow(OrderFlowConfiguration includeOrderFlow) {
+    this.includeOrderFlow = includeOrderFlow;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -650,7 +676,8 @@ public class QueryBucketedCashFlowsRequest {
         Objects.equals(this.cashFlowCalculationVersion, queryBucketedCashFlowsRequest.cashFlowCalculationVersion) &&
         Objects.equals(this.haircutRules, queryBucketedCashFlowsRequest.haircutRules) &&
         Objects.equals(this.borderConfiguration, queryBucketedCashFlowsRequest.borderConfiguration) &&
-        Objects.equals(this.startingBalance, queryBucketedCashFlowsRequest.startingBalance);
+        Objects.equals(this.startingBalance, queryBucketedCashFlowsRequest.startingBalance) &&
+        Objects.equals(this.includeOrderFlow, queryBucketedCashFlowsRequest.includeOrderFlow);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -659,7 +686,7 @@ public class QueryBucketedCashFlowsRequest {
 
   @Override
  public int hashCode() {
-    return Objects.hash(asAt, windowStart, windowEnd, portfolioEntityIds, effectiveAt, recipeId, roundingMethod, bucketingDates, bucketingTenors, reportCurrency, groupBy, addresses, equipWithSubtotals, excludeUnsettledTrades, cashFlowType, bucketingSchedule, filter, cashFlowCalculationVersion, haircutRules, borderConfiguration, startingBalance);
+    return Objects.hash(asAt, windowStart, windowEnd, portfolioEntityIds, effectiveAt, recipeId, roundingMethod, bucketingDates, bucketingTenors, reportCurrency, groupBy, addresses, equipWithSubtotals, excludeUnsettledTrades, cashFlowType, bucketingSchedule, filter, cashFlowCalculationVersion, haircutRules, borderConfiguration, startingBalance, includeOrderFlow);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -694,6 +721,7 @@ public class QueryBucketedCashFlowsRequest {
     sb.append("    haircutRules: ").append(toIndentedString(haircutRules)).append("\n");
     sb.append("    borderConfiguration: ").append(toIndentedString(borderConfiguration)).append("\n");
     sb.append("    startingBalance: ").append(toIndentedString(startingBalance)).append("\n");
+    sb.append("    includeOrderFlow: ").append(toIndentedString(includeOrderFlow)).append("\n");
     sb.append("}");
     return sb.toString();
   }
