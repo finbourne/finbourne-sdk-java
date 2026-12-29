@@ -13,6 +13,7 @@
 package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.LiquidityScheduleRow;
+import com.finbourne.sdk.services.lusid.model.ScenarioCashFlowForecastOverride;
 import com.finbourne.sdk.services.lusid.model.ScenarioCashFlowRule;
 import com.finbourne.sdk.services.lusid.model.ScenarioShiftDefinition;
 import java.io.IOException;
@@ -47,7 +48,8 @@ import com.finbourne.sdk.JSON;
   ScenarioDefinition.JSON_PROPERTY_SCENARIO_TYPE,
   ScenarioDefinition.JSON_PROPERTY_SHIFTS,
   ScenarioDefinition.JSON_PROPERTY_CASH_FLOW_RULES,
-  ScenarioDefinition.JSON_PROPERTY_LIQUIDITY_SCHEDULE
+  ScenarioDefinition.JSON_PROPERTY_LIQUIDITY_SCHEDULE,
+  ScenarioDefinition.JSON_PROPERTY_CASH_FLOW_FORECAST_OVERRIDES
 })
 
 public class ScenarioDefinition {
@@ -95,6 +97,11 @@ public class ScenarioDefinition {
   @JsonProperty(JSON_PROPERTY_LIQUIDITY_SCHEDULE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<LiquidityScheduleRow> liquiditySchedule;
+
+  public static final String JSON_PROPERTY_CASH_FLOW_FORECAST_OVERRIDES = "cashFlowForecastOverrides";
+  @JsonProperty(JSON_PROPERTY_CASH_FLOW_FORECAST_OVERRIDES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private List<ScenarioCashFlowForecastOverride> cashFlowForecastOverrides;
 
   public ScenarioDefinition() {
   }
@@ -294,6 +301,33 @@ public class ScenarioDefinition {
   }
 
 
+  public ScenarioDefinition cashFlowForecastOverrides(List<ScenarioCashFlowForecastOverride> cashFlowForecastOverrides) {
+    this.cashFlowForecastOverrides = cashFlowForecastOverrides;
+    return this;
+  }
+
+  public ScenarioDefinition addCashFlowForecastOverridesItem(ScenarioCashFlowForecastOverride cashFlowForecastOverridesItem) {
+    if (this.cashFlowForecastOverrides == null) {
+      this.cashFlowForecastOverrides = new ArrayList<>();
+    }
+    this.cashFlowForecastOverrides.add(cashFlowForecastOverridesItem);
+    return this;
+  }
+
+  /**
+   * Documents this scenario&#39;s loaded cash flows are read from on the cash ladder, in order and ahead of the document the recipe names. At most 10. Empty when not given.
+   * @return cashFlowForecastOverrides
+   */
+  @javax.annotation.Nullable
+  public List<ScenarioCashFlowForecastOverride> getCashFlowForecastOverrides() {
+    return cashFlowForecastOverrides;
+  }
+
+  public void setCashFlowForecastOverrides(List<ScenarioCashFlowForecastOverride> cashFlowForecastOverrides) {
+    this.cashFlowForecastOverrides = cashFlowForecastOverrides;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -311,7 +345,8 @@ public class ScenarioDefinition {
         Objects.equals(this.scenarioType, scenarioDefinition.scenarioType) &&
         Objects.equals(this.shifts, scenarioDefinition.shifts) &&
         Objects.equals(this.cashFlowRules, scenarioDefinition.cashFlowRules) &&
-        Objects.equals(this.liquiditySchedule, scenarioDefinition.liquiditySchedule);
+        Objects.equals(this.liquiditySchedule, scenarioDefinition.liquiditySchedule) &&
+        Objects.equals(this.cashFlowForecastOverrides, scenarioDefinition.cashFlowForecastOverrides);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -320,7 +355,7 @@ public class ScenarioDefinition {
 
   @Override
  public int hashCode() {
-    return Objects.hash(scope, code, displayName, description, shortCode, scenarioType, shifts, cashFlowRules, liquiditySchedule);
+    return Objects.hash(scope, code, displayName, description, shortCode, scenarioType, shifts, cashFlowRules, liquiditySchedule, cashFlowForecastOverrides);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -343,6 +378,7 @@ public class ScenarioDefinition {
     sb.append("    shifts: ").append(toIndentedString(shifts)).append("\n");
     sb.append("    cashFlowRules: ").append(toIndentedString(cashFlowRules)).append("\n");
     sb.append("    liquiditySchedule: ").append(toIndentedString(liquiditySchedule)).append("\n");
+    sb.append("    cashFlowForecastOverrides: ").append(toIndentedString(cashFlowForecastOverrides)).append("\n");
     sb.append("}");
     return sb.toString();
   }

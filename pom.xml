@@ -5,7 +5,7 @@
     <artifactId>finbourne.sdk</artifactId>
     <packaging>jar</packaging>
     <name>finbourne.sdk</name>
-    <version>0.0.201</version>
+    <version>0.0.202</version>
     <url>https://github.com/finbourne/finbourne-sdk-java</url>
     <description>Finbourne SDK</description>
     <scm>

@@ -17,6 +17,7 @@ import com.finbourne.sdk.services.lusid.model.NavSettlementConfiguration;
 import com.finbourne.sdk.services.lusid.model.ResourceId;
 import com.finbourne.sdk.services.lusid.model.SwingPricingRule;
 import java.io.IOException;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -42,6 +43,9 @@ import com.finbourne.sdk.JSON;
 @JsonPropertyOrder({
   NavType.JSON_PROPERTY_STATUS,
   NavType.JSON_PROPERTY_REPORTING_FROM_VALUATION_POINT_CODE,
+  NavType.JSON_PROPERTY_TAX_LOT_SELECTION_COST_BASIS_EFFECTIVE_FROM,
+  NavType.JSON_PROPERTY_ACCOUNTING_METHOD_EFFECTIVE_FROM,
+  NavType.JSON_PROPERTY_AMORTISATION_METHOD_EFFECTIVE_FROM,
   NavType.JSON_PROPERTY_CODE,
   NavType.JSON_PROPERTY_DISPLAY_NAME,
   NavType.JSON_PROPERTY_DESCRIPTION,
@@ -68,7 +72,8 @@ import com.finbourne.sdk.JSON;
   NavType.JSON_PROPERTY_CHARGEABLE_GAINS_REGIME,
   NavType.JSON_PROPERTY_LOSS_DEFERRAL_REGIME,
   NavType.JSON_PROPERTY_CASH_COST_RELIEF_METHOD,
-  NavType.JSON_PROPERTY_SHARE_CLASS_CLOSURE_RESIDUAL_ACCOUNT
+  NavType.JSON_PROPERTY_SHARE_CLASS_CLOSURE_RESIDUAL_ACCOUNT,
+  NavType.JSON_PROPERTY_TAX_LOT_SELECTION_COST_BASIS
 })
 
 public class NavType {
@@ -81,6 +86,21 @@ public class NavType {
   @JsonProperty(JSON_PROPERTY_REPORTING_FROM_VALUATION_POINT_CODE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String reportingFromValuationPointCode;
+
+  public static final String JSON_PROPERTY_TAX_LOT_SELECTION_COST_BASIS_EFFECTIVE_FROM = "taxLotSelectionCostBasisEffectiveFrom";
+  @JsonProperty(JSON_PROPERTY_TAX_LOT_SELECTION_COST_BASIS_EFFECTIVE_FROM)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OffsetDateTime taxLotSelectionCostBasisEffectiveFrom;
+
+  public static final String JSON_PROPERTY_ACCOUNTING_METHOD_EFFECTIVE_FROM = "accountingMethodEffectiveFrom";
+  @JsonProperty(JSON_PROPERTY_ACCOUNTING_METHOD_EFFECTIVE_FROM)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OffsetDateTime accountingMethodEffectiveFrom;
+
+  public static final String JSON_PROPERTY_AMORTISATION_METHOD_EFFECTIVE_FROM = "amortisationMethodEffectiveFrom";
+  @JsonProperty(JSON_PROPERTY_AMORTISATION_METHOD_EFFECTIVE_FROM)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private OffsetDateTime amortisationMethodEffectiveFrom;
 
   public static final String JSON_PROPERTY_CODE = "code";
   @JsonProperty(JSON_PROPERTY_CODE)
@@ -217,6 +237,11 @@ public class NavType {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private String shareClassClosureResidualAccount;
 
+  public static final String JSON_PROPERTY_TAX_LOT_SELECTION_COST_BASIS = "taxLotSelectionCostBasis";
+  @JsonProperty(JSON_PROPERTY_TAX_LOT_SELECTION_COST_BASIS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private String taxLotSelectionCostBasis;
+
   public NavType() {
   }
 
@@ -255,6 +280,63 @@ public class NavType {
 
   public void setReportingFromValuationPointCode(String reportingFromValuationPointCode) {
     this.reportingFromValuationPointCode = reportingFromValuationPointCode;
+  }
+
+
+  public NavType taxLotSelectionCostBasisEffectiveFrom(OffsetDateTime taxLotSelectionCostBasisEffectiveFrom) {
+    this.taxLotSelectionCostBasisEffectiveFrom = taxLotSelectionCostBasisEffectiveFrom;
+    return this;
+  }
+
+  /**
+   * The effective date the Nav Type&#39;s tax lot selection cost basis is in force from. Absent when the current basis has been in force since the Nav Type was created. Read-only.
+   * @return taxLotSelectionCostBasisEffectiveFrom
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getTaxLotSelectionCostBasisEffectiveFrom() {
+    return taxLotSelectionCostBasisEffectiveFrom;
+  }
+
+  public void setTaxLotSelectionCostBasisEffectiveFrom(OffsetDateTime taxLotSelectionCostBasisEffectiveFrom) {
+    this.taxLotSelectionCostBasisEffectiveFrom = taxLotSelectionCostBasisEffectiveFrom;
+  }
+
+
+  public NavType accountingMethodEffectiveFrom(OffsetDateTime accountingMethodEffectiveFrom) {
+    this.accountingMethodEffectiveFrom = accountingMethodEffectiveFrom;
+    return this;
+  }
+
+  /**
+   * The effective date the Nav Type&#39;s accounting method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only.
+   * @return accountingMethodEffectiveFrom
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getAccountingMethodEffectiveFrom() {
+    return accountingMethodEffectiveFrom;
+  }
+
+  public void setAccountingMethodEffectiveFrom(OffsetDateTime accountingMethodEffectiveFrom) {
+    this.accountingMethodEffectiveFrom = accountingMethodEffectiveFrom;
+  }
+
+
+  public NavType amortisationMethodEffectiveFrom(OffsetDateTime amortisationMethodEffectiveFrom) {
+    this.amortisationMethodEffectiveFrom = amortisationMethodEffectiveFrom;
+    return this;
+  }
+
+  /**
+   * The effective date the Nav Type&#39;s amortisation method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only.
+   * @return amortisationMethodEffectiveFrom
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getAmortisationMethodEffectiveFrom() {
+    return amortisationMethodEffectiveFrom;
+  }
+
+  public void setAmortisationMethodEffectiveFrom(OffsetDateTime amortisationMethodEffectiveFrom) {
+    this.amortisationMethodEffectiveFrom = amortisationMethodEffectiveFrom;
   }
 
 
@@ -451,7 +533,7 @@ public class NavType {
   }
 
   /**
-   * Determines the accounting treatment given to the simple position portfolio&#39;s tax lots. A non-default value is required. Available values: AverageCost, FirstInFirstOut, LastInFirstOut, HighestCostFirst, LowestCostFirst, ProRateByUnits, ProRateByCost, ProRateByCostPortfolioCurrency, IntraDayThenFirstInFirstOut, LongTermHighestCostFirst, LongTermHighestCostFirstPortfolioCurrency, HighestCostFirstPortfolioCurrency, LowestCostFirstPortfolioCurrency, MaximumLossMinimumGain, MaximumLossMinimumGainPortfolioCurrency.
+   * Determines the accounting treatment given to the simple position portfolio&#39;s tax lots. A non-default value is required. Once the Nav Type has a finalised valuation point it is changed only from an effective date, by patching the Nav Type with an effectiveAt: disposals before that date keep the lots they relieved. A finalised valuation point on or after that date keeps its figures, and the difference is trued up in the next open valuation point. A change to or from AverageCost cannot be made from an effective date. Available values: AverageCost, FirstInFirstOut, LastInFirstOut, HighestCostFirst, LowestCostFirst, ProRateByUnits, ProRateByCost, ProRateByCostPortfolioCurrency, IntraDayThenFirstInFirstOut, LongTermHighestCostFirst, LongTermHighestCostFirstPortfolioCurrency, HighestCostFirstPortfolioCurrency, LowestCostFirstPortfolioCurrency, MaximumLossMinimumGain, MaximumLossMinimumGainPortfolioCurrency.
    * @return accountingMethod
    */
   @javax.annotation.Nonnull
@@ -497,7 +579,7 @@ public class NavType {
   }
 
   /**
-   * The amortisation method used by the portfolio for the calculation. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate.
+   * The amortisation method used by the portfolio for the calculation. Once the Nav Type has a finalised valuation point it is changed only from an effective date, by patching the Nav Type with an effectiveAt: amortisation booked to that date is kept and the new method applies from it. A finalised valuation point on or after that date keeps its figures, and the difference is trued up in the next open valuation point. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate.
    * @return amortisationMethod
    */
   @javax.annotation.Nonnull
@@ -795,6 +877,25 @@ public class NavType {
   }
 
 
+  public NavType taxLotSelectionCostBasis(String taxLotSelectionCostBasis) {
+    this.taxLotSelectionCostBasis = taxLotSelectionCostBasis;
+    return this;
+  }
+
+  /**
+   * The cost a cost-ranking accounting method (such as HighestCostFirst) ranks tax lots on in the Nav Type&#39;s derived portfolios. This can be: Cost or AmortisedCost. Omit it, or supply Default, and the Nav Type follows the tax lot selection cost basis of its portfolio. Until the Nav Type has a finalised valuation point a change applies to its whole history. After that it is changed only from an effective date, by patching the Nav Type with an effectiveAt: disposals before that date keep the lots they relieved, and only disposals on or after it use the new basis. A finalised valuation point on or after the effective date keeps its figures, and the difference is trued up in the next open valuation point. Replacing a whole Nav Type in a Fund patch without this field, or with Default, leaves its basis as it is: to have the Nav Type follow its portfolio again, patch this field of the Nav Type. A Nav Type created before this field existed shows the basis its portfolio had when the Nav Type was created. Available values: Default, Cost, AmortisedCost.
+   * @return taxLotSelectionCostBasis
+   */
+  @javax.annotation.Nullable
+  public String getTaxLotSelectionCostBasis() {
+    return taxLotSelectionCostBasis;
+  }
+
+  public void setTaxLotSelectionCostBasis(String taxLotSelectionCostBasis) {
+    this.taxLotSelectionCostBasis = taxLotSelectionCostBasis;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -806,6 +907,9 @@ public class NavType {
     NavType navType = (NavType) o;
     return Objects.equals(this.status, navType.status) &&
         Objects.equals(this.reportingFromValuationPointCode, navType.reportingFromValuationPointCode) &&
+        Objects.equals(this.taxLotSelectionCostBasisEffectiveFrom, navType.taxLotSelectionCostBasisEffectiveFrom) &&
+        Objects.equals(this.accountingMethodEffectiveFrom, navType.accountingMethodEffectiveFrom) &&
+        Objects.equals(this.amortisationMethodEffectiveFrom, navType.amortisationMethodEffectiveFrom) &&
         Objects.equals(this.code, navType.code) &&
         Objects.equals(this.displayName, navType.displayName) &&
         Objects.equals(this.description, navType.description) &&
@@ -832,7 +936,8 @@ public class NavType {
         Objects.equals(this.chargeableGainsRegime, navType.chargeableGainsRegime) &&
         Objects.equals(this.lossDeferralRegime, navType.lossDeferralRegime) &&
         Objects.equals(this.cashCostReliefMethod, navType.cashCostReliefMethod) &&
-        Objects.equals(this.shareClassClosureResidualAccount, navType.shareClassClosureResidualAccount);
+        Objects.equals(this.shareClassClosureResidualAccount, navType.shareClassClosureResidualAccount) &&
+        Objects.equals(this.taxLotSelectionCostBasis, navType.taxLotSelectionCostBasis);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -841,7 +946,7 @@ public class NavType {
 
   @Override
  public int hashCode() {
-    return Objects.hash(status, reportingFromValuationPointCode, code, displayName, description, chartOfAccountsId, postingModuleCodes, cleardownModuleCodes, settlementConfiguration, valuationRecipeId, holdingRecipeId, accountingMethod, subHoldingKeys, amortisationMethod, amortisationHorizon, transactionTypeScope, cashGainLossCalculationDate, amortisationRuleSetId, leaderNavTypeCode, transactionTemplateScope, transactionExclusionFilter, pricingBasis, swingPricing, notionalDealingCostTableId, valuationTemplateId, chargeableGainsRegime, lossDeferralRegime, cashCostReliefMethod, shareClassClosureResidualAccount);
+    return Objects.hash(status, reportingFromValuationPointCode, taxLotSelectionCostBasisEffectiveFrom, accountingMethodEffectiveFrom, amortisationMethodEffectiveFrom, code, displayName, description, chartOfAccountsId, postingModuleCodes, cleardownModuleCodes, settlementConfiguration, valuationRecipeId, holdingRecipeId, accountingMethod, subHoldingKeys, amortisationMethod, amortisationHorizon, transactionTypeScope, cashGainLossCalculationDate, amortisationRuleSetId, leaderNavTypeCode, transactionTemplateScope, transactionExclusionFilter, pricingBasis, swingPricing, notionalDealingCostTableId, valuationTemplateId, chargeableGainsRegime, lossDeferralRegime, cashCostReliefMethod, shareClassClosureResidualAccount, taxLotSelectionCostBasis);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -857,6 +962,9 @@ public class NavType {
     sb.append("class NavType {\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    reportingFromValuationPointCode: ").append(toIndentedString(reportingFromValuationPointCode)).append("\n");
+    sb.append("    taxLotSelectionCostBasisEffectiveFrom: ").append(toIndentedString(taxLotSelectionCostBasisEffectiveFrom)).append("\n");
+    sb.append("    accountingMethodEffectiveFrom: ").append(toIndentedString(accountingMethodEffectiveFrom)).append("\n");
+    sb.append("    amortisationMethodEffectiveFrom: ").append(toIndentedString(amortisationMethodEffectiveFrom)).append("\n");
     sb.append("    code: ").append(toIndentedString(code)).append("\n");
     sb.append("    displayName: ").append(toIndentedString(displayName)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
@@ -884,6 +992,7 @@ public class NavType {
     sb.append("    lossDeferralRegime: ").append(toIndentedString(lossDeferralRegime)).append("\n");
     sb.append("    cashCostReliefMethod: ").append(toIndentedString(cashCostReliefMethod)).append("\n");
     sb.append("    shareClassClosureResidualAccount: ").append(toIndentedString(shareClassClosureResidualAccount)).append("\n");
+    sb.append("    taxLotSelectionCostBasis: ").append(toIndentedString(taxLotSelectionCostBasis)).append("\n");
     sb.append("}");
     return sb.toString();
   }
