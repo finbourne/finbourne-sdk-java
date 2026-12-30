@@ -18,7 +18,6 @@ Name | Type | Description | Notes
 **tradingConventions** | [**TradingConventions**](TradingConventions.md) |  | [optional] [default to TradingConventions]
 **roundingConventionsPrice** | [**List&lt;ShareClassRoundingConvention&gt;**](ShareClassRoundingConvention.md) | Rounding conventions used for the ShareClass quotes. | [optional] [default to List<ShareClassRoundingConvention>]
 **roundingConventionsUnits** | [**List&lt;SimpleRoundingConvention&gt;**](SimpleRoundingConvention.md) | Rounding conventions used for the ShareClass units. | [optional] [default to List<SimpleRoundingConvention>]
-**timeZoneConventions** | [**TimeZoneConventions**](TimeZoneConventions.md) |  | [optional] [default to TimeZoneConventions]
 **distributionPaymentType** | **String** | The tax treatment applied to distributions. Available values: Invalid, Gross, Net. | [optional] [default to String]
 **hedging** | **String** | Indicates whether the ShareClass applies currency hedging. Available values: Invalid, None, ApplyHedging. | [optional] [default to String]
 **whtParameters** | [**WhtParameters**](WhtParameters.md) |  | [optional] [default to WhtParameters]
@@ -42,7 +41,6 @@ String domCcy = "example domCcy";
 TradingConventions tradingConventions = new TradingConventions();
 @javax.annotation.Nullable List<ShareClassRoundingConvention> roundingConventionsPrice = new List<ShareClassRoundingConvention>();
 @javax.annotation.Nullable List<SimpleRoundingConvention> roundingConventionsUnits = new List<SimpleRoundingConvention>();
-TimeZoneConventions timeZoneConventions = new TimeZoneConventions();
 @javax.annotation.Nullable String distributionPaymentType = "example distributionPaymentType";
 @javax.annotation.Nullable String hedging = "example hedging";
 WhtParameters whtParameters = new WhtParameters();
@@ -62,7 +60,6 @@ ShareClassDefinition shareClassDefinitionInstance = new ShareClassDefinition()
     .tradingConventions(tradingConventions)
     .roundingConventionsPrice(roundingConventionsPrice)
     .roundingConventionsUnits(roundingConventionsUnits)
-    .timeZoneConventions(timeZoneConventions)
     .distributionPaymentType(distributionPaymentType)
     .hedging(hedging)
     .whtParameters(whtParameters);

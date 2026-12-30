@@ -16,7 +16,6 @@ import com.finbourne.sdk.services.lusid.model.Property;
 import com.finbourne.sdk.services.lusid.model.Series;
 import com.finbourne.sdk.services.lusid.model.ShareClassRoundingConvention;
 import com.finbourne.sdk.services.lusid.model.SimpleRoundingConvention;
-import com.finbourne.sdk.services.lusid.model.TimeZoneConventions;
 import com.finbourne.sdk.services.lusid.model.TradingConventions;
 import com.finbourne.sdk.services.lusid.model.WhtParameters;
 import java.io.IOException;
@@ -60,7 +59,6 @@ import com.finbourne.sdk.JSON;
   ShareClass.JSON_PROPERTY_TRADING_CONVENTIONS,
   ShareClass.JSON_PROPERTY_ROUNDING_CONVENTIONS_PRICE,
   ShareClass.JSON_PROPERTY_ROUNDING_CONVENTIONS_UNITS,
-  ShareClass.JSON_PROPERTY_TIME_ZONE_CONVENTIONS,
   ShareClass.JSON_PROPERTY_DISTRIBUTION_PAYMENT_TYPE,
   ShareClass.JSON_PROPERTY_HEDGING,
   ShareClass.JSON_PROPERTY_WHT_PARAMETERS
@@ -136,11 +134,6 @@ public class ShareClass {
   @JsonProperty(JSON_PROPERTY_ROUNDING_CONVENTIONS_UNITS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private List<SimpleRoundingConvention> roundingConventionsUnits;
-
-  public static final String JSON_PROPERTY_TIME_ZONE_CONVENTIONS = "timeZoneConventions";
-  @JsonProperty(JSON_PROPERTY_TIME_ZONE_CONVENTIONS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private TimeZoneConventions timeZoneConventions;
 
   public static final String JSON_PROPERTY_DISTRIBUTION_PAYMENT_TYPE = "distributionPaymentType";
   @JsonProperty(JSON_PROPERTY_DISTRIBUTION_PAYMENT_TYPE)
@@ -466,25 +459,6 @@ public class ShareClass {
   }
 
 
-  public ShareClass timeZoneConventions(TimeZoneConventions timeZoneConventions) {
-    this.timeZoneConventions = timeZoneConventions;
-    return this;
-  }
-
-  /**
-   * Get timeZoneConventions
-   * @return timeZoneConventions
-   */
-  @javax.annotation.Nullable
-  public TimeZoneConventions getTimeZoneConventions() {
-    return timeZoneConventions;
-  }
-
-  public void setTimeZoneConventions(TimeZoneConventions timeZoneConventions) {
-    this.timeZoneConventions = timeZoneConventions;
-  }
-
-
   public ShareClass distributionPaymentType(String distributionPaymentType) {
     this.distributionPaymentType = distributionPaymentType;
     return this;
@@ -565,7 +539,6 @@ public class ShareClass {
         Objects.equals(this.tradingConventions, shareClass.tradingConventions) &&
         Objects.equals(this.roundingConventionsPrice, shareClass.roundingConventionsPrice) &&
         Objects.equals(this.roundingConventionsUnits, shareClass.roundingConventionsUnits) &&
-        Objects.equals(this.timeZoneConventions, shareClass.timeZoneConventions) &&
         Objects.equals(this.distributionPaymentType, shareClass.distributionPaymentType) &&
         Objects.equals(this.hedging, shareClass.hedging) &&
         Objects.equals(this.whtParameters, shareClass.whtParameters);
@@ -577,7 +550,7 @@ public class ShareClass {
 
   @Override
  public int hashCode() {
-    return Objects.hash(instrumentIdentifiers, series, name, description, shareClassShortCode, launchPrice, launchDate, properties, investorType, distributionType, domCcy, tradingConventions, roundingConventionsPrice, roundingConventionsUnits, timeZoneConventions, distributionPaymentType, hedging, whtParameters);
+    return Objects.hash(instrumentIdentifiers, series, name, description, shareClassShortCode, launchPrice, launchDate, properties, investorType, distributionType, domCcy, tradingConventions, roundingConventionsPrice, roundingConventionsUnits, distributionPaymentType, hedging, whtParameters);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -605,7 +578,6 @@ public class ShareClass {
     sb.append("    tradingConventions: ").append(toIndentedString(tradingConventions)).append("\n");
     sb.append("    roundingConventionsPrice: ").append(toIndentedString(roundingConventionsPrice)).append("\n");
     sb.append("    roundingConventionsUnits: ").append(toIndentedString(roundingConventionsUnits)).append("\n");
-    sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
     sb.append("    distributionPaymentType: ").append(toIndentedString(distributionPaymentType)).append("\n");
     sb.append("    hedging: ").append(toIndentedString(hedging)).append("\n");
     sb.append("    whtParameters: ").append(toIndentedString(whtParameters)).append("\n");
