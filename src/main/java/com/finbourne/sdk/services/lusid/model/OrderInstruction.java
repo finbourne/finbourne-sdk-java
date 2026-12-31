@@ -52,7 +52,6 @@ import com.finbourne.sdk.JSON;
   OrderInstruction.JSON_PROPERTY_INSTRUMENT_IDENTIFIERS,
   OrderInstruction.JSON_PROPERTY_QUANTITY,
   OrderInstruction.JSON_PROPERTY_WEIGHT,
-  OrderInstruction.JSON_PROPERTY_PRICE,
   OrderInstruction.JSON_PROPERTY_INSTRUMENT_SCOPE,
   OrderInstruction.JSON_PROPERTY_LUSID_INSTRUMENT_ID,
   OrderInstruction.JSON_PROPERTY_VERSION,
@@ -97,11 +96,6 @@ public class OrderInstruction {
   @JsonProperty(JSON_PROPERTY_WEIGHT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private java.math.BigDecimal weight;
-
-  public static final String JSON_PROPERTY_PRICE = "price";
-  @JsonProperty(JSON_PROPERTY_PRICE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  private CurrencyAndAmount price;
 
   public static final String JSON_PROPERTY_INSTRUMENT_SCOPE = "instrumentScope";
   @JsonProperty(JSON_PROPERTY_INSTRUMENT_SCOPE)
@@ -290,25 +284,6 @@ public class OrderInstruction {
   }
 
 
-  public OrderInstruction price(CurrencyAndAmount price) {
-    this.price = price;
-    return this;
-  }
-
-  /**
-   * Get price
-   * @return price
-   */
-  @javax.annotation.Nullable
-  public CurrencyAndAmount getPrice() {
-    return price;
-  }
-
-  public void setPrice(CurrencyAndAmount price) {
-    this.price = price;
-  }
-
-
   public OrderInstruction instrumentScope(String instrumentScope) {
     this.instrumentScope = instrumentScope;
     return this;
@@ -466,7 +441,6 @@ public class OrderInstruction {
         Objects.equals(this.instrumentIdentifiers, orderInstruction.instrumentIdentifiers) &&
         (this.quantity == null ? orderInstruction.quantity == null : (orderInstruction.quantity != null && this.quantity.compareTo(orderInstruction.getQuantity()) == 0)) &&
         (this.weight == null ? orderInstruction.weight == null : (orderInstruction.weight != null && this.weight.compareTo(orderInstruction.getWeight()) == 0)) &&
-        Objects.equals(this.price, orderInstruction.price) &&
         Objects.equals(this.instrumentScope, orderInstruction.instrumentScope) &&
         Objects.equals(this.lusidInstrumentId, orderInstruction.lusidInstrumentId) &&
         Objects.equals(this.version, orderInstruction.version) &&
@@ -482,7 +456,7 @@ public class OrderInstruction {
 
   @Override
  public int hashCode() {
-    return Objects.hash(id, createdDate, properties, portfolioId, instrumentIdentifiers, quantity, weight, price, instrumentScope, lusidInstrumentId, version, dataModelMembership, amount, instructionType, links);
+    return Objects.hash(id, createdDate, properties, portfolioId, instrumentIdentifiers, quantity, weight, instrumentScope, lusidInstrumentId, version, dataModelMembership, amount, instructionType, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -503,7 +477,6 @@ public class OrderInstruction {
     sb.append("    instrumentIdentifiers: ").append(toIndentedString(instrumentIdentifiers)).append("\n");
     sb.append("    quantity: ").append(toIndentedString(quantity)).append("\n");
     sb.append("    weight: ").append(toIndentedString(weight)).append("\n");
-    sb.append("    price: ").append(toIndentedString(price)).append("\n");
     sb.append("    instrumentScope: ").append(toIndentedString(instrumentScope)).append("\n");
     sb.append("    lusidInstrumentId: ").append(toIndentedString(lusidInstrumentId)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
