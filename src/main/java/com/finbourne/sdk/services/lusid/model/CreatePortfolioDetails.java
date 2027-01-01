@@ -13,6 +13,7 @@
 package com.finbourne.sdk.services.lusid.model;
 
 import com.finbourne.sdk.services.lusid.model.AmortisationHorizon;
+import com.finbourne.sdk.services.lusid.model.AmortisationRecognitionSchedule;
 import com.finbourne.sdk.services.lusid.model.FractionalUnitsTrueUpConfiguration;
 import com.finbourne.sdk.services.lusid.model.PortfolioTimeZoneConventions;
 import com.finbourne.sdk.services.lusid.model.ResourceId;
@@ -46,6 +47,7 @@ import com.finbourne.sdk.JSON;
   CreatePortfolioDetails.JSON_PROPERTY_CHARGEABLE_GAINS_REGIME,
   CreatePortfolioDetails.JSON_PROPERTY_LOSS_DEFERRAL_REGIME,
   CreatePortfolioDetails.JSON_PROPERTY_AMORTISATION_HORIZON,
+  CreatePortfolioDetails.JSON_PROPERTY_AMORTISATION_RECOGNITION_SCHEDULE,
   CreatePortfolioDetails.JSON_PROPERTY_WHT_PARAMETERS,
   CreatePortfolioDetails.JSON_PROPERTY_TIME_ZONE_CONVENTIONS
 })
@@ -85,6 +87,11 @@ public class CreatePortfolioDetails {
   @JsonProperty(JSON_PROPERTY_AMORTISATION_HORIZON)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   private AmortisationHorizon amortisationHorizon;
+
+  public static final String JSON_PROPERTY_AMORTISATION_RECOGNITION_SCHEDULE = "amortisationRecognitionSchedule";
+  @JsonProperty(JSON_PROPERTY_AMORTISATION_RECOGNITION_SCHEDULE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private AmortisationRecognitionSchedule amortisationRecognitionSchedule;
 
   public static final String JSON_PROPERTY_WHT_PARAMETERS = "whtParameters";
   @JsonProperty(JSON_PROPERTY_WHT_PARAMETERS)
@@ -232,6 +239,25 @@ public class CreatePortfolioDetails {
   }
 
 
+  public CreatePortfolioDetails amortisationRecognitionSchedule(AmortisationRecognitionSchedule amortisationRecognitionSchedule) {
+    this.amortisationRecognitionSchedule = amortisationRecognitionSchedule;
+    return this;
+  }
+
+  /**
+   * Get amortisationRecognitionSchedule
+   * @return amortisationRecognitionSchedule
+   */
+  @javax.annotation.Nullable
+  public AmortisationRecognitionSchedule getAmortisationRecognitionSchedule() {
+    return amortisationRecognitionSchedule;
+  }
+
+  public void setAmortisationRecognitionSchedule(AmortisationRecognitionSchedule amortisationRecognitionSchedule) {
+    this.amortisationRecognitionSchedule = amortisationRecognitionSchedule;
+  }
+
+
   public CreatePortfolioDetails whtParameters(WhtParameters whtParameters) {
     this.whtParameters = whtParameters;
     return this;
@@ -286,6 +312,7 @@ public class CreatePortfolioDetails {
         Objects.equals(this.chargeableGainsRegime, createPortfolioDetails.chargeableGainsRegime) &&
         Objects.equals(this.lossDeferralRegime, createPortfolioDetails.lossDeferralRegime) &&
         Objects.equals(this.amortisationHorizon, createPortfolioDetails.amortisationHorizon) &&
+        Objects.equals(this.amortisationRecognitionSchedule, createPortfolioDetails.amortisationRecognitionSchedule) &&
         Objects.equals(this.whtParameters, createPortfolioDetails.whtParameters) &&
         Objects.equals(this.timeZoneConventions, createPortfolioDetails.timeZoneConventions);
   }
@@ -296,7 +323,7 @@ public class CreatePortfolioDetails {
 
   @Override
  public int hashCode() {
-    return Objects.hash(corporateActionSourceId, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, lossDeferralRegime, amortisationHorizon, whtParameters, timeZoneConventions);
+    return Objects.hash(corporateActionSourceId, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, lossDeferralRegime, amortisationHorizon, amortisationRecognitionSchedule, whtParameters, timeZoneConventions);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -317,6 +344,7 @@ public class CreatePortfolioDetails {
     sb.append("    chargeableGainsRegime: ").append(toIndentedString(chargeableGainsRegime)).append("\n");
     sb.append("    lossDeferralRegime: ").append(toIndentedString(lossDeferralRegime)).append("\n");
     sb.append("    amortisationHorizon: ").append(toIndentedString(amortisationHorizon)).append("\n");
+    sb.append("    amortisationRecognitionSchedule: ").append(toIndentedString(amortisationRecognitionSchedule)).append("\n");
     sb.append("    whtParameters: ").append(toIndentedString(whtParameters)).append("\n");
     sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
     sb.append("}");

@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **chargeableGainsRegime** | **String** | The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains. | [optional] [default to String]
 **lossDeferralRegime** | **String** | The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UsWashSales. | [optional] [default to String]
 **amortisationHorizon** | [**AmortisationHorizon**](AmortisationHorizon.md) |  | [optional] [default to AmortisationHorizon]
+**amortisationRecognitionSchedule** | [**AmortisationRecognitionSchedule**](AmortisationRecognitionSchedule.md) |  | [optional] [default to AmortisationRecognitionSchedule]
 **whtParameters** | [**WhtParameters**](WhtParameters.md) |  | [optional] [default to WhtParameters]
 **timeZoneConventions** | [**PortfolioTimeZoneConventions**](PortfolioTimeZoneConventions.md) |  | [optional] [default to PortfolioTimeZoneConventions]
 
@@ -28,6 +29,7 @@ FractionalUnitsTrueUpConfiguration fractionalUnitsTrueUpConfiguration = new Frac
 @javax.annotation.Nullable String chargeableGainsRegime = "example chargeableGainsRegime";
 @javax.annotation.Nullable String lossDeferralRegime = "example lossDeferralRegime";
 AmortisationHorizon amortisationHorizon = new AmortisationHorizon();
+AmortisationRecognitionSchedule amortisationRecognitionSchedule = new AmortisationRecognitionSchedule();
 WhtParameters whtParameters = new WhtParameters();
 PortfolioTimeZoneConventions timeZoneConventions = new PortfolioTimeZoneConventions();
 
@@ -40,6 +42,7 @@ CreatePortfolioDetails createPortfolioDetailsInstance = new CreatePortfolioDetai
     .chargeableGainsRegime(chargeableGainsRegime)
     .lossDeferralRegime(lossDeferralRegime)
     .amortisationHorizon(amortisationHorizon)
+    .amortisationRecognitionSchedule(amortisationRecognitionSchedule)
     .whtParameters(whtParameters)
     .timeZoneConventions(timeZoneConventions);
 ```
