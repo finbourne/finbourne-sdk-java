@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **taxLotSelectionCostBasisEffectiveFrom** | [**OffsetDateTime**](OffsetDateTime.md) | The effective date the Nav Type&#39;s tax lot selection cost basis is in force from. Absent when the current basis has been in force since the Nav Type was created. Read-only. | [optional] [default to OffsetDateTime]
 **accountingMethodEffectiveFrom** | [**OffsetDateTime**](OffsetDateTime.md) | The effective date the Nav Type&#39;s accounting method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only. | [optional] [default to OffsetDateTime]
 **amortisationMethodEffectiveFrom** | [**OffsetDateTime**](OffsetDateTime.md) | The effective date the Nav Type&#39;s amortisation method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only. | [optional] [default to OffsetDateTime]
+**appliedAmortisationHorizon** | [**AmortisationHorizon**](AmortisationHorizon.md) |  | [optional] [default to AmortisationHorizon]
 **code** | **String** | The Code for the Nav Type. Must be unique within the Fund. | [optional] [default to String]
 **displayName** | **String** | The Display Name for the Nav Type. Must be unique within the Fund. | [optional] [default to String]
 **description** | **String** | The Description for the Nav Type. | [optional] [default to String]
@@ -50,6 +51,7 @@ String status = "example status";
 @javax.annotation.Nullable OffsetDateTime taxLotSelectionCostBasisEffectiveFrom = OffsetDateTime.now();
 @javax.annotation.Nullable OffsetDateTime accountingMethodEffectiveFrom = OffsetDateTime.now();
 @javax.annotation.Nullable OffsetDateTime amortisationMethodEffectiveFrom = OffsetDateTime.now();
+AmortisationHorizon appliedAmortisationHorizon = new AmortisationHorizon();
 @javax.annotation.Nullable String code = "example code";
 @javax.annotation.Nullable String displayName = "example displayName";
 @javax.annotation.Nullable String description = "example description";
@@ -86,6 +88,7 @@ NavType navTypeInstance = new NavType()
     .taxLotSelectionCostBasisEffectiveFrom(taxLotSelectionCostBasisEffectiveFrom)
     .accountingMethodEffectiveFrom(accountingMethodEffectiveFrom)
     .amortisationMethodEffectiveFrom(amortisationMethodEffectiveFrom)
+    .appliedAmortisationHorizon(appliedAmortisationHorizon)
     .code(code)
     .displayName(displayName)
     .description(description)
